@@ -10,9 +10,11 @@ This file governs an orchestrator session started here with the prompt in
 `README.md`.
 
 - A delegated lane, or an agent asked to do one task inside one repository,
-  takes its workflow from that repository's `AGENTS.md`. This file gives it no
-  permission to commit, push or run the session cycle, but "Rules that apply
-  everywhere" below still bind it.
+  takes its workflow from that repository's `AGENTS.md` and does not run the
+  session cycle. A delegated lane never commits. Any other single-task agent
+  commits only as that repository's `AGENTS.md` and the owner's request allow,
+  and pushes only when the owner asked it to. "Rules that apply everywhere"
+  below still bind both.
 - Each repository's `AGENTS.md` holds its invariants, checks and traps, and they
   always apply to work there. Read them yourself; do not rely on a tool to load
   nested instruction files.
@@ -92,8 +94,10 @@ Never in agent-private memory or a scratch path.
 9. Pick 2–5, fewer when large: unfinished work first, then the highest priority
    ready issues, grouped so they are related — the same repository and files,
    or one user-facing area. Work on shared files, such as
-   `speechrelay-www/src/design/` and its vendored copies, stays in one session.
-   Check each is ready, or what it needs from the owner.
+   `speechrelay-www/src/design/` and its vendored copies, runs in consecutive
+   sessions with no unrelated change to those files in between, and consumers
+   are re-pinned once at the end. Check each is ready, or what it needs from
+   the owner.
 
 ### Ask
 

@@ -21,22 +21,20 @@ every session:
 
 ## Baseline — measured 2026-09-17
 
-Revisions before this migration's own commits:
+Revisions after the migration, each with CI green on that commit:
 
-- `dicon_serve` `5b45602`
-- `speechrelay-www` `06d3023`
-- `speechrelay-control` `aa6b3d2`
-- `speechrelay-play` `11c3bb4`
-- `speechrelay-docs` `600ce40`
-- `speechrelay-status` `d7456e0`
-
-Checks at those revisions:
-
-- `dicon_serve` fast tier (`python -m pytest tests -q`): 789 passed, 13 skipped.
-  Removing `tests/test_session_prompt.py` (5 tests) leaves 784 passed, 13 skipped.
-- `dicon_serve` governance tests (`tests/test_session_doctor.py`,
-  `tests/test_check_text_hygiene.py`): 17 passed.
+- `dicon_serve` `ddd81f2` — fast tier 784 passed, 13 skipped (789 at
+  `dicon_serve` `5b45602` minus the 5 moved prompt tests); governance tests 17
+  passed.
+- `speechrelay-www` `9ebaefe`
+- `speechrelay-control` `e671d2e`
+- `speechrelay-play` `14fc639`
+- `speechrelay-docs` `955cfcf`
+- `speechrelay-status` `e119579`
+- Workspace tests (`python -m pytest tests -q`): 29 passed.
 - Open `status:ready` issues in the queue: 54.
+- Site repositories changed only `AGENTS.md` (and control's `docs/TRAPS.md`);
+  their local check receipts are stale, which is expected.
 
 ## Last session
 
@@ -83,7 +81,9 @@ link, one redirect in `speechrelay-www`).
 ## Grouping notes for choosing later sessions
 
 - Six issues edit `speechrelay-www/src/design/` and its vendored copies: #168,
-  #113, #114, #135, #149, #143. Keep them in one session; #168 first.
+  #113, #114, #135, #149, #143. Run them in two consecutive sessions, #168
+  first, with nothing else touching those files in between, and re-pin the
+  consumers once at the end.
 - #125 and #160 both edit every `next.config.ts`.
 - #125's CSP must match what #163 does with the Auth.js sign-in page images.
 - #137 waits on the pending owner questions.

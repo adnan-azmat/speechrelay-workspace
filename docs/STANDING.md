@@ -8,7 +8,7 @@ When a fact here stops being true, change it or delete it.
 ## Authorizations and their limits
 
 - **Push reviewed commits (owner, 2026-09-15).** After review, verification and
-  a commit with explicit paths, push to `main` in the six repositories and
+  a commit with explicit paths, push to `main` in the six product repositories and
   confirm the remote result and CI. The owner extended this to the workspace
   repository on 2026-09-17 when approving its design (DECISIONS: "2026-09-17 —
   The session workflow moves to its own workspace repository").
