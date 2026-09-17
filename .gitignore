@@ -17,6 +17,3 @@ skills-lock.json
 
 __pycache__/
 .pytest_cache/
-
-# Temporary trap lists used during the 2026-09-17 migration.
-/scratch-traps/
