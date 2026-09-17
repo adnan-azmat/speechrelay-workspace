@@ -1,0 +1,156 @@
+# AGENTS.md — SpeechRelay workspace
+
+The working agreement for a session run from `/home3/adnan/repos/SpeechRelay`.
+Any coding agent with file, shell, git and GitHub access follows the same text:
+Claude Code, Codex, opencode or another. `CLAUDE.md` only imports this file.
+
+## Scope
+
+This file governs an orchestrator session started here with the prompt in
+`README.md`.
+
+- A delegated lane, or an agent asked to do one task inside one repository,
+  follows that repository's `AGENTS.md` only. This file gives it no permission
+  to commit, push or run the session cycle.
+- Each repository's `AGENTS.md` holds its invariants, checks and traps, and they
+  always apply to work there. Read them yourself; do not rely on a tool to load
+  nested instruction files.
+
+## The workspace
+
+| folder | GitHub | what it is |
+|---|---|---|
+| `.` | `adnan-azmat/speechrelay-workspace` | this workflow repository |
+| `dicon_serve/` | `adnan-azmat/speechrelay` | core streaming speech service and its Azure deployment |
+| `speechrelay-www/` | `adnan-azmat/speechrelay-www` | marketing site; supplies the shared design system |
+| `speechrelay-control/` | `adnan-azmat/speechrelay-control` | accounts, keys, billing, dashboard |
+| `speechrelay-play/` | `adnan-azmat/speechrelay-play` | free playground |
+| `speechrelay-docs/` | `adnan-azmat/speechrelay-docs` | documentation site |
+| `speechrelay-status/` | `adnan-azmat/speechrelay-status` | status page scaffold, not deployed |
+
+- **Issue queue:** <https://github.com/adnan-azmat/speechrelay/issues>, one for
+  all repositories. Labels: `repo:<name>` or `repo:cross-repo`; one of
+  `status:ready`, `status:in-progress`, `status:review`, `status:blocked`;
+  `needs-owner`; `P0` to `P3`.
+- **Decisions record for every repository:** `dicon_serve/docs/DECISIONS.md`.
+- **Delegating to other agents or CLI models:** `docs/DELEGATION.md`.
+
+## Where things are written
+
+| what | where |
+|---|---|
+| next session's tasks, measured baseline, pending questions, holds | `docs/HANDOFF.md` |
+| standing rules, decisions summary, corrections, owner-supplied items | `docs/STANDING.md` |
+| cross-repository traps and lane lessons | `docs/LESSONS.md` |
+| a repository's traps and invariants | that repository's `AGENTS.md` |
+| owner decisions | `dicon_serve/docs/DECISIONS.md` |
+| live task status | the GitHub issue |
+
+Never in agent-private memory or a scratch path.
+
+## Session cycle
+
+### Start
+
+1. Read this file, `docs/HANDOFF.md`, `docs/STANDING.md`, `docs/LESSONS.md`,
+   and the `AGENTS.md` of every repository the named tasks touch.
+2. Run `python scripts/workspace_doctor.py --probe-github`. Preserve other work:
+   never reset or overwrite a checkout to make it match the handoff.
+3. Record any owner answer the handoff lists as pending, then finish any task
+   the last session left unfinished.
+4. Reality wins over the handoff. Check each named task against its issue, the
+   latest comments and `git log -- <owned paths>` before trusting it. Archive
+   and history notes are evidence to check, not instructions.
+
+### Work
+
+5. Take the 2–5 tasks `docs/HANDOFF.md` names, in order. Claim each with
+   `status:in-progress`. Before editing, write down its acceptance criteria,
+   owned paths, invariants, tests and required evidence, and tell the owner the
+   user-visible outcome.
+6. Follow the owning repository's `AGENTS.md` and checks. Make the smallest
+   complete change, test real behaviour and failure modes, review the final
+   files and diff, never `git add -A`, and commit with explicit paths.
+7. Pushing reviewed commits to `main` in the seven repositories is a standing
+   permission (`docs/STANDING.md`). Deployment, public exposure, legal
+   publication and spending keep their existing authorization. Where an issue's
+   own text conflicts with that, such as "one PR per repo", ask the owner.
+8. Finish, verify and record each task before starting the next. Keep GitHub
+   progress enough to recover if the session is interrupted.
+
+### Choose the next session's tasks
+
+9. Pick 2–5, fewer when large: unfinished work first, then the highest priority
+   ready issues, grouped so they are related — the same repository and files,
+   or one user-facing area. Work on shared files, such as
+   `speechrelay-www/src/design/` and its vendored copies, stays in one session.
+   Check each is ready, or what it needs from the owner.
+
+### Ask
+
+10. Ask only what the next session needs: a product choice, a clarification,
+    access or an approval. Each question names the issue, the decision, the
+    recommended option, a short reason and its effect. Never ask for
+    credentials in chat, about ordinary engineering details, or about anything
+    already in `dicon_serve/docs/DECISIONS.md`. Use plain text when no question
+    tool exists. With no questions, say "No owner input needed for the next
+    session."
+11. Silence and a recommendation are not approval. Without an answer, save the
+    handoff with the exact pending question and a safe alternate task. A reply
+    that arrives after the summary still updates `DECISIONS.md`, the issue and
+    the handoff.
+
+### Record and hand off
+
+12. Write answers to `dicon_serve/docs/DECISIONS.md` and the affected issues.
+    Update each touched issue: outcome, checks run, revisions, deployed versus
+    local state, next safe action. Use `status:review` for work awaiting
+    review; close an issue only when its acceptance is verified.
+13. Rewrite `docs/HANDOFF.md` in place under its maintenance contract. Put new
+    standing rules in `docs/STANDING.md`, cross-repository lessons in
+    `docs/LESSONS.md`, and repository traps in that repository's `AGENTS.md`.
+    Delete what no longer applies.
+14. Run `python -m pytest tests -q` and `python scripts/workspace_doctor.py`.
+    If GitHub is unavailable, keep the handoff locally and say the queue is not
+    synchronized; never claim it is.
+15. Commit and push this repository, record which commits in which repositories
+    were pushed, and end with a short summary: what improved, verification,
+    open owner questions, the next session's tasks, and "Reuse the same kickoff
+    prompt."
+
+## Front-end work
+
+Tasks in the five site repositories read the design principles in
+`speechrelay-www/src/design/DESIGN_PRINCIPLES.md` (or the vendored copy in the
+repository being changed) once #168 has landed. The shared design system is
+changed in `speechrelay-www` first and then re-pinned in the consumers, never
+edited in a consumer.
+
+## Rules that apply everywhere
+
+- Never `git add -A`: live `.env` files sit untracked in several repositories.
+- Never print tokens, credentials, subscription or tenant IDs, or environment
+  values.
+- No cloud resources, public exposure, billable action or legal publication
+  without an owner authorization recorded in `dicon_serve/docs/DECISIONS.md`.
+- Model tests, benchmarks and containers run through Slurm, never on the login
+  node (`dicon_serve/AGENTS.md`).
+- Never invent completed work or an unmeasured number. If it was not measured,
+  say so.
+
+## Checks for this repository
+
+| command | proves |
+|---|---|
+| `python scripts/workspace_doctor.py` | checkouts on their default branches, clean or dirty, each repository's doctor, a valid handoff |
+| `python -m pytest tests -q` | the doctor and the handoff guards |
+
+Python 3.9 or newer with pytest. On the cluster:
+`/home3/adnan/conda-envs/dicon-cpu/bin/python`.
+
+## Writing
+
+Write plain, standard English in instructions, comments, commit messages and
+issue updates, so a reader who was not in the conversation understands it.
+Comments explain why, not what. Test what matters: real behaviour and real
+failure modes, concise and readable, no bloat (owner, 2026-09-15).
