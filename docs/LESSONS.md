@@ -88,6 +88,9 @@ Do not use sentinel control characters in source.
 **To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
 2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.
 
+**A design that encodes today's limit gets rebuilt; ask what the product will do later.**
+2026-09-18: three identity directions were drawn with a four-colour speaker set, because the playground runs two speakers and the contract counts `auto` as four. With the pick, the owner said a future release carries one to eight speakers per audio. One direction's whole device was a two-colour pair. Before drawing a system that encodes a count, a limit or a mode, ask what it must stretch to — the answer costs one question and can invalidate a direction.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

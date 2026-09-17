@@ -19,61 +19,61 @@ every session:
 4. Reality wins: if this file disagrees with the code, an issue or `git log`,
    the file is the bug. Fix it.
 
-## Baseline — measured 2026-09-18
+## Baseline — measured 2026-09-18 (identity session)
 
-- `speechrelay-control` `385efb0` — CI green, every step checked as run
-  (install, format:check, lint, typecheck, test, build, text hygiene). Receipt
-  written on the clean checkout, all five checks pass. `pnpm test` 295 passed
-  (285 before this session).
-- `dicon_serve` `eb6bc1c` — only `docs/DECISIONS.md` changed; receipt written,
-  text hygiene and governance tests pass. The fast tier last counted 784
-  passed, 13 skipped at `ddd81f2`.
-- `speechrelay-www` `97bb9cb`, `speechrelay-play` `eacea02`,
-  `speechrelay-docs` `02b41c4`, `speechrelay-status` `7c64d14` — unchanged this
-  session; test counts 109, 181, 119, 79.
-- Live, by `curl` on the deployed control plane: `/api/auth/signin` redirects to
-  `/signin`, which contains "Sign in to SpeechRelay", GitHub and Google, and no
-  `authjs.dev` or `__next-auth-theme`; `/api/auth/signout?callbackUrl=<play>`
-  redirects to `/signout`; a forged `https://evil.example` callback becomes the
-  app origin.
-- Workspace tests (`python -m pytest tests -q`): 29 passed. The workspace doctor
-  with `--probe-github` reported overall ok at the start of the session.
-- Open `status:ready` issues: 55 (48 last session, plus #184–#193 and #195,
-  minus #163, #123, #171 now in review and #194 closed).
+All five front ends moved this session and every one was checked on its clean
+checkout — `format:check`, `lint`, `typecheck`, `test`, `text-hygiene`, `build`
+(control with `DATABASE_URL=postgresql://replace-me`) — then CI green on each
+pushed SHA. The www CI run's steps were read individually, not just its badge.
+
+- `speechrelay-www` `fd52d12` — 109 passed.
+- `speechrelay-control` `7162a30` — 295 passed.
+- `speechrelay-play` `e38c7f2` — 181 passed. `test:e2e` not run: the change
+  renders nothing.
+- `speechrelay-docs` `9fc5b2f` — 119 passed.
+- `speechrelay-status` `309b6d9` — 79 passed.
+- `dicon_serve` `5acbc4f` — only `docs/DECISIONS.md` changed. Receipt written;
+  text hygiene passes, `governance_tests` records `unknown` from the doctor's
+  10 s cap, so the two files were run directly: 17 passed. The fast tier last
+  counted 784 passed, 13 skipped at `ddd81f2`.
+- Workspace tests: 29 passed, under
+  `/home3/adnan/conda-envs/dicon-cpu/bin/python` — a bare `python` here is
+  miniconda 3.9 and dies inside `antlr4` before collecting. The workspace doctor
+  with `--probe-github` reported overall ok.
+- Open `status:ready` issues: 57 (55 last session, plus #166 and #195 unblocked
+  by the owner's pick, minus #168 now in review, plus #196 filed blocked).
 
 ## Last session
 
-The sign-in to dashboard to sign-out journey in `speechrelay-control`, all
-deployed to `app.speechrelay.online`:
-
-- **#163** (review, `aefad27`): `/signin` replaces Auth.js's stock page —
-  shared chrome, dark, one panel, "Continue with GitHub/Google" with committed
-  inline SVG marks, privacy and terms links, readable messages for a cancelled
-  or failed sign-in, an explanation when a provider is missing, and no echo of
-  an unknown `?error=`. Signed-out `/` redirects there with an explicit
-  callback. Sign-in runs through a server action; Auth.js re-checks the
-  callback with `allowedRedirect`.
-- **#123** (review, `1ffdd8a`): dashboard tabs (Overview, Usage, Settings), a
-  scope bar whose organization and project switchers mark the current choice
-  with `aria-current`, a filled chip and a tick, one region per job, and the
-  header's 80rem width so tables fit.
-- **#171** (review, `a785726`): every dashboard page shows "Signed in with
-  GitHub as <name>." and Sign out; sign-out deletes the session row, clears the
-  host-only cookie and lands on `/signin?signedOut=1`. A Settings page groups
-  the account, organizations and projects, retention, playground-history
-  erasure (moved from the history panel) and a note that account deletion is
-  not available yet. The playground's sign-out link now reaches a branded
-  `/signout` confirmation.
-- Security reviewer on #163 and #171: no blocking findings.
-- Second design and UX audit at the owner's request: four Codex `gpt-5.6-luna`
-  high lanes with web search (marketing, playground, account journey, identity
-  and docs). Findings checked against the code and filed as **#184–#195**; one
-  lane finding was discarded as a false alarm (it read uncommitted work as a
-  deployment mismatch). #194 was closed by owner decision.
-
-Verifying signed-in pages locally is now possible: run a real Postgres from the
-`embedded-postgres` npm package in the scratchpad, replay `drizzle/`, insert a
-session row and set the cookie in Playwright (`docs/LESSONS.md`).
+- **#168** (review; www `fd52d12`, control `7162a30`, play `e38c7f2`, docs
+  `9fc5b2f`, status `309b6d9`): `src/design/DESIGN_PRINCIPLES.md` is the written
+  front-end standard, tool-neutral, vendored into all five repositories and
+  required by each `AGENTS.md`. Corrected against the repository where #168's
+  drafted text was stale: self-hosted open-licence fonts are allowed, the www
+  content rule bans *any digit* in the rendered home page, `--measure` is 68ch,
+  and the scope is five repositories because status carries the copy too.
+  Falsified: one byte appended to the status copy failed 2 of 3 tests in
+  `tests/design-system.test.ts`; restored and re-checked identical.
+- **#166 and #195** (ready, nothing committed): three identity directions drawn
+  and shown side by side — A "Instrument" (graphite, IBM Plex, action/live/focus
+  split), B "Two voices" (plum-charcoal, Space Grotesk, a violet-and-coral pair
+  doubling as the speaker system), C "Transcript" (paper and ink, Source Serif 4,
+  rules instead of cards). Each with mark, horizontal and stacked lock-ups, a
+  monochrome version, a 16/32px favicon test, the typeface specimen and scale,
+  every token's job with its measured WCAG ratio, the speaker set and an honest
+  trade-off. Canvas: <https://claude.ai/artifact/J6q24Y6zYFw9FT22tmzGbT>.
+- **The owner chose C, "Transcript"**, and said in the same message that a
+  future release carries one to eight speakers in a single audio. The design was
+  revised before anything landed: eight speaker colours per mode (sixteen values,
+  all AA, 5.6:1 lowest), the mark's four strokes are turns rather than speakers,
+  and past eight the name carries the identification alone. Recorded in
+  `dicon_serve/docs/DECISIONS.md` and on both issues; the canvas's page one is
+  the chosen identity, page two keeps the unchosen work.
+- **#196** filed (blocked, needs-owner): what one-to-eight speakers costs
+  outside the design — four Sortformer slots is a measured default, the
+  four-core worker and flat price were sized to four speakers, `auto` counts as
+  four in the contract, and www copy says "up to two speakers". No claim
+  changed anywhere.
 
 ## Owner action awaited: signed-in click-through
 
@@ -108,23 +108,33 @@ stops counting once its token has expired.
 
 ## Next session
 
-The visual identity, the owner's chosen focus (DECISIONS 2026-09-18). Load the
-`frontend-design` skill first, and `svg-design` from `tryopendata/skills` for
-the mark; work in `speechrelay-www/src/design/` only, and re-pin consumers at
-the end of the group.
+Land the chosen identity. The direction, both mode palettes, the eight speaker
+pairs with their measured ratios, the mark and the lock-ups are settled and
+drawn on the canvas above — read it and
+`speechrelay-www/src/design/DESIGN_PRINCIPLES.md` before starting. Load the
+`frontend-design` skill; `svg-design` from `tryopendata/skills` is optional now
+that the mark is drawn. Work in `speechrelay-www/src/design/` first, commit,
+then one `vendor-pin.mjs update` in each of the four consumers.
 
-1. **#168**: write `src/design/DESIGN_PRINCIPLES.md` from the issue's drafted
-   text, corrected where it is now false (a self-hosted open-licence typeface is
-   allowed), rehash with `vendor-pin.mjs` and link it from each front end's
-   `AGENTS.md`.
-2. **#166 and #195 together**: three identity directions, each with palette,
-   typeface (candidates IBM Plex Sans + Mono, or Inter; OFL, committed and
-   served same-origin), a logo mark and wordmark, and a 16px favicon test.
-   Show them to the owner as screenshots or a design canvas for one pick. Do
-   not land tokens before the pick.
-3. **#192** (semantic state and control tokens) once the palette is picked, if
-   the session has room; otherwise leave it for the design group's second
-   session with #113, #114, #149.
+1. **#166** — the tokens. Both modes in `tokens.css` (paper for www and docs,
+   ink for play and control), two surface elevations each, a control-border
+   token at 3.4:1, the action / live / focus split, and the eight speaker
+   colours with their inks. Record every measured ratio beside its token.
+   Commit the three OFL font families to `speechrelay-www` and serve them
+   same-origin — no third-party request anywhere, which
+   `tests/content-policy.test.tsx` already guards on www. Expect
+   `tests/design-system.test.ts` and `tests/site-chrome.test.tsx` to need
+   updating in all five repositories.
+2. **#195** — the mark as inline SVG in `site-chrome.tsx`, the wordmark set in
+   Source Serif, horizontal and stacked lock-ups, then #152's favicons and app
+   icons for all five sites from the same drawing.
+3. **#192** (semantic state and control tokens) if the session has room; it is
+   much cheaper straight after the palette lands.
+
+A push to www, docs, play or control deploys it, in both modes, with no staging
+step. Screenshots at 375, 768 and 1440px are required before each push, and
+with two modes that is twice per page. Landing #166 alone is a full session; do
+not start #195 until the tokens are green everywhere.
 
 Nothing else may touch `speechrelay-www/src/design/` or its vendored copies
 during this group.
@@ -139,10 +149,11 @@ Also close **#137** once its first scheduled "Dependency audit" run appears
 
 ## Pending owner questions
 
-None. Asked and answered on 2026-09-18: the identity is next, key issuance is
-hidden while the API is closed, and the docs site gets no search
+None. Asked and answered on 2026-09-18: the identity is direction C
+"Transcript", the design plans for one to eight speakers per audio, key
+issuance is hidden while the API is closed, and the docs site gets no search
 (`dicon_serve/docs/DECISIONS.md`). The signed-in click-through above is an
-owner action, not a question.
+owner action, not a question; #196 needs the owner but blocks nothing.
 
 ## Live holds
 
@@ -150,16 +161,18 @@ owner action, not a question.
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164, #161, #163, #123, #171.
-- Blocked on the owner: #166 and #195 (the identity pick, which is next
-  session's deliverable).
+  #154, #164, #161, #163, #123, #171, #168.
+- Blocked on the owner: #196 (whether one to eight speakers is a measurement to
+  attempt on the current Sortformer path, and whether the flat price survives
+  it). It blocks nothing else; the design already plans for eight.
 
 ## Grouping notes for choosing later sessions
 
 - The design-system group edits `speechrelay-www/src/design/` and its vendored
-  copies: #168 first, then #166/#195, #192, #113, #114, #135, #149, #143, #126,
-  #152, #177, #179 and #185. Run them in consecutive sessions with nothing else
-  touching those files in between, and re-pin the consumers once at the end.
+  copies: #168 is done, then #166/#195, #192, #113, #114, #135, #149, #143,
+  #126, #152, #177, #179 and #185. Run them in consecutive sessions with nothing
+  else touching those files in between, and re-pin the consumers once at the end.
+  Two modes now: a change to either paper or ink is checked in both.
 - #125 and #160 both edit every `next.config.ts`. #125's CSP must allow what
   the new `/signin` page loads, which is nothing third-party, and play's
   `connect-src` must allow the app origin.

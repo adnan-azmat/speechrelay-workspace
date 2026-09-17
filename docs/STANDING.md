@@ -137,10 +137,27 @@ When a fact here stops being true, change it or delete it.
   server-side (#190). The docs site gets no search until it is much larger
   (#194, closed). (Same DECISIONS entry.)
 - Fonts: a self-hosted open-licence typeface, committed and served from each
-  site's own origin, is allowed; third-party fonts are not. The typeface is
-  proposed with #166's identity directions for the owner to approve.
+  site's own origin, is allowed; third-party fonts are not. The chosen faces are
+  Source Serif 4, IBM Plex Sans and IBM Plex Mono, all SIL Open Font License.
   (DECISIONS: "2026-09-18 — A self-hosted open-licence typeface is allowed; the
-  account journey goes first")
+  account journey goes first"; "2026-09-18 — The identity is Transcript")
+- **The identity is "Transcript"** (owner, 2026-09-18, from three directions):
+  paper and ink, Source Serif 4 for the text the product produces, IBM Plex Sans
+  and Mono around it, one forest green for "act", one red for "capturing", rules
+  and indents instead of cards, and a mark of four transcript turns. Two modes:
+  paper for `speechrelay-www` and `speechrelay-docs`, ink for `speechrelay-play`
+  and `speechrelay-control`. Sheet and measured contrast:
+  <https://claude.ai/artifact/J6q24Y6zYFw9FT22tmzGbT>. (DECISIONS: "2026-09-18 —
+  The identity is Transcript, and the design plans for one to eight speakers")
+- **The design plans for one to eight speakers per audio**, so nothing visual
+  may encode two: the speaker set is eight colours per mode, all AA, and every
+  turn carries the speaker's name beside its coloured rule. It changes no
+  product claim — the playground still runs two speakers and the contract still
+  counts `auto` as four slots. Engineering consequences are #196. (Same
+  DECISIONS entry.)
+- `src/design/DESIGN_PRINCIPLES.md` is the written standard for front-end work
+  in all five repositories, required by each `AGENTS.md` and vendored with the
+  rest of the design system (#168, www `fd52d12`).
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
@@ -323,6 +340,10 @@ Ask only when the relevant task has a reviewable result.
   `/home3/adnan/conda-envs/dicon-cpu/bin/python`.
 - Run each repository's doctor from that repository's directory; from the
   workspace parent it reports a missing manifest.
+- A bare `python` here is miniconda 3.9, and `python -m pytest tests` in the
+  workspace dies inside it with `Could not deserialize ATN with version 3`
+  (a broken `antlr4` in that environment), not with a version error. Use
+  `/home3/adnan/conda-envs/dicon-cpu/bin/python`; the suite passes in 1.4 s.
 - `next build` falls back to Next's slower JS compiler here
   (`@next/swc-linux-x64-gnu` needs `GLIBC_2.29`; the host has 2.28) and prints
   warnings; judge it by exit code and route table. CI is unaffected.
