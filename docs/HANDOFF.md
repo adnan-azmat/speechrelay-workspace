@@ -50,24 +50,26 @@ code changed.
    front ends (P0: two critical advisories on live sites).
 2. **#136** — clear the remaining `vitest` and `js-yaml` audit findings in the
    same five repositories.
+3. **#137** — gate CI on `pnpm audit --audit-level=high` on push, pull request
+   and weekly in the same five repositories, plus a Dependabot config.
 
-Why together: both change `package.json`, lockfiles and checks in the same five
-repositories, and #136's `vitest` major bump is safest right after #124 lands.
-Safe alternate if either is blocked: #118 (a 404 on the playground's waitlist
-link, one redirect in `speechrelay-www`).
+Why together: all three change dependency pins, lockfiles and CI in the same
+five repositories, in this order — the gate in #137 only passes once #124 and
+#136 have cleared the findings. Push each repository's reviewed commits to
+`main` (owner, 2026-09-17). Safe alternate if one is blocked: #118 (a 404 on the
+playground's waitlist link, one redirect in `speechrelay-www`).
 
 ## Pending owner questions
 
-1. **#124, #137 — pull requests or push to `main`?** Both issues say "one PR
-   per repo", while pushing reviewed commits to `main` is standing permission.
-   Recommended: push to `main` after the repository's checks pass, as for all
-   other work. Effect: the next session lands #124 and #136 without PRs. Until
-   answered, the next session asks before pushing #124.
-2. **#137 — audit schedule and Dependabot.** A daily scheduled audit in five
-   private repositories uses metered GitHub Actions minutes, and Dependabot is
-   a setting only the owner can enable. Recommended: audit on push, pull
-   request and weekly; the owner enables Dependabot security updates. Effect:
-   #137 becomes a next-session candidate.
+None. Answered 2026-09-17 and recorded in `dicon_serve/docs/DECISIONS.md`
+("Dependency fixes push to `main`; the advisory audit runs weekly"):
+
+- #124 and #136 land by pushing reviewed commits to `main`, not PRs.
+- #137 audits on push, pull request and weekly; #137's acceptance text now says
+  weekly.
+
+Owner action still open: enable Dependabot security updates in the five
+front-end repositories (#137's workflow half can land first).
 
 ## Live holds
 
@@ -86,4 +88,3 @@ link, one redirect in `speechrelay-www`).
   consumers once at the end.
 - #125 and #160 both edit every `next.config.ts`.
 - #125's CSP must match what #163 does with the Auth.js sign-in page images.
-- #137 waits on the pending owner questions.
