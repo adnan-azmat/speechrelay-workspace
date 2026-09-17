@@ -1,0 +1,19 @@
+# The six repositories are separate checkouts; this repository never tracks them.
+/dicon_serve/
+/speechrelay-www/
+/speechrelay-control/
+/speechrelay-play/
+/speechrelay-docs/
+/speechrelay-status/
+
+# Delegation lanes create worktrees here (docs/DELEGATION.md).
+/wt-*/
+
+# Fetched agent tooling is ignored, not tracked (#95 in dicon_serve/docs/DECISIONS.md).
+.agents/
+.claude/skills/neon*/
+skills-lock.json
+.claude/settings.local.json
+
+__pycache__/
+.pytest_cache/
