@@ -35,6 +35,7 @@ Legal wording in www is owner-gated (2026-09-16).
 **A falsification must actually change the code and compile.**
 A `sed` that does not match proves nothing (docs' multi-line `<SiteHeader>` needed a line-range edit); check the file changed.
 A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see `docs/DELEGATION.md`, *Reviewing*).
+2026-09-17 (#134): a mutation inserted a duplicate `description` key above the real one; the later key won and the test "passed". Change the existing value instead.
 
 **A stub must match the real tool's exit status, or you will "fix" correct code.**
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
@@ -74,6 +75,9 @@ Made exact in play, it immediately showed `session.state` had never been covered
 
 **The Write tool can turn a `\u0000` escape into a real NUL byte.**
 Do not use sentinel control characters in source.
+
+**`pkill -f <pattern>` matches the shell running it when the pattern is in the same command line.**
+2026-09-17: it killed the command (exit 144) before the issue comments after it ran. Stop a background task by its id, or run `pkill` alone.
 
 **A whole queue can be genuinely blocked.**
 2026-09-17: with no `status:ready` issue, re-verify queue and CI, prepare the owner's unblock and ask; never relabel an issue to make work.
