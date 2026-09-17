@@ -43,11 +43,15 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
 
 **Formatters and generators fight pinned bytes.**
-Contract JSON, `drizzle/meta` and the vendored keystore are excluded from Prettier deliberately; `pnpm add` can leave `pnpm-lock.yaml` failing `format:check`.
+Contract JSON, `drizzle/meta` and the vendored keystore are excluded from Prettier deliberately.
+2026-09-17 (#124): `pnpm install` rewrote each Prettier-formatted `pnpm-lock.yaml` in pnpm's quoting, a ~5,000-line diff for two packages; `pnpm exec prettier --write pnpm-lock.yaml` restored the real change. #169 would end this.
 Formatting `speechrelay-www/src/design/` changes its hashes: `vendor-pin.mjs rehash` there, then `update` every consumer.
 
 **`pnpm format` can leave a file `format:check` still flags.** (unverified 2026-09-17)
 Run `pnpm exec prettier --write <file>` on it directly before believing the formatter finished.
+
+**Prove a front-end CI gate on a throwaway branch of `speechrelay-status`.**
+It has no Vercel project, so a branch push creates no preview deploy. 2026-09-17 (#137): restoring next 16.3.2 there failed the audit job; delete the branch after.
 
 **Ask what a new gate does not prove, and write it down.**
 #88: removing the generation guard did not fail the reconnect test, because `reset()` disposes the socket first.

@@ -23,6 +23,11 @@ When a fact here stops being true, change it or delete it.
   and `/dpa` wording is published only after the owner edits and approves it.
   (DECISIONS: "2026-09-16 — #32/#35: the standing push covers non-legal copy
   only")
+- **Dependabot settings (owner, 2026-09-17).** The orchestrator may enable
+  Dependabot alerts and security updates through the GitHub API in the five
+  front-end repositories; both are enabled. No other repository or organization
+  setting is covered. (DECISIONS: "2026-09-17 — The agent enables Dependabot;
+  the playground's landing page is indexable")
 - **Also pre-authorized:** package installs from npm and PyPI, issue writes in
   the central queue (file, comment, label, close), and Slurm job submission on
   the existing allocation — never compute on a login node. (DECISIONS: "Standing
@@ -201,6 +206,13 @@ When a fact here stops being true, change it or delete it.
   absolute URLs. (DECISIONS: "One design system, vendored byte-for-byte, and
   Status is not linked (#100, 2026-09-07)"; the `vendor-pin.mjs` mechanism,
   `speechrelay-www` `f0cae6f`/`484f18d`, has no entry of its own.)
+- Every front end runs a "Dependency audit" workflow on push, pull request and
+  weekly (Mondays 06:17 UTC) that fails on a high or critical advisory, and a
+  Dependabot config with version-update PRs off and security updates grouped
+  into one PR (#137). `play.speechrelay.online` lets crawlers index `/` only and
+  has no sitemap (#145). (DECISIONS: "2026-09-17 — Dependency fixes push to
+  `main`; the advisory audit runs weekly"; "2026-09-17 — The agent enables
+  Dependabot; the playground's landing page is indexable")
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")

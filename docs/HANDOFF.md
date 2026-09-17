@@ -21,64 +21,79 @@ every session:
 
 ## Baseline — measured 2026-09-17
 
-Revisions at the end of the session, each with CI green and a passing local
-check receipt written on that commit:
+Revisions at the end of the session, each with CI green and a local check
+receipt written on that commit:
 
-- `dicon_serve` `ad9f4c6` — governance tests and text hygiene pass. Fast tier
-  784 passed, 13 skipped at `dicon_serve` `ddd81f2` (789 at `dicon_serve`
-  `5b45602` minus the 5 moved prompt tests); the later commit changed only
-  `docs/DECISIONS.md`.
-- `speechrelay-www` `9ebaefe` — format, lint, typecheck, test, build pass.
-- `speechrelay-control` `e671d2e` — same five checks pass.
-- `speechrelay-play` `fc63673` — same five checks pass.
-- `speechrelay-docs` `955cfcf` — same five checks pass.
-- `speechrelay-status` `e119579` — same five checks pass.
-- Workspace tests (`python -m pytest tests -q`): 29 passed.
-- Open `status:ready` issues in the queue: 54.
+- `dicon_serve` `bcd70e0` — text hygiene pass; the receipt records governance
+  tests `unknown` (the doctor's 10 s cap under load), and the two governance
+  test files run directly: 17 passed. The fast tier was not rerun this session;
+  its last count is 784 passed, 13 skipped at `dicon_serve` `ddd81f2`, and
+  later commits changed only `docs/DECISIONS.md`.
+- `speechrelay-www` `de7a2f4` — format, lint, typecheck, test (102), build pass.
+- `speechrelay-control` `1d4c8fa` — same five checks pass (test 272).
+- `speechrelay-play` `3137ba8` — same five checks pass (test 154); CI
+  e2e-chromium green.
+- `speechrelay-docs` `a5ac7c3` — same five checks pass (test 111).
+- `speechrelay-status` `fc55ceb` — same five checks pass (test 79).
+- All five front ends: `next` 16.3.5, `vitest` 4.1.11, `pnpm audit` reports no
+  known vulnerabilities, and the "Dependency audit" workflow passes on `main`.
+- Vercel production deployments succeeded for www, control, play and docs at
+  the SHAs above; the four hosts return 200.
+- Workspace tests (`python -m pytest tests -q`): 29 passed; the workspace
+  doctor with `--probe-github` reports overall ok.
+- Open `status:ready` issues in the queue: 52.
 
 ## Last session
 
-Created this workspace repository and moved the session workflow here from
-`dicon_serve` (design: `docs/specs/2026-09-17-workspace-repo-design.md`). The
-same day, audits filed 56 issues (#113–#168) on UI and UX, accessibility,
-performance, SEO, security, docs accuracy and the onboarding path. No product
-code changed. Read-only dry runs with Claude, Codex and opencode confirmed the
-paste prompt leads to the tasks below. A final pass added Claude Code deny rules
-for `.env` files to the workspace and to `speechrelay-play`, which had none.
+Cleared every dependency advisory in the five front ends and gated CI on them.
+#124 (next 16.3.2 → 16.3.5, two critical advisories) and #136 (vitest 4.1.11,
+js-yaml 4.3.2 in control) are closed. #137 is in `status:review`: an audit
+workflow on push, pull request and weekly fails on high or critical, proven by a
+throwaway branch in `speechrelay-status` whose run failed on 2 critical
+findings; Dependabot is configured and, with the owner's grant, enabled. Filed
+#169 because pnpm-written lockfiles fail `format:check`.
 
 ## Next session
 
-1. **#124** — upgrade `next` and `eslint-config-next` off 16.3.2 in all five
-   front ends (P0: two critical advisories on live sites).
-2. **#136** — clear the remaining `vitest` and `js-yaml` audit findings in the
-   same five repositories.
-3. **#137** — gate CI on `pnpm audit --audit-level=high` on push, pull request
-   and weekly in the same five repositories, plus a Dependabot config.
+1. **#169** — add `pnpm-lock.yaml` to `.prettierignore` in the five front ends
+   and commit each lockfile once in pnpm's own format, with no resolved version
+   changing. Land it before the first Dependabot security PR.
+2. **#131** — de-index the control plane: `noindex, nofollow` in the root
+   layout metadata and a `robots.txt` that disallows everything.
+3. **#145** — `robots.txt` and `sitemap.xml` for www (six routes) and docs (ten
+   routes, from `src/lib/nav.ts`), and play's `robots.txt` allowing `/` only
+   with no sitemap (owner, 2026-09-17). Use `https://www.speechrelay.online` as
+   the www host, since #126 has not landed.
+4. **#128** — a unique, page-first `<title>` on every route of www, docs and
+   control, docs titles derived from `DocPage.title`, with a duplicate-title
+   test per repository.
 
-Why together: all three change dependency pins, lockfiles and CI in the same
-five repositories, in this order — the gate in #137 only passes once #124 and
-#136 have cleared the findings. Push each repository's reviewed commits to
-`main` (owner, 2026-09-17). Safe alternate if one is blocked: #118 (a 404 on the
-playground's waitlist link, one redirect in `speechrelay-www`).
+Also close **#137** once its first scheduled "Dependency audit" run appears
+(due Monday 2026-09-21 06:17 UTC) in all five Actions tabs. No Dependabot PR
+can be observed while the audit is clean; the issue comment says so.
+
+Why together: #169 finishes the dependency work in the same five repositories;
+#131, #145 and #128 are one user-facing area (how search engines and tabs see
+the sites), touch only app routes and metadata, and none edits `src/design/`.
+Pushes to www, docs, play and control deploy; verify each with `curl` on the
+live host. Safe alternate if one is blocked: #118 (a 404 on the playground's
+waitlist link, one redirect in `speechrelay-www`).
 
 ## Pending owner questions
 
 None. Answered 2026-09-17 and recorded in `dicon_serve/docs/DECISIONS.md`
-("Dependency fixes push to `main`; the advisory audit runs weekly"):
+("The agent enables Dependabot; the playground's landing page is indexable"):
 
-- #124 and #136 land by pushing reviewed commits to `main`, not PRs.
-- #137 audits on push, pull request and weekly; #137's acceptance text now says
-  weekly.
-
-Owner action still open: enable Dependabot security updates in the five
-front-end repositories (#137's workflow half can land first).
+- #137: the orchestrator enables Dependabot alerts and security updates via the
+  API; done in all five repositories.
+- #145: play lets crawlers index `/` only, with no sitemap.
 
 ## Live holds
 
 - The owner holds #107 until further notice. Production Neon has applied
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
-- In review, not to be re-implemented: #35, #43, #108.
+- In review, not to be re-implemented: #35, #43, #108, #137.
 - Blocked on the owner: #154 (whether a refused playground session spends a
   free session), #166 (visual identity).
 
@@ -87,6 +102,9 @@ front-end repositories (#137's workflow half can land first).
 - Six issues edit `speechrelay-www/src/design/` and its vendored copies: #168,
   #113, #114, #135, #149, #143. Run them in two consecutive sessions, #168
   first, with nothing else touching those files in between, and re-pin the
-  consumers once at the end.
+  consumers once at the end. #126 (canonical host) also edits `src/design/`
+  (`sites.ts`, `site-chrome.tsx`), so it belongs with that group.
+- #134 and #141 overlap #128 (page titles); check what #128 left before taking
+  them.
 - #125 and #160 both edit every `next.config.ts`.
 - #125's CSP must match what #163 does with the Auth.js sign-in page images.
