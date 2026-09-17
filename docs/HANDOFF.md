@@ -24,49 +24,50 @@ every session:
 Revisions at the end of the session, each with CI green (every job's steps
 checked as run, not only the badge):
 
-- `dicon_serve` `c2fdf6e` — only `docs/DECISIONS.md` changed this session.
-  Fast tier last counted 784 passed, 13 skipped at `ddd81f2`; later commits
-  changed only `docs/DECISIONS.md`.
-- `speechrelay-www` `2e94e35` — unchanged; format, lint, typecheck, test (108),
-  build passed.
-- `speechrelay-control` `1d4c775` — format, lint, typecheck, test (282), build
-  pass.
-- `speechrelay-play` `9025b15` — format, lint, typecheck, test (160), build pass;
-  Chromium e2e 16 passed locally and in CI.
-- `speechrelay-docs` `9aa2e1d` — unchanged; same five checks passed (test 117).
+- `dicon_serve` `997050b` — only `docs/API.md` (the `surface_playground` scope)
+  and `docs/DECISIONS.md` changed since the fast tier last counted 784 passed,
+  13 skipped at `ddd81f2`; CI fast tier, governance and deploy-asset jobs green.
+- `speechrelay-www` `914fb79` — format, lint, typecheck, test (109), build,
+  text hygiene pass.
+- `speechrelay-control` `b405ac5` — format, lint, typecheck, test (285), build
+  pass (tests counted at `cf6d629`; `b405ac5` adds only `docs/TRAPS.md`).
+- `speechrelay-play` `8debca1` — format, lint, typecheck, test (162), build pass;
+  Chromium e2e 17 passed locally and in CI.
+- `speechrelay-docs` `02b41c4` — format, lint, typecheck, test (119), build,
+  text hygiene pass.
 - `speechrelay-status` `7c64d14` — unchanged; same five checks passed (test 79).
-- Check receipts written on control `1d4c775` and play `9025b15` record all five
-  checks as pass; the `dicon_serve` `c2fdf6e` receipt records text hygiene and
-  governance tests pass (run with the `dicon-cpu` Python first on `PATH`).
-- Live, verified with `curl` and headless Chromium, signed out: the playground
-  shows "How it works" and "You are not signed in", with no Start button and no
-  `getUserMedia` call. Its sign-in link reaches the Auth.js page (GitHub,
-  Google) through `app.speechrelay.online/playground`. The account route
-  answers `{"signed_in":false}` to the playground origin and 403 to any other,
-  and Auth.js stores the playground, but not a look-alike host, as the sign-out
-  destination. The live fleet reported `unknown`.
+- Live, verified with `curl`: www says a session "may be refused" and no longer
+  "may wait"; docs `/` and `/pricing` state the Google or GitHub sign-in and the
+  per-account limit; docs `/authentication` lists `surface_playground`; the live
+  play bundle carries the new at-capacity copy and the retry-stopped message,
+  and "few minutes" appears nowhere in it.
+- Check receipts written on www, docs, play and control at the SHAs above record
+  all five checks as pass; the `dicon_serve` `997050b` receipt records text
+  hygiene and governance tests pass (the first run recorded governance
+  `unknown` under load; 17 passed when run alone, then the receipt was rewritten).
 - Workspace tests (`python -m pytest tests -q`): 29 passed; the workspace doctor
-  with `--probe-github` reports overall ok, with #154, #139 and #150 open.
-- Open `status:ready` issues in the queue: 44.
+  with `--probe-github` reports overall ok, with #147, #119 and #164 open.
+- Open `status:ready` issues in the queue: 41.
 
 ## Last session
 
-Built the playground front door (#129, #170, #130), all now in review:
-- control: a read-only account route, a parameter-free `/playground` return
-  route, a sign-out redirect allowlist, and a dashboard link to the playground.
-- play: a "How it works" section, an account section, and an account re-check
-  before the microphone.
-
-Signed-out states are verified live; signed-in states are covered by e2e
-fixtures only. Per the owner's decision, the three issues close on the owner's
-signed-in click-through (script below). The owner decided #139: the at-capacity
-copy loses its "few minutes" timeframe and nothing promises a wait
-(`dicon_serve/docs/DECISIONS.md`, "The at-capacity copy sets no timeframe, and
-nothing promises a wait").
+Honest refusals on the playground:
+- **#154** (review): control releases a grant that expires with zero audio and
+  the daily count ignores released grants; the state is re-derived each pass so
+  late worker usage recounts (control `cf6d629`, trap in `docs/TRAPS.md`). No
+  migration. Play stops offering "Try again" after three presses refused at
+  capacity or with the fleet down (play `44531a4`). Proven offline and in e2e
+  fixtures only; a refused attempt is free only once its token has expired.
+- **#139** (closed): at-capacity copy sets no timeframe (play `8debca1`); the www
+  note says a session may be refused (www `914fb79`). Verified live.
+- **#150** (closed): docs state the sign-in and per-account limit and list every
+  scope (`speechrelay-docs` `02b41c4`), with `surface_playground` added to
+  API.md first (`dicon_serve` `997050b`). Verified live.
 
 ## Owner action awaited: signed-in click-through (#129, #170, #130)
 
-In a normal browser profile, starting signed out of `app.speechrelay.online`:
+Asked again at the end of this session: not run yet, kept pending. In a normal
+browser profile, starting signed out of `app.speechrelay.online`:
 
 1. Open `https://play.speechrelay.online`. Expect "How it works", "You are not
    signed in" and "Sign in with Google or GitHub", and no "Start microphone".
@@ -85,39 +86,37 @@ In a normal browser profile, starting signed out of `app.speechrelay.online`:
    `app.speechrelay.online` has no `.speechrelay.online` domain.
 
 If every step matches, the next session closes the three issues on that result.
-If any step does not match, fixing it comes before the tasks below.
+If any step does not match, fixing it comes before the tasks below. #154 can
+close on a signed-in check that a refused attempt stops counting once its token
+has expired; it can ride on this click-through or on #107's verification.
 
 ## Next session
 
-Honest refusals on the playground. Items 1 and 2 edit the at-capacity path in
-`speechrelay-play` (`playground.tsx`, `src/lib/messages.ts`), so do them in
-order.
+Playground states a visitor can read and hear. All three edit
+`speechrelay-play/src/app/playground.tsx` (and `src/lib/messages.ts`), so do
+them in this order, one commit each:
 
-1. **#154**: a refused session is free (owner decision, option 1).
-   - Release a grant that settles at zero audio within its token lifetime in
-     `reconcileLedger`, and make the daily count ignore released grants.
-   - Bound repeated presses on the at-capacity and fleet-down states. Start
-     already skips the token when the fleet probe says down.
-   - Keep #87's property: a user at the limit gets no token by reloading.
-   - If this needs a schema change, stop and ask: production Neon stops at
-     `0006`, held with #107.
-2. **#139**: per the owner's decision, the at-capacity copy says the session was
-   not started and capacity is limited, with no timeframe. Update play's
-   content-policy test that pins the old wording. In www, `PLAYGROUND_CTA.note`
-   says a session "may be refused", not "may wait". Fleet-down copy is
-   unchanged. Re-fetch both live pages after deploy.
-3. **#150**: in docs (home Availability, pricing), say the playground needs
-   Google or GitHub sign-in and that free use per account is limited, in
-   wording consistent with play `9025b15` `HOW_IT_WORKS_STEPS`. No numeric
-   allowance. Make the authentication scope list complete, or scope it
-   explicitly.
+1. **#147**: replace the raw phase strings ("requesting mic", "Status: idle") in
+   the button label and status line with plain words a visitor understands.
+   Wording only; no styling (#120) or announcement (#119) changes.
+2. **#119**: remove the nested `<main>` (the layout already renders one) and
+   announce phase changes and terminal states through one live region, using
+   #147's words. Control's `retention-panel.tsx` and `history-panel.tsx` show
+   the existing pattern.
+3. **#164**: show that audio is being captured and tell microphone failures
+   apart; its text state goes through #119's live region. Stay out of
+   `globals.css` token work (#120). #168 (design principles) has not landed;
+   the issue's pointer to it is not a blocker.
+
+Keep #154's refusal cap and the #139 wording while editing these states; the
+recovery and content-policy tests pin both.
 
 Also close **#137** once its first scheduled "Dependency audit" run appears
 (due Monday 2026-09-21 06:17 UTC) in all five Actions tabs; before then leave it
 in review.
 
-Safe alternate if one is blocked: #147 (plain words for playground states) or
-#146 ("Try again" destroys the transcript), both in `speechrelay-play`.
+Safe alternate if one is blocked: #146 ("Try again" destroys the transcript),
+also in `playground.tsx`.
 
 ## Pending owner questions
 
@@ -128,7 +127,8 @@ None. The signed-in click-through above is an owner action, not a question.
 - The owner holds #107 until further notice. Production Neon has applied
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
-- In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130.
+- In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
+  #154.
 - Blocked on the owner: #166 (visual identity).
 
 ## Grouping notes for choosing later sessions
@@ -144,9 +144,9 @@ None. The signed-in click-through above is an owner action, not a question.
 - #125's CSP must match what #163 does with the Auth.js sign-in page images, and
   play's `connect-src` must allow the app origin (status, account, token and
   attempt routes).
-- #154, #139, #147 and #146 share `speechrelay-play/src/app/playground.tsx` and
-  `src/lib/messages.ts`. #163 and #138 share control's signed-out
-  `src/app/page.tsx`; every sign-in link there must keep an explicit
+- #147, #119, #164 and #146 share `speechrelay-play/src/app/playground.tsx` and
+  `src/lib/messages.ts`; #164 and #120 also share `globals.css`. #163 and #138
+  share control's signed-out `src/app/page.tsx`; every sign-in link there must keep an explicit
   `callbackUrl` (control `docs/TRAPS.md`).
 - The playground's audio sentence (`HOW_IT_WORKS_AUDIO`) must change in #99's
   release together with the legal copy (noted on #99).

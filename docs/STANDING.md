@@ -114,7 +114,10 @@ When a fact here stops being true, change it or delete it.
   ingestion seam, and it reads only the caller's own prefixes")
 - A playground attempt the fleet refuses before any audio is transcribed does
   not use up a free session; the release happens in `reconcileLedger`. A session
-  that transcribes still costs one grant. (DECISIONS: "2026-09-17 — A refused
+  that transcribes still costs one grant. Built as a `released` grant state,
+  re-derived every pass, counted out of the daily limit once the token has
+  expired; play stops offering "Try again" after three refused presses (#154,
+  control `cf6d629`, play `44531a4`). (DECISIONS: "2026-09-17 — A refused
   playground session is free; the owner checks signed-in flows live")
 - Signed-in playground flows (#129, #130, #170) are checked by the owner from a
   short script the orchestrator provides; signed-out states are verified live
