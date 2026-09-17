@@ -1397,7 +1397,11 @@ checkouts ignored inside it.
 Design: `docs/specs/2026-09-17-workspace-repo-design.md` in the workspace.
 ```
 
-Also add here any decision Task 4 Step 3 found summarized in the old prompt with no entry in this file, each as its own short entry dated with its original date and marked "recorded retroactively on 2026-09-17 from the session prompt".
+Also add here the three decisions Task 4 Step 3 found summarized in the old prompt with no entry in this file (`scratch-traps/missing-decisions.md`), each marked "recorded retroactively on 2026-09-17 from the session prompt" and using exactly these headings, which `docs/STANDING.md` in the workspace already cites:
+
+- `## 2026-09-07 — GitHub branch protection is not enabled`
+- `## 2026-09-07 — The playground does not reconnect by itself (#88)`
+- `## 2026-09-07 — TS accuracy on AMD also failed, and #59 closed on completeness`
 
 - [ ] **Step 6: Verify**
 

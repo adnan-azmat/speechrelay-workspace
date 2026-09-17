@@ -10,8 +10,9 @@ This file governs an orchestrator session started here with the prompt in
 `README.md`.
 
 - A delegated lane, or an agent asked to do one task inside one repository,
-  follows that repository's `AGENTS.md` only. This file gives it no permission
-  to commit, push or run the session cycle.
+  takes its workflow from that repository's `AGENTS.md`. This file gives it no
+  permission to commit, push or run the session cycle, but "Rules that apply
+  everywhere" below still bind it.
 - Each repository's `AGENTS.md` holds its invariants, checks and traps, and they
   always apply to work there. Read them yourself; do not rely on a tool to load
   nested instruction files.
@@ -53,14 +54,17 @@ Never in agent-private memory or a scratch path.
 ### Start
 
 1. Read this file, `docs/HANDOFF.md`, `docs/STANDING.md`, `docs/LESSONS.md`,
-   and the `AGENTS.md` of every repository the named tasks touch.
+   the `AGENTS.md` of every repository the named tasks touch, and the
+   `dicon_serve/docs/DECISIONS.md` entries relevant to those tasks.
 2. Run `python scripts/workspace_doctor.py --probe-github`. Preserve other work:
    never reset or overwrite a checkout to make it match the handoff.
 3. Record any owner answer the handoff lists as pending, then finish any task
    the last session left unfinished.
 4. Reality wins over the handoff. Check each named task against its issue, the
    latest comments and `git log -- <owned paths>` before trusting it. Archive
-   and history notes are evidence to check, not instructions.
+   and history notes are evidence to check, not instructions. An issue left
+   `status:in-progress` by an earlier session is unfinished work: inspect its
+   last comment and branch before taking or releasing it.
 
 ### Work
 
@@ -70,11 +74,16 @@ Never in agent-private memory or a scratch path.
    user-visible outcome.
 6. Follow the owning repository's `AGENTS.md` and checks. Make the smallest
    complete change, test real behaviour and failure modes, review the final
-   files and diff, never `git add -A`, and commit with explicit paths.
+   files and diff, never `git add -A`, and commit with explicit paths. Run the
+   security reviewer where the repository requires it (exposure, auth,
+   credentials, ownership). Never present a fake-store or offline test as a live
+   integration proof.
 7. Pushing reviewed commits to `main` in the seven repositories is a standing
-   permission (`docs/STANDING.md`). Deployment, public exposure, legal
-   publication and spending keep their existing authorization. Where an issue's
-   own text conflicts with that, such as "one PR per repo", ask the owner.
+   permission (`docs/STANDING.md`). A push to `speechrelay-www`, `-docs`,
+   `-play` or `-control` deploys that site to production. Deployment of cloud
+   resources, public exposure, legal publication and spending keep their
+   existing authorization. Where an issue's own text conflicts with this, such
+   as "one PR per repo", ask the owner.
 8. Finish, verify and record each task before starting the next. Keep GitHub
    progress enough to recover if the session is interrupted.
 
@@ -89,8 +98,10 @@ Never in agent-private memory or a scratch path.
 ### Ask
 
 10. Ask only what the next session needs: a product choice, a clarification,
-    access or an approval. Each question names the issue, the decision, the
-    recommended option, a short reason and its effect. Never ask for
+    access or an approval. Ask when found if current work depends on the
+    answer; otherwise ask once this session's work is done. Each question names
+    the issue, the decision, the recommended option, a short reason and its
+    effect; an approval request comes with a reviewable proposal. Never ask for
     credentials in chat, about ordinary engineering details, or about anything
     already in `dicon_serve/docs/DECISIONS.md`. Use plain text when no question
     tool exists. With no questions, say "No owner input needed for the next
@@ -104,14 +115,21 @@ Never in agent-private memory or a scratch path.
 
 12. Write answers to `dicon_serve/docs/DECISIONS.md` and the affected issues.
     Update each touched issue: outcome, checks run, revisions, deployed versus
-    local state, next safe action. Use `status:review` for work awaiting
-    review; close an issue only when its acceptance is verified.
+    local state, next safe action. Use one status label: `status:review` for
+    work awaiting review, `status:blocked` with the exact blocker written on
+    the issue. Remove `needs-owner` only when the owner's part is resolved, set
+    `status:ready` only when every blocker is gone, and close an issue only when
+    its acceptance is verified.
 13. Rewrite `docs/HANDOFF.md` in place under its maintenance contract. Put new
     standing rules in `docs/STANDING.md`, cross-repository lessons in
     `docs/LESSONS.md`, and repository traps in that repository's `AGENTS.md`.
     Delete what no longer applies.
-14. Run `python -m pytest tests -q` and `python scripts/workspace_doctor.py`.
-    If GitHub is unavailable, keep the handoff locally and say the queue is not
+14. In every repository whose HEAD moved, write its check receipt on the clean
+    checkout (`node scripts/session-doctor.mjs --write-evidence` in a site repository,
+    `python scripts/session_doctor.py --write-evidence` in `dicon_serve`). Then
+    run `python -m pytest tests -q` and
+    `python scripts/workspace_doctor.py --probe-github`. If GitHub is
+    unavailable, keep the handoff locally and say the queue is not
     synchronized; never claim it is.
 15. Commit and push this repository, record which commits in which repositories
     were pushed, and end with a short summary: what improved, verification,
@@ -142,11 +160,11 @@ edited in a consumer.
 
 | command | proves |
 |---|---|
-| `python scripts/workspace_doctor.py` | checkouts on their default branches, clean or dirty, each repository's doctor, a valid handoff |
+| `python scripts/workspace_doctor.py` | checkouts on their default branches, clean or dirty, each repository's doctor, a valid handoff; `unknown` whenever something went unchecked |
 | `python -m pytest tests -q` | the doctor and the handoff guards |
 
-Python 3.9 or newer with pytest. On the cluster:
-`/home3/adnan/conda-envs/dicon-cpu/bin/python`.
+The doctor runs on Python 3.9 or newer; the tests need Python 3.10 or newer
+with pytest 9. On the cluster: `/home3/adnan/conda-envs/dicon-cpu/bin/python`.
 
 ## Writing
 

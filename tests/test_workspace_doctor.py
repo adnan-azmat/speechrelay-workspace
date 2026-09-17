@@ -98,3 +98,29 @@ def test_main_fails_when_one_checkout_is_on_the_wrong_branch(tmp_path, make_repo
 def test_main_fails_when_the_handoff_is_broken(tmp_path, make_repo):
     root = _workspace(tmp_path, make_repo, handoff="# Handoff\n")
     assert doctor.main(["--root", str(root), "--no-repo-doctors"]) == 1
+
+
+def _stub_doctor(repo, overall):
+    (repo / "scripts").mkdir()
+    (repo / "scripts" / "session_doctor.py").write_text(
+        f"import json\nprint(json.dumps({{'overall': {overall!r}}}))\n"
+    )
+
+
+def test_a_failing_repository_doctor_fails_the_workspace(tmp_path, make_repo):
+    root = _workspace(tmp_path, make_repo)
+    _stub_doctor(root / "speechrelay-docs", "fail")
+    report = doctor.build_report(root, fetch=False, repo_doctors=True, probe_github=False)
+    assert report["overall"] == "fail"
+
+
+def test_unchecked_parts_make_the_workspace_unknown_not_ok(tmp_path, make_repo):
+    root = _workspace(tmp_path, make_repo)
+    report = doctor.build_report(root, fetch=False, repo_doctors=True, probe_github=False)
+    assert report["overall"] == "unknown"
+
+
+def test_missing_git_is_reported_not_raised(tmp_path, make_repo, monkeypatch):
+    repo = make_repo(tmp_path / "speechrelay-www")
+    monkeypatch.setenv("PATH", "")
+    assert doctor.inspect_repo(repo)["status"] == "fail"

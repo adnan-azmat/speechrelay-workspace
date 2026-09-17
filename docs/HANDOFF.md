@@ -60,7 +60,16 @@ link, one redirect in `speechrelay-www`).
 
 ## Pending owner questions
 
-Asked at the end of the migration session; recorded here once asked.
+1. **#124, #137 — pull requests or push to `main`?** Both issues say "one PR
+   per repo", while pushing reviewed commits to `main` is standing permission.
+   Recommended: push to `main` after the repository's checks pass, as for all
+   other work. Effect: the next session lands #124 and #136 without PRs. Until
+   answered, the next session asks before pushing #124.
+2. **#137 — audit schedule and Dependabot.** A daily scheduled audit in five
+   private repositories uses metered GitHub Actions minutes, and Dependabot is
+   a setting only the owner can enable. Recommended: audit on push, pull
+   request and weekly; the owner enables Dependabot security updates. Effect:
+   #137 becomes a next-session candidate.
 
 ## Live holds
 

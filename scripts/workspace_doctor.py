@@ -34,7 +34,10 @@ FEWER_MARKER = "Why fewer:"
 
 
 def _git(repo: Path, *args: str) -> tuple[int, str]:
-    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    try:
+        result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    except OSError:
+        return 127, ""
     return result.returncode, result.stdout.strip()
 
 
@@ -157,6 +160,11 @@ def handoff_problems(text: str) -> list[str]:
 
 
 def unresolved_shas(text: str, root: Path) -> list[str]:
+    """Check backticked SHAs on lines that name a checkout.
+
+    A SHA on a line naming no repository is not checked, because there is no
+    way to tell which history it belongs to.
+    """
     problems = []
     for line in text.splitlines():
         shas = re.findall(r"`([0-9a-f]{7,40})`", line)
@@ -197,7 +205,11 @@ def build_report(root: Path, fetch: bool, repo_doctors: bool, probe_github: bool
     else:
         text = path.read_text(encoding="utf-8")
         handoff["problems"] += handoff_problems(text)
-        handoff["problems"] += [f"unresolved SHA {p}" for p in unresolved_shas(text, root)]
+        for record in ("HANDOFF.md", "STANDING.md", "LESSONS.md"):
+            record_path = root / "docs" / record
+            if record_path.is_file():
+                shas = unresolved_shas(record_path.read_text(encoding="utf-8"), root)
+                handoff["problems"] += [f"unresolved SHA in {record}: {p}" for p in shas]
         for item in next_session_items(next_session_section(text) or ""):
             found = re.search(r"#(\d+)", item)
             if found:
@@ -206,9 +218,17 @@ def build_report(root: Path, fetch: bool, repo_doctors: bool, probe_github: bool
         closed = [issue for issue, state in handoff["tasks"].items() if state == "CLOSED"]
         if closed:
             handoff["problems"].append("next-session tasks already closed: " + ", ".join(closed))
-    if any(r["status"] == "fail" for r in repos) or handoff["problems"]:
+    doctor_states = [r["doctor"]["overall"] for r in repos if "doctor" in r]
+    if any(r["status"] == "fail" for r in repos) or handoff["problems"] or "fail" in doctor_states:
         overall = "fail"
-    elif any(r["status"] == "unknown" for r in repos):
+    elif (
+        any(r["status"] == "unknown" for r in repos)
+        or not repo_doctors
+        or any(state != "ok" for state in doctor_states)
+        or "unknown" in handoff["tasks"].values()
+    ):
+        # Something went unchecked: a stale receipt, a skipped doctor, or an
+        # issue state GitHub did not return. That is never reported as ok.
         overall = "unknown"
     else:
         overall = "ok"

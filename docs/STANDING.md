@@ -9,7 +9,9 @@ When a fact here stops being true, change it or delete it.
 
 - **Push reviewed commits (owner, 2026-09-15).** After review, verification and
   a commit with explicit paths, push to `main` in the six repositories and
-  confirm the remote result and CI. This workspace repository is covered too.
+  confirm the remote result and CI. The owner extended this to the workspace
+  repository on 2026-09-17 when approving its design (DECISIONS: "2026-09-17 —
+  The session workflow moves to its own workspace repository").
   Not covered: deployment, public exposure, legal or policy publication,
   issuing `store_content`, creating or changing cloud resources, spending, or
   pushing unrelated or unreviewed work. (DECISIONS: "Pushing reviewed commits
@@ -110,8 +112,8 @@ When a fact here stops being true, change it or delete it.
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
   (#91) stay as they are. (DECISIONS: "Launch scope: the free playground only")
 - GitHub branch protection is not enabled (private repos need a paid plan);
-  accepted, CI runs on every push, do not spend to fix it. (No DECISIONS entry;
-  see `scratch-traps/missing-decisions.md`.)
+  accepted, CI runs on every push, do not spend to fix it. (DECISIONS:
+  "2026-09-07 — GitHub branch protection is not enabled")
 
 **Worker, contract and CI**
 
@@ -147,8 +149,8 @@ When a fact here stops being true, change it or delete it.
   (#89, 2026-09-06)"; "Preserved results are gated on having results, not on
   the phase (#89, 2026-09-06)")
 - The playground never reconnects by itself: "Try again" resets to idle and a
-  new capture needs a fresh "Start microphone". (No DECISIONS entry; see
-  `scratch-traps/missing-decisions.md`.)
+  new capture needs a fresh "Start microphone". (DECISIONS: "2026-09-07 — The
+  playground does not reconnect by itself (#88)")
 - The failed-auth throttle is per host with `DICON_AUTH_THROTTLE_DIR`, per
   process without it, never fleet-wide, and fails open. (DECISIONS: "The
   failed-auth throttle bucket is shared per host, not per process (#80,
@@ -172,8 +174,8 @@ When a fact here stops being true, change it or delete it.
   MT failed non-inferiority (+0.173 pp), TS failed too (+0.274 pp, `ACCURACY.md`
   §9d). #59 closed because the measurement is complete, not because it passed.
   (DECISIONS: "MT accuracy on AMD FAILED its non-inferiority gate — no MT claim
-  may be made for AMD hosts (SR-091, #59, 2026-08-24)"; the TS and closure parts
-  have no entry, see `scratch-traps/missing-decisions.md`.)
+  may be made for AMD hosts (SR-091, #59, 2026-08-24)"; "2026-09-07 — TS
+  accuracy on AMD also failed, and #59 closed on completeness")
 - The TS evidence gate is one definition, `ceil(min_seconds × 12.5)` active
   frames in a rolling double-length window (13-in-26), in
   `dicon_serve/service/target_evidence.py`. (DECISIONS: "The TS evidence gate is
