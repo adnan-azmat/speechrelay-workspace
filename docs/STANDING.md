@@ -119,6 +119,10 @@ When a fact here stops being true, change it or delete it.
 - Signed-in playground flows (#129, #130, #170) are checked by the owner from a
   short script the orchestrator provides; signed-out states are verified live
   and signed-in states with e2e fixtures first. (Same DECISIONS entry.)
+- Playground copy sets no timeframe for capacity and promises no wait: the
+  at-capacity state says the session was not started and capacity is limited;
+  the www note says a session may be refused. (DECISIONS: "2026-09-17 — The
+  at-capacity copy sets no timeframe, and nothing promises a wait")
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
@@ -220,6 +224,13 @@ When a fact here stops being true, change it or delete it.
   has no sitemap (#145). (DECISIONS: "2026-09-17 — Dependency fixes push to
   `main`; the advisory audit runs weekly"; "2026-09-17 — The agent enables
   Dependabot; the playground's landing page is indexable")
+- The playground learns who is signed in only from control's read-only
+  `GET /api/playground/account` (display name and provider, never the email; no
+  token, grant or attempt row). Sign-in goes through control's parameter-free
+  `/playground` route. Cross-origin redirects pass only through
+  `allowedRedirect` (the app origin plus the exact `PLAYGROUND_ORIGIN`). The
+  session cookie stays host-only. (#129, #170, #130; control `1d4c775`, play
+  `9025b15`.)
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")

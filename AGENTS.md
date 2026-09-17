@@ -133,7 +133,10 @@ Never in agent-private memory or a scratch path.
     Delete what no longer applies.
 14. In every repository whose HEAD moved, write its check receipt on the clean
     checkout (`node scripts/session-doctor.mjs --write-evidence` in a site repository,
-    `python scripts/session_doctor.py --write-evidence` in `dicon_serve`). Then
+    with `DATABASE_URL=postgresql://replace-me` in `speechrelay-control`;
+    `PATH=/home3/adnan/conda-envs/dicon-cpu/bin:$PATH python scripts/session_doctor.py --write-evidence`
+    in `dicon_serve`, whose checks run a bare `python` that must be the core
+    environment, or they record `fail`). Then
     run `python -m pytest tests -q` and
     `python scripts/workspace_doctor.py --probe-github`. If GitHub is
     unavailable, keep the handoff locally and say the queue is not

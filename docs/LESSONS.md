@@ -70,6 +70,9 @@ All five front ends resolve 7.1.1 through `eslint-config-next`. Start loading st
 **Never pass a handler whose first parameter means something straight to `onClick`.**
 #89 shipped `reset(preserveAttemptCount)` receiving React's event object; caught in review, not by a test.
 
+**A test harness that flushes a fixed number of microtasks breaks when a handler gains an `await`.**
+2026-09-17 (#129): adding a parallel account check made play's retry-budget tests fail for timing alone. Settle on a zero-delay timer, then run the new harness against the old code to prove it weakened nothing.
+
 **`expect.arrayContaining` only asserts containment.**
 Made exact in play, it immediately showed `session.state` had never been covered.
 
