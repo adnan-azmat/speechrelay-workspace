@@ -1,0 +1,100 @@
+import workspace_doctor as doctor
+from conftest import git
+
+VALID_HANDOFF = """# Handoff
+
+Last updated: **2026-09-17**
+
+Every session must leave this file true. Decisions: dicon_serve/docs/DECISIONS.md.
+
+## Next session
+
+1. #124 first task
+2. #136 second task
+"""
+
+
+def test_clean_repo_on_default_branch_is_ok(tmp_path, make_repo):
+    report = doctor.inspect_repo(make_repo(tmp_path / "speechrelay-www"))
+    assert report["status"] == "ok"
+    assert report["dirty"] is False
+
+
+def test_dirty_repo_is_noted_not_failed(tmp_path, make_repo):
+    repo = make_repo(tmp_path / "speechrelay-www")
+    (repo / "scratch.txt").write_text("work in progress\n")
+    report = doctor.inspect_repo(repo)
+    assert report["status"] == "ok"
+    assert report["dirty"] is True
+    assert any("uncommitted" in note for note in report["notes"])
+
+
+def test_wrong_branch_fails(tmp_path, make_repo):
+    repo = make_repo(tmp_path / "speechrelay-www")
+    git(repo, "checkout", "-q", "-b", "perf/engine-efficiency")
+    report = doctor.inspect_repo(repo)
+    assert report["status"] == "fail"
+    assert "expected main" in report["problems"][0]
+
+
+def test_missing_repo_fails(tmp_path):
+    report = doctor.inspect_repo(tmp_path / "speechrelay-play")
+    assert report["status"] == "fail"
+    assert report["problems"] == ["missing"]
+
+
+def test_plain_folder_inside_a_git_parent_is_not_a_repository(tmp_path, make_repo):
+    parent = make_repo(tmp_path / "workspace")
+    child = parent / "speechrelay-docs"
+    child.mkdir()
+    report = doctor.inspect_repo(child)
+    assert report["status"] == "fail"
+    assert report["problems"] == ["not a git repository"]
+
+
+def test_unreadable_manifest_is_unknown_not_ok(tmp_path, make_repo):
+    report = doctor.inspect_repo(make_repo(tmp_path / "speechrelay-status", manifest=False))
+    assert report["status"] == "unknown"
+
+
+def test_core_manifest_is_read(tmp_path, make_repo):
+    repo = make_repo(tmp_path / "dicon_serve", manifest=False)
+    (repo / ".speechrelay").mkdir()
+    (repo / ".speechrelay" / "repo.json").write_text('{"repository": {"default_branch": "main"}}\n')
+    assert doctor.default_branch(repo) == "main"
+
+
+def test_repo_without_doctor_script_is_unknown(tmp_path, make_repo):
+    result = doctor.run_repo_doctor(make_repo(tmp_path / "speechrelay-www"))
+    assert result["overall"] == "unknown"
+
+
+def test_unresolved_sha_is_reported_and_real_sha_is_not(tmp_path, make_repo):
+    repo = make_repo(tmp_path / "dicon_serve")
+    real = git(repo, "rev-parse", "--short", "HEAD")
+    text = f"dicon_serve at `{real}`\ndicon_serve at `deadbee`\nno repository `abcdef1`\n"
+    assert doctor.unresolved_shas(text, tmp_path) == ["deadbee on a line naming dicon_serve"]
+
+
+def _workspace(tmp_path, make_repo, handoff=VALID_HANDOFF):
+    for name in doctor.REPOS:
+        make_repo(tmp_path / name)
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "HANDOFF.md").write_text(handoff)
+    return tmp_path
+
+
+def test_main_passes_on_a_healthy_workspace(tmp_path, make_repo):
+    root = _workspace(tmp_path, make_repo)
+    assert doctor.main(["--root", str(root), "--no-repo-doctors", "--json"]) == 0
+
+
+def test_main_fails_when_one_checkout_is_on_the_wrong_branch(tmp_path, make_repo):
+    root = _workspace(tmp_path, make_repo)
+    git(root / "speechrelay-play", "checkout", "-q", "-b", "feature")
+    assert doctor.main(["--root", str(root), "--no-repo-doctors"]) == 1
+
+
+def test_main_fails_when_the_handoff_is_broken(tmp_path, make_repo):
+    root = _workspace(tmp_path, make_repo, handoff="# Handoff\n")
+    assert doctor.main(["--root", str(root), "--no-repo-doctors"]) == 1

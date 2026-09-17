@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Read-only readiness report for the SpeechRelay workspace.
+
+Reports the six checkouts and validates docs/HANDOFF.md. Anything it cannot
+check is reported as unknown, never as ok. It fetches only with --fetch and
+never prints environment values or credentials.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOS = (
+    "dicon_serve",
+    "speechrelay-www",
+    "speechrelay-control",
+    "speechrelay-play",
+    "speechrelay-docs",
+    "speechrelay-status",
+)
+QUEUE = "adnan-azmat/speechrelay"
+HANDOFF_LINE_LIMIT = 300
+CONTRACT = "Every session must leave this file true"
+DECISIONS = "dicon_serve/docs/DECISIONS.md"
+NEXT_HEADING = "## Next session"
+FEWER_MARKER = "Why fewer:"
+
+
+def _git(repo: Path, *args: str) -> tuple[int, str]:
+    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    return result.returncode, result.stdout.strip()
+
+
+def default_branch(repo: Path) -> str | None:
+    core = repo / ".speechrelay" / "repo.json"
+    site = repo / ".speechrelay" / "manifest.json"
+    try:
+        if core.is_file():
+            return json.loads(core.read_text())["repository"]["default_branch"]
+        if site.is_file():
+            return json.loads(site.read_text())["default_branch"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
+def inspect_repo(repo: Path, fetch: bool = False) -> dict:
+    report: dict = {"name": repo.name, "problems": [], "notes": []}
+    if not repo.is_dir():
+        report["status"] = "fail"
+        report["problems"].append("missing")
+        return report
+    code, top = _git(repo, "rev-parse", "--show-toplevel")
+    # A plain folder inside the workspace repository resolves to the workspace
+    # root, so a zero exit code alone does not prove this is a checkout.
+    if code != 0 or Path(top).resolve() != repo.resolve():
+        report["status"] = "fail"
+        report["problems"].append("not a git repository")
+        return report
+    if fetch and _git(repo, "fetch", "--quiet", "origin")[0] != 0:
+        report["notes"].append("fetch failed; ahead and behind may be stale")
+    report["branch"] = _git(repo, "branch", "--show-current")[1]
+    report["head"] = _git(repo, "rev-parse", "--short", "HEAD")[1]
+    report["dirty"] = bool(_git(repo, "status", "--porcelain")[1])
+    code, counts = _git(repo, "rev-list", "--left-right", "--count", "HEAD...@{upstream}")
+    if code == 0 and len(counts.split()) == 2:
+        report["ahead"], report["behind"] = (int(n) for n in counts.split())
+    else:
+        report["ahead"] = report["behind"] = "unknown"
+    expected = default_branch(repo)
+    report["default_branch"] = expected or "unknown"
+    if expected is None:
+        report["status"] = "unknown"
+        report["notes"].append("default branch unknown: no readable manifest")
+    elif report["branch"] != expected:
+        report["status"] = "fail"
+        current = report["branch"] or "(detached)"
+        report["problems"].append(f"on branch {current}, expected {expected}")
+    else:
+        report["status"] = "ok"
+    if report["dirty"]:
+        report["notes"].append("uncommitted changes: preserve them")
+    return report
+
+
+def run_repo_doctor(repo: Path, timeout: int = 300) -> dict:
+    if (repo / "scripts" / "session_doctor.py").is_file():
+        command = [sys.executable, "scripts/session_doctor.py", "--json"]
+    elif (repo / "scripts" / "session-doctor.mjs").is_file():
+        command = ["node", "scripts/session-doctor.mjs", "--json"]
+    else:
+        return {"overall": "unknown", "reason": "no doctor script"}
+    try:
+        result = subprocess.run(command, cwd=repo, capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"overall": "unknown", "reason": type(error).__name__}
+    try:
+        data = json.loads(result.stdout)
+    except ValueError:
+        return {"overall": "unknown", "reason": f"unreadable output (exit {result.returncode})"}
+    overall = data.get("overall") if isinstance(data, dict) else None
+    if overall is None:
+        overall = "ok" if result.returncode == 0 else "attention"
+    return {"overall": overall, "exit": result.returncode}
+
+
+def next_session_section(text: str) -> str | None:
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.strip() == NEXT_HEADING:
+            body = []
+            for following in lines[index + 1 :]:
+                if following.startswith("## "):
+                    break
+                body.append(following)
+            return "\n".join(body)
+    return None
+
+
+def next_session_items(section: str) -> list[str]:
+    return [line for line in section.splitlines() if re.match(r"^\d+\.\s", line)]
+
+
+def handoff_problems(text: str) -> list[str]:
+    problems = []
+    match = re.search(r"Last updated:\s*\*\*(\d{4}-\d{2}-\d{2})\*\*", text)
+    try:
+        if not match:
+            raise ValueError
+        datetime.date.fromisoformat(match.group(1))
+    except ValueError:
+        problems.append("no parseable 'Last updated: **YYYY-MM-DD**' line")
+    if CONTRACT not in text:
+        problems.append("maintenance contract missing")
+    if DECISIONS not in text:
+        problems.append(f"does not name {DECISIONS}")
+    section = next_session_section(text)
+    if section is None:
+        problems.append(f"no '{NEXT_HEADING}' section")
+    else:
+        count = len(next_session_items(section))
+        if count > 5 or (count < 2 and FEWER_MARKER not in section):
+            problems.append(
+                f"next session lists {count} tasks; expected 2-5, or fewer with '{FEWER_MARKER}'"
+            )
+    lines = len(text.splitlines())
+    if lines >= HANDOFF_LINE_LIMIT:
+        problems.append(f"{lines} lines; keep it under {HANDOFF_LINE_LIMIT}")
+    return problems
+
+
+def unresolved_shas(text: str, root: Path) -> list[str]:
+    problems = []
+    for line in text.splitlines():
+        shas = re.findall(r"`([0-9a-f]{7,40})`", line)
+        if not shas:
+            continue
+        repos = [root / name for name in REPOS if name in line and (root / name).is_dir()]
+        # A shallow clone lacks the history to answer, so it is skipped, not judged.
+        usable = [r for r in repos if _git(r, "rev-parse", "--is-shallow-repository")[1] == "false"]
+        if not usable:
+            continue
+        for sha in shas:
+            if not any(_git(r, "cat-file", "-e", f"{sha}^{{commit}}")[0] == 0 for r in usable):
+                names = ", ".join(r.name for r in usable)
+                problems.append(f"{sha} on a line naming {names}")
+    return problems
+
+
+def _issue_state(number: str) -> str:
+    command = ["gh", "issue", "view", number, "-R", QUEUE, "--json", "state", "--jq", ".state"]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown"
+    return result.stdout.strip() if result.returncode == 0 else "unknown"
+
+
+def build_report(root: Path, fetch: bool, repo_doctors: bool, probe_github: bool) -> dict:
+    repos = []
+    for name in REPOS:
+        info = inspect_repo(root / name, fetch)
+        if repo_doctors and info["status"] != "fail":
+            info["doctor"] = run_repo_doctor(root / name)
+        repos.append(info)
+    handoff: dict = {"problems": [], "tasks": {}}
+    path = root / "docs" / "HANDOFF.md"
+    if not path.is_file():
+        handoff["problems"].append("docs/HANDOFF.md missing")
+    else:
+        text = path.read_text(encoding="utf-8")
+        handoff["problems"] += handoff_problems(text)
+        handoff["problems"] += [f"unresolved SHA {p}" for p in unresolved_shas(text, root)]
+        for item in next_session_items(next_session_section(text) or ""):
+            found = re.search(r"#(\d+)", item)
+            if found:
+                number = found.group(1)
+                handoff["tasks"][f"#{number}"] = _issue_state(number) if probe_github else "unknown"
+        closed = [issue for issue, state in handoff["tasks"].items() if state == "CLOSED"]
+        if closed:
+            handoff["problems"].append("next-session tasks already closed: " + ", ".join(closed))
+    if any(r["status"] == "fail" for r in repos) or handoff["problems"]:
+        overall = "fail"
+    elif any(r["status"] == "unknown" for r in repos):
+        overall = "unknown"
+    else:
+        overall = "ok"
+    return {"schema": 1, "overall": overall, "repos": repos, "handoff": handoff}
+
+
+def render(report: dict) -> str:
+    lines = []
+    for repo in report["repos"]:
+        line = f"{repo['name']:<21} {repo['status']:<8}"
+        if "branch" in repo:
+            line += (
+                f" {repo['branch'] or '(detached)'}@{repo['head']}"
+                f" dirty={repo['dirty']} ahead={repo['ahead']} behind={repo['behind']}"
+            )
+        if "doctor" in repo:
+            line += f" doctor={repo['doctor']['overall']}"
+        lines.append(line)
+        lines += [f"    problem: {p}" for p in repo["problems"]]
+        lines += [f"    note: {n}" for n in repo["notes"]]
+    handoff = report["handoff"]
+    lines.append("handoff               " + ("fail" if handoff["problems"] else "ok"))
+    lines += [f"    problem: {p}" for p in handoff["problems"]]
+    lines += [f"    next task {issue}: {state}" for issue, state in handoff["tasks"].items()]
+    lines.append(f"OVERALL: {report['overall']}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--json", action="store_true", help="emit JSON")
+    parser.add_argument("--fetch", action="store_true", help="git fetch each checkout first")
+    parser.add_argument(
+        "--probe-github", action="store_true", help="check the next-session issues are open"
+    )
+    parser.add_argument(
+        "--no-repo-doctors", action="store_true", help="skip each repository's own doctor"
+    )
+    parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    report = build_report(args.root, args.fetch, not args.no_repo_doctors, args.probe_github)
+    print(json.dumps(report, indent=2, sort_keys=True) if args.json else render(report))
+    return 1 if report["overall"] == "fail" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
