@@ -44,8 +44,11 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 
 **Formatters and generators fight pinned bytes.**
 Contract JSON, `drizzle/meta` and the vendored keystore are excluded from Prettier deliberately.
-2026-09-17 (#124): `pnpm install` rewrote each Prettier-formatted `pnpm-lock.yaml` in pnpm's quoting, a ~5,000-line diff for two packages; `pnpm exec prettier --write pnpm-lock.yaml` restored the real change. #169 would end this.
+Since #169 (2026-09-17), `pnpm-lock.yaml` is in `.prettierignore` in all five front ends and kept in pnpm's own style; never format it.
 Formatting `speechrelay-www/src/design/` changes its hashes: `vendor-pin.mjs rehash` there, then `update` every consumer.
+
+**pnpm re-resolution is not deterministic on a circular peer dependency.**
+2026-09-17 (#169): each `pnpm install --fix-lockfile` switched the `eslint-plugin-import` snapshot key between a long and a short suffix. Compare parsed lockfiles, not bytes, before claiming no dependency changed.
 
 **`pnpm format` can leave a file `format:check` still flags.** (unverified 2026-09-17)
 Run `pnpm exec prettier --write <file>` on it directly before believing the formatter finished.
