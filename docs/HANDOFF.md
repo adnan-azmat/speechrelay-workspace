@@ -24,7 +24,7 @@ every session:
 Revisions at the end of the session, each with CI green (every job's steps
 checked as run, not only the badge):
 
-- `dicon_serve` `d5dc06c` — only `docs/DECISIONS.md` changed; check receipt
+- `dicon_serve` `7fbe4e6` — only `docs/DECISIONS.md` changed; check receipt
   written, text hygiene and governance tests pass (17 passed). The fast tier
   last counted 784 passed, 13 skipped at `ddd81f2`.
 - `speechrelay-www` `97bb9cb` — only `AGENTS.md` changed; receipt written, all
@@ -40,8 +40,8 @@ checked as run, not only the badge):
   transcribed)" and "Transcript download started" are all present.
 - Workspace tests (`python -m pytest tests -q`): 29 passed; the workspace doctor
   with `--probe-github` reports overall ok, with #163, #123 and #171 open.
-- Open `status:ready` issues in the queue: 47 (38 last session, plus #171–#182
-  filed, minus #146, #161 and #165).
+- Open `status:ready` issues in the queue: 48 (38 last session, plus #171–#182
+  and #183 filed, minus #146, #161 and #165).
 
 ## Last session
 
@@ -117,11 +117,16 @@ this order, one commit each:
    third-party.
 2. **#123**: the dashboard page shell, working organization and project
    switchers, and room for the tables.
-3. **#171**: an account menu showing who is signed in, a settings area
-   (retention, content erasure, and a plain statement of what deletion covers),
-   and sign-out on every dashboard page. Sign-out redirects only through
-   `allowedRedirect`, and the session cookie stays host-only. Run the security
-   reviewer.
+3. **#171**: an account menu showing display name and provider (no email), a
+   settings area (retention, content erasure), and sign-out on every dashboard
+   page, landing on the #163 sign-in page with a signed-out message. Sign-out
+   redirects only through `allowedRedirect`, and the session cookie stays
+   host-only. Run the security reviewer.
+4. **#183**: self-serve account deletion in that settings area, following the
+   ledger and blob-before-grant rules in DECISIONS ("Account deletion keeps the
+   anti-abuse ledger"). Large and security-sensitive: if the session runs out,
+   leave it `status:ready` for the next one rather than landing it half-done.
+   No production migration without the owner's authorization.
 
 Signed-in screens are verified with e2e fixtures first; the owner checks the
 live signed-in flow from a short script (DECISIONS 2026-09-17). Pushing control
@@ -139,7 +144,9 @@ wordmark) shown to the owner as screenshots for a pick.
 
 ## Pending owner questions
 
-None. The signed-in click-through above is an owner action, not a question.
+None. Asked and answered on 2026-09-18: sign-out destination, account-menu
+identity, and account deletion now (DECISIONS). The signed-in click-through
+above was confirmed not run yet; it is an owner action, not a question.
 
 ## Live holds
 
