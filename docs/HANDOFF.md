@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-17**
+Last updated: **2026-09-18**
 
 ## Maintenance contract
 
@@ -19,50 +19,52 @@ every session:
 4. Reality wins: if this file disagrees with the code, an issue or `git log`,
    the file is the bug. Fix it.
 
-## Baseline — measured 2026-09-17
+## Baseline — measured 2026-09-18
 
 Revisions at the end of the session, each with CI green (every job's steps
 checked as run, not only the badge):
 
-- `dicon_serve` `997050b` — unchanged this session; only `docs/API.md` and
-  `docs/DECISIONS.md` changed since the fast tier last counted 784 passed,
-  13 skipped at `ddd81f2`; CI fast tier, governance and deploy-asset jobs green.
-- `speechrelay-www` `914fb79` — unchanged; format, lint, typecheck, test (109),
-  build, text hygiene pass.
-- `speechrelay-control` `b405ac5` — unchanged; format, lint, typecheck, test
-  (285), build pass (tests counted at `cf6d629`).
-- `speechrelay-play` `1a01c66` — format, lint, typecheck, test (171), build
-  pass; Chromium e2e 23 passed locally and in CI (tests counted at `43ffcbd`;
-  `1a01c66` adds only `AGENTS.md` traps). Check receipt written at `1a01c66`,
-  all five checks pass.
-- `speechrelay-docs` `02b41c4` — unchanged; format, lint, typecheck, test
-  (119), build, text hygiene pass.
-- `speechrelay-status` `7c64d14` — unchanged; same five checks passed (test 79).
-- Live, verified with `curl`: the playground HTML has one `<main>` and one
-  `role="status"`; its visible text contains none of idle, streaming,
-  finishing, partials, candidate, admitted, suppressed or worker; the live
-  bundle carries the microphone failure messages, the silence message and
-  "Stop without final transcript", and no longer "Microphone access was not
-  available".
+- `dicon_serve` `d5dc06c` — only `docs/DECISIONS.md` changed; check receipt
+  written, text hygiene and governance tests pass (17 passed). The fast tier
+  last counted 784 passed, 13 skipped at `ddd81f2`.
+- `speechrelay-www` `97bb9cb` — only `AGENTS.md` changed; receipt written, all
+  five checks pass (test 109, counted at `914fb79`).
+- `speechrelay-control` `b405ac5` — unchanged; test 285 (counted at `cf6d629`).
+- `speechrelay-play` `eacea02` — format, lint, typecheck, test (181), build
+  pass; Chromium e2e 31 passed locally and in CI at `786ec77` (later commits
+  change only `AGENTS.md`). Receipt written at `eacea02`, all five checks pass.
+- `speechrelay-docs` `02b41c4` — unchanged; test 119.
+- `speechrelay-status` `7c64d14` — unchanged; test 79.
+- Live, verified with `curl` on the deployed playground bundle: "Clear
+  transcript and start over", "Jump to latest words", "(last word still being
+  transcribed)" and "Transcript download started" are all present.
 - Workspace tests (`python -m pytest tests -q`): 29 passed; the workspace doctor
-  with `--probe-github` reports overall ok, with #146, #161 and #165 open.
-- Open `status:ready` issues in the queue: 38.
+  with `--probe-github` reports overall ok, with #163, #123 and #171 open.
+- Open `status:ready` issues in the queue: 47 (38 last session, plus #171–#182
+  filed, minus #146, #161 and #165).
 
 ## Last session
 
-Playground states a visitor can read and hear (all `speechrelay-play`):
-- **#147** (closed): plain sentences for the status line, delay line, empty
-  state, gap marker and lane statuses; Start keeps its name (`ebad7ce`).
-- **#119** (closed): one `main`; an always-mounted `role="status"` line; result
-  cards take focus after a visitor's action, "Try again" returns focus to
-  Start; lanes stay outside the live region (`1fa70a0`). After the skip link,
-  Tab reaches the account links before Start.
-- **#164** (review): a ten-step level meter from the worklet's real amplitude,
-  a silence message after five seconds, reduced-motion fallback to words,
-  separate getUserMedia and audio-processing failures, filled Start/Finish with
-  outlined secondary actions, "Stop without final transcript" (`43ffcbd`).
-  Verified with Chromium's fake device and a silent stream only; needs the
-  real-microphone steps below.
+The playground transcript and results area (all `speechrelay-play`):
+- **#146** (closed, `f7d29d7`): every terminal state that has text labels its
+  action "Clear transcript and start over"; states with no text keep "Try
+  again".
+- **#161** (review, `4c40891`): a "Transcript" h2, one-based speaker h3s,
+  screen-reader text for the in-flight word and the missed-words note, announced
+  copy and download results, and the same marks in exported text. Waits for a
+  real screen-reader pass; only Playwright role queries were used.
+- **#165** (closed, `786ec77`): one conversation in turn order, per-speaker
+  colour, shape and name, a legend, a bounded scroll area that follows only
+  while at the end with "Jump to latest words", a 62ch measure, no rewrite of
+  settled words, reduced motion respected. Reviewed in screenshots at 375, 768
+  and 1440px.
+
+At the owner's request, a design and UX audit ran on Codex `gpt-5.6-luna`
+(read-only; no network in its sandbox, three sub-agents before its thread limit).
+Its findings were checked against the code and filed as #171–#182. The owner
+then allowed a self-hosted open-licence typeface and chose the account journey
+as the next focus (DECISIONS: "2026-09-18 — A self-hosted open-licence typeface
+is allowed; the account journey goes first").
 
 ## Owner action awaited: signed-in click-through (#129, #170, #130, #164)
 
@@ -92,39 +94,48 @@ browser profile with a real microphone, starting signed out of
 9. (#164) Reset the site's microphone permission, start again and deny the
    prompt: expect "Microphone permission was not given" with how to allow it.
 
+10. (#161, #165, optional) With a screen reader on, start a session and speak:
+    words are not read out as they arrive; heading navigation moves between
+    "Speaker 1" and "Speaker 2" turns; pressing "Copy transcript" is announced.
+
 If every step matches, the next session closes #129, #170, #130 and #164 on
-that result. If any step does not match, fixing it comes before the tasks
-below. #154 can close on a signed-in check that a refused attempt stops
+that result, and #161 on step 10. If any step does not match, fixing it comes
+before the tasks below. #154 can close on a signed-in check that a refused attempt stops
 counting once its token has expired; it can ride on this click-through or on
 #107's verification.
 
 ## Next session
 
-The transcript and results area of the playground. All three edit
-`speechrelay-play/src/app/playground.tsx` (the `Lane` component and results
-region) and `page.module.css`, so do them in this order, one commit each:
+The sign-in to dashboard to sign-out journey in `speechrelay-control`, the
+owner's chosen focus. Read control's `AGENTS.md` and `docs/TRAPS.md` first. In
+this order, one commit each:
 
-1. **#146**: "Try again" after a failed session must not silently destroy the
-   transcript the visitor already has (`reset`, `retry`, the `State` call
-   sites). Keep #154's refusal cap (`MAX_REFUSED_PRESSES`) and #119's focus
-   moves; the recovery tests and `e2e/accessibility.spec.ts` pin both.
-2. **#161**: name the transcript lanes for assistive technology and announce
-   copy and download results. Announce through the existing `role="status"`
-   line or a result note, never by putting lane text in a live region.
-3. **#165**: make the live transcript readable: turn order, speaker identity,
-   settled versus in-flight text, scroll. `serializeTranscript` output must
-   stay at least as useful. Stay out of `globals.css` token work (#120).
+1. **#163**: a branded sign-in page (custom Auth.js `pages.signIn` and
+   `pages.error`), local inline-SVG provider icons only, and the signed-out
+   `src/app/page.tsx`. Every sign-in link keeps an explicit `callbackUrl`.
+   #125's CSP must allow whatever this page loads, which is nothing
+   third-party.
+2. **#123**: the dashboard page shell, working organization and project
+   switchers, and room for the tables.
+3. **#171**: an account menu showing who is signed in, a settings area
+   (retention, content erasure, and a plain statement of what deletion covers),
+   and sign-out on every dashboard page. Sign-out redirects only through
+   `allowedRedirect`, and the session cookie stays host-only. Run the security
+   reviewer.
 
-The playground unit tests index hooks by call order (play `AGENTS.md` trap):
-add new hooks after the existing ones. #168 (design principles) has not landed;
-its drafted text in the issue body is the review standard.
+Signed-in screens are verified with e2e fixtures first; the owner checks the
+live signed-in flow from a short script (DECISIONS 2026-09-17). Pushing control
+deploys `app.speechrelay.online`.
 
 Also close **#137** once its first scheduled "Dependency audit" run appears
-(due Monday 2026-09-21 06:17 UTC) in all five Actions tabs; before then leave it
-in review.
+(due Monday 2026-09-21 06:17 UTC) in all five Actions tabs.
 
-Safe alternate if one is blocked: #142 (bound the transcript model), also in
-`playground.tsx` and `src/lib/transcript.ts`; do it after #165 if both run.
+Safe alternate if one is blocked: #138 (signed-out and first-run copy), which
+shares `src/app/page.tsx` with #163; do it straight after #163.
+
+The session after that: #168 (design principles, updated for the typeface
+decision), then two or three identity directions for #166 (palette, typeface,
+wordmark) shown to the owner as screenshots for a pick.
 
 ## Pending owner questions
 
@@ -136,7 +147,7 @@ None. The signed-in click-through above is an owner action, not a question.
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164.
+  #154, #164, #161.
 - Blocked on the owner: #166 (visual identity).
 
 ## Grouping notes for choosing later sessions
@@ -152,9 +163,16 @@ None. The signed-in click-through above is an owner action, not a question.
 - #125's CSP must match what #163 does with the Auth.js sign-in page images, and
   play's `connect-src` must allow the app origin (status, account, token and
   attempt routes).
-- #146, #161, #165, #142 and #148 share `speechrelay-play/src/app/playground.tsx`;
-  #148 also rewrites the worklet message handler that now feeds #164's level
-  meter (`peakRef`), so keep the meter reading every frame. #120 owns
+- #142, #148, #174, #175 and #176 share `speechrelay-play/src/app/playground.tsx`;
+  #142 now bounds the `{ speakers, turns }` model from #165 and must keep
+  `conversation()` and the no-rewrite test. #148 rewrites the worklet message
+  handler that feeds #164's level meter (`peakRef`), so keep the meter reading
+  every frame.
+- #171, #172 and #173 follow #123 in `speechrelay-control`'s dashboard;
+  #172 (history detail) also waits on #99/#107 for real stored sessions.
+- #177 (legal links in every footer) and #179 (header grouping and mobile menu)
+  edit the shared chrome in `speechrelay-www/src/design/`, so they belong with
+  the design group; #178 (homepage example) follows #115. #120 owns
   `globals.css` tokens and the blanket button rule; #164 added `.secondary`
   in `page.module.css`, which #120 should fold into tokens. #163 and #138
   share control's signed-out `src/app/page.tsx`; every sign-in link there must keep an explicit

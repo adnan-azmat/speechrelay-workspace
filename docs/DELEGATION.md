@@ -71,6 +71,7 @@ repository's invariants the task needs — not by habit.
 | Investigation, judging evidence, deciding, reviewing, verifying, committing, merging | the orchestrator — never delegated | — |
 | Hard: multi-file implementation, security-sensitive or vendored files, anything where a wrong answer is expensive | codex `gpt-5.6-terra` | `codex exec -m gpt-5.6-terra --sandbox workspace-write --skip-git-repo-check -C <worktree> "$(cat spec.md)"` |
 | Hard, in parallel with terra | opencode `qwen3.8-max` | `opencode run -m opencode-go/qwen3.8-max --variant medium --auto --dir <worktree> --title <unique> "$(cat spec.md)"` |
+| Read-only audits and reviews that write only a report (owner request, 2026-09-18) | codex `gpt-5.6-luna`, high effort | `codex exec -m gpt-5.6-luna -c model_reasoning_effort=high --sandbox workspace-write --skip-git-repo-check -C <report dir> -o <report dir>/last-message.md "$(cat spec.md)"` |
 | Bounded: applying exact text already decided, single-file edits, docs, config, boilerplate | opencode `muse-spark-1.3` | `opencode run -m opencode/muse-spark-1.3-contributor-free --variant high --auto --dir <worktree> --title <unique> "$(cat spec.md)"` |
 | Prose that needs repository judgement (deciding which passages became false) | a Sonnet subagent from the owning repository's `.claude/agents/` | the `Agent` tool |
 | Cluster and Slurm work | a Claude `general-purpose` subagent | the `Agent` tool — codex cannot submit Slurm jobs, because `workspace-write` blocks the controller |

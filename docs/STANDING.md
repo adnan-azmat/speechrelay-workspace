@@ -126,6 +126,11 @@ When a fact here stops being true, change it or delete it.
   at-capacity state says the session was not started and capacity is limited;
   the www note says a session may be refused. (DECISIONS: "2026-09-17 — The
   at-capacity copy sets no timeframe, and nothing promises a wait")
+- Fonts: a self-hosted open-licence typeface, committed and served from each
+  site's own origin, is allowed; third-party fonts are not. The typeface is
+  proposed with #166's identity directions for the owner to approve.
+  (DECISIONS: "2026-09-18 — A self-hosted open-licence typeface is allowed; the
+  account journey goes first")
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby

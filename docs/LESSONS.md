@@ -103,6 +103,12 @@ record. These are the lessons not already stated there.
 **Put the measured failure into the re-spec.**
 2026-09-07 (sixth session): quoting `assert 403 == 400` and `assert 503 == 200` got a first-time fix; "fix it" gets another guess.
 
+**A Codex audit lane gets no network, and its sub-agents are capped.**
+2026-09-18: launching `codex exec` with `sandbox_workspace_write.network_access=true` was refused by the Claude Code permission classifier; without it the lane could not resolve the live sites. Codex's `multi_agent` stopped at three sub-agents ("agent thread limit reached"). Fetch live pages into the lane's directory before launch, and expect a few sub-agents, not seven.
+
+**Check an audit lane's findings against the code before filing.**
+2026-09-18: the luna design audit's citations held, but it described the playground from issue text written before #164 and #165 landed. Its overlap table was right; reading the cited lines took minutes.
+
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.
 
