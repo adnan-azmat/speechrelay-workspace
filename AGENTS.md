@@ -78,8 +78,11 @@ Never in agent-private memory or a scratch path.
    complete change, test real behaviour and failure modes, review the final
    files and diff, never `git add -A`, and commit with explicit paths. Run the
    security reviewer where the repository requires it (exposure, auth,
-   credentials, ownership). Never present a fake-store or offline test as a live
-   integration proof.
+   credentials, ownership). The `reviewer` and `security-reviewer` definitions
+   are in each repository's `.claude/agents/`; if your tool does not load them
+   from the workspace, give that Markdown to a separate reviewing agent or
+   follow it yourself as a distinct review pass. Never present a fake-store or
+   offline test as a live integration proof.
 7. Pushing reviewed commits to `main` in the seven repositories is a standing
    permission (`docs/STANDING.md`). A push to `speechrelay-www`, `-docs`,
    `-play` or `-control` deploys that site to production. Deployment of cloud
@@ -169,6 +172,18 @@ edited in a consumer.
 
 The doctor runs on Python 3.9 or newer; the tests need Python 3.10 or newer
 with pytest 9. On the cluster: `/home3/adnan/conda-envs/dicon-cpu/bin/python`.
+
+## Tool-specific files
+
+Other agents can ignore these; nothing required lives only here.
+
+- `CLAUDE.md` imports this file for Claude Code.
+- `.claude/settings.json` blocks reading `.env` files and destructive git
+  commands for a Claude Code session started here, and asks before `az`,
+  `vercel`, production migrations and force pushes. Each repository keeps its
+  own settings for sessions started inside it.
+- `.claude/agents/docs-handoff.md` maintains the handoff records;
+  `.claude/skills/delegating-lanes/` points at `docs/DELEGATION.md`.
 
 ## Writing
 

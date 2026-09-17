@@ -1,5 +1,9 @@
 # Workspace repository for SpeechRelay sessions — design
 
+> **Implemented and verified on 2026-09-17.** Kept as the record of what was
+> decided and done. It is not a to-do list: current instructions are in
+> `AGENTS.md` and `docs/HANDOFF.md`.
+
 Date: 2026-09-17. Status: approved in direction by the owner (approach C,
 layout approved, each session chooses the next session's work). Revised after
 an independent review against `dicon_serve`'s existing workflow.

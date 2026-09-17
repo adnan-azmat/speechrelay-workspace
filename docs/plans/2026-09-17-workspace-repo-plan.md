@@ -1,5 +1,9 @@
 # Workspace Repository Implementation Plan
 
+> **Implemented and verified on 2026-09-17.** Kept as the record of what was
+> decided and done. It is not a to-do list: current instructions are in
+> `AGENTS.md` and `docs/HANDOFF.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Turn `/home3/adnan/repos/SpeechRelay` into the git repository `adnan-azmat/speechrelay-workspace` that holds the one session cycle, a short handoff and a workspace doctor, and move the workflow files out of `dicon_serve` without losing any rule that is still true.

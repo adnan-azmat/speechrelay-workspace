@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git status:*)",
+      "Bash(git diff)",
+      "Bash(git diff:*)",
+      "Bash(git log)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch)",
+      "Bash(git branch:*)",
+      "Bash(git -C:*)",
+      "Bash(ls)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(python scripts/workspace_doctor.py)",
+      "Bash(python scripts/workspace_doctor.py:*)",
+      "Bash(python -m pytest tests -q)"
+    ],
+    "ask": [
+      "Bash(az:*)",
+      "Bash(vercel:*)",
+      "Bash(pnpm db:migrate:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}
