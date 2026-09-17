@@ -126,6 +126,16 @@ When a fact here stops being true, change it or delete it.
   at-capacity state says the session was not started and capacity is limited;
   the www note says a session may be refused. (DECISIONS: "2026-09-17 — The
   at-capacity copy sets no timeframe, and nothing promises a wait")
+- Every UI or UX task uses the design skills that fit it and names them in its
+  issue (`frontend-design`, `design`, `dataviz`, `svg-design` from
+  `tryopendata/skills`), and a visual change is checked in screenshots at 375,
+  768 and 1440px. The identity is picked by the owner from three directions
+  (#166, #195). (DECISIONS: "2026-09-18 — API keys wait for the API, docs
+  search waits for more pages, and identity comes next")
+- While the API is not open, the dashboard offers no API key issuance: the
+  panel says so, links to the waitlist, and the key route refuses issuance
+  server-side (#190). The docs site gets no search until it is much larger
+  (#194, closed). (Same DECISIONS entry.)
 - Fonts: a self-hosted open-licence typeface, committed and served from each
   site's own origin, is allowed; third-party fonts are not. The typeface is
   proposed with #166's identity directions for the owner to approve.

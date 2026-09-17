@@ -85,6 +85,9 @@ Do not use sentinel control characters in source.
 **A whole queue can be genuinely blocked.**
 2026-09-17: with no `status:ready` issue, re-verify queue and CI, prepare the owner's unblock and ask; never relabel an issue to make work.
 
+**To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
+2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current
@@ -108,6 +111,12 @@ record. These are the lessons not already stated there.
 
 **Check an audit lane's findings against the code before filing.**
 2026-09-18: the luna design audit's citations held, but it described the playground from issue text written before #164 and #165 landed. Its overlap table was right; reading the cited lines took minutes.
+
+**An audit lane reads the working tree, not the deployed site.**
+2026-09-18: a luna lane reported "production serves a different sign-in than the repository" because it read uncommitted #163 files next to live HTML. Audit from a clean checkout or say which files are uncommitted.
+
+**Codex `--search` gives a lane web search without sandbox network.**
+2026-09-18: `codex --search exec ...` let four luna lanes cite competitor pages (17 to 168 search entries each); the sandbox still had no network. The flag goes before `exec`.
 
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.

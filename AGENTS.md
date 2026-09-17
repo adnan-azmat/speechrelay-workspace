@@ -154,6 +154,15 @@ repository being changed) once #168 has landed. The shared design system is
 changed in `speechrelay-www` first and then re-pinned in the consumers, never
 edited in a consumer.
 
+Every UI or UX task uses the design skills that fit it (owner, 2026-09-18), and
+its issue names them. On Claude Code: `frontend-design` for any page or
+component (plan tokens and layout, check the plan against generic defaults,
+build, critique from screenshots), `design` when the owner should pick between
+visual options, `dataviz` for charts and stat displays, and `svg-design` from
+<https://github.com/tryopendata/skills> for logos and icons. Other agents read
+the same skills' `SKILL.md` files or #168's principles. A visual change is not
+done until it has been looked at in screenshots at 375, 768 and 1440px.
+
 ## Rules that apply everywhere
 
 - Never `git add -A`: live `.env` files sit untracked in several repositories.
