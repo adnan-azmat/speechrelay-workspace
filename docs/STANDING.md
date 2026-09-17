@@ -1,0 +1,296 @@
+# Standing rules and facts
+
+Rules and facts that stay true across sessions and are not specific to one
+repository. Each decision points at its entry in
+`dicon_serve/docs/DECISIONS.md`, which is the record; this file is a summary.
+When a fact here stops being true, change it or delete it.
+
+## Authorizations and their limits
+
+- **Push reviewed commits (owner, 2026-09-15).** After review, verification and
+  a commit with explicit paths, push to `main` in the six repositories and
+  confirm the remote result and CI. This workspace repository is covered too.
+  Not covered: deployment, public exposure, legal or policy publication,
+  issuing `store_content`, creating or changing cloud resources, spending, or
+  pushing unrelated or unreviewed work. (DECISIONS: "Pushing reviewed commits
+  (owner, 2026-09-15, asked during #102)")
+- **A push to a front end is a live publication.** `speechrelay-www`,
+  `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
+  project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not
+  deployed. Ordinary docs and marketing copy are covered; `/privacy`, `/terms`
+  and `/dpa` wording is published only after the owner edits and approves it.
+  (DECISIONS: "2026-09-16 — #32/#35: the standing push covers non-legal copy
+  only")
+- **Also pre-authorized:** package installs from npm and PyPI, issue writes in
+  the central queue (file, comment, label, close), and Slurm job submission on
+  the existing allocation — never compute on a login node. (DECISIONS: "Standing
+  authorizations for future sessions")
+- **Azure fleet for development, no per-session cap.** Always return capacity to
+  zero and report actual hours used; the session that starts the fleet owns
+  stopping it (~$0.68/hr for both scale sets). (DECISIONS: "Azure: no
+  per-session cap for development")
+- **ACR pushes and worker-tier deploys are standing** only while
+  `ingressInstanceCount` stays 0 and capacity returns to 0 with hours reported.
+  Raising the ingress tier makes the fleet public and needs its own ask.
+  (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
+  session") (unverified 2026-09-17: the 2026-09-15 push entry lists "creating or
+  changing cloud resources" as outside the push permission; this separate grant
+  was not revoked, but confirm with the owner before a real deploy.)
+- **Still an explicit ask:** Vercel paid tiers, Neon, DNS writes and any other
+  spending. The 2026-09-07 DMARC authorization covered the `_dmarc` TXT record
+  only. (DECISIONS: "Standing authorizations for future sessions"; "2026-09-07,
+  owner decisions taken at the end of the sixth session")
+- **Production Neon migrations need authorization.** Never run `pnpm db:migrate`
+  against production on your own; applying them belongs to #107's release.
+  (DECISIONS: "2026-09-16 — #43 is the next session's path, not #107")
+- **The #43 activation grant was one-off:** run the identity script and dispatch
+  the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
+  authorizes the orchestrator to run the activation script")
+- **Never ask for a credential in chat or issues, and never print or copy one**,
+  nor any Azure subscription, tenant or client ID, even though Actions logs show
+  them.
+
+## Decisions already made — do not re-open
+
+**Session workflow**
+
+- Each handoff names 2 to 5 tasks; owner questions come after the session's
+  work and before the handoff, each with a recommended option. Silence is not
+  approval. (DECISIONS: "Session size and question timing (owner, 2026-09-15,
+  during #103)")
+- Tests cover real behaviour and failure modes, not every line; concise code and
+  tests, no bloat. (DECISIONS: "Tests and code style (owner, 2026-09-15, during
+  #103)")
+- Any coding agent may run a session; durable state is Markdown, issues, git and
+  check records; delegation is optional. (DECISIONS: "2026-09-15 — reusable
+  kickoff and owner decisions at session closeout")
+
+**Launch, legal and retention**
+
+- The launch is the free sign-in playground. The launch bar is exactly #99's
+  storage working end to end plus the legal rewrite live; #91, #9, #49, #48 and
+  capacity evidence are not gates. Paid API opens later. (DECISIONS: "Launch
+  scope: the free playground only"; "2026-09-07, owner decisions taken at the
+  end of the sixth session")
+- The assistant drafts the legal rewrite, the owner edits it, and it lands as
+  #99's final commit, after storage works, together with the contract change
+  that issues `store_content` to playground grants. The rewrite must carry the
+  consent language. (DECISIONS: "Four owner decisions closing out the fifth
+  session (2026-09-07)"; "2026-09-07, owner decisions taken at the end of the
+  sixth session")
+- Retention: choices Off / 7 / 30 / 90 days, never free-form; playground
+  defaults ON at 30 days, API OFF per project; cap 90 days. Every published
+  duration changes in one commit or none. (DECISIONS: "Retention cap raised to
+  90 days, superseding the 24-hour / 7-day durations (#99, owner, 2026-09-07)")
+- Retention is enforced by one daily Vercel Cron in `speechrelay-app`, guarded
+  by `CRON_SECRET`. (DECISIONS: "Retention is enforced by one daily Vercel Cron
+  (owner, 2026-09-15, for #106)")
+- "We store no audio" is held by the `store_content` scope, which no issued key
+  carries and which fails closed for an unrestricted key; content recording
+  itself is wired. (DECISIONS: "2026-09-07, sixth session — storage, the
+  fail-closed content gate, and the image that was never built")
+- Account-content erasure removes playground history only; API project content
+  stays with the organization. (DECISIONS: "Account-content erasure covers
+  playground history only (owner, 2026-09-15, for #104)")
+- Storage ownership follows the manifest `surface` scope, not `project_id`.
+  (DECISIONS: "Storage ownership follows a surface scope, not project_id (#103,
+  2026-09-15)")
+- Physical deletion is a durable retried `content_deletions` intent.
+  (DECISIONS: "Physical content deletion is a durable, retried intent (#104,
+  2026-09-15)")
+- Audio downloads through a 60-second user delegation SAS redirect; never
+  proxied. (DECISIONS: "Audio download is a 60-second user delegation SAS
+  redirect (#105, 2026-09-15)")
+- Ingestion is sync-on-view: the control plane reads Blob with a scoped
+  identity; the worker never gets database access. (DECISIONS: "2026-09-07,
+  owner decisions taken at the end of the sixth session"; "Sync-on-view is the
+  ingestion seam, and it reads only the caller's own prefixes")
+- #108's browser review happens during #107's signed-in verification.
+  (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
+- Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
+  (#91) stay as they are. (DECISIONS: "Launch scope: the free playground only")
+- GitHub branch protection is not enabled (private repos need a paid plan);
+  accepted, CI runs on every push, do not spend to fix it. (No DECISIONS entry;
+  see `scratch-traps/missing-decisions.md`.)
+
+**Worker, contract and CI**
+
+- CI publishes the worker image to ACR by digest through a GitHub-OIDC Azure app
+  with no stored secret; the publish job runs only on `workflow_dispatch` with
+  `publish=true`; deployment stays manual. (DECISIONS: "2026-09-16 — #43: CI
+  publishes the worker image to ACR via a federated identity"; "#43 CI/CD: build
+  and publish only")
+- `dicon_serve` supplies `contracts/v1/`; `speechrelay-control` and
+  `speechrelay-play` vendor `metadata.json` and `speechrelay-contracts.json`
+  byte-identically and are updated in the same change. `supplier_git_revision`
+  names the parent of the fixture's commit. The vendored keystore differing from
+  `keystore.py` at byte 1 is correct. (DECISIONS: "This repository is the
+  contract's supplier, not its consumer (#87, 2026-09-06)"; "A consumer's pinned
+  contract must be compared to the supplier's, not only to itself (#98,
+  2026-09-06)")
+- Playground entitlements are scope names in `KeyRecord.scopes`; empty scopes
+  stay unrestricted; `auto` counts as four speakers; a malformed `speakers_*`
+  fails closed. (DECISIONS: "Playground entitlements are scope names, not
+  KeyRecord fields (#87, 2026-09-06)")
+- An ownership refusal is byte-for-byte indistinguishable from an unknown
+  session, with the owner check before the already-connected check. (DECISIONS:
+  "A session id is not a bearer token, and a refusal must not say so (#87,
+  2026-09-06)")
+- A playground grant reserves its unredeemed remainder when issued; NULL
+  `expires_at` counts as past. The key record is written after the database
+  commit. (DECISIONS: "A playground grant reserves its allowance the moment it
+  is issued (#29, 2026-09-06)"; "Issue the key record after the commit, never
+  inside it — owner, 2026-09-06 (#29)")
+- `signIn` is false for a spent or throttled allowance; results survive every
+  terminal screen; `quota.warning`'s `grace_audio_seconds` is the absolute
+  cancel threshold. (DECISIONS: "A spent allowance is never a sign-in prompt
+  (#89, 2026-09-06)"; "Preserved results are gated on having results, not on
+  the phase (#89, 2026-09-06)")
+- The playground never reconnects by itself: "Try again" resets to idle and a
+  new capture needs a fresh "Start microphone". (No DECISIONS entry; see
+  `scratch-traps/missing-decisions.md`.)
+- The failed-auth throttle is per host with `DICON_AUTH_THROTTLE_DIR`, per
+  process without it, never fleet-wide, and fails open. (DECISIONS: "The
+  failed-auth throttle bucket is shared per host, not per process (#80,
+  2026-09-07)")
+- Control's rate limiter is a Postgres counter on a salted per-bucket hash in
+  `rate_limit_hits` (seeded salt, one-hour retention on the write path);
+  `playground_attempts` stays anonymous; an address-less caller is refused.
+  (DECISIONS: "The rate limit is a Postgres counter on a salted hash in its own
+  table (#73, 2026-09-07)"; "2026-09-16 — #73: an address-less caller stays
+  fail-closed")
+- `dicon_serve` is `ruff format` clean with two exclusions (`encoder.py`,
+  `keystore.py`). (DECISIONS: "The repository is `ruff format` clean, with two
+  named exclusions (#95, 2026-09-06)")
+- Check receipts exist in all six repositories, in two deliberately different
+  formats. (DECISIONS: "The check receipt now has a producer in all six
+  repositories (#97, 2026-09-06)")
+
+**Accuracy**
+
+- No MT or TS accuracy claim may be made for AMD hosts (every serving host):
+  MT failed non-inferiority (+0.173 pp), TS failed too (+0.274 pp, `ACCURACY.md`
+  §9d). #59 closed because the measurement is complete, not because it passed.
+  (DECISIONS: "MT accuracy on AMD FAILED its non-inferiority gate — no MT claim
+  may be made for AMD hosts (SR-091, #59, 2026-08-24)"; the TS and closure parts
+  have no entry, see `scratch-traps/missing-decisions.md`.)
+- The TS evidence gate is one definition, `ceil(min_seconds × 12.5)` active
+  frames in a rolling double-length window (13-in-26), in
+  `dicon_serve/service/target_evidence.py`. (DECISIONS: "The TS evidence gate is
+  one definition: rolling 13-in-26 (#111, 2026-09-15)")
+- The gate stays `0.5` / `13`; the conditional `0.8 / 13` is dropped because the
+  gate is not the meeting-domain lever. (DECISIONS: "2026-09-16 — the TS
+  admission gate is not the meeting-domain lever; `0.8 / 13` dropped")
+- Real-domain TS measurement uses one harness on AMI-SDM and NOTSOFAR ≤4
+  speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
+  measurement uses both corpora (#78, owner, 2026-09-15)")
+- #112 is closed as measured/no-build: the whole-meeting voice check separates,
+  the causal one at lock time does not, and reject-on-ambiguity and cache
+  profile are refuted. (DECISIONS: "2026-09-16 — #112: the causal voice check
+  fails; the build is stopped")
+
+**Front ends and mail**
+
+- `speechrelay-www/src/design/` is the one design system, vendored into the
+  other four; copies are now pinned to a supplier commit with
+  `scripts/vendor-pin.mjs` (`check`/`update --supplier ../speechrelay-www`,
+  `rehash` in the supplier). The shared header links only surfaces that resolve
+  (`status` is `live: false`), and content-policy tests assert the origin of
+  absolute URLs. (DECISIONS: "One design system, vendored byte-for-byte, and
+  Status is not linked (#100, 2026-09-07)"; the `vendor-pin.mjs` mechanism,
+  `speechrelay-www` `f0cae6f`/`484f18d`, has no entry of its own.)
+- DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
+  alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
+  session")
+
+## Corrections that prevent repeated work
+
+- `service/server.py` already calls `content_config_from_env`; #83 is closed.
+  Do not recreate closed #83–#86, #88–#90, #97, #98, #100, #101 or #105 from
+  historical descriptions.
+- `stored_sessions` has a sync-on-view writer. History is cursor-paginated in
+  SQL (#109), superseding the old "`listSessions` filters in JS and slices to
+  100" follow-up; sync work is capped per request.
+- The rate limiter is Postgres-backed (#73). Do not bring back a module-level
+  `Map`.
+- The content blob identity `sr-content-control` exists with its roles
+  (Data Reader and Contributor on `content`, Delegator at the account), and its
+  five `AZURE_CONTENT_*` variables are set on `speechrelay-app`. Do not recreate
+  it. (DECISIONS: "2026-09-07, the content blob identity — created, measured,
+  and one scope widened")
+- The #43 publish identity exists: Entra app with no secret, immutable
+  main-branch federated credential, AcrPush plus Container Registry Tasks
+  Contributor, and three repository variables. The script is idempotent; do not
+  recreate the identity. First digest: run `35129930875`, source `c2dc37e`.
+- "The sandbox blocks identity creation" was false on 2026-09-17: the host's
+  `az` login worked. Check capability (`az account show`) before trusting a
+  recorded blocker.
+- Deletion, SAS audio and the retention sweep are offline-tested only; none is
+  proven against real storage until #107.
+- #78 has two curves that disagree: Libri2Mix (§9f) is gate-sensitive, meetings
+  (§9g) are not. Do not quote the Libri2Mix curve for meetings.
+  `result-11247.json` still carries a superseded cumulative-13 summary.
+- Do not propose an embedding or voice-check stage as new, and do not quote the
+  §9j cosine as a serving default: embedding matchers were rejected on
+  Libri2Mix, and the causal form failed (§9k).
+- The canonical-gate Libri2Mix cpWER is measured: 25.20% micro / 27.29% macro
+  (Slurm `11359`, clean `c87ac34`).
+- All five front ends contain the shared design system. Status is an explicitly
+  labelled placeholder, not an operational monitor.
+- A single git commit cannot span repositories; #107 must coordinate worker,
+  consumer and policy revisions, keeping legal publication last.
+- Email routing, DKIM (`cf2024-1`) and DMARC are done; do not re-open them.
+- The control receipt can record `test: fail` from login-node load alone; CI on
+  the same SHA is authoritative.
+
+## Handled by the owner — do not wait on it or do it
+
+- The owner edits and approves the legal draft before it ships.
+- The owner sets `CRON_SECRET` in the `speechrelay-app` Vercel project; its
+  value is never asked for or printed.
+- Stripe keys (#28), cost reconciliation (#91) and the subscription move (#9)
+  stay as they are.
+
+## What the owner must eventually supply
+
+- Edits and approval of the existing legal draft.
+- `CRON_SECRET` in `speechrelay-app` before the #106 cron activates.
+- Confirmation that the published privacy and contact mailboxes are monitored.
+- An independently signed-in OAuth account, driven by the owner, for #107's
+  final verification.
+- Approval of the concrete release receipt and of any public exposure.
+- Authorization to apply migrations `0007`–`0012` to production Neon.
+
+Ask only when the relevant task has a reviewable result.
+
+## Environment notes
+
+- The login node is shared and often heavily loaded (load 18–50 seen). Suites
+  time out or run many times slower; rerun before believing a failure, never
+  shorten a suite, and treat CI as authoritative for a SHA.
+- Nothing heavy on the login node: models, benchmarks and containers go through
+  `dicon_serve/slurm/` with `sbatch`. Core Python:
+  `/home3/adnan/conda-envs/dicon-cpu/bin/python`.
+- Run each repository's doctor from that repository's directory; from the
+  workspace parent it reports a missing manifest.
+- `next build` falls back to Next's slower JS compiler here
+  (`@next/swc-linux-x64-gnu` needs `GLIBC_2.29`; the host has 2.28) and prints
+  warnings; judge it by exit code and route table. CI is unaffected.
+- `speechrelay-control`'s `pnpm build` needs a placeholder
+  `DATABASE_URL=postgresql://replace-me`. (DECISIONS: "`pnpm build` is a real
+  repo check; it needs a placeholder `DATABASE_URL` (#96, 2026-09-06)")
+- Playwright is pinned to `@playwright/test@1.61.1` (in `speechrelay-play`)
+  because its chromium revision 1228 is cached in `~/.cache/ms-playwright`;
+  bumping it needs a browser download.
+- `dicon_serve/.env` is untracked and holds live credentials, including
+  Cloudflare API tokens (not all of them valid for DNS). Never `git add -A`, and
+  never print a token.
+- Email: Cloudflare Email Routing forwards `privacy@`, `contact@`, `support@`,
+  `security@` and `dmarc@` to the owner's mailbox; it only receives. List the
+  zone's records rather than guessing DKIM selector names, and test delivery
+  from a different address (Gmail hides self-sent mail it already has in Sent).
+  (DECISIONS: "Cloudflare Email Routing is fully configured — verified
+  2026-09-07")
+- The control plane's Vercel project is `speechrelay-app`, not
+  `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
+  credential-bearing `.env.local` (gitignored).

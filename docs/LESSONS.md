@@ -1,0 +1,108 @@
+# Lessons
+
+Cross-repository traps and lane lessons that are still true. Repository-specific
+traps live in that repository's `AGENTS.md`. Keep this under 300 lines: delete a
+lesson when it stops applying, and merge lessons that say the same thing.
+
+## Traps
+
+**A recorded claim is a hypothesis until checked against the code — including the handoff.**
+2026-09-07: the prompt called #78 "Not started" after `ae431c0` landed, and #99 said "nothing exists" over 29 passing tests.
+2026-09-15: #102's "worker writes `type`, control reads `event`" was half right; #96 misnamed a build cause.
+2026-09-17: "the sandbox blocks identity creation" was false; `az account show` worked. Check before acting.
+
+**On the loaded login node, a timeout is not a failure.**
+vitest `Timeout calling "fetch"` fails a file with zero failing tests (load ~50); control's `integration.test.ts` hits 5 s (load ~18).
+`pnpm lint` in www exceeded 120 s; the core doctor's 10 s cap records `unknown`. Rerun alone, with a longer budget; CI is authoritative.
+
+**Pushing `main` in a front end publishes it.**
+www, docs, play and control (`speechrelay-app`) auto-deploy on push; status is not deployed.
+Legal wording in www is owner-gated (2026-09-16).
+
+**Test a producer and its consumer together when they share a format.**
+2026-09-15 `1685d10`: the reaper passed its own layout tests for weeks while deleting nothing the shipper uploaded.
+#102: pin a stored format with a fixture written by the real producer, never a hand-written line.
+
+**A negative assertion about an id nobody created is vacuous.**
+2026-09-07: an ownership-fence test never seeded the other account; seeded for real it caught the mutation (9 prefixes, not 6).
+
+**A status-code assertion does not say which branch produced it.**
+#87 shipped a `store_content` test passing for the speaker reason. Pin other inputs out of the way and assert the refusal message.
+
+**Write containment checks as an allowlist, never a denylist of guessed names.**
+2026-09-07: #99's check forbade `content/models`, but model blobs start `models/`; it would have passed a rule aimed at them.
+
+**A falsification must actually change the code and compile.**
+A `sed` that does not match proves nothing (docs' multi-line `<SiteHeader>` needed a line-range edit); check the file changed.
+A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see `docs/DELEGATION.md`, *Reviewing*).
+
+**A stub must match the real tool's exit status, or you will "fix" correct code.**
+2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
+
+**A green CI badge can mean the gate never ran.**
+`pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
+
+**Formatters and generators fight pinned bytes.**
+Contract JSON, `drizzle/meta` and the vendored keystore are excluded from Prettier deliberately; `pnpm add` can leave `pnpm-lock.yaml` failing `format:check`.
+Formatting `speechrelay-www/src/design/` changes its hashes: `vendor-pin.mjs rehash` there, then `update` every consumer.
+
+**`pnpm format` can leave a file `format:check` still flags.** (unverified 2026-09-17)
+Run `pnpm exec prettier --write <file>` on it directly before believing the formatter finished.
+
+**Ask what a new gate does not prove, and write it down.**
+#88: removing the generation guard did not fail the reconnect test, because `reset()` disposes the socket first.
+
+**Documented protocol capability is not available access.**
+2026-09-16: docs said "two modes are offered"; the playground runs only `mt_asr`, two speakers, and the API is not open.
+www and docs each pin the distinction in an availability test; keep it through copy edits.
+
+**`eslint-plugin-react-hooks` 7 rejects a synchronous setState reached from an effect, even through a helper.**
+All five front ends resolve 7.1.1 through `eslint-config-next`. Start loading state as the initial value and set state only after an `await`.
+
+**Never pass a handler whose first parameter means something straight to `onClick`.**
+#89 shipped `reset(preserveAttemptCount)` receiving React's event object; caught in review, not by a test.
+
+**`expect.arrayContaining` only asserts containment.**
+Made exact in play, it immediately showed `session.state` had never been covered.
+
+**The Write tool can turn a `\u0000` escape into a real NUL byte.**
+Do not use sentinel control characters in source.
+
+**A whole queue can be genuinely blocked.**
+2026-09-17: with no `status:ready` issue, re-verify queue and CI, prepare the owner's unblock and ask; never relabel an issue to make work.
+
+## Lane lessons
+
+Lane mechanics (worktrees, specs, kill rule, review, integration) are current
+instructions in `docs/DELEGATION.md`; its *Measured history* holds the dated
+record. These are the lessons not already stated there.
+
+**Budget about half a session for the orchestrator's own verification.**
+2026-09-07 (sixth to eighth sessions): lanes cannot run a browser, bind a socket or reach a network; every lane that landed had defects only the orchestrator's full run found.
+
+**Ask lanes to report what they could not verify; they do it well.**
+2026-09-07: lanes flagged a 30 s pytest stop, an uninitialisable vitest and a 19%-complete run as not a pass, and returned exact unmapped-colour lists instead of inventing tokens.
+
+**A lane faithfully implements a wrong spec; review the spec's claims too.**
+2026-09-07 (seventh session): the lifecycle containment check guarded impossible strings because the spec said so.
+
+**Put the measured failure into the re-spec.**
+2026-09-07 (sixth session): quoting `assert 403 == 400` and `assert 503 == 200` got a first-time fix; "fix it" gets another guess.
+
+**Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
+2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.
+
+**A lane's `pnpm build` failure is usually its sandbox.**
+2026-09-07: three lanes reported "Could not parse output from TypeScript's --showConfig"; all builds exit 0 in the main checkout.
+
+**An OpenCode lane cannot spawn `git`; a codex lane can for reads.** (unverified 2026-09-17)
+2026-09-06/07: `spawnSync git EPERM` made git-shelling fixtures fail falsely; codex lanes ran `git diff`.
+
+**Run the suite on a cut-off lane's tree before touching it.**
+2026-09-07: the #101 lane changed 82 files without running pytest; testing first made it safe to finish rather than discard.
+
+**A lane told "touch nothing else" may skip the formatter.**
+#100 left `format:check` red in three repos. Running the repo's formatter is integration, done by the orchestrator.
+
+**Run the security reviewer on credential or ownership changes even when nothing is expected.**
+2026-09-07: it cleared every fence on the ingestion seam and found unbounded manifest re-reads per page load.
