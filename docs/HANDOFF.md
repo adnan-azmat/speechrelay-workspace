@@ -21,20 +21,20 @@ every session:
 
 ## Baseline — measured 2026-09-17
 
-Revisions after the migration, each with CI green on that commit:
+Revisions at the end of the session, each with CI green and a passing local
+check receipt written on that commit:
 
-- `dicon_serve` `ddd81f2` — fast tier 784 passed, 13 skipped (789 at
-  `dicon_serve` `5b45602` minus the 5 moved prompt tests); governance tests 17
-  passed.
-- `speechrelay-www` `9ebaefe`
-- `speechrelay-control` `e671d2e`
-- `speechrelay-play` `14fc639`
-- `speechrelay-docs` `955cfcf`
-- `speechrelay-status` `e119579`
+- `dicon_serve` `ad9f4c6` — governance tests and text hygiene pass. Fast tier
+  784 passed, 13 skipped at `dicon_serve` `ddd81f2` (789 at `dicon_serve`
+  `5b45602` minus the 5 moved prompt tests); the later commit changed only
+  `docs/DECISIONS.md`.
+- `speechrelay-www` `9ebaefe` — format, lint, typecheck, test, build pass.
+- `speechrelay-control` `e671d2e` — same five checks pass.
+- `speechrelay-play` `fc63673` — same five checks pass.
+- `speechrelay-docs` `955cfcf` — same five checks pass.
+- `speechrelay-status` `e119579` — same five checks pass.
 - Workspace tests (`python -m pytest tests -q`): 29 passed.
 - Open `status:ready` issues in the queue: 54.
-- Site repositories changed only `AGENTS.md` (and control's `docs/TRAPS.md`);
-  their local check receipts are stale, which is expected.
 
 ## Last session
 
@@ -42,7 +42,9 @@ Created this workspace repository and moved the session workflow here from
 `dicon_serve` (design: `docs/specs/2026-09-17-workspace-repo-design.md`). The
 same day, audits filed 56 issues (#113–#168) on UI and UX, accessibility,
 performance, SEO, security, docs accuracy and the onboarding path. No product
-code changed.
+code changed. Read-only dry runs with Claude, Codex and opencode confirmed the
+paste prompt leads to the tasks below. A final pass added Claude Code deny rules
+for `.env` files to the workspace and to `speechrelay-play`, which had none.
 
 ## Next session
 
