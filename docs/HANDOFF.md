@@ -27,11 +27,13 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   dependency audit are green. The local build uses the repository's WASM SWC
   fallback on this login node. The live HTML now contains the recorded replay,
   preflight copy and shortened explanation.
-- `speechrelay-control` `7f7ad57` — 321 passed (37 files); format, lint,
+- `speechrelay-control` `c6cfb5d` — 323 passed (37 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me`, text hygiene
   and clean-checkout doctor receipt pass. CI and the dependency audit are
-  green. This commit adds migration `0013_abnormal_ironclad.sql`, but it has
-  not been applied to production because that needs the owner's authorization.
+  green. The dashboard now directs closed API access to the waitlist and the
+  server refuses key issuance until an owner-authorized plan setting opens it.
+  Migration `0013_abnormal_ironclad.sql` from the preceding commit remains
+  unapplied to production because that needs the owner's authorization.
 - `speechrelay-docs` `240dd11` — 125 passed (16 files); all five receipt checks
   pass.
 - `speechrelay-status` `7040400` — 84 passed (9 files); all five receipt checks
@@ -101,6 +103,18 @@ full tests, build and production HTML checks pass, but the final hero and lead
 still require the chosen-direction implementation and visual review at 375, 768
 and 1440px for #115 and #184.
 
+**The safe alternate #190 is implemented and pushed while the carried tasks
+remain owner-blocked.** Control commit `c6cfb5d` keeps existing key listing and
+revocation but replaces issuance with “API access isn’t open yet” and the
+working waitlist link. The POST route checks the member's organization plan
+server-side and returns 403 before parsing or generating a token when the
+empty-by-default `API_ACCESS_PLAN_CODES` setting does not name that plan. Local
+Chromium review of the built app used a disposable real Postgres session at
+375, 768 and 1440px: the notice and link were present, “Issue key” was absent,
+there was no horizontal overflow, and tab focus reached the waitlist with a
+3px accent outline. CI, the dependency audit and the clean receipt are green;
+the authenticated production dashboard was not independently checked.
+
 ## Next session
 
 1. **#183 — finish the reviewed account-deletion release.** After the owner
@@ -115,8 +129,13 @@ and 1440px for #115 and #184.
    duplicate brand-name heading with the job-led heading and lede, keep the
    honest availability vocabulary, and close the issue only after the final
    screenshots and content-policy checks pass.
+4. **#191 — safe alternate if the owner decisions remain unanswered.** Make
+   the dashboard history panel distinguish “not live yet”, confirmed empty,
+   and failed-to-load states, keeping the existing #107 hold and the hardcoded
+   pre-release copy consistent across the sessions page and panel.
 
-No other task is carried over from the completed playground batch.
+#190 is implemented and awaiting review; do not reopen it unless review finds
+a defect.
 
 ## Pending owner question
 
@@ -147,6 +166,9 @@ hold.
   production migration `0013` and reviews the pushed change. Its local checks,
   receipt and CI are green; production schema level and live deletion are not
   claimed.
+  #190 is `status:review` at control commit `c6cfb5d`; its local browser,
+  receipt and CI evidence are recorded on the issue, while an authenticated
+  production dashboard review remains open.
   #175 and #120 are closed after their local, CI and deployed-HTML acceptance
   was verified. #178 and #186 are closed after their visual acceptance was
   verified. #126 is closed.
@@ -156,4 +178,5 @@ hold.
 - #137 remains open until the first scheduled Dependency audit run appears.
 
 The next session needs the hero direction and the #183 production-migration
-authorization. No other owner input is needed.
+authorization. If neither answer arrives, #191 is the safe alternate. No
+other owner input is needed.
