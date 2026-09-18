@@ -28,9 +28,9 @@ the committed SHA, then CI green on each pushed SHA.
 
 - `speechrelay-www` `2b1a435` — 169 passed (18 files).
 - `speechrelay-docs` `34c79ce` — 125 passed (16 files).
-- `speechrelay-play` `2275934` — 189 passed (17 files), plus `test:e2e` 31
+- `speechrelay-play` `29513b1` — 193 passed (17 files), plus `test:e2e` 31
   passed in Chromium.
-- `speechrelay-control` `be0f887` — 304 passed (34 files).
+- `speechrelay-control` `6dd60f3` — 308 passed (35 files).
 - `speechrelay-status` `e7e27c0` — 84 passed (9 files).
 - `dicon_serve` — `5216af9`, plus this session's `DECISIONS.md` commit. The fast tier last counted 784 passed, 13 skipped at `ddd81f2`.
 - Workspace tests: run under `/home3/adnan/conda-envs/dicon-cpu/bin/python`; a
@@ -83,62 +83,48 @@ credits are shown.
 **A design and UX audit** ran against the live sites and the whole queue. Its
 findings, what was new, and the batches it proposes are below.
 
-## Owner actions waiting
+## The playground works end to end, as of 2026-09-18
 
-Three small things, in the order they unblock work:
+**The owner ran a live session through the production path and it worked** —
+the first time a signed-in user has reached a transcript. It took two fixes
+found the same day, both now closed: unapplied migrations that made token
+issuance return 500 for every user (#198), and `WORKER_HEALTH_URL` being unset
+so the fleet's state could never be reported (#200).
 
-1. **Set `WORKER_HEALTH_URL`** on the `speechrelay-app` Vercel project (#200),
-   so the playground can tell "the service is off" from "your connection
-   dropped". One variable.
-2. **Start the worker host** if a real transcript is wanted. It is off — the
-   tunnel host returns Cloudflare 530 — and whoever starts it owns stopping it
-   (~$0.68/hr for both scale sets).
-3. **The rest of the click-through**, below.
+The owner also verified the account journey in a browser, closing **#163**,
+**#171** and **#123**. The fleet was up 08:30:43Z–08:37:47Z, about $0.08, and
+**both scale sets were confirmed back at capacity 0**; the run is recorded in
+`dicon_serve/docs/AZURE_VALIDATION.md` §27.
 
-## Owner action awaited: the rest of the click-through
+**Still unverified, and the only owner action left:** #161's screen-reader pass
+over a live transcript. It needs the fleet running, so it waits for the next
+time there is a reason to start it. Starting it is two `az vmss scale` commands
+against `dicon-workers` and `dicon-ingress` in `SPEECHRELAY-DEV`; raising the
+ingress above zero is what makes `api.speechrelay.online` publicly reachable,
+so it needs the owner's word each time and must return to zero in the same
+session. `/ready` answered 200 three minutes and 36 seconds after the scale
+command.
 
-**The dashboard half is done.** The owner ran a shortened script in a real
-browser on 2026-09-18 and reported it works: the sign-in page, a cancelled
-consent screen, the dashboard with their name and no email, sign out, and
-`/dashboard` asking again. **#163 is closed on that.** One change came out of
-it and is live: signing out now lands on the marketing site rather than the
-sign-in page (control `be0f887`, and a decision in `DECISIONS.md` superseding
-the earlier one).
-
-**What is still unverified** — do not close these on the check above. Ask only
-for the steps still needed, not the whole script again:
-
-- **The playground, with a real microphone** (#129, #170, #130, #164): sign in
-  from `https://play.speechrelay.online` and expect to land back there; "Start
-  microphone" prompts once; the level meter moves and a muted microphone is
-  reported; "Sign out" there shows a "Sign out of SpeechRelay?" page and
-  returns to the playground. Since 2026-09-18 the account is in the **site
-  header**, not mid-page, and a signed-in visitor also sees roughly how much
-  free time is left.
-- **Settings** (#171): account, organizations and projects, retention, "Erase
-  playground history", and the note about account deletion.
-- **The session cookie** (#123): in the browser's cookie view, the cookie for
-  `app.speechrelay.online` has no `.speechrelay.online` domain.
-- **A screen-reader pass** (#161) over the playground transcript.
-- **#154** closes on a signed-in check that a refused attempt stops counting
-  once its token has expired.
+**#154** can still close on a signed-in check that a refused attempt stops
+counting once its token has expired.
 
 ## Next session
 
-**First, two P1s that came out of the owner's click-through on 2026-09-18.**
-They are small and they concern the product's only live feature, so they go
-before the home page.
+**First, two P1s from the day the playground first worked.** Both concern the
+product's only live feature, so they go before the home page.
 
-- **#200 — the playground never says the fleet is down.** `WORKER_HEALTH_URL`
-  is unset on the production project, so `getFleetStatus` returns `unknown`
-  without probing and the fleet-down screen can never run. With the worker off
-  a visitor gets no warning, opens the microphone, **spends a grant**, and is
-  told their connection was lost. Needs one variable from the owner; the
-  fail-safe and don't-spend-a-grant parts can be built before that arrives.
+- **#201 — the end of a session.** The owner asked for the experience after
+  the microphone stops to be good. Reading the code found a real defect: the
+  `finishing` phase has **no timeout**, so if `session.completed` never arrives
+  the page waits forever with Finish disabled and no way out but a reload. The
+  issue also lists what every ending should answer. Run it with #187, which is
+  the same moment and a different risk.
 - **#199 — nothing detects that production runs an older schema than the code.**
-  This is the guard that would have caught #198 on the day it appeared instead
-  of months later. The health route is the natural home; it currently proves
-  nothing.
+  The guard that would have caught #198 the day it appeared rather than months
+  later. The health route is the natural home; it returns `{"status":"ok"}`
+  unconditionally today. Note the migration journal is importable
+  (`drizzle/meta/_journal.json`, `resolveJsonModule` is on), so the expected
+  level needs no new mechanism.
 
 **Then rebuild www's home page — batch A below, unchanged and now the only thing in
 front of it. All four share `speechrelay-www/src/app/page.tsx` and
@@ -176,7 +162,9 @@ yet. The first is due Monday 2026-09-21 06:17 UTC.
 
 ## Pending owner questions
 
-None. Asked and answered on 2026-09-18: the home page carries a **moving**
+None. The owner authorized applying migrations `0006`–`0012` to production and
+starting the fleet once, both done and returned to zero. Asked and answered on
+2026-09-18: the home page carries a **moving**
 recorded transcript replay (#178); **`www.speechrelay.online` is the canonical
 host** (#126); and, asked when the owner requested navigation and past
 recordings, **the #107 storage hold stays while everything not depending on it
@@ -194,7 +182,9 @@ question; #196 needs the owner but blocks nothing.
   #107 stands; the schema existing is not content being stored, which the
   `store_content` scope still refuses.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164, #161, #163, #123, #171, #168, #166, #195, #152, #192, #185, #197.
+  #154, #164, #161, #168, #166, #195, #152, #192, #185, #197. Closed on the
+  owner's live verification, 2026-09-18: #163, #171, #123, and #198 and #200
+  on their fixes.
 - **#196 is answered and is now a research item**: the owner decided on
   2026-09-18 that eight speakers waits for a **different diarizer**, so no
   Slurm time goes on sweeping Sortformer past four slots and no width or price
