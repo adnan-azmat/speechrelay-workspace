@@ -83,6 +83,18 @@ credits are shown.
 **A design and UX audit** ran against the live sites and the whole queue. Its
 findings, what was new, and the batches it proposes are below.
 
+## Owner actions waiting
+
+Three small things, in the order they unblock work:
+
+1. **Set `WORKER_HEALTH_URL`** on the `speechrelay-app` Vercel project (#200),
+   so the playground can tell "the service is off" from "your connection
+   dropped". One variable.
+2. **Start the worker host** if a real transcript is wanted. It is off — the
+   tunnel host returns Cloudflare 530 — and whoever starts it owns stopping it
+   (~$0.68/hr for both scale sets).
+3. **The rest of the click-through**, below.
+
 ## Owner action awaited: the rest of the click-through
 
 **The dashboard half is done.** The owner ran a shortened script in a real
@@ -113,9 +125,24 @@ for the steps still needed, not the whole script again:
 
 ## Next session
 
-Rebuild www's home page — batch A below, unchanged and now the only thing in
+**First, two P1s that came out of the owner's click-through on 2026-09-18.**
+They are small and they concern the product's only live feature, so they go
+before the home page.
+
+- **#200 — the playground never says the fleet is down.** `WORKER_HEALTH_URL`
+  is unset on the production project, so `getFleetStatus` returns `unknown`
+  without probing and the fleet-down screen can never run. With the worker off
+  a visitor gets no warning, opens the microphone, **spends a grant**, and is
+  told their connection was lost. Needs one variable from the owner; the
+  fail-safe and don't-spend-a-grant parts can be built before that arrives.
+- **#199 — nothing detects that production runs an older schema than the code.**
+  This is the guard that would have caught #198 on the day it appeared instead
+  of months later. The health route is the natural home; it currently proves
+  nothing.
+
+**Then rebuild www's home page — batch A below, unchanged and now the only thing in
 front of it. All four share `speechrelay-www/src/app/page.tsx` and
-`src/lib/content.ts`. Read `src/design/DESIGN_PRINCIPLES.md` first and load the
+`src/lib/content.ts`.** Read `src/design/DESIGN_PRINCIPLES.md` first and load the
 `frontend-design` skill. A push deploys; screenshot at 375, 768 and 1440px.
 
 1. **#115** — one hero with one focal point and one primary button.
