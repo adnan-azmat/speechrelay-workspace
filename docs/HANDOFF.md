@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-18**
+Last updated: **2026-09-19**
 
 ## Maintenance contract
 
@@ -9,7 +9,7 @@ keeps the next tasks, the measured baseline, pending owner questions and live
 holds; owner decisions belong in `dicon_serve/docs/DECISIONS.md`, standing rules
 in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
-## Baseline — measured 2026-09-18
+## Baseline — measured 2026-09-19
 
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
@@ -27,9 +27,11 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   dependency audit are green. The local build uses the repository's WASM SWC
   fallback on this login node. The live HTML now contains the recorded replay,
   preflight copy and shortened explanation.
-- `speechrelay-control` `9ccde97` — 315 passed (36 files); format, lint,
-  typecheck, build with `DATABASE_URL=postgresql://replace-me` and doctor
-  receipt pass.
+- `speechrelay-control` `7f7ad57` — 321 passed (37 files); format, lint,
+  typecheck, build with `DATABASE_URL=postgresql://replace-me`, text hygiene
+  and clean-checkout doctor receipt pass. CI and the dependency audit are
+  green. This commit adds migration `0013_abnormal_ironclad.sql`, but it has
+  not been applied to production because that needs the owner's authorization.
 - `speechrelay-docs` `240dd11` — 125 passed (16 files); all five receipt checks
   pass.
 - `speechrelay-status` `7040400` — 84 passed (9 files); all five receipt checks
@@ -40,6 +42,24 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   clean, their doctors green and CI success on their default branches.
 
 ## This session
+
+**#183's self-serve account deletion is implemented and pushed, but held before
+production migration.** Control commit `7f7ad57` adds the settings confirmation
+flow, a session-authenticated deletion route, a durable `account_deletions`
+marker, prefix-wide `content_deletions` intents for every linked OAuth account
+and sole-owned project, key revocation before data deletion, organization-member
+protection, ledger retention, session-cookie clearing and the sign-in deletion
+notice. New playground and API key issuance locks the same user row and refuses
+new credentials after the marker. The retention sweep can finish an interrupted
+request. The offline regression seeds both playground and API content, verifies
+the keys are revoked while grants remain, then verifies the sweep deletes both
+prefixes and the organization while retaining the ledger. No production
+migration was run; until `0013` is applied, the deployed code's new marker
+queries must not be treated as live account-deletion proof.
+
+The control settings surface was reviewed in Chromium at 375, 768 and 1440px;
+the confirmation input had a visible focus ring and the 375px state had no
+horizontal overflow. Firefox remains unsuitable on this host.
 
 **The www homepage batch finished the replay and feature review without
 building the gated hero.** Commit `bb5e164` is live. A browser review found
@@ -83,17 +103,18 @@ and 1440px for #115 and #184.
 
 ## Next session
 
-1. **#115 — owner choice, then build the real hero.** Ask the pending question
+1. **#183 — finish the reviewed account-deletion release.** After the owner
+   authorizes migration `0013_abnormal_ironclad.sql`, apply it through the
+   authorized production process, verify the deployed schema level and CI, and
+   record the live route state. Do not run the migration without that answer.
+2. **#115 — owner choice, then build the real hero.** Ask the pending question
    below, implement the selected direction, and review at 375, 768 and 1440px
    with keyboard focus and reduced motion. Do not rebuild the hero before the
    choice.
-2. **#184 — finish the home-page lead.** With the chosen hero, replace the
+3. **#184 — finish the home-page lead.** With the chosen hero, replace the
    duplicate brand-name heading with the job-led heading and lede, keep the
    honest availability vocabulary, and close the issue only after the final
    screenshots and content-policy checks pass.
-3. **#183 — add self-serve account deletion to dashboard settings.** This is
-   the safe alternate if the hero choice is still unanswered; it is
-   security-sensitive and requires the dashboard's security review.
 
 No other task is carried over from the completed playground batch.
 
@@ -106,11 +127,26 @@ Effect: the answer unblocks the final hero layout and job-led copy; it does not
 change the replay asset, availability vocabulary or shared tokens already live.
 The three directions are recorded in `docs/HOME_HERO_DIRECTIONS.md`.
 
+**#183: may the next session apply migration `0013_abnormal_ironclad.sql` to
+production?** Recommended option: **Approve the migration after reviewing
+`7f7ad57`**, because the pushed control code now reads the new table and the
+schema must be level before account deletion or new playground grants are
+considered live. Effect: enables the durable deletion marker and issuance
+guard; it does not create a cloud resource, enable storage, or issue a key.
+
+Silence is not approval. Without this answer, the safe alternate is to review
+the code and keep production account deletion and new-grant verification on
+hold.
+
 ## Live holds
 
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
 - #115 and #184 are `status:blocked` with `needs-owner` for the hero choice.
+  #183 is `status:blocked` with `needs-owner` until the owner authorizes
+  production migration `0013` and reviews the pushed change. Its local checks,
+  receipt and CI are green; production schema level and live deletion are not
+  claimed.
   #175 and #120 are closed after their local, CI and deployed-HTML acceptance
   was verified. #178 and #186 are closed after their visual acceptance was
   verified. #126 is closed.
@@ -119,5 +155,5 @@ The three directions are recorded in `docs/HOME_HERO_DIRECTIONS.md`.
   eight speakers waits for a different diarizer.
 - #137 remains open until the first scheduled Dependency audit run appears.
 
-No owner input is needed for #183 if the hero choice remains unanswered; the
-hero choice is the only question for the next home-page session.
+The next session needs the hero direction and the #183 production-migration
+authorization. No other owner input is needed.
