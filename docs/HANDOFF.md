@@ -32,13 +32,16 @@ the committed SHA, then CI green on each pushed SHA.
   passed in Chromium.
 - `speechrelay-control` `6dd60f3` — 308 passed (35 files).
 - `speechrelay-status` `e7e27c0` — 84 passed (9 files).
-- `dicon_serve` — `5216af9`, plus this session's `DECISIONS.md` commit. The fast tier last counted 784 passed, 13 skipped at `ddd81f2`.
+- `dicon_serve` `2039b4e` — docs only this session (DECISIONS and
+  AZURE_VALIDATION); no service code changed. The fast tier last counted
+  784 passed, 13 skipped at `ddd81f2`.
 - Workspace tests: run under `/home3/adnan/conda-envs/dicon-cpu/bin/python`; a
   bare `python` here is miniconda 3.9 and dies inside `antlr4` before
   collecting.
-- Open `status:ready` issues: 50 (#185 and #197 moved to review; #197 was
-  filed and built the same day). Nothing is left `status:in-progress`.
-
+- Open `status:ready` issues: **53**, measured 2026-09-18; 9 carry
+  `needs-owner`, none of them blocking. Nothing is left `status:in-progress`.
+  Filed today: #197, #198, #199, #200, #201. Closed today: #163, #171, #123,
+  #161, #198, #200.
 ## Last session
 
 Two pieces of work, both live and verified against the deployed sites.
