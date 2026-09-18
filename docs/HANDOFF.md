@@ -30,7 +30,7 @@ the committed SHA, then CI green on each pushed SHA.
 - `speechrelay-docs` `34c79ce` — 125 passed (16 files).
 - `speechrelay-play` `2275934` — 189 passed (17 files), plus `test:e2e` 31
   passed in Chromium.
-- `speechrelay-control` `9306ab2` — 304 passed (34 files).
+- `speechrelay-control` `be0f887` — 304 passed (34 files).
 - `speechrelay-status` `e7e27c0` — 84 passed (9 files).
 - `dicon_serve` — `5216af9`, plus this session's `DECISIONS.md` commit. The fast tier last counted 784 passed, 13 skipped at `ddd81f2`.
 - Workspace tests: run under `/home3/adnan/conda-envs/dicon-cpu/bin/python`; a
@@ -83,39 +83,33 @@ credits are shown.
 **A design and UX audit** ran against the live sites and the whole queue. Its
 findings, what was new, and the batches it proposes are below.
 
-## Owner action awaited: signed-in click-through
+## Owner action awaited: the rest of the click-through
 
-Still not run, and it now also covers this session. Every site changed again on
-2026-09-18: a mark sits beside the wordmark in every header, and **every button
-on every site lost its pill shape** for a near-square corner. That is the
-owner's 2026-09-18 decision landing, not a fault. In a normal browser profile
-with a real microphone, starting signed out of `app.speechrelay.online`:
+**The dashboard half is done.** The owner ran a shortened script in a real
+browser on 2026-09-18 and reported it works: the sign-in page, a cancelled
+consent screen, the dashboard with their name and no email, sign out, and
+`/dashboard` asking again. **#163 is closed on that.** One change came out of
+it and is live: signing out now lands on the marketing site rather than the
+sign-in page (control `be0f887`, and a decision in `DECISIONS.md` superseding
+the earlier one).
 
-1. Open `https://app.speechrelay.online`. Expect the sign-in page: "Sign in to
-   SpeechRelay", "Continue with GitHub", "Continue with Google", links to the
-   privacy policy and terms, dark even if your system is in light mode.
-2. Cancel the provider's consent screen. Expect to come back to that page with
-   "Sign-in was cancelled or not allowed, so no account was created.", its
-   border now in the danger red.
-3. Sign in. Expect the dashboard: Overview/Usage/Settings tabs, "Signed in with
-   GitHub as <your name>." and a Sign out button, the organization and project
-   marked with a tick, and no email anywhere.
-4. Open Settings. Expect account, organizations and projects, retention,
-   "Erase playground history" and the note about account deletion.
-5. Press Sign out. Expect the sign-in page saying "You are signed out." Going
-   back to `/dashboard` must ask you to sign in again.
-6. The playground steps still apply (#129, #170, #130, #164, and #161's
-   screen-reader pass): sign in from `https://play.speechrelay.online`, expect
-   to land back on the playground; "Start microphone" prompts once; the level
-   meter moves and a muted microphone is reported; "Sign out" there shows a
-   "Sign out of SpeechRelay?" page and returns you to the playground.
-7. In the browser's cookie view, confirm the session cookie for
-   `app.speechrelay.online` has no `.speechrelay.online` domain.
+**What is still unverified** — do not close these on the check above. Ask only
+for the steps still needed, not the whole script again:
 
-If every step matches, close #163, #123, #171, #129, #170, #130 and #164, and
-#161 on the screen-reader step. Anything that does not match is fixed before
-the tasks below. #154 can close on a signed-in check that a refused attempt
-stops counting once its token has expired.
+- **The playground, with a real microphone** (#129, #170, #130, #164): sign in
+  from `https://play.speechrelay.online` and expect to land back there; "Start
+  microphone" prompts once; the level meter moves and a muted microphone is
+  reported; "Sign out" there shows a "Sign out of SpeechRelay?" page and
+  returns to the playground. Since 2026-09-18 the account is in the **site
+  header**, not mid-page, and a signed-in visitor also sees roughly how much
+  free time is left.
+- **Settings** (#171): account, organizations and projects, retention, "Erase
+  playground history", and the note about account deletion.
+- **The session cookie** (#123): in the browser's cookie view, the cookie for
+  `app.speechrelay.online` has no `.speechrelay.online` domain.
+- **A screen-reader pass** (#161) over the playground transcript.
+- **#154** closes on a signed-in check that a refused attempt stops counting
+  once its token has expired.
 
 ## Next session
 
@@ -128,7 +122,10 @@ front of it. All four share `speechrelay-www/src/app/page.tsx` and
 2. **#184** — lead with what can be used today, and give availability one
    vocabulary. Lands with #115; the playground is usable, the API is not.
 3. **#178** — the recorded transcript replay. **The owner decided on
-   2026-09-18 that it moves**, so a static excerpt no longer satisfies it, and
+   2026-09-18 that it moves, and that #175 reuses the same asset on the
+   playground**, so build it where both sites can take it — the shared design
+   system — rather than as a component of the home page. A static excerpt no
+   longer satisfies it, and
    the conditions on the issue are requirements: labelled a recorded example,
    completely still under `prefers-reduced-motion` with the full text as a
    static state, not announced word by word, and no digit anywhere in its copy
@@ -168,9 +165,10 @@ question; #196 needs the owner but blocks nothing.
   owner's authorization.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
   #154, #164, #161, #163, #123, #171, #168, #166, #195, #152, #192, #185, #197.
-- Blocked on the owner: #196 (whether one to eight speakers is a measurement to
-  attempt on the current Sortformer path, and whether the flat price survives
-  it). It blocks nothing else; the design already plans for eight.
+- **#196 is answered and is now a research item**: the owner decided on
+  2026-09-18 that eight speakers waits for a **different diarizer**, so no
+  Slurm time goes on sweeping Sortformer past four slots and no width or price
+  may be quoted for eight. `needs-owner` removed; it blocks nothing.
 
 ## The design audit of 2026-09-18, and the batches it proposes
 
@@ -203,8 +201,9 @@ The batches it proposes, in its order, each already grouped by shared files:
   repository, so the two could run in either order.
 - **C — the playground above the fold:** #175 and the rest of #120. #197 is
   done. An open proposal on #175: reuse #178's recorded replay here, which
-  would show what Start produces before a visitor signs in. The owner approved
-  that device for www only, so taking it here needs their word.
+  shows what Start produces before a visitor signs in. **The owner approved
+  this on 2026-09-18**: it is one asset built by #178 and placed here, not a
+  second replay.
 - **D — the shared header:** **#185 is done**; what is left of this batch is
   #179 (task grouping and a real mobile menu — the header wraps at 375px today
   rather than collapsing) and #185's two unbuilt bullets, Pricing in the header
