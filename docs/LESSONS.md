@@ -95,6 +95,12 @@ A palette with more than one surface needs the worst pair, not a representative 
 **Landing a shared token change means auditing what the consumers hardcoded.**
 2026-09-18 (#166): `speechrelay-play` carried eighteen hardcoded dark-navy values. Re-pinning alone would have shipped a warm-black page with navy panels to production — every check still green, because no test looks at colour. Grep each consumer for literal hex before re-pinning, and treat what you find as part of the token change, not as a separate ticket.
 
+**A site that may make no network call cannot show personalised state, and that decides the interface.**
+2026-09-18 (#185): the shared header was to carry "signed in as …" on all four sites. `speechrelay-www` and `speechrelay-docs` are static with no auth, and their content policy forbids any off-origin request, so they physically cannot know. The header therefore takes a *slot* each site fills — a sign-in route on the static two, real identity on the two that hold or can ask for a session. Check what each consumer of a shared component is *allowed* to know before designing its props.
+
+**Two components fetching the same endpoint is two opinions about one fact.**
+2026-09-18 (#185): moving account state into the header, with the page still fetching it too, meant two no-store GETs per load — and play's e2e fixtures, which script a *sequence* of account responses, immediately failed because the header consumed the first. The fix was one fetch published to a module-level store the header subscribes to. Module-level rather than context because it left the playground's hook order untouched (the by-call-order mock trap below). A fixture that scripts a sequence is a good detector for an accidental second caller.
+
 **A framework's file-convention metadata may not cascade to child routes.**
 2026-09-18 (#152): Next's `opengraph-image.png` in `src/app/` gave the www home page a share card and every other route none. Nothing failed — the build, the tests and the home page were all correct. Assert the emitted tag per route, not per site, and read a built child route's `<head>` before believing a convention covered it.
 

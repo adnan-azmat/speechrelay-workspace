@@ -19,65 +19,69 @@ every session:
 4. Reality wins: if this file disagrees with the code, an issue or `git log`,
    the file is the bug. Fix it.
 
-## Baseline — measured 2026-09-18 (mark, icons and state tokens session)
+## Baseline — measured 2026-09-18 (chrome, navigation and the allowance)
 
 All five front ends moved and every one was checked on its clean checkout —
 `format:check`, `lint`, `typecheck`, `test`, `build`, `text-hygiene` (control
 with `DATABASE_URL=postgresql://replace-me`) — with a check receipt written at
 the committed SHA, then CI green on each pushed SHA.
 
-- `speechrelay-www` `01fb69a` — 167 passed (18 files), was 145.
-- `speechrelay-docs` `bdf987e` — 125 passed (16 files), was 119.
-- `speechrelay-play` `e47d89d` — 186 passed (17 files), was 181, plus
-  `test:e2e` 31 passed in Chromium.
-- `speechrelay-control` `f241857` — 300 passed (34 files), was 295.
-- `speechrelay-status` `f239cea` — 84 passed (9 files), was 79.
-- `dicon_serve` — unchanged at `2ea0fa4` until this session's `DECISIONS.md`
-  commit. The fast tier last counted 784 passed, 13 skipped at `ddd81f2`.
+- `speechrelay-www` `2b1a435` — 169 passed (18 files).
+- `speechrelay-docs` `34c79ce` — 125 passed (16 files).
+- `speechrelay-play` `2275934` — 189 passed (17 files), plus `test:e2e` 31
+  passed in Chromium.
+- `speechrelay-control` `9306ab2` — 304 passed (34 files).
+- `speechrelay-status` `e7e27c0` — 84 passed (9 files).
+- `dicon_serve` — `5216af9`, plus this session's `DECISIONS.md` commit. The fast tier last counted 784 passed, 13 skipped at `ddd81f2`.
 - Workspace tests: run under `/home3/adnan/conda-envs/dicon-cpu/bin/python`; a
   bare `python` here is miniconda 3.9 and dies inside `antlr4` before
   collecting.
-- Open `status:ready` issues: 52. Nothing is left `status:in-progress`.
+- Open `status:ready` issues: 50 (#185 and #197 moved to review; #197 was
+  filed and built the same day). Nothing is left `status:in-progress`.
 
 ## Last session
 
-- **#195, #152 and #192 all landed and are live** (www `01fb69a`, docs
-  `bdf987e`, play `e47d89d`, control `f241857`, status `f239cea`). They shipped
-  as one supplier commit plus one pin update per consumer, because
-  `src/design/manifest.json` cannot list a file the same commit does not carry.
-- **The mark** is `SiteMark` in `site-chrome.tsx`: four transcript turns,
-  alternately indented on a 24-unit grid, two strokes in the text colour and
-  two in the accent, 2.6 wide with round caps — the owner's approved drawing,
-  unchanged. `compact` gives three turns for favicon sizes. `SiteLockup`
-  replaced the bare wordmark in the header.
-- **The stacked lock-up is implemented and unused.** Its obvious home was
-  control's sign-in panel, where it would restate the wordmark in the header
-  directly above it — a tell `DESIGN_PRINCIPLES.md` names. Left available
-  rather than given a bad home; on #195 and in DECISIONS.
-- **State and control tokens**, both modes, every ratio measured by
-  `tests/contrast.test.ts`: success `#3f6420`/`#b0cc82`, danger
-  `#b03a2b`/`#e8705c`, info `#2b4c7e`/`#93b4ea`, each with an ink, plus
-  `--control-radius: 3px`, `--control-height`, `--focus-ring` and its offset.
-  **`--color-highlight` and `--radius-pill` no longer exist** — a missed
-  reference cannot silently keep the old colour or the old shape.
-- **Success is olive, not a second forest green**, because a success note and a
-  link share a view. The test holds the two at least 60 degrees of hue apart;
-  falsified by setting success to the accent, which fails with `expected 0 to
-  be greater than or equal to 60`.
-- **Two defects the work exposed and fixed:** the playground reported copy
-  success and copy failure through one red class, so "Transcript copied" read
-  as a failure; and Next's `opengraph-image` file convention decorates only the
-  segment the file sits in, so www's home page had a share card and every other
-  route had none. `tests/social.test.ts` asserts a card per route.
-- **Icons on all five sites, share cards on three.** Verified against the
-  deployed hosts, not a local build: `/favicon.ico`, `/apple-icon.png` and
-  `/icon.svg` return 200 with image content types on www, docs, play and app —
-  all four served the 404 page before — and www, docs and play emit nine `og:`
-  tags on `/`, with `og:url` and `og:image` absolute on their own origin. The
-  dashboard has icons and zero `og:` tags, deliberately.
-- **Screenshots** at 375, 768 and 1440px in both modes: www `/`, `/pricing`,
-  `/waitlist`; docs `/` and `/quickstart`; play `/`; control `/signin`. No
-  horizontal scroll anywhere.
+Two pieces of work, both live and verified against the deployed sites.
+
+**The identity finished** (#195, #152, #192; www `01fb69a` and one pin update
+per consumer). The mark is `SiteMark` in `site-chrome.tsx` — four transcript
+turns on a 24-unit grid, the owner's approved drawing, `compact` giving three
+for favicon sizes. State and control tokens landed in both modes with every
+ratio measured by `tests/contrast.test.ts`; **`--color-highlight` and
+`--radius-pill` no longer exist**, so a missed reference cannot silently keep
+the old colour or the old pill. Icons are on all five sites and share cards on
+www, docs and play; control has icons and zero `og:` tags, deliberately.
+The stacked lock-up is implemented and unused — see #195 and DECISIONS.
+
+**The chrome grew an account, and the playground grew a balance** (#185, #197;
+www `2b1a435`, docs `34c79ce`, play `2275934`, control `9306ab2`, status
+`e7e27c0`), prompted by the owner asking why identity sat mid-page on the
+playground, why a signed-in visitor could not find their recordings, and where
+credits are shown.
+
+- Identity is in the shared header on all four sites. The header takes a
+  **slot**, because www and docs are static, have no auth and may make no
+  network call, so they can offer the sign-in route and never say who you are.
+- The playground's mid-page block is now only the gate on the action, which
+  #129 requires to stay visible before the microphone.
+- The dashboard's duplicate header is gone; `AccountBar` was deleted and
+  sign-out there stays a form POST, not a link (#132).
+- Footers list the live surfaces; every one but www's was the word
+  "SpeechRelay" alone.
+- **#197**, filed and built the same day: the token route computed the exact
+  remaining allowance and threw it away. The account route now reports it, read
+  with a new `ledgerTotals` that shares `settleGrant` with `reconcileLedger`
+  but takes no lock, so the figure shown is the figure enforced. The label
+  rounds **down** to the minute; a missing figure shows nothing, because absent
+  is not zero.
+- Two defects the work exposed: the header and the page were briefly fetching
+  the account twice (caught by e2e fixtures that script a response sequence),
+  and www's content-policy origin check rejected any of our own URLs with a
+  path. Both fixed; the origin check was falsified against
+  `https://evil.example.com/docs`.
+
+**A design and UX audit** ran against the live sites and the whole queue. Its
+findings, what was new, and the batches it proposes are below.
 
 ## Owner action awaited: signed-in click-through
 
@@ -115,13 +119,10 @@ stops counting once its token has expired.
 
 ## Next session
 
-Rebuild www's home page. The identity is finished, so the accepted gap between
-the principles ("rules and indents instead of cards") and a home page of four
-equal cards is now the most visible inconsistency on any site. All four tasks
-share `speechrelay-www/src/app/page.tsx` and `src/lib/content.ts`. Read
-`src/design/DESIGN_PRINCIPLES.md` first and load the `frontend-design` skill.
-A push deploys, with no staging step; screenshot at 375, 768 and 1440px before
-each push.
+Rebuild www's home page — batch A below, unchanged and now the only thing in
+front of it. All four share `speechrelay-www/src/app/page.tsx` and
+`src/lib/content.ts`. Read `src/design/DESIGN_PRINCIPLES.md` first and load the
+`frontend-design` skill. A push deploys; screenshot at 375, 768 and 1440px.
 
 1. **#115** — one hero with one focal point and one primary button.
 2. **#184** — lead with what can be used today, and give availability one
@@ -136,15 +137,14 @@ each push.
    disappears into #115's rebuild; check before treating it as separate work.
 
 Then **#126** is a one-value change that belongs with them: the owner chose
-`www.speechrelay.online` as canonical, which is what every machine-readable URL
-already says, so all that is left is the shared header, which links the apex.
-That value is in `src/design/sites.ts`, so it is a supplier change and a pin
-update in four consumers — sequence it as the group's last commit.
+`www.speechrelay.online` as canonical, which every machine-readable URL already
+says, so all that is left is the shared header, which links the apex. That
+value is in `src/design/sites.ts`, so it is a supplier change and a pin update
+in four consumers — sequence it as the group's last commit.
 
 Safe alternate if the home page is blocked: **#183** (self-serve account
-deletion, large and security-sensitive; follow the ledger and blob-before-grant
-rules in DECISIONS) or **#190** (remove key issuance while the API is closed —
-decided, and it needs #155's waitlist to be real).
+deletion, large and security-sensitive) or **#190** (remove key issuance while
+the API is closed — decided, and it needs #155's waitlist to be real).
 
 Also close **#137** once its first scheduled "Dependency audit" run appears.
 Checked on 2026-09-18: no `schedule` run exists in any of the five repositories
@@ -153,8 +153,11 @@ yet. The first is due Monday 2026-09-21 06:17 UTC.
 ## Pending owner questions
 
 None. Asked and answered on 2026-09-18: the home page carries a **moving**
-recorded transcript replay (#178), and **`www.speechrelay.online` is the
-canonical host** (#126). Both are in `dicon_serve/docs/DECISIONS.md` and on
+recorded transcript replay (#178); **`www.speechrelay.online` is the canonical
+host** (#126); and, asked when the owner requested navigation and past
+recordings, **the #107 storage hold stays while everything not depending on it
+ships** — so session history is a real destination that says plainly nothing is
+saved yet, and it fills in when the hold lifts with no further interface work. Both are in `dicon_serve/docs/DECISIONS.md` and on
 their issues. The signed-in click-through above is an owner action, not a
 question; #196 needs the owner but blocks nothing.
 
@@ -164,7 +167,7 @@ question; #196 needs the owner but blocks nothing.
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164, #161, #163, #123, #171, #168, #166, #195, #152, #192.
+  #154, #164, #161, #163, #123, #171, #168, #166, #195, #152, #192, #185, #197.
 - Blocked on the owner: #196 (whether one to eight speakers is a measurement to
   attempt on the current Sortformer path, and whether the flat price survives
   it). It blocks nothing else; the design already plans for eight.
@@ -198,17 +201,20 @@ The batches it proposes, in its order, each already grouped by shared files:
 - **A — www home page:** #115, #184, #186, #178. This is the next session below.
 - **B — docs structure:** #121, #122, #180, #181. Independent of A, different
   repository, so the two could run in either order.
-- **C — the playground above the fold:** #175, the rest of #120, and #197. All
-  three touch the render order in `playground.tsx` and verify against one set
-  of screenshots. An open proposal on #175: reuse #178's recorded replay here,
-  which would show what Start produces before a visitor signs in. The owner
-  approved that device for www only, so taking it here needs their word.
-- **D — the shared header and account model:** #185 (amended) with #179. This
-  edits `src/design/`, so it takes the supplier-then-re-pin discipline, and it
-  must land before E, whose dashboard work sits inside the chrome it changes.
-- **E — dashboard honesty and the funnel:** #191, then #190's build, then #157
-  (after #190, so the accessibility work is not spent on a panel #190 removes),
-  and #138's narrowed remainder.
+- **C — the playground above the fold:** #175 and the rest of #120. #197 is
+  done. An open proposal on #175: reuse #178's recorded replay here, which
+  would show what Start produces before a visitor signs in. The owner approved
+  that device for www only, so taking it here needs their word.
+- **D — the shared header:** **#185 is done**; what is left of this batch is
+  #179 (task grouping and a real mobile menu — the header wraps at 375px today
+  rather than collapsing) and #185's two unbuilt bullets, Pricing in the header
+  nav and the rest of the route model. Still a `src/design/` change, so it
+  takes the supplier-then-re-pin discipline.
+- **E — dashboard honesty and the funnel:** #191 (half done: the Sessions page
+  now says plainly that nothing is saved, but inside `history-panel.tsx` an
+  unbuilt feature and a failed read are still one sentence), then #190's build,
+  then #157 (after #190, so the accessibility work is not spent on a panel #190
+  removes), and #138's narrowed remainder.
 
 ## Grouping notes for choosing later sessions
 
