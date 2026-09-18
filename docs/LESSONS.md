@@ -95,6 +95,9 @@ A palette with more than one surface needs the worst pair, not a representative 
 **Landing a shared token change means auditing what the consumers hardcoded.**
 2026-09-18 (#166): `speechrelay-play` carried eighteen hardcoded dark-navy values. Re-pinning alone would have shipped a warm-black page with navy panels to production — every check still green, because no test looks at colour. Grep each consumer for literal hex before re-pinning, and treat what you find as part of the token change, not as a separate ticket.
 
+**Read what a verification actually permits before asking the owner to do it.**
+2026-09-18 (#161): the screen-reader criteria were parked on the owner for weeks as needing assistive technology and a running fleet. The issue's own Verification said "a screen reader **or the accessibility tree**", and its Dependencies said to verify against the Playwright harness if the fleet was unavailable. The harness renders real speaker lanes with no fleet; `page.locator("#main").ariaSnapshot()` printed the whole tree, and every structural criterion was checkable in minutes. An owner action is the most expensive kind of blocker — re-read the acceptance before creating one.
+
 **Deployed code and an unapplied migration drift silently, and every gate stays green.**
 2026-09-18 (#198): the playground returned 500 to every user for an unknown length of time. Production Neon was on migration `0005`; the deployed code was built against `0012` and named a column `0009` adds. CI could not see it — the tests build a fresh database and apply *every* migration, so they always run against the newest schema. The build never connects. The health route returned `{"status":"ok"}` unconditionally. The doctor is offline and local. A schema gap is invisible from every angle until a user hits the exact statement, so check the applied level against the expected one somewhere that is actually deployed (#199).
 

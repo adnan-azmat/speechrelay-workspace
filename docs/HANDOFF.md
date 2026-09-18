@@ -28,7 +28,7 @@ the committed SHA, then CI green on each pushed SHA.
 
 - `speechrelay-www` `2b1a435` — 169 passed (18 files).
 - `speechrelay-docs` `34c79ce` — 125 passed (16 files).
-- `speechrelay-play` `29513b1` — 193 passed (17 files), plus `test:e2e` 31
+- `speechrelay-play` `44b8f83` — 193 passed (17 files), plus `test:e2e` 34
   passed in Chromium.
 - `speechrelay-control` `6dd60f3` — 308 passed (35 files).
 - `speechrelay-status` `e7e27c0` — 84 passed (9 files).
@@ -96,14 +96,20 @@ The owner also verified the account journey in a browser, closing **#163**,
 **both scale sets were confirmed back at capacity 0**; the run is recorded in
 `dicon_serve/docs/AZURE_VALIDATION.md` §27.
 
-**Still unverified, and the only owner action left:** #161's screen-reader pass
-over a live transcript. It needs the fleet running, so it waits for the next
-time there is a reason to start it. Starting it is two `az vmss scale` commands
-against `dicon-workers` and `dicon-ingress` in `SPEECHRELAY-DEV`; raising the
-ingress above zero is what makes `api.speechrelay.online` publicly reachable,
-so it needs the owner's word each time and must return to zero in the same
-session. `/ready` answered 200 three minutes and 36 seconds after the scale
-command.
+**#161 is closed too**, and the way it was closed is the lesson: it had been
+parked on the owner as needing a screen reader and a live fleet, when the issue
+itself allowed the accessibility tree and the Playwright harness. The harness
+renders real speaker lanes with no fleet, the tree was read against two
+speakers with a word in flight and a missed partial, and the structure is now
+asserted in `e2e/transcript-semantics.spec.ts`. **Read what a verification
+actually permits before asking the owner for it.**
+
+**No owner action is outstanding.** Starting the fleet, when there is a reason
+to, is two `az vmss scale` commands against `dicon-workers` and `dicon-ingress`
+in `SPEECHRELAY-DEV`; raising the ingress above zero is what makes
+`api.speechrelay.online` publicly reachable, so it needs the owner's word each
+time and must return to zero in the same session. `/ready` answered 200 three
+minutes and 36 seconds after the scale command.
 
 **#154** can still close on a signed-in check that a refused attempt stops
 counting once its token has expired.
@@ -182,9 +188,9 @@ question; #196 needs the owner but blocks nothing.
   #107 stands; the schema existing is not content being stored, which the
   `store_content` scope still refuses.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164, #161, #168, #166, #195, #152, #192, #185, #197. Closed on the
-  owner's live verification, 2026-09-18: #163, #171, #123, and #198 and #200
-  on their fixes.
+  #154, #164, #168, #166, #195, #152, #192, #185, #197. Closed 2026-09-18:
+  #163, #171, #123 on the owner's live verification, #198 and #200 on their
+  fixes, and #161 on the accessibility tree.
 - **#196 is answered and is now a research item**: the owner decided on
   2026-09-18 that eight speakers waits for a **different diarizer**, so no
   Slurm time goes on sweeping Sortformer past four slots and no width or price
