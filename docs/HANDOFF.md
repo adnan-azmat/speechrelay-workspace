@@ -14,10 +14,11 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
 
-- `dicon_serve` `c54a154` — 784 passed, 13 skipped; the required core-environment
-  test suite passed after recording the owner decisions. The clean-checkout
-  session-doctor receipt has a valid manifest and passing text hygiene; its
-  governance field is `unknown`, while the full suite result is measured above.
+- `dicon_serve` `9f84c26` — docs-only decision-record commit with a clean
+  session-doctor receipt, valid manifest and passing text hygiene. The full
+  core-environment suite remains measured at the unchanged code commit
+  `c54a154`: 784 passed, 13 skipped; no Python or runtime file changed between
+  those commits. The current receipt's governance field is `pass`.
 - `speechrelay-www` `0c57367` — 174 passed (19 files); format, lint, typecheck,
   build, doctor, text hygiene and supplier pin checks pass. Build exits zero via
   the repository's WASM SWC fallback on this login node. The live site has the
