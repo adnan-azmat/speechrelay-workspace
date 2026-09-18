@@ -169,6 +169,47 @@ question; #196 needs the owner but blocks nothing.
   attempt on the current Sortformer path, and whether the flat price survives
   it). It blocks nothing else; the design already plans for eight.
 
+## The design audit of 2026-09-18, and the batches it proposes
+
+A front-end design and UX audit ran after the identity landed, against the live
+sites and the whole `status:ready` queue, prompted by the owner asking where
+signed-in state belongs, why a playground user cannot find their history, and
+why the playground carries so much text. Its verdict: the identity is applied
+well, and the real problem is that **the four sites do not behave like one
+product with one account**. Almost everything it found was already filed; three
+things were not, and all three were checked against the code before recording:
+
+- **#197 is new** (filed 2026-09-18): the playground never shows how much free
+  time is left, although `speechrelay-control/src/app/api/playground/token/route.ts:159`
+  computes the exact reconciled figure and line 269 returns only
+  `{ token, expires_at }`. Verified by reading those lines.
+- **#185 gained an acceptance criterion**: the dashboard stacks two headers —
+  the shared `SiteHeader` and `dashboard/layout.tsx`'s own bar. `DashboardNav`
+  is legitimate sub-navigation and stays; `AccountBar` collapses into the
+  shared header's account slot.
+- **#138 is half stale and must not be closed.** Its landing-page and sign-in
+  criteria shipped with #163, but `src/app/dashboard/page.tsx:33`, `:37` and
+  `:39` still throw on a missing organization, project or key membership, and
+  `src/lib/auth/provision.ts:21` still names an account "<name>'s
+  organization". Narrowed on the issue to first-run recoverability only.
+
+The batches it proposes, in its order, each already grouped by shared files:
+
+- **A — www home page:** #115, #184, #186, #178. This is the next session below.
+- **B — docs structure:** #121, #122, #180, #181. Independent of A, different
+  repository, so the two could run in either order.
+- **C — the playground above the fold:** #175, the rest of #120, and #197. All
+  three touch the render order in `playground.tsx` and verify against one set
+  of screenshots. An open proposal on #175: reuse #178's recorded replay here,
+  which would show what Start produces before a visitor signs in. The owner
+  approved that device for www only, so taking it here needs their word.
+- **D — the shared header and account model:** #185 (amended) with #179. This
+  edits `src/design/`, so it takes the supplier-then-re-pin discipline, and it
+  must land before E, whose dashboard work sits inside the chrome it changes.
+- **E — dashboard honesty and the funnel:** #191, then #190's build, then #157
+  (after #190, so the accessibility work is not spent on a panel #190 removes),
+  and #138's narrowed remainder.
+
 ## Grouping notes for choosing later sessions
 
 - The design-system group edits `speechrelay-www/src/design/` and its vendored
