@@ -14,20 +14,21 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
 
-- `speechrelay-www` `7a231c1` — 173 passed (19 files); format, lint, typecheck,
+- `speechrelay-www` `bb5e164` — 174 passed (19 files); format, lint, typecheck,
   build, doctor, text hygiene and supplier pin checks pass. Build exits zero via
-  the repository's WASM SWC fallback on this login node. The live site has one
-  canonical tag on each of `/`, `/pricing`, `/privacy`, `/terms`, `/dpa` and
-  `/waitlist`; the apex also points its canonical tag to `www`.
-- `speechrelay-play` `fe7cce8` — 198 passed (17 files), 37 Chromium e2e passed;
+  the repository's WASM SWC fallback on this login node. The live site has the
+  spaced recorded replay, one canonical tag on each of `/`, `/pricing`,
+  `/privacy`, `/terms`, `/dpa` and `/waitlist`; the apex also points its
+  canonical tag to `www`.
+- `speechrelay-play` `7cf45b8` — 198 passed (17 files), 37 Chromium e2e passed;
   format, lint, typecheck, build and doctor receipt pass. The e2e run emitted a
   non-failing overlapping-server `EADDRINUSE` warning.
-- `speechrelay-control` `2654188` — 315 passed (36 files); format, lint,
+- `speechrelay-control` `9ccde97` — 315 passed (36 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me` and doctor
   receipt pass.
-- `speechrelay-docs` `b0438ab` — 125 passed (16 files); all five receipt checks
+- `speechrelay-docs` `240dd11` — 125 passed (16 files); all five receipt checks
   pass.
-- `speechrelay-status` `07028a9` — 84 passed (9 files); all five receipt checks
+- `speechrelay-status` `7040400` — 84 passed (9 files); all five receipt checks
   pass.
 - Workspace: 32 passed, measured with
   `/home3/adnan/conda-envs/dicon-cpu/bin/python -m pytest tests -q` at this
@@ -36,27 +37,34 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
 
 ## This session
 
-**The www homepage batch advanced without building the gated hero.** Commit
-`7a231c1` is live. The homepage now includes a reusable recorded transcript
-replay with speaker labels and serif output; its animated layer is hidden from
-assistive technology, the complete exchange is static for screen readers, and
-`prefers-reduced-motion` disables animation. The feature list groups available
-capabilities first and makes the planned capability a distinct full-width ruled
-section. Home, pricing and waitlist use one availability vocabulary, and the
-home uses the shared primary and secondary control treatments.
+**The www homepage batch finished the replay and feature review without
+building the gated hero.** Commit `bb5e164` is live. A browser review found
+that the replay's animated words had been concatenated despite the static tests
+passing; the shared component now emits visible inter-word spaces and has a
+regression test for that layer. The homepage still has speaker labels and serif
+output; its animated layer is hidden from assistive technology, the complete
+exchange is static for screen readers, and `prefers-reduced-motion` disables
+animation. The feature list groups available capabilities first and makes the
+planned capability a distinct full-width ruled section. Home, pricing and
+waitlist use one availability vocabulary, and the home uses the shared primary
+and secondary control treatments.
 
 The replay component and styles are supplied from `speechrelay-www/src/design/`
 and were re-pinned in all four consumers. The shared Product link and wordmark
 now use `www.speechrelay.online`; #126 is closed after production canonical-tag
-verification. Consumer commits: play `fe7cce8`, docs `b0438ab`, control
-`2654188`, status `07028a9`.
+verification. Consumer commits: play `7cf45b8`, docs `240dd11`, control
+`9ccde97`, status `7040400`. #178 and #186 are closed after live HTML and
+Chromium review at 375, 768 and 1440px, reduced-motion checks, keyboard focus,
+and no-overflow measurements. Firefox headless remains unsuitable on this host;
+Chromium supplied the required browser evidence.
 
 The final hero for #115 was deliberately not built. Three directions are in
 `docs/HOME_HERO_DIRECTIONS.md`; Direction A, the open transcript, is the
 recommendation. Firefox headless could not provide screenshots on this host: it
 hangs after a graphics/X-server error. Static render, CSS reduced-motion checks,
-full tests, build and production HTML checks pass, but the required visual
-review at 375, 768 and 1440px remains open for #115, #178 and #186.
+full tests, build and production HTML checks pass, but the final hero and lead
+still require the chosen-direction implementation and visual review at 375, 768
+and 1440px for #115 and #184.
 
 ## Next session
 
@@ -68,15 +76,15 @@ review at 375, 768 and 1440px remains open for #115, #178 and #186.
    duplicate brand-name heading with the job-led heading and lede, keep the
    honest availability vocabulary, and close the issue only after the final
    screenshots and content-policy checks pass.
-3. **#178 — visual review of the replay.** Confirm the deployed replay at the
-   three required widths and reduced motion; then coordinate #175's playground
-   reuse of the same shared asset.
-4. **#186 — visual review of the feature groups.** Confirm no orphan or overflow
-   at the required widths and close after review.
+3. **#175 — put the shared replay on the playground.** Reuse the one recorded
+   asset above the explanation, preserve its recorded/static/reduced-motion
+   conditions, and review the working surface at the required widths.
+4. **#120 — finish the playground's token and control cleanup.** Work in the
+   same playground page batch as #175: remove the remaining blanket link-button
+   treatment and local geometry while preserving the shared supplier boundary.
 
 Safe alternate if the owner does not answer: #183 (self-serve account deletion,
-security-sensitive) or #190 (remove key issuance while the API is closed; it
-   depends on #155's waitlist).
+security-sensitive; run the required security review).
 
 ## Pending owner question
 
@@ -92,7 +100,8 @@ The three directions are recorded in `docs/HOME_HERO_DIRECTIONS.md`.
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
 - #115 and #184 are `status:blocked` with `needs-owner` for the hero choice.
-  #178 and #186 are `status:review` pending visual review. #126 is closed.
+  #178 and #186 are closed after their visual acceptance was verified. #126 is
+  closed.
 - #201 remains in review until a Finish flow is run against a running fleet;
   do not start the fleet solely for that check. #196 remains research-only:
   eight speakers waits for a different diarizer.
