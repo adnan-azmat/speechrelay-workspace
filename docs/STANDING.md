@@ -158,6 +158,25 @@ When a fact here stops being true, change it or delete it.
 - `src/design/DESIGN_PRINCIPLES.md` is the written standard for front-end work
   in all five repositories, required by each `AGENTS.md` and vendored with the
   rest of the design system (#168, www `fd52d12`).
+- **The Transcript tokens are live in all five repositories** (#166, www
+  `c6b6edb`). `tokens.css` carries both modes: paper on `:root` is the default
+  for `speechrelay-www` and `speechrelay-docs`; `speechrelay-play` and
+  `speechrelay-control` set `data-mode="ink"` on `<html>`. Every token name has
+  the same job in both, so no page module branches on the mode, and a change to
+  either mode is checked in both. Source Serif 4, IBM Plex Sans and IBM Plex
+  Mono are committed in `src/design/` as Latin subsets with their SIL Open Font
+  License notices and served same-origin. Every colour ratio is measured and
+  re-checked by `speechrelay-www/tests/contrast.test.ts`; never write one by
+  hand. (DECISIONS: "2026-09-18 — The Transcript tokens landed, and two drawn
+  colours failed measurement")
+- **#192 retires the 999px pill button** across all four live sites via
+  `--control-radius` (owner, 2026-09-18). Do not set a control radius anywhere
+  else in the meantime. (DECISIONS: "2026-09-18 — The pill button is retired,
+  and the mark goes before the home page")
+- **www's home page is still four equal cards, and that is a known, accepted
+  inconsistency** with the principles' "rules and indents instead of cards".
+  It belongs to #115 and #184 in a later session; do not fix it
+  opportunistically. (Same DECISIONS entry.)
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby

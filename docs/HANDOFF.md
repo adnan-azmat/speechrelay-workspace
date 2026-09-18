@@ -19,65 +19,72 @@ every session:
 4. Reality wins: if this file disagrees with the code, an issue or `git log`,
    the file is the bug. Fix it.
 
-## Baseline — measured 2026-09-18 (identity session)
+## Baseline — measured 2026-09-18 (Transcript tokens session)
 
 All five front ends moved this session and every one was checked on its clean
 checkout — `format:check`, `lint`, `typecheck`, `test`, `text-hygiene`, `build`
 (control with `DATABASE_URL=postgresql://replace-me`) — then CI green on each
-pushed SHA. The www CI run's steps were read individually, not just its badge.
+pushed SHA. The www and control CI runs' steps were read individually, not just
+their badges: install, format:check, lint, typecheck, test, build and text
+hygiene all ran.
 
-- `speechrelay-www` `fd52d12` — 109 passed.
-- `speechrelay-control` `7162a30` — 295 passed.
-- `speechrelay-play` `e38c7f2` — 181 passed. `test:e2e` not run: the change
-  renders nothing.
-- `speechrelay-docs` `9fc5b2f` — 119 passed.
-- `speechrelay-status` `309b6d9` — 79 passed.
-- `dicon_serve` `5acbc4f` — only `docs/DECISIONS.md` changed. Receipt written;
-  text hygiene passes, `governance_tests` records `unknown` from the doctor's
-  10 s cap, so the two files were run directly: 17 passed. The fast tier last
-  counted 784 passed, 13 skipped at `ddd81f2`.
-- Workspace tests: 29 passed, under
+- `speechrelay-www` `c6b6edb` — 145 passed (16 files), 36 of them the new
+  `tests/contrast.test.ts`.
+- `speechrelay-control` `8e0bf13` — 295 passed (33 files).
+- `speechrelay-play` `3af0430` — 181 passed (16 files), plus `test:e2e`
+  31 passed in Chromium.
+- `speechrelay-docs` `8896a61` — 119 passed (15 files).
+- `speechrelay-status` `6e6107e` — 79 passed (8 files).
+- `dicon_serve` — unchanged this session at `5acbc4f` until the handoff commit
+  adds `docs/DECISIONS.md`. The fast tier last counted 784 passed, 13 skipped at
+  `ddd81f2`.
+- Workspace tests: rerun at the end of this session under
   `/home3/adnan/conda-envs/dicon-cpu/bin/python` — a bare `python` here is
-  miniconda 3.9 and dies inside `antlr4` before collecting. The workspace doctor
-  with `--probe-github` reported overall ok.
-- Open `status:ready` issues: 57 (55 last session, plus #166 and #195 unblocked
-  by the owner's pick, minus #168 now in review, plus #196 filed blocked).
+  miniconda 3.9 and dies inside `antlr4` before collecting.
+- Open `status:ready` issues: 56 (57 last session, minus #166 now in review).
 
 ## Last session
 
-- **#168** (review; www `fd52d12`, control `7162a30`, play `e38c7f2`, docs
-  `9fc5b2f`, status `309b6d9`): `src/design/DESIGN_PRINCIPLES.md` is the written
-  front-end standard, tool-neutral, vendored into all five repositories and
-  required by each `AGENTS.md`. Corrected against the repository where #168's
-  drafted text was stale: self-hosted open-licence fonts are allowed, the www
-  content rule bans *any digit* in the rendered home page, `--measure` is 68ch,
-  and the scope is five repositories because status carries the copy too.
-  Falsified: one byte appended to the status copy failed 2 of 3 tests in
-  `tests/design-system.test.ts`; restored and re-checked identical.
-- **#166 and #195** (ready, nothing committed): three identity directions drawn
-  and shown side by side — A "Instrument" (graphite, IBM Plex, action/live/focus
-  split), B "Two voices" (plum-charcoal, Space Grotesk, a violet-and-coral pair
-  doubling as the speaker system), C "Transcript" (paper and ink, Source Serif 4,
-  rules instead of cards). Each with mark, horizontal and stacked lock-ups, a
-  monochrome version, a 16/32px favicon test, the typeface specimen and scale,
-  every token's job with its measured WCAG ratio, the speaker set and an honest
-  trade-off. Canvas: <https://claude.ai/artifact/J6q24Y6zYFw9FT22tmzGbT>.
-- **The owner chose C, "Transcript"**, and said in the same message that a
-  future release carries one to eight speakers in a single audio. The design was
-  revised before anything landed: eight speaker colours per mode (sixteen values,
-  all AA, 5.6:1 lowest), the mark's four strokes are turns rather than speakers,
-  and past eight the name carries the identification alone. Recorded in
-  `dicon_serve/docs/DECISIONS.md` and on both issues; the canvas's page one is
-  the chosen identity, page two keeps the unchosen work.
-- **#196** filed (blocked, needs-owner): what one-to-eight speakers costs
-  outside the design — four Sortformer slots is a measured default, the
-  four-core worker and flat price were sized to four speakers, `auto` counts as
-  four in the contract, and www copy says "up to two speakers". No claim
-  changed anywhere.
+- **#166** (review; www `c6b6edb`, docs `8896a61`, play `3af0430`, control
+  `8e0bf13`, status `6e6107e`, all CI green): the Transcript identity is in the
+  token layer of all five repositories. `tokens.css` carries both modes — paper
+  by default, ink behind `data-mode="ink"` on `<html>` for play and control —
+  with three surfaces each, the block rule split away from a control edge that
+  clears 3:1, the action/live/focus split, and eight speaker colours per mode.
+  Source Serif 4, IBM Plex Sans and IBM Plex Mono are committed as Latin subsets
+  (111 KB) with their SIL Open Font License notices and served same-origin;
+  a production build confirmed the three faces are emitted to
+  `/_next/static/media/` and that the pages make **no off-origin request**.
+  `DESIGN_PRINCIPLES.md` gained the written direction and the contrast table.
+- **Two values on the owner-approved sheet failed measurement** and were
+  corrected before landing: the paper control border `#8f8878` measures 2.80:1
+  on the inset surface — under the non-text floor, the same defect #149 found in
+  the old palette — and the ink one `#6e6e66` had no margin at 3.07:1. Now
+  `#807966` and `#76766d`. Recorded in `dicon_serve/docs/DECISIONS.md`; the
+  direction itself did not change, so it needed no new approval.
+- **The contrast table is executable.** `speechrelay-www/tests/contrast.test.ts`
+  parses `tokens.css` and re-measures every pair in both modes. Falsified:
+  restoring `#8f8878` fails it with `expected 2.8026271419323114 to be greater
+  than or equal to 3`.
+- **`speechrelay-play` moved off the old palette too.** It carried eighteen
+  hardcoded dark-navy values that re-pinning alone would have shipped onto a
+  warm-black page with every check still green. Speaker lanes now take
+  `--color-speaker-1..4` (four, because Sortformer has four slots), the lit
+  level bar takes `--color-live` rather than the accent, and the gradient and
+  drop shadow are gone. The rest of #120 — every link styled as a primary
+  button, the all-caps eyebrow — is untouched and still #120's.
+- **Screenshots** at 375, 768 and 1440px, in both modes: www `/`, `/pricing`,
+  `/waitlist`, `/privacy`; docs `/` and `/quickstart`; the playground; control
+  `/signin`. No horizontal scroll at 375px anywhere.
+- **#196** remains filed and blocked on the owner; it blocks nothing.
 
 ## Owner action awaited: signed-in click-through
 
-Not run yet; it now also covers this session's work. In a normal browser
+Not run yet; it now also covers this session's work. **Every site looks
+different since 2026-09-18**: `www` and `docs` are now a warm paper page with
+serif headings, and `app` and `play` are a warm near-black ("ink") with the
+same serif. That is the Transcript identity landing, not a fault. The dashboard
+being dark whatever your system is set to is still correct. In a normal browser
 profile with a real microphone, starting signed out of `app.speechrelay.online`:
 
 1. Open `https://app.speechrelay.online`. Expect the new sign-in page: "Sign in
@@ -108,36 +115,38 @@ stops counting once its token has expired.
 
 ## Next session
 
-Land the chosen identity. The direction, both mode palettes, the eight speaker
-pairs with their measured ratios, the mark and the lock-ups are settled and
-drawn on the canvas above — read it and
-`speechrelay-www/src/design/DESIGN_PRINCIPLES.md` before starting. Load the
-`frontend-design` skill; `svg-design` from `tryopendata/skills` is optional now
-that the mark is drawn. Work in `speechrelay-www/src/design/` first, commit,
-then one `vendor-pin.mjs update` in each of the four consumers.
+Finish the identity: the mark, the icons, then the control tokens. The palette
+is live, so read `speechrelay-www/src/design/DESIGN_PRINCIPLES.md` — it is now
+the record of the direction — and the canvas above for the mark's drawing. Load
+the `frontend-design` skill. Work in `speechrelay-www/src/design/` first,
+commit, then **one** `vendor-pin.mjs update` in each of the four consumers at
+the end of the group, not once per issue.
 
-1. **#166** — the tokens. Both modes in `tokens.css` (paper for www and docs,
-   ink for play and control), two surface elevations each, a control-border
-   token at 3.4:1, the action / live / focus split, and the eight speaker
-   colours with their inks. Record every measured ratio beside its token.
-   Commit the three OFL font families to `speechrelay-www` and serve them
-   same-origin — no third-party request anywhere, which
-   `tests/content-policy.test.tsx` already guards on www. Expect
-   `tests/design-system.test.ts` and `tests/site-chrome.test.tsx` to need
-   updating in all five repositories.
-2. **#195** — the mark as inline SVG in `site-chrome.tsx`, the wordmark set in
-   Source Serif, horizontal and stacked lock-ups, then #152's favicons and app
-   icons for all five sites from the same drawing.
-3. **#192** (semantic state and control tokens) if the session has room; it is
-   much cheaper straight after the palette lands.
+1. **#195** — the mark as inline SVG in `site-chrome.tsx`, plus horizontal and
+   stacked lock-ups. The wordmark is already set in Source Serif, so this is
+   the symbol and the lock-ups only. The drawing is settled and owner-approved:
+   four turns alternately indented on a 24-unit grid, two strokes in the text
+   colour and two in the accent, `stroke-width` 2.6, round caps, dropping to
+   three strokes at 16px. Changing the drawing goes back to the owner. It must
+   be inline SVG with no network request — www's
+   `tests/content-policy.test.tsx` fails on any embedded image.
+2. **#152** — favicons and app icons for all five sites from that same drawing,
+   so tabs and shared links stop being blank.
+3. **#192** — semantic state and control tokens, in **both** modes:
+   `--color-success`, `--color-danger`, `--color-info` each with an ink,
+   `--control-height`, `--control-radius`, `--focus-ring`, and the written
+   control contract. `--color-focus` already exists and is done. Extend
+   `tests/contrast.test.ts` to the new tokens rather than writing ratios by
+   hand. **The owner decided on 2026-09-18 that this retires the 999px pill
+   button** across all four live sites — a visible change on every page.
 
 A push to www, docs, play or control deploys it, in both modes, with no staging
 step. Screenshots at 375, 768 and 1440px are required before each push, and
-with two modes that is twice per page. Landing #166 alone is a full session; do
-not start #195 until the tokens are green everywhere.
+with two modes that is twice per page.
 
 Nothing else may touch `speechrelay-www/src/design/` or its vendored copies
-during this group.
+during this group. Before re-pinning a consumer, **grep it for literal hex
+values** — that is how play's eighteen leftovers were caught this session.
 
 Safe alternate if the identity work is blocked: **#183** (self-serve account
 deletion, large and security-sensitive; follow the ledger and blob-before-grant
@@ -151,9 +160,10 @@ Also close **#137** once its first scheduled "Dependency audit" run appears
 
 None. Asked and answered on 2026-09-18: the identity is direction C
 "Transcript", the design plans for one to eight speakers per audio, key
-issuance is hidden while the API is closed, and the docs site gets no search
-(`dicon_serve/docs/DECISIONS.md`). The signed-in click-through above is an
-owner action, not a question; #196 needs the owner but blocks nothing.
+issuance is hidden while the API is closed, the docs site gets no search,
+**#192 retires the pill button**, and **#195/#152 go before the home-page
+rebuild** (`dicon_serve/docs/DECISIONS.md`). The signed-in click-through above
+is an owner action, not a question; #196 needs the owner but blocks nothing.
 
 ## Live holds
 
@@ -161,7 +171,7 @@ owner action, not a question; #196 needs the owner but blocks nothing.
   control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
   owner's authorization.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
-  #154, #164, #161, #163, #123, #171, #168.
+  #154, #164, #161, #163, #123, #171, #168, #166.
 - Blocked on the owner: #196 (whether one to eight speakers is a measurement to
   attempt on the current Sortformer path, and whether the flat price survives
   it). It blocks nothing else; the design already plans for eight.
@@ -169,10 +179,17 @@ owner action, not a question; #196 needs the owner but blocks nothing.
 ## Grouping notes for choosing later sessions
 
 - The design-system group edits `speechrelay-www/src/design/` and its vendored
-  copies: #168 is done, then #166/#195, #192, #113, #114, #135, #149, #143,
-  #126, #152, #177, #179 and #185. Run them in consecutive sessions with nothing
+  copies: #168 and #166 are done, then #195/#152, #192, #113, #114, #135, #149,
+  #143, #126, #177, #179 and #185. Run them in consecutive sessions with nothing
   else touching those files in between, and re-pin the consumers once at the end.
-  Two modes now: a change to either paper or ink is checked in both.
+  Two modes now: a change to either paper or ink is checked in both, and
+  `tests/contrast.test.ts` in www must cover any new colour token.
+- #149 (the border at 1.43:1) is fixed by #166's `--color-control-border`, which
+  is measured against every surface. Check it before reworking that issue.
+- #115, #184 and #178 rebuild www's home page. The four-card grid contradicts
+  the principles' "rules and indents instead of cards"; the owner accepted that
+  gap on 2026-09-18 rather than rushing it, so it is a known state, not a bug to
+  fix in passing.
 - #125 and #160 both edit every `next.config.ts`. #125's CSP must allow what
   the new `/signin` page loads, which is nothing third-party, and play's
   `connect-src` must allow the app origin.

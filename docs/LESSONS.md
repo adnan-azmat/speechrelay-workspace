@@ -88,6 +88,13 @@ Do not use sentinel control characters in source.
 **To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
 2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.
 
+**A contrast ratio is only true against the surface it was measured on.**
+2026-09-18 (#166): the approved identity sheet quoted its control border at "3.4:1". Measured against the palette's *inset* surface it is 2.80:1 — under the 3:1 non-text floor, the same defect #149 found in the old palette. Two values had to move before landing.
+A palette with more than one surface needs the worst pair, not a representative one. Better still, make the table executable: `speechrelay-www/tests/contrast.test.ts` parses `tokens.css` and re-measures every pair in both modes, so a value edited without re-measuring fails the suite rather than the page.
+
+**Landing a shared token change means auditing what the consumers hardcoded.**
+2026-09-18 (#166): `speechrelay-play` carried eighteen hardcoded dark-navy values. Re-pinning alone would have shipped a warm-black page with navy panels to production — every check still green, because no test looks at colour. Grep each consumer for literal hex before re-pinning, and treat what you find as part of the token change, not as a separate ticket.
+
 **A design that encodes today's limit gets rebuilt; ask what the product will do later.**
 2026-09-18: three identity directions were drawn with a four-colour speaker set, because the playground runs two speakers and the contract counts `auto` as four. With the pick, the owner said a future release carries one to eight speakers per audio. One direction's whole device was a two-colour pair. Before drawing a system that encodes a count, a limit or a mode, ask what it must stretch to — the answer costs one question and can invalidate a direction.
 
