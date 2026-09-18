@@ -14,11 +14,12 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
 
-- `dicon_serve` `9f84c26` — docs-only decision-record commit with a clean
-  session-doctor receipt, valid manifest and passing text hygiene. The full
-  core-environment suite remains measured at the unchanged code commit
-  `c54a154`: 784 passed, 13 skipped; no Python or runtime file changed between
-  those commits. The current receipt's governance field is `pass`.
+- `dicon_serve` `3f5ed59` — docs-only decision-record commit with a clean
+  session-doctor receipt, valid manifest and passing text hygiene. The doctor
+  recorded governance as `unknown` under its time cap; the direct governance
+  files pass with 17 tests. The full core-environment suite remains measured at
+  the unchanged code commit `c54a154`: 784 passed, 13 skipped; no Python or
+  runtime file changed between those commits.
 - `speechrelay-www` `0c57367` — 174 passed (19 files); format, lint, typecheck,
   build, doctor, text hygiene and supplier pin checks pass. Build exits zero via
   the repository's WASM SWC fallback on this login node. The live site has the
@@ -103,8 +104,8 @@ at 375, 768 and 1440px, reduced-motion checks, keyboard focus, and no-overflow
 measurements. Firefox headless remains unsuitable on this host; Chromium
 supplied the required browser evidence.
 
-**#190 is implemented and remains in review pending one authenticated check.**
-Control commit `c6cfb5d` keeps existing key listing and
+**#190 is implemented, owner-verified in production, and closed.** Control
+commit `c6cfb5d` keeps existing key listing and
 revocation but replaces issuance with “API access isn’t open yet” and the
 working waitlist link. The POST route checks the member's organization plan
 server-side and returns 403 before parsing or generating a token when the
@@ -113,38 +114,34 @@ Chromium review of the built app used a disposable real Postgres session at
 375, 768 and 1440px: the notice and link were present, “Issue key” was absent,
 there was no horizontal overflow, and tab focus reached the waitlist with a
 3px accent outline. CI, the dependency audit and the clean receipt are green;
-the authenticated production dashboard was not independently checked.
+the owner also verified the signed-in production dashboard: the notice and
+waitlist are present, issuance is absent, and existing key actions remain.
 
-The owner answers that unblocked #183, #115 and #184 are recorded in
-`dicon_serve/docs/DECISIONS.md` and on the three issues. All three acceptance
-sets are now verified and the issues are closed.
+The owner answers that unblocked #183, #115, #184 and #190 are recorded in
+`dicon_serve/docs/DECISIONS.md` and on the four issues. All four completed
+acceptance sets are now verified and the issues are closed.
 
 ## Next session
 
-1. **#190 — complete the reviewed API-key access decision.** Keep the issue at
-   `status:review` until the authenticated production dashboard is checked:
-   closed-plan accounts should see the waitlist notice with no Issue key action,
-   while the existing listing and revocation actions remain usable. Do not
-   reopen or change the server gate unless that review finds a defect.
-2. **#191 — distinguish unavailable, empty and failed dashboard data.** In
+1. **#191 — distinguish unavailable, empty and failed dashboard data.** In
    `speechrelay-control`, make usage and session history explain that storage or
    metering is not live yet, while retaining distinct confirmed-empty and
    failed-load states. Coordinate with #108 and #172, and review at 375, 768 and
    1440px with keyboard focus and reduced motion.
+2. **#157 — make key issuing and revocation accessible.** In
+   `speechrelay-control`, add announcements, cancellation and single-flight
+   guards for key actions, label and copy the one-time token accessibly, and
+   correct the usage-page heading order. Preserve the existing server fences and
+   review at 375, 768 and 1440px with keyboard focus and reduced motion.
 
-#190 is implemented and awaiting review; do not reopen it unless review finds
-a defect.
+#190 is implemented, owner-verified in production, and closed; do not reopen it
+unless a later review finds a defect.
 
 ## Pending owner question
 
-**#190 — signed-in production review (recommended: owner checks it in the
-existing account).** The local browser fixture, deployed unauthenticated route,
-CI and receipt cannot prove the signed-in dashboard rendering. Please check the
-production dashboard while signed in and confirm that closed API access shows
-the waitlist notice, has no Issue key action, and still lists/revokes existing
-keys. This is the recommended option because it supplies the one missing
-acceptance fact without requesting credentials or opening the API; the effect is
-to close #190 if it passes. Until answered, #191 is the safe implementation task.
+None. The owner verified #190 in the signed-in production dashboard on
+2026-09-19; the answer is recorded in `dicon_serve/docs/DECISIONS.md`, on the
+issue, and above. The next tasks (#191 and #157) need no owner decision.
 
 ## Live holds
 
@@ -153,9 +150,8 @@ to close #190 if it passes. Until answered, #191 is the safe implementation task
 - #183, #115 and #184 are closed after their local, CI, production and visual
   acceptance was verified. The account-deletion route was not executed against
   a customer account; the schema and unauthenticated route are live.
-  #190 is `status:review` at control commit `c6cfb5d`; its local browser,
-  receipt and CI evidence are recorded on the issue, while an authenticated
-  production dashboard review remains open.
+  #190 is closed at control commit `c6cfb5d` after the owner verified the
+  signed-in production dashboard; API access remains closed.
   #175 and #120 are closed after their local, CI and deployed-HTML acceptance
   was verified. #178 and #186 are closed after their visual acceptance was
   verified. #126 is closed.
