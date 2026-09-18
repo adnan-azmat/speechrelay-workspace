@@ -50,11 +50,14 @@ When a fact here stops being true, change it or delete it.
 - **Production Neon migrations need authorization.** Never run `pnpm db:migrate`
   against production on your own; `speechrelay-control/.claude/settings.json`
   denies it so the question has to be asked. **Production is now level with the
-  code**: `0000`–`0012` were applied on 2026-09-18 with the owner's explicit
-  authorization, after unapplied migrations were found to have broken the
-  playground for every user (#198). Applying the schema did not enable storage,
+  code**: `0000`–`0013` were applied by the authorized migration on 2026-09-19,
+  after unapplied migrations were found to have broken the playground for every
+  user (#198). Direct production inspection and `/api/health` both report all
+  fourteen journal entries applied. Applying the schema did not enable storage,
   which is still held by the `store_content` scope; #107 is unchanged.
-  (DECISIONS: "2026-09-18 — The playground was broken by unapplied migrations")
+  (DECISIONS: "2026-09-18 — The playground was broken by unapplied migrations";
+  "2026-09-19 — The account-deletion migration is approved, and the home hero
+  is Direction A")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
