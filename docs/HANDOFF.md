@@ -33,11 +33,13 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   dependency audit are green. The local build uses the repository's WASM SWC
   fallback on this login node. The live HTML now contains the recorded replay,
   preflight copy and shortened explanation.
-- `speechrelay-control` `c6cfb5d` — 323 passed (37 files); format, lint,
+- `speechrelay-control` `8f21206` — 331 passed (37 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me`, text hygiene
-  and clean-checkout doctor receipt pass. CI and the dependency audit are
-  green. The dashboard directs closed API access to the waitlist and the server
-  refuses key issuance until an owner-authorized plan setting opens it.
+  and clean-checkout doctor receipt pass. The final receipt reports all five
+  required checks pass at this SHA. The dashboard directs closed API access to
+  the waitlist and the server refuses key issuance until an owner-authorized
+  plan setting opens it. The pushed dashboard changes are awaiting their
+  signed-in review on #191 and #157; no storage or API access was opened.
   Production migration `0013_abnormal_ironclad.sql` is applied; direct
   inspection and the deployed health route both report fourteen expected and
   applied migrations. Storage remains disabled.
@@ -51,6 +53,29 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   clean, their doctors green and CI success on their default branches.
 
 ## This session
+
+**#191 is implemented and pushed, with review still open.** Control commit
+`b328185` (published in `8f21206`) adds the default-off `CONTENT_STORAGE_LIVE`
+release signal. The history panel now distinguishes storage not live, confirmed
+empty, and failed or unconfigured sync; usage distinguishes empty or unmetered,
+ready, and failed reads, avoids a zero percentage without metering, and shows a
+period plus a local-time `<time>` as-of value when data exists. The usage table
+stays inside its own narrow-screen scroll region. Focused dashboard/session
+tests, the final 331-test suite, format, lint, typecheck, placeholder build,
+text hygiene, clean receipt, and Chromium previews at 375, 768 and 1440px pass.
+No customer storage was enabled. #191 is `status:review` pending the signed-in
+review associated with the held #107 release.
+
+**#157 is implemented and pushed, with owner review still open.** Control
+commit `8f21206` adds single-flight guards and announced pending, success and
+failure states to key issue/revoke actions; a named, focus-managed revoke
+confirmation with Cancel and Escape; an announced, labelled one-time token with
+copy and selectable fallback; dismissal feedback; and h1-first usage-page
+ordering. The final 331-test suite, all control gates, clean receipt, and the
+same three-width Chromium preview pass. The live signed-in keyboard and
+screen-reader review is not claimed: it needs an owner account with at least
+two active keys, while API issuance remains closed under #190. #157 is
+`status:review` + `needs-owner`.
 
 **#183's self-serve account deletion is now migrated and live at the route
 level.** Control commit `7f7ad57` (included in `c6cfb5d`) adds the settings
@@ -123,30 +148,44 @@ acceptance sets are now verified and the issues are closed.
 
 ## Next session
 
-1. **#191 — distinguish unavailable, empty and failed dashboard data.** In
-   `speechrelay-control`, make usage and session history explain that storage or
-   metering is not live yet, while retaining distinct confirmed-empty and
-   failed-load states. Coordinate with #108 and #172, and review at 375, 768 and
-   1440px with keyboard focus and reduced motion.
-2. **#157 — make key issuing and revocation accessible.** In
-   `speechrelay-control`, add announcements, cancellation and single-flight
-   guards for key actions, label and copy the one-time token accessibly, and
-   correct the usage-page heading order. Preserve the existing server fences and
-   review at 375, 768 and 1440px with keyboard focus and reduced motion.
+1. **#191 — finish signed-in review of unavailable, empty and failed dashboard
+   data.** In `speechrelay-control`, verify the pushed Sessions and Usage states
+   at 375, 768 and 1440px with keyboard focus and reduced motion; close only
+   after the signed-in review is evidenced. Storage remains default-off until
+   the held #107 release.
+2. **#157 — owner review of accessible key issuing and revocation.** In
+   `speechrelay-control`, use an account with at least two active keys to verify
+   issue, revoke, Cancel, Escape, copy fallback, dismissal, announcements and
+   focus at the three required widths; do not open API access just to create
+   this evidence.
+3. **#132 — reject cross-origin state-changing requests on the control API.**
+   In `speechrelay-control`, add the shared origin/fetch-site guard and route
+   coverage, preserving the playground allow-list; run the required security
+   review before any push.
 
 #190 is implemented, owner-verified in production, and closed; do not reopen it
 unless a later review finds a defect.
 
 ## Pending owner question
 
-None. The owner verified #190 in the signed-in production dashboard on
-2026-09-19; the answer is recorded in `dicon_serve/docs/DECISIONS.md`, on the
-issue, and above. The next tasks (#191 and #157) need no owner decision.
+**#157 — signed-in accessibility review.** Can the owner provide the review
+result for an account with at least two active API keys in one project? The
+recommendation is to keep API issuance closed, run the keyboard and
+screen-reader/accessibility-tree pass over issue, revoke, Cancel, Escape, copy
+fallback and dismiss, and report the focus and announcements; this supplies
+the issue's remaining evidence without changing the server fence. Until an
+answer arrives, #132 is the safe alternate task. The earlier #190 decision is
+already recorded and does not need to be reopened.
 
 ## Live holds
 
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
+- #191 is implemented and pushed at control `8f21206`, but remains
+  `status:review` pending signed-in review; its storage signal is default-off.
+- #157 is implemented and pushed at control `8f21206`, but remains
+  `status:review` + `needs-owner` pending the two-active-key accessibility
+  review. Do not open API access for this review.
 - #183, #115 and #184 are closed after their local, CI, production and visual
   acceptance was verified. The account-deletion route was not executed against
   a customer account; the schema and unauthenticated route are live.

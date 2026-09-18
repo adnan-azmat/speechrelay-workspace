@@ -43,6 +43,12 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 **A green CI badge can mean the gate never ran.**
 `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
 
+**Credentials are not product availability.**
+2026-09-19 (#191): the control deployment already had content credentials while
+storage remained held by the `store_content` scope. A default-off
+`CONTENT_STORAGE_LIVE` signal keeps the dashboard from promising session history
+merely because an adapter is configured; enable it only with the release proof.
+
 **A static page may intentionally omit an action when its public configuration is absent.**
 2026-09-18 (#175/#120): the playground's content-order test assumed `Start microphone` existed, but the CI build runs the honest unconfigured state without public origins. Guard ordering assertions on the control's presence, then run the configured fixture separately so both states stay covered.
 
