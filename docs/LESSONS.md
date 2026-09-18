@@ -95,6 +95,15 @@ A palette with more than one surface needs the worst pair, not a representative 
 **Landing a shared token change means auditing what the consumers hardcoded.**
 2026-09-18 (#166): `speechrelay-play` carried eighteen hardcoded dark-navy values. Re-pinning alone would have shipped a warm-black page with navy panels to production — every check still green, because no test looks at colour. Grep each consumer for literal hex before re-pinning, and treat what you find as part of the token change, not as a separate ticket.
 
+**Deployed code and an unapplied migration drift silently, and every gate stays green.**
+2026-09-18 (#198): the playground returned 500 to every user for an unknown length of time. Production Neon was on migration `0005`; the deployed code was built against `0012` and named a column `0009` adds. CI could not see it — the tests build a fresh database and apply *every* migration, so they always run against the newest schema. The build never connects. The health route returned `{"status":"ok"}` unconditionally. The doctor is offline and local. A schema gap is invisible from every angle until a user hits the exact statement, so check the applied level against the expected one somewhere that is actually deployed (#199).
+
+**A bare `catch` turns an outage into a mystery.**
+2026-09-18 (#198): the handler caught the failure and returned a generic 500, so the deployment's log line carried an empty message and the cause could not be found from outside at all. One commit adding `console.error(describeError(error))` turned a day of guessing into one reproduction. Log the reason — through a redactor, because an SDK message is one `AccountKey=` away from a credential — and keep the catch narrow enough that naming the error narrows the cause.
+
+**A recorded fact about infrastructure is a hypothesis too.**
+2026-09-18: every record said production had "migrations applied up to `0006`". Queried directly it had six rows — `0000` to `0005` — so `0006` was pending as well, and the authorized set was seven migrations rather than six. The same rule that applies to claims about code applies to claims about a database, a fleet or a deployment: read it before acting on it.
+
 **A site that may make no network call cannot show personalised state, and that decides the interface.**
 2026-09-18 (#185): the shared header was to carry "signed in as …" on all four sites. `speechrelay-www` and `speechrelay-docs` are static with no auth, and their content policy forbids any off-origin request, so they physically cannot know. The header therefore takes a *slot* each site fills — a sign-in route on the static two, real identity on the two that hold or can ask for a session. Check what each consumer of a shared component is *allowed* to know before designing its props.
 

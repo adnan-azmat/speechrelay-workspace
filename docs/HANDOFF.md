@@ -160,9 +160,12 @@ question; #196 needs the owner but blocks nothing.
 
 ## Live holds
 
-- The owner holds #107 until further notice. Production Neon has applied
-  control migrations up to `0006`; `0007`–`0012` wait for #107 and need the
-  owner's authorization.
+- The owner holds #107 until further notice. **Production Neon is now level
+  with the code**: `0006`–`0012` were applied on 2026-09-18 with the owner's
+  authorization, because the deployed code already needed them and the
+  playground was returning 500 to every user without them (#198). The hold on
+  #107 stands; the schema existing is not content being stored, which the
+  `store_content` scope still refuses.
 - In review, not to be re-implemented: #35, #43, #108, #137, #129, #170, #130,
   #154, #164, #161, #163, #123, #171, #168, #166, #195, #152, #192, #185, #197.
 - **#196 is answered and is now a research item**: the owner decided on
