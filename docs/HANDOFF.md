@@ -20,9 +20,13 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   spaced recorded replay, one canonical tag on each of `/`, `/pricing`,
   `/privacy`, `/terms`, `/dpa` and `/waitlist`; the apex also points its
   canonical tag to `www`.
-- `speechrelay-play` `7cf45b8` — 198 passed (17 files), 37 Chromium e2e passed;
-  format, lint, typecheck, build and doctor receipt pass. The e2e run emitted a
-  non-failing overlapping-server `EADDRINUSE` warning.
+- `speechrelay-play` `5e3f3e9` — 200 passed (18 files), 38 Chromium e2e passed;
+  format, lint, typecheck, build, text hygiene and doctor receipt pass. The
+  first pushed CI run exposed an invalid unconditional test assertion for the
+  legitimate unconfigured state; `5e3f3e9` fixes that assertion, and its CI and
+  dependency audit are green. The local build uses the repository's WASM SWC
+  fallback on this login node. The live HTML now contains the recorded replay,
+  preflight copy and shortened explanation.
 - `speechrelay-control` `9ccde97` — 315 passed (36 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me` and doctor
   receipt pass.
@@ -49,14 +53,25 @@ planned capability a distinct full-width ruled section. Home, pricing and
 waitlist use one availability vocabulary, and the home uses the shared primary
 and secondary control treatments.
 
+**The playground working-surface batch is complete.** Commits `1309ca9` and
+`5e3f3e9` are live. The one shared recorded replay now sits above the longer
+explanation, the speaker limit and exact audio/storage sentence appear before
+Start, and the four-step explanation is one short line. Local page styles no
+longer carry a second palette, local control geometry or a blanket `main a`
+button rule; the unavailable-account state leaves Start primary and sign-in
+secondary. Screenshots, keyboard focus, reduced motion and no-overflow checks
+were measured at 375, 768 and 1440px. #175 and #120 are closed after local,
+CI and deployed-HTML verification.
+
 The replay component and styles are supplied from `speechrelay-www/src/design/`
 and were re-pinned in all four consumers. The shared Product link and wordmark
 now use `www.speechrelay.online`; #126 is closed after production canonical-tag
-verification. Consumer commits: play `7cf45b8`, docs `240dd11`, control
-`9ccde97`, status `7040400`. #178 and #186 are closed after live HTML and
-Chromium review at 375, 768 and 1440px, reduced-motion checks, keyboard focus,
-and no-overflow measurements. Firefox headless remains unsuitable on this host;
-Chromium supplied the required browser evidence.
+verification. Consumer commits: play `5e3f3e9`, docs `240dd11`, control
+`9ccde97`, status `7040400`. #175 and #120 are closed after live HTML and
+Chromium review. #178 and #186 are closed after live HTML and Chromium review
+at 375, 768 and 1440px, reduced-motion checks, keyboard focus, and no-overflow
+measurements. Firefox headless remains unsuitable on this host; Chromium
+supplied the required browser evidence.
 
 The final hero for #115 was deliberately not built. Three directions are in
 `docs/HOME_HERO_DIRECTIONS.md`; Direction A, the open transcript, is the
@@ -76,15 +91,11 @@ and 1440px for #115 and #184.
    duplicate brand-name heading with the job-led heading and lede, keep the
    honest availability vocabulary, and close the issue only after the final
    screenshots and content-policy checks pass.
-3. **#175 — put the shared replay on the playground.** Reuse the one recorded
-   asset above the explanation, preserve its recorded/static/reduced-motion
-   conditions, and review the working surface at the required widths.
-4. **#120 — finish the playground's token and control cleanup.** Work in the
-   same playground page batch as #175: remove the remaining blanket link-button
-   treatment and local geometry while preserving the shared supplier boundary.
+3. **#183 — add self-serve account deletion to dashboard settings.** This is
+   the safe alternate if the hero choice is still unanswered; it is
+   security-sensitive and requires the dashboard's security review.
 
-Safe alternate if the owner does not answer: #183 (self-serve account deletion,
-security-sensitive; run the required security review).
+No other task is carried over from the completed playground batch.
 
 ## Pending owner question
 
@@ -100,12 +111,13 @@ The three directions are recorded in `docs/HOME_HERO_DIRECTIONS.md`.
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
 - #115 and #184 are `status:blocked` with `needs-owner` for the hero choice.
-  #178 and #186 are closed after their visual acceptance was verified. #126 is
-  closed.
+  #175 and #120 are closed after their local, CI and deployed-HTML acceptance
+  was verified. #178 and #186 are closed after their visual acceptance was
+  verified. #126 is closed.
 - #201 remains in review until a Finish flow is run against a running fleet;
   do not start the fleet solely for that check. #196 remains research-only:
   eight speakers waits for a different diarizer.
 - #137 remains open until the first scheduled Dependency audit run appears.
 
-No owner input is needed for any safe alternate task; the hero choice is the
-only question for the next home-page session.
+No owner input is needed for #183 if the hero choice remains unanswered; the
+hero choice is the only question for the next home-page session.

@@ -43,6 +43,9 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 **A green CI badge can mean the gate never ran.**
 `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
 
+**A static page may intentionally omit an action when its public configuration is absent.**
+2026-09-18 (#175/#120): the playground's content-order test assumed `Start microphone` existed, but the CI build runs the honest unconfigured state without public origins. Guard ordering assertions on the control's presence, then run the configured fixture separately so both states stay covered.
+
 **Formatters and generators fight pinned bytes.**
 Contract JSON, `drizzle/meta` and the vendored keystore are excluded from Prettier deliberately.
 Since #169 (2026-09-17), `pnpm-lock.yaml` is in `.prettierignore` in all five front ends and kept in pnpm's own style; never format it.
