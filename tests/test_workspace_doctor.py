@@ -1,3 +1,5 @@
+import os
+
 import workspace_doctor as doctor
 from conftest import git
 
@@ -124,3 +126,37 @@ def test_missing_git_is_reported_not_raised(tmp_path, make_repo, monkeypatch):
     repo = make_repo(tmp_path / "speechrelay-www")
     monkeypatch.setenv("PATH", "")
     assert doctor.inspect_repo(repo)["status"] == "fail"
+
+
+# 2026-09-18: the core repository's CI had been red since the previous
+# session's commit while every checkout was clean and every receipt green.
+def _fake_gh(tmp_path, conclusion: str, monkeypatch, exit_code: int = 0):
+    binary = tmp_path / "bin"
+    binary.mkdir(exist_ok=True)
+    (binary / "gh").write_text(f"#!/bin/sh\necho {conclusion}\nexit {exit_code}\n")
+    (binary / "gh").chmod(0o755)
+    monkeypatch.setenv("PATH", f"{binary}:{os.environ['PATH']}")
+
+
+def test_a_red_default_branch_fails_the_workspace(tmp_path, make_repo, monkeypatch):
+    repo = make_repo(tmp_path / "speechrelay-www")
+    git(repo, "remote", "add", "origin", "https://github.com/adnan-azmat/speechrelay-www.git")
+    _fake_gh(tmp_path, "failure", monkeypatch)
+    assert doctor._ci_conclusion(repo, "main") == "failure"
+    report = doctor.build_report(
+        tmp_path, fetch=False, repo_doctors=False, probe_github=True
+    )
+    www = next(r for r in report["repos"] if r["name"] == "speechrelay-www")
+    assert www["status"] == "fail"
+    assert "CI is failing on main" in www["problems"]
+
+
+def test_an_unavailable_ci_answer_is_unknown_not_ok(tmp_path, make_repo, monkeypatch):
+    repo = make_repo(tmp_path / "speechrelay-www")
+    git(repo, "remote", "add", "origin", "git@github.com:adnan-azmat/speechrelay-www.git")
+    _fake_gh(tmp_path, "", monkeypatch, exit_code=1)
+    assert doctor._ci_conclusion(repo, "main") == "unknown"
+
+
+def test_a_checkout_without_a_remote_is_not_judged(tmp_path, make_repo):
+    assert doctor._slug(make_repo(tmp_path / "speechrelay-www")) is None

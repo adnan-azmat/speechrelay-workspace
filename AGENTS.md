@@ -179,7 +179,7 @@ done until it has been looked at in screenshots at 375, 768 and 1440px.
 
 | command | proves |
 |---|---|
-| `python scripts/workspace_doctor.py` | checkouts on their default branches, clean or dirty, each repository's doctor, a valid handoff; `unknown` whenever something went unchecked |
+| `python scripts/workspace_doctor.py` | checkouts on their default branches, clean or dirty, each repository's doctor, a valid handoff; `unknown` whenever something went unchecked. With `--probe-github` it also reports whether the next session's issues are open and whether CI is green on each default branch, which no local check can see |
 | `python -m pytest tests -q` | the doctor and the handoff guards |
 
 The doctor runs on Python 3.9 or newer; the tests need Python 3.10 or newer

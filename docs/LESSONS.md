@@ -128,6 +128,9 @@ A palette with more than one surface needs the worst pair, not a representative 
 **A design that encodes today's limit gets rebuilt; ask what the product will do later.**
 2026-09-18: three identity directions were drawn with a four-colour speaker set, because the playground runs two speakers and the contract counts `auto` as four. With the pick, the owner said a future release carries one to eight speakers per audio. One direction's whole device was a two-colour pair. Before drawing a system that encodes a count, a limit or a mode, ask what it must stretch to — the answer costs one question and can invalidate a direction.
 
+**A guard can forbid recording the decision that changes it.**
+2026-09-18: the core repository's four-slot guard scans every file under `docs/` for the phrase "eight speaker", and the previous session wrote the owner's "one to eight speakers, with a different diarizer" decision into `docs/DECISIONS.md`, where owner decisions have to go. CI went red on `main` and stayed red for four hours, through two more pushes, because nothing local looks at it. Two lessons: when a decision contradicts a guard, the guard's *intent* is what to re-express — here, "nothing may promise more than four speakers **on Sortformer**" — and the exemption is written so that deleting the condition re-arms it, not so the doc passes. And a red default branch is invisible to every local check: `workspace_doctor.py --probe-github` now reports each repository's newest CI conclusion for exactly this reason.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

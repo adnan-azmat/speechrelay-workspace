@@ -182,6 +182,39 @@ def unresolved_shas(text: str, root: Path) -> list[str]:
     return problems
 
 
+def _slug(repo: Path) -> str | None:
+    """`owner/name` from the checkout's origin, or None."""
+    code, url = _git(repo, "remote", "get-url", "origin")
+    if code != 0 or not url:
+        return None
+    parts = url.removesuffix(".git").replace(":", "/").split("/")
+    return "/".join(parts[-2:]) if len(parts) >= 2 else None
+
+
+def _ci_conclusion(repo: Path, branch: str) -> str:
+    """The newest completed workflow run's conclusion on `branch`.
+
+    A red default branch is invisible to every local check: on 2026-09-18 the
+    core repository's CI had been failing since the previous session's docs
+    commit, while every checkout was clean and every receipt was green. The
+    checkout cannot answer this, so the probe asks GitHub.
+    """
+    slug = _slug(repo)
+    if slug is None or not branch:
+        return "unknown"
+    command = [
+        "gh", "run", "list", "-R", slug, "--branch", branch, "--status", "completed",
+        "--limit", "1", "--json", "conclusion", "--jq", ".[0].conclusion",
+    ]  # fmt: skip
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown"
+    if result.returncode != 0:
+        return "unknown"
+    return result.stdout.strip() or "unknown"
+
+
 def _issue_state(number: str) -> str:
     command = ["gh", "issue", "view", number, "-R", QUEUE, "--json", "state", "--jq", ".state"]
     try:
@@ -197,6 +230,14 @@ def build_report(root: Path, fetch: bool, repo_doctors: bool, probe_github: bool
         info = inspect_repo(root / name, fetch)
         if repo_doctors and info["status"] != "fail":
             info["doctor"] = run_repo_doctor(root / name)
+        if probe_github and info["status"] != "fail":
+            info["ci"] = _ci_conclusion(root / name, info.get("default_branch", ""))
+            if info["ci"] == "failure":
+                info["status"] = "fail"
+                info["problems"].append(f"CI is failing on {info['default_branch']}")
+            elif info["ci"] != "success":
+                info["status"] = "unknown"
+                info["notes"].append(f"latest CI conclusion: {info['ci']}")
         repos.append(info)
     handoff: dict = {"problems": [], "tasks": {}}
     path = root / "docs" / "HANDOFF.md"
@@ -246,6 +287,8 @@ def render(report: dict) -> str:
             )
         if "doctor" in repo:
             line += f" doctor={repo['doctor']['overall']}"
+        if "ci" in repo:
+            line += f" ci={repo['ci']}"
         lines.append(line)
         lines += [f"    problem: {p}" for p in repo["problems"]]
         lines += [f"    note: {n}" for n in repo["notes"]]
@@ -262,7 +305,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="emit JSON")
     parser.add_argument("--fetch", action="store_true", help="git fetch each checkout first")
     parser.add_argument(
-        "--probe-github", action="store_true", help="check the next-session issues are open"
+        "--probe-github",
+        action="store_true",
+        help="check the next-session issues are open and CI is green on each default branch",
     )
     parser.add_argument(
         "--no-repo-doctors", action="store_true", help="skip each repository's own doctor"
