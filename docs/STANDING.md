@@ -169,10 +169,30 @@ When a fact here stops being true, change it or delete it.
   re-checked by `speechrelay-www/tests/contrast.test.ts`; never write one by
   hand. (DECISIONS: "2026-09-18 — The Transcript tokens landed, and two drawn
   colours failed measurement")
-- **#192 retires the 999px pill button** across all four live sites via
-  `--control-radius` (owner, 2026-09-18). Do not set a control radius anywhere
-  else in the meantime. (DECISIONS: "2026-09-18 — The pill button is retired,
-  and the mark goes before the home page")
+- **The pill button is retired and the identity is complete** (#195, #152,
+  #192; www `01fb69a`, re-pinned in all four consumers). `--radius-pill` and
+  `--color-highlight` no longer exist. A control takes `--control-radius` and
+  `--control-height`, its edge takes `--color-control-border`, its focus takes
+  `--focus-ring` at `--focus-ring-offset`, and nothing else sets a radius on a
+  control. States are `--color-success`, `--color-danger` and `--color-info`,
+  each with an ink and one job; `--color-live` stays the session state and is
+  never an error. The control contract is written in `DESIGN_PRINCIPLES.md` and
+  implemented on `.button` and `.buttonSecondary`. The mark is `SiteMark` in
+  `site-chrome.tsx` — changing its drawing goes back to the owner. Icons are on
+  all five sites and share cards on www, docs and play only; control is
+  `noindex` and takes icons alone. (DECISIONS: "2026-09-18 — The pill button is
+  retired, and the mark goes before the home page"; "2026-09-18 — The identity
+  is finished")
+- **`www.speechrelay.online` is the canonical host** (owner, 2026-09-18, #126),
+  which is what `SITE_ORIGIN`, the sitemap, the canonical links and the share
+  cards already emit; the shared header still links the apex and is the one
+  thing left to move. (DECISIONS: "2026-09-18 — The home page replays a
+  recorded transcript, and www is the canonical host")
+- **The home page carries a moving recorded transcript** (owner, 2026-09-18,
+  #178), labelled a recorded example, completely still under
+  `prefers-reduced-motion` with its full text as a static state, never
+  announced word by word, and with no digit in its copy. (Same DECISIONS
+  entry.)
 - **www's home page is still four equal cards, and that is a known, accepted
   inconsistency** with the principles' "rules and indents instead of cards".
   It belongs to #115 and #184 in a later session; do not fix it

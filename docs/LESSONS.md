@@ -95,6 +95,18 @@ A palette with more than one surface needs the worst pair, not a representative 
 **Landing a shared token change means auditing what the consumers hardcoded.**
 2026-09-18 (#166): `speechrelay-play` carried eighteen hardcoded dark-navy values. Re-pinning alone would have shipped a warm-black page with navy panels to production — every check still green, because no test looks at colour. Grep each consumer for literal hex before re-pinning, and treat what you find as part of the token change, not as a separate ticket.
 
+**A framework's file-convention metadata may not cascade to child routes.**
+2026-09-18 (#152): Next's `opengraph-image.png` in `src/app/` gave the www home page a share card and every other route none. Nothing failed — the build, the tests and the home page were all correct. Assert the emitted tag per route, not per site, and read a built child route's `<head>` before believing a convention covered it.
+
+**Retire a token by deleting it, not by leaving it beside its replacement.**
+2026-09-18 (#192): `--color-highlight` and `--radius-pill` were removed rather than kept as aliases, so every one of the eight consumer references had to be found and re-decided. A missed one would have been an undefined custom property — visible immediately — instead of a page quietly keeping the old colour or the old pill shape. Deleting it also forced the question the rename was really about: what each use actually meant.
+
+**One CSS class for both outcomes of an action is a defect waiting to be seen.**
+2026-09-18 (#192): the playground's result line styled "Transcript copied" and "Copy is unavailable" with the same red. Every test passed, because no test looks at colour, and no issue had reported it. When a single element reports the result of an action, check that it can say both answers.
+
+**A vendoring manifest can be flat, and a subdirectory fails it late.**
+2026-09-18 (#152): `src/design/brand/` was rejected by `vendor-pin.mjs` with "expected a regular file under real directories" only after the files were written and referenced. Check how the pin lists members before choosing a layout for shared assets.
+
 **A design that encodes today's limit gets rebuilt; ask what the product will do later.**
 2026-09-18: three identity directions were drawn with a four-colour speaker set, because the playground runs two speakers and the contract counts `auto` as four. With the pick, the owner said a future release carries one to eight speakers per audio. One direction's whole device was a two-colour pair. Before drawing a system that encodes a count, a limit or a mode, ask what it must stretch to — the answer costs one question and can invalidate a direction.
 
