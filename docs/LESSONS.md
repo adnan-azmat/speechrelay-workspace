@@ -49,6 +49,13 @@ storage remained held by the `store_content` scope. A default-off
 `CONTENT_STORAGE_LIVE` signal keeps the dashboard from promising session history
 merely because an adapter is configured; enable it only with the release proof.
 
+**An origin guard must be tested before authentication, not after it.**
+2026-09-19 (#132): the control API now refuses missing, foreign and cross-site
+state-changing requests before session or database work. Every state-changing
+test fixture therefore needs an explicit Origin header; otherwise a fixture can
+silently exercise the CSRF refusal instead of the route's authentication,
+authorization or mutation behavior.
+
 **A static page may intentionally omit an action when its public configuration is absent.**
 2026-09-18 (#175/#120): the playground's content-order test assumed `Start microphone` existed, but the CI build runs the honest unconfigured state without public origins. Guard ordering assertions on the control's presence, then run the configured fixture separately so both states stay covered.
 

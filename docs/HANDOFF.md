@@ -14,12 +14,11 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
 
-- `dicon_serve` `3f5ed59` — docs-only decision-record commit with a clean
+- `dicon_serve` `0be951a` — docs-only owner-decision commit with a clean
   session-doctor receipt, valid manifest and passing text hygiene. The doctor
-  recorded governance as `unknown` under its time cap; the direct governance
-  files pass with 17 tests. The full core-environment suite remains measured at
-  the unchanged code commit `c54a154`: 784 passed, 13 skipped; no Python or
-  runtime file changed between those commits.
+  recorded governance as `unknown` under its time cap; the full core-environment
+  suite at this SHA passed 784 tests with 13 skips. No Python or runtime file
+  changed.
 - `speechrelay-www` `0c57367` — 174 passed (19 files); format, lint, typecheck,
   build, doctor, text hygiene and supplier pin checks pass. Build exits zero via
   the repository's WASM SWC fallback on this login node. The live site has the
@@ -33,13 +32,15 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   dependency audit are green. The local build uses the repository's WASM SWC
   fallback on this login node. The live HTML now contains the recorded replay,
   preflight copy and shortened explanation.
-- `speechrelay-control` `8f21206` — 331 passed (37 files); format, lint,
+- `speechrelay-control` `3d9bad1` — 336 passed (38 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me`, text hygiene
   and clean-checkout doctor receipt pass. The final receipt reports all five
-  required checks pass at this SHA. The dashboard directs closed API access to
-  the waitlist and the server refuses key issuance until an owner-authorized
-  plan setting opens it. The pushed dashboard changes are awaiting their
-  signed-in review on #191 and #157; no storage or API access was opened.
+  required checks pass at this SHA. The shared origin guard rejects foreign,
+  missing and cross-site state-changing requests before auth or database work,
+  while preserving the configured playground origin. The dashboard directs
+  closed API access to the waitlist and the server refuses key issuance until
+  an owner-authorized plan setting opens it. #132 is in review; #191 and #157
+  still await signed-in review. No storage or API access was opened.
   Production migration `0013_abnormal_ironclad.sql` is applied; direct
   inspection and the deployed health route both report fourteen expected and
   applied migrations. Storage remains disabled.
@@ -76,6 +77,23 @@ same three-width Chromium preview pass. The live signed-in keyboard and
 screen-reader review is not claimed: it needs an owner account with at least
 two active keys, while API issuance remains closed under #190. #157 is
 `status:review` + `needs-owner`.
+
+The owner chose the safe alternate because no suitable signed-in account is
+available now: leave #157 awaiting that review, keep API issuance closed, and
+proceed with #132. This answer is recorded in
+`dicon_serve/docs/DECISIONS.md` and on #157.
+
+**#132 is implemented and pushed, with review still open.** Control commit
+`3d9bad1` adds one shared, fail-closed origin guard before authenticated
+state-changing work. It accepts the configured control origin and the exact
+configured playground origin for playground POSTs, refuses foreign, missing,
+malformed, cross-site and `none` Fetch Metadata requests with the existing 403
+shape, and leaves GETs, Auth.js, cron bearer auth and Stripe webhook signature
+handling unchanged. Retention, erasure, deletion, session delete, key issue,
+key revoke, billing checkout, playground token and playground attempt routes
+are covered. The 336-test suite, format, lint, typecheck, placeholder build,
+text hygiene and clean receipt pass. No live signed-in browser journey is
+claimed; #132 is `status:review` pending review/deployed verification.
 
 **#183's self-serve account deletion is now migrated and live at the route
 level.** Control commit `7f7ad57` (included in `c6cfb5d`) adds the settings
@@ -148,44 +166,44 @@ acceptance sets are now verified and the issues are closed.
 
 ## Next session
 
-1. **#191 — finish signed-in review of unavailable, empty and failed dashboard
-   data.** In `speechrelay-control`, verify the pushed Sessions and Usage states
-   at 375, 768 and 1440px with keyboard focus and reduced motion; close only
-   after the signed-in review is evidenced. Storage remains default-off until
-   the held #107 release.
-2. **#157 — owner review of accessible key issuing and revocation.** In
-   `speechrelay-control`, use an account with at least two active keys to verify
-   issue, revoke, Cancel, Escape, copy fallback, dismissal, announcements and
-   focus at the three required widths; do not open API access just to create
-   this evidence.
-3. **#132 — reject cross-origin state-changing requests on the control API.**
-   In `speechrelay-control`, add the shared origin/fetch-site guard and route
-   coverage, preserving the playground allow-list; run the required security
-   review before any push.
+1. **#132 — finish review of the cross-origin state-change guard.** In
+   `speechrelay-control`, verify the pushed guard's CI and deployed behavior;
+   keep the no-origin and foreign-origin 403 evidence, and do not claim a
+   signed-in mutation journey without one. The code is at `3d9bad1`.
+2. **#191 — finish signed-in review of unavailable, empty and failed dashboard
+   data.** If a signed-in review account is available, verify Sessions and
+   Usage at 375, 768 and 1440px with keyboard focus and reduced motion; close
+   only after the review is evidenced. Storage remains default-off until the
+   held #107 release. Otherwise leave this as a review hold.
+3. **#159 — optimize the dashboard query chain and server initial props.** In
+   `speechrelay-control`, take the ready P2 task as the safe implementation
+   alternate while #191 and #157 await signed-in evidence; preserve tenant
+   isolation and the existing dashboard states.
 
 #190 is implemented, owner-verified in production, and closed; do not reopen it
 unless a later review finds a defect.
 
 ## Pending owner question
 
-**#157 — signed-in accessibility review.** Can the owner provide the review
-result for an account with at least two active API keys in one project? The
-recommendation is to keep API issuance closed, run the keyboard and
-screen-reader/accessibility-tree pass over issue, revoke, Cancel, Escape, copy
-fallback and dismiss, and report the focus and announcements; this supplies
-the issue's remaining evidence without changing the server fence. Until an
-answer arrives, #132 is the safe alternate task. The earlier #190 decision is
-already recorded and does not need to be reopened.
+None for the next session. The owner chose #132 as the safe alternate because
+the #157 signed-in review account is not available. #132 review and #159 can
+proceed without owner input. #191 and #157 remain review holds until a suitable
+signed-in account is available; do not open API access or storage to create
+that evidence.
 
 ## Live holds
 
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
+- #132 is implemented and pushed at control `3d9bad1`, but remains
+  `status:review` pending review/deployed verification; no live signed-in
+  mutation journey is claimed.
 - #191 is implemented and pushed at control `8f21206`, but remains
   `status:review` pending signed-in review; its storage signal is default-off.
 - #157 is implemented and pushed at control `8f21206`, but remains
   `status:review` + `needs-owner` pending the two-active-key accessibility
-  review. Do not open API access for this review.
+  review. The owner chose #132 as the safe alternate; do not open API access
+  for this review.
 - #183, #115 and #184 are closed after their local, CI, production and visual
   acceptance was verified. The account-deletion route was not executed against
   a customer account; the schema and unauthenticated route are live.
