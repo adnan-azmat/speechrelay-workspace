@@ -11,22 +11,20 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## Baseline — measured 2026-09-21
 
-- `dicon_serve` `4581dd8` — docs-only: this session's owner-decision entry in
-  `docs/DECISIONS.md`. Clean receipt (governance tests and text hygiene both
-  pass) and valid manifest. No code file changed; the last full core-environment
-  suite, at `0be951a`, passed 784 tests with 13 skips.
+- `dicon_serve` `3d495b4` — docs-only: two owner-decision entries in
+  `docs/DECISIONS.md` (the review plan and its outcome). Clean receipt and valid
+  manifest; no code file changed. The last full core-environment suite, at
+  `0be951a`, passed 784 tests with 13 skips.
 - `speechrelay-www` `0c57367` — unchanged this session. 174 passed (19 files);
   format, lint, typecheck, build, doctor, text hygiene and supplier pin checks
   pass; CI and Dependency audit green.
-- `speechrelay-control` `6da04e8` — the session's only changed repository.
-  346 passed (40 files); format, lint, typecheck, placeholder build, text
-  hygiene and the clean-checkout receipt pass. CI and the Dependency audit are
-  green for this SHA. The deployed `speechrelay-app` serves the new
-  `/dashboard/sessions/[sessionId]` route: unauthenticated it returns 307 to
-  `/`, while a missing dashboard path returns 404; `/api/health` reports
-  `schema.state: level` with 14 expected and applied. #159 is closed at
-  `bbd14ef`. Storage remains off under #107, so the detail page shows the
-  "not available yet" copy in production.
+- `speechrelay-control` `1647244` — 348 passed (40 files); format, lint,
+  typecheck, placeholder build, text hygiene and clean receipt pass; CI and the
+  Dependency audit green. Two pushes this session: `6da04e8` (session detail
+  page, #172) and `1647244` (usage-page fix, #191). Deployed
+  `speechrelay-app` serves `/dashboard/sessions/[sessionId]`; `/api/health`
+  reports `schema.state: level` with 14 expected and applied. Storage is off
+  under #107.
 - `speechrelay-play` `5e3f3e9` — unchanged this session. 200 passed (18 files),
   38 Chromium e2e passed; all receipt checks pass; CI and Dependency audit
   green.
@@ -41,82 +39,73 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#172 is implemented, pushed and in review at control `6da04e8`.** A stored
-session now has its own page at `/dashboard/sessions/[sessionId]`, reached from
-the history row's timestamp. It shows the source (playground or the project
-name), the mode in plain words, duration, start and end in the reader's own
-time zone, retention and transcript status, an in-page audio player when an
-audio object is present, and honest copy when there is no audio or no
-transcript. The list's mode column now reads "Overlapping speech" instead of
-`mt_asr`. A new `SessionDetailView` carries only safe fields; the blob path and
-key id stay in the database, and the shared `transcriptText` helper is used by
-both the download route and the detail loader. A server-rendered time is a
-client island so the reader's zone is used, not the server's.
+**#172 is implemented and pushed at control `6da04e8`.** A stored session has a
+page at `/dashboard/sessions/[sessionId]`, reached from the history row's
+timestamp: source, plain-word mode, duration, start and end in the reader's
+zone, retention and transcript status, an in-page audio player when an audio
+object exists, honest absent-audio and absent-transcript copy, and a
+storage-off view that claims nothing is kept. 346 tests and all gates passed;
+Chromium review of a seeded signed-in session at 375, 768 and 1440px found the
+local zone named, no overflow, a 3px focus ring and static reduced motion.
 
-Verification: 346 tests (7 new covering the loader's source, audio and
-transcript resolution, foreign-and-unknown refusal, the rendered states and the
-row link); format, lint, typecheck, placeholder build, text hygiene and clean
-receipt; CI and the Dependency audit green. The detail view was reviewed in
-Chromium against a real embedded Postgres with a seeded signed-in session at
-375, 768 and 1440px: local zone named, no horizontal overflow, 3px focus ring,
-and reduced motion static (0 animations). The signed-in production view is not
-claimed because storage is off and no owner account was used. A security
-review pass found the page reuses the existing ownership predicate, adds no new
-public route, and uses parameterised queries only.
+**The owner ran the signed-in review in this session.** Results, all recorded
+on the issues and in `dicon_serve/docs/DECISIONS.md`:
 
-**The review holds were re-checked and remain.** #132, #157, #191 and #108 are
-all implemented and pushed; each waits only on a signed-in browser review.
-#132's deployed unauthenticated probes (missing and foreign origin refused
-before auth) are still valid. #157 additionally needs an account with at least
-two active API keys. No account was used and no storage was enabled.
-
-**Owner answer recorded.** The owner chose to run the signed-in review next
-session rather than start more implementation. The decision is in
-`dicon_serve/docs/DECISIONS.md` at `dicon_serve` 4581dd8 and a note is on #157.
+- **#191 closed.** Live: the sessions unavailable copy and the usage period and
+  as-of time. The review exposed a defect — an always-rendered empty
+  "Unattributed" group showed "0 of 0 seconds consumed (0% used)" and sums
+  printed float noise. Fixed at control `1647244` (a group renders only with a
+  key; seconds show one decimal) and re-verified live.
+- **#157 closed, one residual.** The revoke confirmation with its named
+  keyboard path, Cancel, Escape and focus return, and the double-submit guard
+  (exactly one request from two clicks) were verified in Chromium; the usage
+  heading order and the closed API notice live. The issuance-path
+  accessibility criteria cannot be exercised while API access is closed under
+  #190.
+- **#172, #108 and #132 stay in review under #107.** The direct session-detail
+  URL and the sessions list show the unavailable copy; the retention save was
+  verified as a live signed-in mutation. Full session pages, history states
+  and the session-delete and playground-start legs need a stored session.
 
 ## Next session
 
-Run the signed-in review. It is owner-driven: prepare a short, numbered script
-(what to click, what to expect, what to note) and ask the owner to run it while
-signed in. Do not open API access or storage for it, and never ask for or print
-a credential. Evidence is a screenshot or a note per step at 375, 768 and
-1440px. Work in this order, and close an issue only when its acceptance is
-actually evidenced:
+`speechrelay-docs` protocol accuracy, three related tasks that touch the same
+content modules and `tests/protocol-parity.test.ts`, so they run together. All
+transcribe `dicon_serve/docs/API.md` and the pinned contract; invent no code,
+field or number. The repository's `AGENTS.md` and checks govern.
 
-1. **#157 — key issuing and revocation accessibility.** Needs an account with at
-   least two active keys. Verify the pending/success/failure announcements, the
-   named revoke confirmation with Cancel and Escape, the one-time token with
-   copy and a selectable fallback, and the h1-first usage-page ordering, with
-   keyboard and screen reader.
-2. **#191 / #108 — dashboard usage, history and retention states.** Confirm the
-   empty and unavailable copy, the distinct sync, loading, failure and retention
-   states, keyboard focus and reduced motion.
-3. **#132 — the cross-origin state-change guard's signed-in journey.** Retention
-   save, session delete, key revoke and a playground session start all still
-   work from the app origin.
-4. **#172 — the session detail page.** Open a session, check its facts, the
-   audio player and downloads, the absent-audio and absent-transcript copy, and
-   keyboard focus with reduced motion.
+1. **#127 — stream close codes and the drain notice.** Add the close-code table
+   (`1000`, `1001`/`server draining`, `4400`, `1013`, and `1006` as the absence
+   of a frame) and explain `drain.notice`, cross-referencing the resume codes.
+2. **#133 — the two-request session creation path.** Document
+   `POST /v1/sessions` and its response, the retryable `503`, and the worker
+   affinity constraint, keeping `/v1/stream` the documented production path.
+3. **#140 — the full error code set and the envelope.** Show the `code`,
+   `message`, `retryable` envelope and list every `public_error_codes` entry
+   with its surface, leaving any row whose meaning cannot be established for a
+   follow-up rather than guessing. Stop presenting the limits page's seven as
+   complete.
 
-If the owner is not available to run the review, leave every hold as it is and
-take the safe implementation alternate: **#138 then #173** in
+If docs is blocked, the fallback is **#138 then #173** in
 `speechrelay-control` (sign-in and first-run copy, then key actions in the
-inventory row). Neither is a substitute for the review; do not relabel a hold.
+inventory row).
 
 ## Pending owner question
 
-None. The owner chose the signed-in review. The review itself needs the owner's
-participation, which this plan asks for directly.
+None. The review that was pending ran this session.
 
 ## Live holds
 
 - #107 remains held by the owner. Production schema is level with code, but
   storage is not enabled and `store_content` still refuses it.
-- #132, #157, #191, #108 and #172 are implemented and pushed, and remain in
-  review pending the signed-in review above. #157 also carries `needs-owner`
-  until its review is done.
-- #159, #183, #190, #175, #120, #178, #186, #126 and the #115/#184 set are
-  closed after their local, CI, production and visual acceptance was verified.
+- #172, #108 and #132 are implemented and pushed and remain in review until
+  storage is live enough to produce a stored session; #172's full detail view,
+  #108's history states, and #132's session-delete and playground-start legs
+  each need one.
+- #157 is closed. Its issuance-path accessibility pass (one-time token
+  announcement, double-issue guard) is a residual to run when API access opens
+  under #190; it was not performed because issuance is intentionally closed.
+- #191 and #159 are closed after local, CI, live and browser verification.
 - #201 remains in review until a Finish flow is run against a running fleet;
   do not start the fleet solely for that check. #196 remains research-only.
 - #137 remains open until the first scheduled Dependency audit run appears.
