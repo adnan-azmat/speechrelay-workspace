@@ -356,6 +356,12 @@ When a fact here stops being true, change it or delete it.
 - Email routing, DKIM (`cf2024-1`) and DMARC are done; do not re-open them.
 - The control receipt can record `test: fail` from login-node load alone; CI on
   the same SHA is authoritative.
+- All four front ends set security response headers, serve prerendered
+  documents with `public, max-age=300, stale-while-revalidate=86400`, and keep
+  every `speechrelay-app` response `private, no-store`; `pnpm check-bundle`
+  guards first-load JavaScript against a committed per-route budget. The strict
+  CSP is `Content-Security-Policy-Report-Only`: a nonce would forfeit the static
+  caching (#125, #160, #162).
 
 ## Handled by the owner — do not wait on it or do it
 

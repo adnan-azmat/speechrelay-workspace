@@ -162,6 +162,16 @@ A palette with more than one surface needs the worst pair, not a representative 
 **A timing-based falsification must be large enough to separate the two complexities.**
 2026-09-21 (#142): 3,000 one-word partials left the old O(N²) append only a few times slower than the fixed one, and the mutation passed. Eight words per partial with a warm-up made the old behaviour fail by about five times. Run the test against the mutation before trusting its threshold; a test that only passes on the fixed code proves nothing.
 
+**A static Next page cannot enforce a strict `script-src` without giving up static caching.**
+2026-09-21 (#125, #160): Next injects an inline bootstrap script into every
+prerendered document. A nonce is the supported way to allow it, but a nonce
+requires dynamic rendering, which would undo the browser caching #160 added. The
+four front ends therefore enforce only the directives that cannot break a static
+page (`frame-ancestors`, `base-uri`, `object-src`, `form-action`) and ship the
+strict script policy as `Content-Security-Policy-Report-Only`, as the ticket
+allowed. A report-only strict policy logs a violation for that inline bootstrap
+by design, so console noise there is not a broken deployment.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

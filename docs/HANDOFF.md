@@ -15,21 +15,21 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
   owner-decision entries in `docs/DECISIONS.md`. Clean receipt and valid
   manifest; the last full core-environment suite, at `0be951a`, passed 784 tests
   with 13 skips.
-- `speechrelay-www` `0c57367` — unchanged this session. 174 passed (19 files);
-  all five receipt checks pass; CI and Dependency audit green.
-- `speechrelay-control` `1647244` — unchanged this session. 348 passed (40
-  files); all five receipt checks pass; CI and the Dependency audit green.
-  Deployed `speechrelay-app` serves `/dashboard/sessions/[sessionId]`;
-  `/api/health` reports the schema level. Storage is off under #107.
-- `speechrelay-play` `9ebef24` — two commits this session: `a9bd923` (#142 and
-  #148 together) and `9ebef24` (the capture-block and memo-cache traps in
-  `AGENTS.md`). 209 passed (18 files), 38 Chromium e2e passed; all five receipt
-  checks pass at `9ebef24`; CI and the Dependency audit green. Pushed to `main`,
-  so `play.speechrelay.online` auto-deploys these commits.
-- `speechrelay-docs` `37581f4` — unchanged this session. 128 passed (16 files);
-  format:check, lint, typecheck, build, doctor and text-hygiene pass; the
-  receipt at `37581f4` records all five checks. CI and the Dependency audit are
-  green. Auto-deploys to `docs.speechrelay.online`.
+- `speechrelay-www` `cc62ac5` — two commits this session: `5c37439` (#125 and
+  #160) and `cc62ac5` (#162). 180 passed (20 files); all five receipt checks
+  pass at `cc62ac5`; CI and the Dependency audit green. Pushed, so
+  `www.speechrelay.online` serves the new headers.
+- `speechrelay-control` `cfc9ad4` — two commits this session: `270e337` and
+  `cfc9ad4`. 354 passed (41 files); all five receipt checks pass; CI and the
+  Dependency audit green. Deployed `speechrelay-app`; `/robots.txt` and
+  `/api/health` return `private, no-store`.
+- `speechrelay-play` `e9615e2` — two commits this session: `5ae4f4e` and
+  `e9615e2`. 217 passed (19 files); all five receipt checks pass; CI and the
+  Dependency audit green, including the Chromium e2e job (not run locally this
+  session). Deployed; the live CSP carries the app and worker origins.
+- `speechrelay-docs` `39ca651` — two commits this session: `70a95a1` and
+  `39ca651`. 134 passed (17 files); all five receipt checks pass at `39ca651`;
+  CI and the Dependency audit green. Deployed.
 - `speechrelay-status` `7040400` — unchanged this session. 84 passed (9 files);
   all five receipt checks pass.
 - Workspace: 32 passed at this handoff with
@@ -39,66 +39,73 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#142 and #148 are implemented, pushed and `status:review` at play `a9bd923`**
-(with the two traps recorded in `AGENTS.md` at `9ebef24`). They are one commit
-because they were deliberately grouped on the same main-thread hot path and the
-same files.
+**#125, #160 and #162 are implemented, pushed, deployed and `status:review`** on
+all four front ends. Each landed as two commits in each repository: the
+`next.config.ts` headers together (one block serves both issues) and the budget
+script. The `speechrelay-www` copy is the model and the other three mirror it
+with only these site differences: play allows `microphone=(self)` and adds
+`blob:` for the AudioWorklet plus the app and worker origins to its report-only
+`connect-src`; control replaces public document caching with
+`private, no-store` because every dashboard response is authenticated.
 
-- **#142 — bound the transcript model.** `src/lib/transcript.ts` holds committed
-  words in a chunked `WordBuffer`; appending a partial shares every earlier
-  chunk, so it costs `O(appended)`. `visibleConversation` reads only a 1500-word
-  tail and the page says earlier words are trimmed; `serializeTranscript` still
-  reads the complete transcript. In `src/app/playground.tsx` a partial updates
-  transcript and lag in one state change, each `Turn` is `memo`-ised, and
-  per-turn words are cached against the turn object so a new word re-renders
-  only that turn.
-- **#148 — take capture off the allocation treadmill.** The worklet coalesces
-  128-frame quanta into ~80 ms blocks and transfers them (about a dozen
-  main-thread wake-ups a second instead of ~375; the block is shorter than the
-  100 ms level-meter tick so the meter still sees sound). A flush handshake
-  sends the tail before `stream.end`. `PcmResampler.push` interpolates from
-  carry and input into a per-call `Int16Array` and reuses its carry. Pending
-  audio is `PendingAudio`, a chunk list that never copies the backlog.
+- **#125 — security headers and CSP.** Enforced `Content-Security-Policy`:
+  `frame-ancestors 'none'`, `base-uri 'self'`, `object-src 'none'`,
+  `form-action 'self'`. Strict target in `Content-Security-Policy-Report-Only`
+  (no `'unsafe-inline'` or `'unsafe-eval'` in any `script-src`). HSTS with
+  `includeSubDomains`, no `preload`. `X-Content-Type-Options`, `Referrer-Policy`
+  and a per-site `Permissions-Policy`. Report-only is the ticket's documented
+  fallback: a nonce needs dynamic rendering, which #160 deliberately avoided. A
+  report-only strict policy logs the inline bootstrap by design (see
+  `LESSONS.md`).
+- **#160 — response caching.** Prerendered documents on www, docs and play are
+  `public, max-age=300, stale-while-revalidate=86400`; control is
+  `private, no-store`; hashed `/_next/static` keeps Next's immutable caching
+  because the rule excludes it. `outputFileTracingRoot: process.cwd()` ends the
+  workspace-lockfile tracing warning.
+- **#162 — first-load JavaScript budget.** `scripts/check-bundle-budget.mjs`
+  reads `.next/prerender-manifest.json`, sums and gzips each route's scripts and
+  fails past `bundle-budget.json`. Seeded gzipped budgets: www 180 (measured
+  170.6), docs 180 (166.6), play 200 (180.0), control 200 with no prerendered
+  routes.
 
-**Falsification, each run and reverted.** #142: making `WordBuffer.append` copy
-the whole backlog failed the new append-cost test — last-200 partials 132 ms
-against a 26 ms budget. #148: dropping the interpolation in `push` failed the
-60 s 48 kHz byte-identical reference test; making `PendingAudio.append` copy the
-frame failed the new no-copy test. All checks then passed on the clean tree.
+**Falsification.** #162: a throwaway `"use client"` route on docs using a 96 kB
+module failed the check naming `/budget-probe` (217.7 kB gzipped, over by
+37.7 kB), and removing it restored the pass. A first fixture that only read
+`BLOB.length` was constant-folded away and proved nothing. #125/#160: every
+header was read back from a running `next start` in each repository and, after
+deploy, from all four live domains.
 
-**Residual for review.** #142's "earlier words are trimmed" notice appears only
-after ~1500 words and has not been seen in a screenshot at 375/768/1440 in a
-real long session; that is the one acceptance path not yet eyeballed.
+**Residual for review.** The report-only CSP reports the inline bootstrap on
+every page, so #125's "no CSP violations logged" browser step cannot pass until
+a nonce or hash pipeline exists, and that conflicts with #160's static caching.
+This is documented, not hidden. #160's deploy-visibility spot-check (copy change
+visible on a normal revisit within five minutes) is a manual owner step.
 
 ## Next session
 
-The four front ends' **response and build policy**, three related issues that
-all touch `next.config.ts` (and, for #162, `scripts/` and `package.json`) and
-none of which touch `src/design/`. Land each change in `speechrelay-www` first,
-then mirror it to control, play and docs. No owner input needed.
+The **docs navigation and link cluster**, three related issues in
+`speechrelay-docs` that share `src/lib/content/blocks.ts`,
+`src/components/article.tsx` and `src/lib/nav.ts`. None touches `src/design/`,
+so nothing is re-pinned.
 
-1. **#125 — security response headers and a real CSP on all four front ends.**
-   `X-Content-Type-Options`, `Referrer-Policy`, a `Permissions-Policy` that
-   denies what each site does not use, a per-site CSP with `frame-ancestors
-   'none'` (play's `connect-src` must allow its worker WebSocket origin and the
-   app origin), and explicit HSTS with `includeSubDomains`. No `'unsafe-eval'`
-   and no blanket `'unsafe-inline'` for scripts; if no nonce pipeline is in
-   place, ship `Content-Security-Policy-Report-Only` and say so. Do not submit
-   HSTS `preload`.
-2. **#160 — cache static documents and set `outputFileTracingRoot`.** A
-   `Cache-Control` that permits browser reuse with background revalidation for
-   prerendered routes, while `speechrelay-control`'s authenticated and `/api/*`
-   responses stay `private, no-store` and hashed `/_next/static/*` keeps its
-   immutable caching. Same `next.config.ts` `headers()` block as #125.
-3. **#162 — a first-load JavaScript budget check.** A dependency-free Node
-   script that reads `.next/` after `pnpm build`, reports per-route raw and
-   gzipped JavaScript and fails on a committed per-repo budget; seed it from the
-   measured figures in the issue and add it to each repo's check list.
+1. **#153 — link the waitlist** where three pages say to join it. Add an inline
+   link form (or link block) to the content model and render real anchors to
+   `https://speechrelay.online/waitlist`; the content-policy origin test must
+   still be what catches a bad origin. Reuse one shared constant for the
+   repeated sentence.
+2. **#181 — link the topic map and cross-references.** Every docs-home topic
+   becomes a link that matches `src/lib/nav.ts` (a test fails on a missing or
+   extra route); link the playground, dashboard and waitlist to their
+   first-party origins.
+3. **#121 — style and group the docs navigation and mark the current page.**
+   Fix it locally in `speechrelay-docs` with a nav CSS module and
+   `aria-current="page"`, and put the grouping in `nav.ts`, not the layout. Only
+   touch the shared chrome if a shared style is genuinely the right home, and
+   then land it in `speechrelay-www` first and re-pin every consumer once.
 
-If the response-policy cluster is blocked, the safe fallback is the docs link
-cluster **#153 then #181** (link the waitlist, and link the topic map and
-cross-references), which introduce the missing link form in the content model
-together.
+#180 (Quickstart as a copyable first integration) is the next candidate after
+this cluster; it shares the code-block presentation with #121 and #122 and is
+larger, so it gets its own session.
 
 ## Pending owner question
 
@@ -118,10 +125,13 @@ None. No owner input needed for the next session.
 - #191 and #159 are closed after local, CI, live and browser verification.
 - #201 remains in review until a Finish flow is run against a running fleet; do
   not start the fleet solely for that check. #196 remains research-only.
-- #137 remains open until the first scheduled Dependency audit run appears.
-- #127, #133 and #140 are deployed at docs `739121f` and `status:review`; they
-  close after the owner eyeballs `/streaming`, `/quickstart`, `/errors` and
-  `/limits`.
-- #142 and #148 are deployed at play `9ebef24` and `status:review`; #142's
+- #137 remains open until the first scheduled Dependency audit run appears; the
+  audits run on every push and are green on every SHA in this session.
+- #127, #133 and #140 are deployed and `status:review`; they close after the
+  owner eyeballs `/streaming`, `/quickstart`, `/errors` and `/limits`.
+- #142 and #148 are deployed at play `e9615e2` and `status:review`; #142's
   trimmed-text notice still needs a screenshot in a real long session at 375,
   768 and 1440px.
+- #125, #160 and #162 are deployed at www `cc62ac5`, docs `39ca651`, play
+  `e9615e2`, control `cfc9ad4` and `status:review`; #125's report-only CSP
+  residual and #160's deploy-visibility spot-check are the open review items.
