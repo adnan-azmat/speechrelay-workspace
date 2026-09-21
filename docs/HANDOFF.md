@@ -11,88 +11,95 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## Baseline — measured 2026-09-21
 
-- `dicon_serve` `3d495b4` — docs-only: two owner-decision entries in
-  `docs/DECISIONS.md` (the review plan and its outcome). Clean receipt and valid
-  manifest; no code file changed. The last full core-environment suite, at
-  `0be951a`, passed 784 tests with 13 skips.
+- `dicon_serve` `3d495b4` — unchanged this session. Docs-only: two
+  owner-decision entries in `docs/DECISIONS.md`. Clean receipt and valid
+  manifest; the last full core-environment suite, at `0be951a`, passed 784 tests
+  with 13 skips.
 - `speechrelay-www` `0c57367` — unchanged this session. 174 passed (19 files);
-  format, lint, typecheck, build, doctor, text hygiene and supplier pin checks
-  pass; CI and Dependency audit green.
-- `speechrelay-control` `1647244` — 348 passed (40 files); format, lint,
-  typecheck, placeholder build, text hygiene and clean receipt pass; CI and the
-  Dependency audit green. Two pushes this session: `6da04e8` (session detail
-  page, #172) and `1647244` (usage-page fix, #191). Deployed
-  `speechrelay-app` serves `/dashboard/sessions/[sessionId]`; `/api/health`
-  reports `schema.state: level` with 14 expected and applied. Storage is off
-  under #107.
+  all five receipt checks pass; CI and Dependency audit green.
+- `speechrelay-control` `1647244` — unchanged this session. 348 passed (40
+  files); all five receipt checks pass; CI and the Dependency audit green.
+  Deployed `speechrelay-app` serves `/dashboard/sessions/[sessionId]`;
+  `/api/health` reports the schema level. Storage is off under #107.
 - `speechrelay-play` `5e3f3e9` — unchanged this session. 200 passed (18 files),
   38 Chromium e2e passed; all receipt checks pass; CI and Dependency audit
   green.
-- `speechrelay-docs` `240dd11` — unchanged this session. 125 passed (16 files);
-  all five receipt checks pass.
+- `speechrelay-docs` `37581f4` — two commits this session: `739121f` (#127,
+  #133, #140) and `37581f4` (the transcription-pinning trap in `AGENTS.md`). 128
+  passed (16 files); format:check, lint, typecheck, build, doctor and
+  text-hygiene pass; the receipt at `37581f4` records all five checks. CI and
+  the Dependency audit are green at both SHAs. Both pushed; docs auto-deploys to
+  `docs.speechrelay.online`.
 - `speechrelay-status` `7040400` — unchanged this session. 84 passed (9 files);
   all five receipt checks pass.
 - Workspace: 32 passed at this handoff with
   `/home3/adnan/conda-envs/dicon-cpu/bin/python -m pytest tests -q`.
-  `workspace_doctor.py --probe-github` reports all six repositories clean,
-  their doctors green and CI success on their default branches.
+  `workspace_doctor.py --probe-github` reports all six repositories clean, their
+  doctors green and CI success on their default branches.
 
 ## This session
 
-**#172 is implemented and pushed at control `6da04e8`.** A stored session has a
-page at `/dashboard/sessions/[sessionId]`, reached from the history row's
-timestamp: source, plain-word mode, duration, start and end in the reader's
-zone, retention and transcript status, an in-page audio player when an audio
-object exists, honest absent-audio and absent-transcript copy, and a
-storage-off view that claims nothing is kept. 346 tests and all gates passed;
-Chromium review of a seeded signed-in session at 375, 768 and 1440px found the
-local zone named, no overflow, a 3px focus ring and static reduced motion.
+**#127, #133 and #140 are implemented and pushed at docs `739121f`; all three
+are `status:review`.** Documentation-only, transcribed from
+`dicon_serve/docs/API.md` and the pinned `public_error_codes`, with no invented
+protocol, code or number.
 
-**The owner ran the signed-in review in this session.** Results, all recorded
-on the issues and in `dicon_serve/docs/DECISIONS.md`:
+- **#127 — close codes and the drain notice.** `streaming.ts` now lists `1000`
+  (normal completion), `1001` with reason `server draining` (terminal event in an
+  intentional drain), `4400` or `1013` when retryable (protocol/validation
+  failure), and `1006` as the absence of a close frame. `drain.notice` is
+  explained where it is listed and the resume refusal codes are cross-referenced,
+  not duplicated. `quickstart.ts` names `1000` as the happy-path close.
+- **#133 — the two-request path.** `streaming.ts` documents `POST /v1/sessions`,
+  its `audio_format` and `client_request_id` fields, `websocket_url`, the
+  retryable `503` and the worker-affinity constraint, with `/v1/stream` kept as
+  the production path.
+- **#140 — the full error set and envelope.** `errors.ts` shows the stream and
+  HTTP error envelope (`code`, `message`, `retryable`, with `retryable` on the
+  wire authoritative) and lists all eighteen `public_error_codes` grouped by
+  surface; `limits.ts` stops presenting its seven as the complete set.
+- `37581f4` records in docs `AGENTS.md` that the contract is not vendored here,
+  so `public_error_codes` is pinned by transcription in
+  `tests/protocol-parity.test.ts` with the supplier revision.
 
-- **#191 closed.** Live: the sessions unavailable copy and the usage period and
-  as-of time. The review exposed a defect — an always-rendered empty
-  "Unattributed" group showed "0 of 0 seconds consumed (0% used)" and sums
-  printed float noise. Fixed at control `1647244` (a group renders only with a
-  key; seconds show one decimal) and re-verified live.
-- **#157 closed, one residual.** The revoke confirmation with its named
-  keyboard path, Cancel, Escape and focus return, and the double-submit guard
-  (exactly one request from two clicks) were verified in Chromium; the usage
-  heading order and the closed API notice live. The issuance-path
-  accessibility criteria cannot be exercised while API access is closed under
-  #190.
-- **#172, #108 and #132 stay in review under #107.** The direct session-detail
-  URL and the sessions list show the unavailable copy; the retention save was
-  verified as a live signed-in mutation. Full session pages, history states
-  and the session-delete and playground-start legs need a stored session.
+**Falsification, each run and reverted.** #127: `1001`→`1002`, `server draining`
+→`server closing`, and removing "no close frame" each failed the parity test.
+#133: `websocket_url`→`websocket_uri`, `sample_rate`→`sampleRate`, and dropping
+`retryable` before `503` each failed it; the built `streaming.html` contains
+`POST /v1/sessions` twice and `websocket_url` twice. #140: renaming
+`rate_limited` to a fake code and deleting the `projection_failed` entry each
+failed the bidirectional set check. All checks then passed on the clean tree.
 
 ## Next session
 
-`speechrelay-docs` protocol accuracy, three related tasks that touch the same
-content modules and `tests/protocol-parity.test.ts`, so they run together. All
-transcribe `dicon_serve/docs/API.md` and the pinned contract; invent no code,
-field or number. The repository's `AGENTS.md` and checks govern.
+`speechrelay-play` P1 performance, two related tasks on the same main-thread hot
+path and the same files (`src/app/playground.tsx`, `src/lib/audio.ts`,
+`src/lib/session.ts`, `src/lib/transcript.ts` and their tests). The two issues
+explicitly complement each other: #148 names "the same main thread as the React
+transcript re-render described in the transcript issue", and #142 names the
+resampling work. No new runtime dependency; the wire format to the worker must
+stay byte-identical. The repository's `AGENTS.md` and checks govern. No owner
+input needed.
 
-1. **#127 — stream close codes and the drain notice.** Add the close-code table
-   (`1000`, `1001`/`server draining`, `4400`, `1013`, and `1006` as the absence
-   of a frame) and explain `drain.notice`, cross-referencing the resume codes.
-2. **#133 — the two-request session creation path.** Document
-   `POST /v1/sessions` and its response, the retryable `503`, and the worker
-   affinity constraint, keeping `/v1/stream` the documented production path.
-3. **#140 — the full error code set and the envelope.** Show the `code`,
-   `message`, `retryable` envelope and list every `public_error_codes` entry
-   with its surface, leaving any row whose meaning cannot be established for a
-   follow-up rather than guessing. Stop presenting the limits page's seven as
-   complete.
+1. **#142 — bound the playground transcript model.** Make appending a partial
+   O(appended words), batch the per-partial state updates, memoise the committed
+   lane text, and bound the committed text in the DOM while
+   `serializeTranscript` still returns the complete transcript. Falsified by a
+   synthetic 3,000-partial test whose per-partial cost does not grow.
+2. **#148 — take the audio capture path off the allocation treadmill.** Coalesce
+   worklet quanta, transfer instead of copy across the worklet boundary, reuse
+   typed-array output in `PcmResampler.push`, and hold pending audio in an
+   amortised-append structure. Falsified by asserting byte-identical PCM to the
+   current implementation and bounded growth across backlog sizes.
 
-If docs is blocked, the fallback is **#138 then #173** in
-`speechrelay-control` (sign-in and first-run copy, then key actions in the
-inventory row).
+If `speechrelay-play` is blocked, the safe fallback is **#153 then #181** in
+`speechrelay-docs` (link the waitlist, and link the topic map and
+cross-references), which introduce the missing link form in the content model
+together.
 
 ## Pending owner question
 
-None. The review that was pending ran this session.
+None. No owner input needed for the next session.
 
 ## Live holds
 
@@ -104,8 +111,11 @@ None. The review that was pending ran this session.
   each need one.
 - #157 is closed. Its issuance-path accessibility pass (one-time token
   announcement, double-issue guard) is a residual to run when API access opens
-  under #190; it was not performed because issuance is intentionally closed.
+  under #190.
 - #191 and #159 are closed after local, CI, live and browser verification.
-- #201 remains in review until a Finish flow is run against a running fleet;
-  do not start the fleet solely for that check. #196 remains research-only.
+- #201 remains in review until a Finish flow is run against a running fleet; do
+  not start the fleet solely for that check. #196 remains research-only.
 - #137 remains open until the first scheduled Dependency audit run appears.
+- #127, #133 and #140 are deployed at docs `739121f` and `status:review`; they
+  close after the owner eyeballs `/streaming`, `/quickstart`, `/errors` and
+  `/limits`.
