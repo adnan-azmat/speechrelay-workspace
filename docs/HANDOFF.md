@@ -13,15 +13,16 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 - `dicon_serve` `3d495b4` — unchanged this session.
 - `speechrelay-www` `cc62ac5` — unchanged this session.
-- `speechrelay-control` `cfc9ad4` — unchanged this session.
+- `speechrelay-control` `17622ad` — one commit this session (#143). 358 tests in
+  42 files pass; all five receipt checks pass at `17622ad`; CI and the
+  Dependency audit are green. Deployed to `speechrelay-app`; the changed tables
+  are behind auth and do not render while storage is off (#107).
 - `speechrelay-play` `e9615e2` — unchanged this session.
-- `speechrelay-docs` `e9e09c6` — one commit this session (#122, #180). 155 tests
-  in 20 files pass; all five receipt checks pass at `e9e09c6`; CI and the
-  Dependency audit are green. Deployed: `docs.speechrelay.online` serves the
-  contents nav and heading anchors on `/streaming`, a pager on every page (`/`
-  next only, `/retention` prev only) and the Quickstart client example.
-  `pnpm check-bundle` reports 168.6 kB gzipped on the largest route against the
-  180 kB budget.
+- `speechrelay-docs` `9badf11` — two commits this session (#143, #158). 160
+  tests in 20 files pass; all five receipt checks pass at `9badf11`; CI and the
+  Dependency audit are green. Deployed: `docs.speechrelay.online/endpoints`
+  serves the new page (200). `pnpm check-bundle` reports 168.8 kB gzipped on the
+  largest route against the 180 kB budget.
 - `speechrelay-status` `7040400` — unchanged this session. 84 passed (9 files);
   all five receipt checks pass.
 - Workspace: 32 passed at this handoff with
@@ -31,59 +32,69 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#122 and #180 are implemented, pushed, deployed and `status:review`** in
-`speechrelay-docs` as one commit, `e9e09c6`, because the handoff asked for the
-code-block copy control to land once. Every `h2` now carries an anchor to its
-own id and `tabindex="-1"`, so the fragment moves focus to the heading; pages
-with more than four headings get an "On this page" nav; every page ends with
-previous/next from `NAV_ITEMS` with the ends omitted; a section boundary is a
-rule plus a full step of space; code blocks have a language label, a
-keyboard-focusable scroll area and one copy control whose result is announced
-and whose failure still leaves the code selectable. Quickstart gained the
-playground/waitlist availability sentence and a complete browser client example
-built only from fields `API.md` names — `transcript.final` has no named field
-there, so the example treats the whole event as the speaker's finished turn.
+**#143 and #158 are implemented, pushed and deployed.**
 
-- **Falsifications, run before the commit.** Removing the heading anchor, moving
-  the contents threshold to 5, giving the first page a dangling previous,
-  returning success when the clipboard is missing, relabelling the Quickstart
-  example and duplicating a home topic-map entry each failed its guard and was
-  reverted.
-- **Browser evidence.** Production build on a local server at 375, 768 and
-  1440px on `/`, `/quickstart`, `/streaming` and `/errors`: no page-level
-  horizontal scroll; code blocks scroll inside the block; contents entries and
-  heading anchors take a 3px accent ring; a contents entry sets the fragment,
-  scrolls its heading to the top and moves focus to it; ArrowRight scrolls a
-  focused block; Copy writes the block's text and reports "Copied"; the console
-  is clean on all four routes. The first pass caught a real defect: wrapping the
-  `pre` in a figure made the figure the grid item, whose automatic minimum size
-  widened the page to 1030px at 375 — `min-width: 0` on the wrapper fixed it
-  (LESSONS).
-- **Receipt.** `.speechrelay/state/evidence/e9e09c6….json` in
-  `speechrelay-docs`.
+- **#143 docs half** (`speechrelay-docs` `c5bb6db`, deployed). `CodeBlock` now
+  measures its own overflow on mount, on resize and after font load, and only
+  then gives the `<pre>` `tabindex="0"`, `role="region"` and the language name;
+  a block that fits adds no tab stop. Browser evidence at 375, 768 and 1440px on
+  `/streaming`, `/errors` and `/endpoints`: every block's attributes matched its
+  measured overflow, the short `{"status":"ok"}` block on `/endpoints` stayed
+  out of the tab order, ArrowRight scrolled a focused block 0 → 40px under a 3px
+  accent ring, no page-level horizontal scroll, console clean. Removing the
+  conditional `tabIndex` failed two tests.
+- **#143 control half** (`speechrelay-control` `17622ad`, deployed but dormant).
+  A new `ScrollRegion` gives `.tableScroll` the same behaviour and keeps a
+  focused row action in view. Verified against a local Postgres and a seeded
+  stored session at 375px: the session, key and usage tables took
+  `tabindex="0"` + `role="region"` with names, ArrowRight scrolled them 40, 40
+  and 25px, and tabbing from Show transcript to Delete session kept every
+  control inside the visible box (scrollLeft 0 → 185). At 768 and 1440px the
+  session table fits and takes no tab stop. `.shell > * { min-width: 0 }` was
+  also needed: a grid item's automatic minimum size let the 528px table widen
+  the 343px page instead of scrolling. The keys and usage tables share
+  `.tableScroll` and the same layout fix, so they take the component too — a
+  wider change than the issue's owned paths, which named only the history panel.
+  **The dashboard half was verified locally only**; production cannot show the
+  table while storage is off (#107).
+- **#158** (`speechrelay-docs` `9badf11`, deployed). `/endpoints` documents
+  `/health`, `/ready`, `/metrics`, `/v1/metadata` and `/v1/admin/drain` with the
+  auth asymmetry, `auth_configured`/`dicon_auth_configured` together, the
+  drain's "do not expose" warning and the deliberate 404s for `/docs`,
+  `/redoc`, `/openapi.json` and `/docs/oauth2-redirect`. `ApplicationHealthState`
+  is omitted because `API.md` marks it not yet built; a parity assertion pins
+  the omission so publishing it unqualified fails a test.
+- **Falsifications.** The docs conditional `tabIndex` removal failed two tests;
+  setting the dashboard region's `min-width` back to `auto` in the running page
+  reproduced the page-level scroll; renaming the `dicon_auth_configured` gauge
+  in the content module failed the parity test; stubbing `scrollIntoView` left
+  Chromium's own focus scroll working, so the control half's focus guarantee is
+  belt-and-braces there rather than the only mechanism.
+- **Receipts.** `.speechrelay/state/evidence/9badf11….json` in
+  `speechrelay-docs` and `17622ad….json` in `speechrelay-control`.
 
 ## Next session
 
-The docs accessibility and accuracy pair, both in `speechrelay-docs`:
+The docs-accuracy pair, one small and one structural:
 
-1. **#143 — scroll containers reachable from the keyboard.** The docs half
-   landed partially in `e9e09c6` and is deployed: every code block has
-   `tabindex="0"` and an `aria-label`. What remains: a block that does not
-   overflow must not be a tab stop, so measure `scrollWidth > clientWidth` in
-   the existing `CodeBlock` client component (watch resize) and set `tabIndex`
-   only when it overflows; give the focusable container `role="region"` with its
-   name; then the dashboard half, `.tableScroll` in `speechrelay-control`. The
-   dashboard half needs a signed-in account with a stored session, which storage
-   still cannot produce (#107); if none exists, verify the docs half and say
-   plainly the dashboard half was not observed.
-2. **#158 — document `/health`, `/ready`, `/metrics` and `/v1/metadata`.**
-   Content-only: a new content module, nav entry, route and the home page's
-   endpoint list. `ApplicationHealthState` is omitted or labelled not shipped,
-   and the deliberate absence of `/openapi.json`, `/docs` and `/redoc` is
-   stated.
+1. **#144 — correct the quota prose and record the attach exemption.** In
+   `speechrelay-docs`, drop "checked when a session is admitted, not
+   continuously" from `src/lib/content/limits.ts` and reword the softer form in
+   `pricing.ts`: both describe the admission check plus the in-session
+   `quota.warning` and the 1.25 grace cancellation. In `dicon_serve/docs/API.md`,
+   add one sentence that attaching to `/v1/sessions/{session_id}/stream` is
+   deliberately not quota-checked and why, matching the comment in `app.py`;
+   the site may state the consequence only after API.md does. Extend
+   `tests/protocol-parity.test.ts`.
+2. **#156 — JSON-LD from published facts.** Organization and
+   SoftwareApplication on the www home page, BreadcrumbList on every docs page
+   generated from `NAV_ITEMS` (now ten children, including `/endpoints`; the
+   issue text says nine). Every string must be greppable in the page's visible
+   copy; no rating, review, offer, latency, accuracy or comparison property.
+   The issue's falsifications are shell-checkable.
 
-#144 (correct the quota prose in Limits and Pricing, and add the attach
-exemption sentence to `API.md`) is the candidate after the pair.
+#144 is the explicit candidate the last handoff named; #156 shares its area
+(site facts and metadata) and needs no owner input.
 
 ## Pending owner question
 
@@ -111,10 +122,13 @@ None. No owner input needed for the next session.
 - #142 and #148 are deployed at play `e9615e2` and `status:review`; #142's
   trimmed-text notice still needs a screenshot in a real long session at 375,
   768 and 1440px.
-- #125, #160 and #162 are deployed at www `cc62ac5`, docs `e9e09c6`, play
-  `e9615e2`, control `cfc9ad4` and `status:review`; #125's report-only CSP
+- #125, #160 and #162 are deployed at www `cc62ac5`, docs `9badf11`, play
+  `e9615e2`, control `17622ad` and `status:review`; #125's report-only CSP
   residual and #160's deploy-visibility spot-check are the open review items.
-- #153, #181, #121, #122 and #180 are deployed at docs `e9e09c6` and
+- #153, #181, #121, #122 and #180 are deployed at docs `9badf11` and
   `status:review`; #121 wants a look at the grouped nav and the current-page
   marker, and #122/#180 a look at `/streaming` and `/quickstart` with one copy
   press, at the three widths.
+- #143 and #158 are deployed at docs `9badf11` and control `17622ad` and
+  `status:review`; #158 wants a read of `/endpoints`, and #143's dashboard half
+  the same keyboard pass in production once storage is live (#107).

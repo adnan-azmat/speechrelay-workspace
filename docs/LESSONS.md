@@ -197,6 +197,18 @@ block never scrolled. `min-width: 0` on the wrapper restores the inner scroll.
 After any change to a scroll container's box, read
 `document.documentElement.scrollWidth` at 375px — a `pre` whose
 `scrollWidth === clientWidth` is no longer scrolling.
+2026-09-21 (#143): the same automatic minimum size bit one level up, where the
+grid item was the dashboard's `.region` rather than the scroll wrapper, so a
+528px table widened a 343px page instead of scrolling inside its box;
+`.shell > * { min-width: 0 }` was the fix. Find the grid item before fixing the
+box.
+
+**An attribute a client component computes is absent from the served HTML.**
+2026-09-21 (#143): docs code blocks now take `tabindex`, `role="region"` and an
+accessible name only after the browser measures an overflow, so
+`curl … | grep -c 'tabindex="0"'` returns 0 on a working deployment. Re-read
+what a shell falsification observes before trusting its zero, and verify this
+class of change in a browser.
 
 ## Lane lessons
 
