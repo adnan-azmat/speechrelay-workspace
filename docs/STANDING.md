@@ -181,6 +181,13 @@ When a fact here stops being true, change it or delete it.
   re-checked by `speechrelay-www/tests/contrast.test.ts`; never write one by
   hand. (DECISIONS: "2026-09-18 — The Transcript tokens landed, and two drawn
   colours failed measurement")
+- **One type progression and one page column** (#113, #114, www `66a3a77`,
+  re-pinned in the four consumers). Heading sizes step by 1.25 above
+  `--text-base` with a fluid `--text-display`; weight, tracking and leading are
+  tokens. `--layout-page` is `var(--measure)` (68ch) on paper surfaces and
+  `--layout-wide` (80rem) on the ink app surfaces, and the chrome and `main`
+  both use it, so a page-level width or `font-size` outside the tokens is a
+  defect, not a local choice.
 - **The pill button is retired and the identity is complete** (#195, #152,
   #192; www `01fb69a`, re-pinned in all four consumers). `--radius-pill` and
   `--color-highlight` no longer exist. A control takes `--control-radius` and
