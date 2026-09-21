@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-19**
+Last updated: **2026-09-21**
 
 ## Maintenance contract
 
@@ -9,7 +9,7 @@ keeps the next tasks, the measured baseline, pending owner questions and live
 holds; owner decisions belong in `dicon_serve/docs/DECISIONS.md`, standing rules
 in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
-## Baseline — measured 2026-09-19
+## Baseline — measured 2026-09-21
 
 All changed repositories are clean, pushed to `main`, and have a matching check
 receipt. The workspace doctor with GitHub probing was run after the pushes.
@@ -32,15 +32,15 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
   dependency audit are green. The local build uses the repository's WASM SWC
   fallback on this login node. The live HTML now contains the recorded replay,
   preflight copy and shortened explanation.
-- `speechrelay-control` `3d9bad1` — 336 passed (38 files); format, lint,
+- `speechrelay-control` `bbd14ef` — 339 passed (39 files); format, lint,
   typecheck, build with `DATABASE_URL=postgresql://replace-me`, text hygiene
-  and clean-checkout doctor receipt pass. The final receipt reports all five
-  required checks pass at this SHA. The shared origin guard rejects foreign,
-  missing and cross-site state-changing requests before auth or database work,
-  while preserving the configured playground origin. The dashboard directs
-  closed API access to the waitlist and the server refuses key issuance until
-  an owner-authorized plan setting opens it. #132 is in review; #191 and #157
-  still await signed-in review. No storage or API access was opened.
+  and clean-checkout doctor receipt pass. CI and the Dependency audit are green
+  for this SHA. #159 folds project membership into the key query, parallelizes
+  independent dashboard work, and supplies server-fetched retention and first
+  history-page props while preserving refresh, empty and failure states. The
+  existing origin guard remains deployed at `3d9bad1`; #132, #191 and #108
+  remain review holds, with no signed-in journey claimed. API access and
+  storage remain closed.
   Production migration `0013_abnormal_ironclad.sql` is applied; direct
   inspection and the deployed health route both report fourteen expected and
   applied migrations. Storage remains disabled.
@@ -55,17 +55,27 @@ receipt. The workspace doctor with GitHub probing was run after the pushes.
 
 ## This session
 
-**#191 is implemented and pushed, with review still open.** Control commit
-`b328185` (published in `8f21206`) adds the default-off `CONTENT_STORAGE_LIVE`
-release signal. The history panel now distinguishes storage not live, confirmed
-empty, and failed or unconfigured sync; usage distinguishes empty or unmetered,
-ready, and failed reads, avoids a zero percentage without metering, and shows a
-period plus a local-time `<time>` as-of value when data exists. The usage table
-stays inside its own narrow-screen scroll region. Focused dashboard/session
-tests, the final 331-test suite, format, lint, typecheck, placeholder build,
-text hygiene, clean receipt, and Chromium previews at 375, 768 and 1440px pass.
-No customer storage was enabled. #191 is `status:review` pending the signed-in
-review associated with the held #107 release.
+**#159 is implemented, pushed and closed.** Control commit `bbd14ef` folds the
+project membership check into the tenant-scoped key query, parallelizes
+independent dashboard inputs, and passes server-fetched retention settings and
+the first session-history page into the client panels. Refresh, pagination,
+empty, loading and failure paths remain reachable. Added a tenant-isolation
+regression and server-seeded panel render tests. The full 339-test suite,
+format, lint, typecheck, placeholder build, text hygiene, clean receipt, CI
+and Dependency audit pass. No API access or storage was enabled.
+
+**#132's review evidence is recorded; the issue remains open.** At deployed
+control `3d9bad1`, missing and foreign origins returned `403
+origin_not_allowed` before auth on retention and playground-token probes;
+same-origin retention and exact configured playground-origin token probes
+reached auth and returned `401`. `/api/health` reported schema level. Local
+tests cover the no-mutation path and CI plus the Dependency audit are green.
+No signed-in mutation journey is claimed, so #132 remains `status:review`.
+
+**#191's review hold was rechecked.** The required signed-in production review
+still needs the owner-held #107 release/account; no account was used and no
+storage was enabled. Existing local, CI, three-width Chromium and clean-receipt
+evidence remain valid. #191 stays `status:review`.
 
 **#157 is implemented and pushed, with owner review still open.** Control
 commit `8f21206` adds single-flight guards and announced pending, success and
@@ -82,18 +92,6 @@ The owner chose the safe alternate because no suitable signed-in account is
 available now: leave #157 awaiting that review, keep API issuance closed, and
 proceed with #132. This answer is recorded in
 `dicon_serve/docs/DECISIONS.md` and on #157.
-
-**#132 is implemented and pushed, with review still open.** Control commit
-`3d9bad1` adds one shared, fail-closed origin guard before authenticated
-state-changing work. It accepts the configured control origin and the exact
-configured playground origin for playground POSTs, refuses foreign, missing,
-malformed, cross-site and `none` Fetch Metadata requests with the existing 403
-shape, and leaves GETs, Auth.js, cron bearer auth and Stripe webhook signature
-handling unchanged. Retention, erasure, deletion, session delete, key issue,
-key revoke, billing checkout, playground token and playground attempt routes
-are covered. The 336-test suite, format, lint, typecheck, placeholder build,
-text hygiene and clean receipt pass. No live signed-in browser journey is
-claimed; #132 is `status:review` pending review/deployed verification.
 
 **#183's self-serve account deletion is now migrated and live at the route
 level.** Control commit `7f7ad57` (included in `c6cfb5d`) adds the settings
@@ -167,29 +165,31 @@ acceptance sets are now verified and the issues are closed.
 ## Next session
 
 1. **#132 — finish review of the cross-origin state-change guard.** In
-   `speechrelay-control`, verify the pushed guard's CI and deployed behavior;
-   keep the no-origin and foreign-origin 403 evidence, and do not claim a
-   signed-in mutation journey without one. The code is at `3d9bad1`.
+   `speechrelay-control`, preserve the deployed no-origin and foreign-origin
+   403 evidence and close only if the required signed-in mutation journey is
+   actually run. Do not claim one without an account. The code is at `3d9bad1`.
 2. **#191 — finish signed-in review of unavailable, empty and failed dashboard
    data.** If a signed-in review account is available, verify Sessions and
    Usage at 375, 768 and 1440px with keyboard focus and reduced motion; close
    only after the review is evidenced. Storage remains default-off until the
    held #107 release. Otherwise leave this as a review hold.
-3. **#159 — optimize the dashboard query chain and server initial props.** In
-   `speechrelay-control`, take the ready P2 task as the safe implementation
-   alternate while #191 and #157 await signed-in evidence; preserve tenant
-   isolation and the existing dashboard states.
+3. **#108 — complete the pending browser review of history and retention.**
+   Reuse the signed-in verification opportunity from #107; keep the existing
+   component and route evidence, and do not add a browser suite.
+4. **#172 — make session history a first-class destination.** In
+   `speechrelay-control`, build the detail view after coordinating with #108;
+   keep storage-off copy honest and preserve the distinct sync/empty/failure
+   states. It is the ready implementation alternate if the review holds stay.
 
-#190 is implemented, owner-verified in production, and closed; do not reopen it
-unless a later review finds a defect.
+#159 is implemented and closed at control `bbd14ef`; do not reopen it unless a
+later review finds a defect. #190 is implemented, owner-verified in production,
+and closed; do not reopen it unless a later review finds a defect.
 
 ## Pending owner question
 
-None for the next session. The owner chose #132 as the safe alternate because
-the #157 signed-in review account is not available. #132 review and #159 can
-proceed without owner input. #191 and #157 remain review holds until a suitable
-signed-in account is available; do not open API access or storage to create
-that evidence.
+None for the next session. #132, #191 and #108 remain review holds under the
+existing owner decision; #172 is the safe implementation alternate. Do not open
+API access or storage to create signed-in review evidence.
 
 ## Live holds
 
@@ -204,6 +204,10 @@ that evidence.
   `status:review` + `needs-owner` pending the two-active-key accessibility
   review. The owner chose #132 as the safe alternate; do not open API access
   for this review.
+- #159 is closed at control `bbd14ef` after local, CI, build, receipt and
+  tenant-isolation verification. #108 remains in review for its owner-held
+  browser review; #172 is ready and follows it in the same session-history
+  area.
 - #183, #115 and #184 are closed after their local, CI, production and visual
   acceptance was verified. The account-deletion route was not executed against
   a customer account; the schema and unauthenticated route are live.
