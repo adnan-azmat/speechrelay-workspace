@@ -316,6 +316,15 @@ When a fact here stops being true, change it or delete it.
   absolute URLs. (DECISIONS: "One design system, vendored byte-for-byte, and
   Status is not linked (#100, 2026-09-07)"; the `vendor-pin.mjs` mechanism,
   `speechrelay-www` `f0cae6f`/`484f18d`, has no entry of its own.)
+- **The shared header and footer group the product destinations (Product,
+  Pricing, Playground, Docs) apart from access (Sign in, or the signed-in
+  account); Dashboard is access, not a destination.** At 48rem and below they
+  fold behind one labelled `Menu` disclosure: Escape closes it from anywhere and
+  returns focus to the button, and nothing moves under `prefers-reduced-motion`.
+  Every consumer footer passes the shared `LEGAL_LINKS`, which point at the
+  published Privacy and Terms pages on the canonical www host. (#179, #177; www
+  `2e89e87`, re-pinned in control `ad25c61`, play `e26484f`, docs `fd83de4`,
+  status `57aa7f1`.)
 - Every front end runs a "Dependency audit" workflow on push, pull request and
   weekly (Mondays 06:17 UTC) that fails on a high or critical advisory, and a
   Dependabot config with version-update PRs off and security updates grouped

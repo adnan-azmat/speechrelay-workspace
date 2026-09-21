@@ -231,6 +231,9 @@ class of change in a browser.
 **The workspace doctor reads every backticked SHA on a line that names a checkout.**
 2026-09-21: a handoff bullet naming "docs" and "dicon_serve" carried a docs SHA and failed as an unresolved SHA in `dicon_serve`; the doctor recognises only full checkout names (`speechrelay-docs`, `dicon_serve`, and so on). Name each repository fully in the records, or split the line.
 
+**A shared link list and a page's own list can carry the same destination twice.**
+2026-09-22 (#179): adding Pricing to the shared surfaces nav put it in www's footer twice — once in the surfaces nav, once in the page's own legal list — and no test failed; only the screenshot showed it. After adding a destination to the shared chrome, grep each consumer for the same href or label and decide which list owns it.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current
