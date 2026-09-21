@@ -98,6 +98,15 @@ Do not use sentinel control characters in source.
 **`pkill -f <pattern>` matches the shell running it when the pattern is in the same command line.**
 2026-09-17: it killed the command (exit 144) before the issue comments after it ran. Stop a background task by its id, or run `pkill` alone.
 
+**A server-rendered "local" time is the server's time zone.**
+2026-09-21 (#172): a server component that formats a timestamp with
+`Intl.DateTimeFormat().resolvedOptions().timeZone` renders UTC in production,
+not the reader's zone, and hydrating a client-formatted value over it warns.
+Render the ISO string (or the `<time dateTime>` value) first, then let a small
+client island replace it after mount; both sides then agree on the first paint.
+`history-panel.tsx` has the same latent issue and only avoids showing it while
+storage is off.
+
 **A whole queue can be genuinely blocked.**
 2026-09-17: with no `status:ready` issue, re-verify queue and CI, prepare the owner's unblock and ask; never relabel an issue to make work.
 
