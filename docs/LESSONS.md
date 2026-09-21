@@ -210,6 +210,12 @@ accessible name only after the browser measures an overflow, so
 what a shell falsification observes before trusting its zero, and verify this
 class of change in a browser.
 
+**An inline JSON-LD script is raw text in HTML, but a React text child is escaped.**
+2026-09-21 (#156): React's server renderer escapes text children, and a browser does not decode entities inside `<script>`, so the JSON must go through `dangerouslySetInnerHTML`. In tests, `textOf` strips tags and still sees the script body: strip the JSON-LD block before asserting that a string is in the visible copy, and before a no-script or origin check, or those assertions pass on the script alone.
+
+**The workspace doctor reads every backticked SHA on a line that names a checkout.**
+2026-09-21: a handoff bullet naming "docs" and "dicon_serve" carried a docs SHA and failed as an unresolved SHA in `dicon_serve`; the doctor recognises only full checkout names (`speechrelay-docs`, `dicon_serve`, and so on). Name each repository fully in the records, or split the line.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current
