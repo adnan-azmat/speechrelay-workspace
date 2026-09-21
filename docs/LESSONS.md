@@ -156,6 +156,12 @@ A palette with more than one surface needs the worst pair, not a representative 
 **A guard can forbid recording the decision that changes it.**
 2026-09-18: the core repository's four-slot guard scans every file under `docs/` for the phrase "eight speaker", and the previous session wrote the owner's "one to eight speakers, with a different diarizer" decision into `docs/DECISIONS.md`, where owner decisions have to go. CI went red on `main` and stayed red for four hours, through two more pushes, because nothing local looks at it. Two lessons: when a decision contradicts a guard, the guard's *intent* is what to re-express — here, "nothing may promise more than four speakers **on Sortformer**" — and the exemption is written so that deleting the condition re-arms it, not so the doc passes. And a red default branch is invisible to every local check: `workspace_doctor.py --probe-github` now reports each repository's newest CI conclusion for exactly this reason.
 
+**Pin an optimisation to a reference implementation, not a golden number.**
+2026-09-21 (#148): the resampler was rewritten with a copy of the algorithm it replaced living in the test, so a 60 s 48 kHz stream is proven byte-identical and a dropped interpolation fails immediately. A hand-recorded checksum would have shown the same thing but nobody could re-derive it; the reference can be read beside the new code.
+
+**A timing-based falsification must be large enough to separate the two complexities.**
+2026-09-21 (#142): 3,000 one-word partials left the old O(N²) append only a few times slower than the fixed one, and the mutation passed. Eight words per partial with a warm-up made the old behaviour fail by about five times. Run the test against the mutation before trusting its threshold; a test that only passes on the fixed code proves nothing.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

@@ -21,15 +21,15 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
   files); all five receipt checks pass; CI and the Dependency audit green.
   Deployed `speechrelay-app` serves `/dashboard/sessions/[sessionId]`;
   `/api/health` reports the schema level. Storage is off under #107.
-- `speechrelay-play` `5e3f3e9` — unchanged this session. 200 passed (18 files),
-  38 Chromium e2e passed; all receipt checks pass; CI and Dependency audit
-  green.
-- `speechrelay-docs` `37581f4` — two commits this session: `739121f` (#127,
-  #133, #140) and `37581f4` (the transcription-pinning trap in `AGENTS.md`). 128
-  passed (16 files); format:check, lint, typecheck, build, doctor and
-  text-hygiene pass; the receipt at `37581f4` records all five checks. CI and
-  the Dependency audit are green at both SHAs. Both pushed; docs auto-deploys to
-  `docs.speechrelay.online`.
+- `speechrelay-play` `9ebef24` — two commits this session: `a9bd923` (#142 and
+  #148 together) and `9ebef24` (the capture-block and memo-cache traps in
+  `AGENTS.md`). 209 passed (18 files), 38 Chromium e2e passed; all five receipt
+  checks pass at `9ebef24`; CI and the Dependency audit green. Pushed to `main`,
+  so `play.speechrelay.online` auto-deploys these commits.
+- `speechrelay-docs` `37581f4` — unchanged this session. 128 passed (16 files);
+  format:check, lint, typecheck, build, doctor and text-hygiene pass; the
+  receipt at `37581f4` records all five checks. CI and the Dependency audit are
+  green. Auto-deploys to `docs.speechrelay.online`.
 - `speechrelay-status` `7040400` — unchanged this session. 84 passed (9 files);
   all five receipt checks pass.
 - Workspace: 32 passed at this handoff with
@@ -39,61 +39,64 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#127, #133 and #140 are implemented and pushed at docs `739121f`; all three
-are `status:review`.** Documentation-only, transcribed from
-`dicon_serve/docs/API.md` and the pinned `public_error_codes`, with no invented
-protocol, code or number.
+**#142 and #148 are implemented, pushed and `status:review` at play `a9bd923`**
+(with the two traps recorded in `AGENTS.md` at `9ebef24`). They are one commit
+because they were deliberately grouped on the same main-thread hot path and the
+same files.
 
-- **#127 — close codes and the drain notice.** `streaming.ts` now lists `1000`
-  (normal completion), `1001` with reason `server draining` (terminal event in an
-  intentional drain), `4400` or `1013` when retryable (protocol/validation
-  failure), and `1006` as the absence of a close frame. `drain.notice` is
-  explained where it is listed and the resume refusal codes are cross-referenced,
-  not duplicated. `quickstart.ts` names `1000` as the happy-path close.
-- **#133 — the two-request path.** `streaming.ts` documents `POST /v1/sessions`,
-  its `audio_format` and `client_request_id` fields, `websocket_url`, the
-  retryable `503` and the worker-affinity constraint, with `/v1/stream` kept as
-  the production path.
-- **#140 — the full error set and envelope.** `errors.ts` shows the stream and
-  HTTP error envelope (`code`, `message`, `retryable`, with `retryable` on the
-  wire authoritative) and lists all eighteen `public_error_codes` grouped by
-  surface; `limits.ts` stops presenting its seven as the complete set.
-- `37581f4` records in docs `AGENTS.md` that the contract is not vendored here,
-  so `public_error_codes` is pinned by transcription in
-  `tests/protocol-parity.test.ts` with the supplier revision.
+- **#142 — bound the transcript model.** `src/lib/transcript.ts` holds committed
+  words in a chunked `WordBuffer`; appending a partial shares every earlier
+  chunk, so it costs `O(appended)`. `visibleConversation` reads only a 1500-word
+  tail and the page says earlier words are trimmed; `serializeTranscript` still
+  reads the complete transcript. In `src/app/playground.tsx` a partial updates
+  transcript and lag in one state change, each `Turn` is `memo`-ised, and
+  per-turn words are cached against the turn object so a new word re-renders
+  only that turn.
+- **#148 — take capture off the allocation treadmill.** The worklet coalesces
+  128-frame quanta into ~80 ms blocks and transfers them (about a dozen
+  main-thread wake-ups a second instead of ~375; the block is shorter than the
+  100 ms level-meter tick so the meter still sees sound). A flush handshake
+  sends the tail before `stream.end`. `PcmResampler.push` interpolates from
+  carry and input into a per-call `Int16Array` and reuses its carry. Pending
+  audio is `PendingAudio`, a chunk list that never copies the backlog.
 
-**Falsification, each run and reverted.** #127: `1001`→`1002`, `server draining`
-→`server closing`, and removing "no close frame" each failed the parity test.
-#133: `websocket_url`→`websocket_uri`, `sample_rate`→`sampleRate`, and dropping
-`retryable` before `503` each failed it; the built `streaming.html` contains
-`POST /v1/sessions` twice and `websocket_url` twice. #140: renaming
-`rate_limited` to a fake code and deleting the `projection_failed` entry each
-failed the bidirectional set check. All checks then passed on the clean tree.
+**Falsification, each run and reverted.** #142: making `WordBuffer.append` copy
+the whole backlog failed the new append-cost test — last-200 partials 132 ms
+against a 26 ms budget. #148: dropping the interpolation in `push` failed the
+60 s 48 kHz byte-identical reference test; making `PendingAudio.append` copy the
+frame failed the new no-copy test. All checks then passed on the clean tree.
+
+**Residual for review.** #142's "earlier words are trimmed" notice appears only
+after ~1500 words and has not been seen in a screenshot at 375/768/1440 in a
+real long session; that is the one acceptance path not yet eyeballed.
 
 ## Next session
 
-`speechrelay-play` P1 performance, two related tasks on the same main-thread hot
-path and the same files (`src/app/playground.tsx`, `src/lib/audio.ts`,
-`src/lib/session.ts`, `src/lib/transcript.ts` and their tests). The two issues
-explicitly complement each other: #148 names "the same main thread as the React
-transcript re-render described in the transcript issue", and #142 names the
-resampling work. No new runtime dependency; the wire format to the worker must
-stay byte-identical. The repository's `AGENTS.md` and checks govern. No owner
-input needed.
+The four front ends' **response and build policy**, three related issues that
+all touch `next.config.ts` (and, for #162, `scripts/` and `package.json`) and
+none of which touch `src/design/`. Land each change in `speechrelay-www` first,
+then mirror it to control, play and docs. No owner input needed.
 
-1. **#142 — bound the playground transcript model.** Make appending a partial
-   O(appended words), batch the per-partial state updates, memoise the committed
-   lane text, and bound the committed text in the DOM while
-   `serializeTranscript` still returns the complete transcript. Falsified by a
-   synthetic 3,000-partial test whose per-partial cost does not grow.
-2. **#148 — take the audio capture path off the allocation treadmill.** Coalesce
-   worklet quanta, transfer instead of copy across the worklet boundary, reuse
-   typed-array output in `PcmResampler.push`, and hold pending audio in an
-   amortised-append structure. Falsified by asserting byte-identical PCM to the
-   current implementation and bounded growth across backlog sizes.
+1. **#125 — security response headers and a real CSP on all four front ends.**
+   `X-Content-Type-Options`, `Referrer-Policy`, a `Permissions-Policy` that
+   denies what each site does not use, a per-site CSP with `frame-ancestors
+   'none'` (play's `connect-src` must allow its worker WebSocket origin and the
+   app origin), and explicit HSTS with `includeSubDomains`. No `'unsafe-eval'`
+   and no blanket `'unsafe-inline'` for scripts; if no nonce pipeline is in
+   place, ship `Content-Security-Policy-Report-Only` and say so. Do not submit
+   HSTS `preload`.
+2. **#160 — cache static documents and set `outputFileTracingRoot`.** A
+   `Cache-Control` that permits browser reuse with background revalidation for
+   prerendered routes, while `speechrelay-control`'s authenticated and `/api/*`
+   responses stay `private, no-store` and hashed `/_next/static/*` keeps its
+   immutable caching. Same `next.config.ts` `headers()` block as #125.
+3. **#162 — a first-load JavaScript budget check.** A dependency-free Node
+   script that reads `.next/` after `pnpm build`, reports per-route raw and
+   gzipped JavaScript and fails on a committed per-repo budget; seed it from the
+   measured figures in the issue and add it to each repo's check list.
 
-If `speechrelay-play` is blocked, the safe fallback is **#153 then #181** in
-`speechrelay-docs` (link the waitlist, and link the topic map and
+If the response-policy cluster is blocked, the safe fallback is the docs link
+cluster **#153 then #181** (link the waitlist, and link the topic map and
 cross-references), which introduce the missing link form in the content model
 together.
 
@@ -119,3 +122,6 @@ None. No owner input needed for the next session.
 - #127, #133 and #140 are deployed at docs `739121f` and `status:review`; they
   close after the owner eyeballs `/streaming`, `/quickstart`, `/errors` and
   `/limits`.
+- #142 and #148 are deployed at play `9ebef24` and `status:review`; #142's
+  trimmed-text notice still needs a screenshot in a real long session at 375,
+  768 and 1440px.
