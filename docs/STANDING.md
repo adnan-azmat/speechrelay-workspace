@@ -330,6 +330,14 @@ When a fact here stops being true, change it or delete it.
   `allowedRedirect` (the app origin plus the exact `PLAYGROUND_ORIGIN`). The
   session cookie stays host-only. (#129, #170, #130; control `1d4c775`, play
   `9025b15`.)
+- The playground's session states are its own. It says what it is checking
+  before it says it is connecting; while streaming, one strip carries the state
+  words, the elapsed `mm:ss` clock from the local clock and the meter, and on
+  Finish the duration freezes into the result summary. A completed session that
+  transcribed nothing reports "No speech was transcribed" with the microphone
+  advice rather than a failure or a final-transcript claim; exports say "so
+  far" while the text can still grow; a close code is a footnote behind plain
+  recovery copy. (#174, #176, #188, play `fba9188`.)
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")

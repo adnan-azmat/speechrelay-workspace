@@ -93,6 +93,14 @@ All five front ends resolve 7.1.1 through `eslint-config-next`. Start loading st
 **Never pass a handler whose first parameter means something straight to `onClick`.**
 #89 shipped `reset(preserveAttemptCount)` receiving React's event object; caught in review, not by a test.
 
+**`react-hooks/refs` rejects reading a ref during render; put the answer in state from the handler.**
+2026-09-22 (#176): `noSpeech = completed && !receivedWordsRef.current` failed lint
+("Cannot access refs during render"). The handler may read the ref — the
+completed event cannot see the render's transcript state, so the ref is how it
+knows whether a word ever arrived — and the boolean it derives goes into
+`useState` for the render. The ref itself is set inside the `setState` updater
+that produces the new transcript.
+
 **A test harness that flushes a fixed number of microtasks breaks when a handler gains an `await`.**
 2026-09-17 (#129): adding a parallel account check made play's retry-budget tests fail for timing alone. Settle on a zero-delay timer, then run the new harness against the old code to prove it weakened nothing.
 

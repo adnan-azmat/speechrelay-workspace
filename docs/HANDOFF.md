@@ -13,22 +13,16 @@ lessons in `docs/LESSONS.md`.
 ## Baseline — measured 2026-09-22
 
 - `dicon_serve` `4945fc5` — HEAD did not move this session. CI green.
-- `speechrelay-www` `66a3a77` — one commit this session (#113/#114, the type
-  scale and the one page column). 203 tests in 22 files pass; all five receipt
-  checks pass at `66a3a77`. Deployed: live at 1440px the wordmark and the page
-  heading share a 380px left edge on `/`, `/pricing` and `/waitlist`; home h1
-  is 48.83px / 700 / -0.02em, the display step is 36px at 375px, and no page
-  scrolls horizontally at 375px.
-- `speechrelay-control` `8b07d16` — one commit (the pin; the temporary
-  `layout.module.css` is gone and the shared wide column is in use). 361 tests
-  in 42 files pass; all five receipt checks pass at `8b07d16`. Deployed.
-- `speechrelay-play` `bf02a31` — one commit (the pin; `globals.css` lost its
-  `1100px` main width and its `clamp()` h1). 217 tests in 19 files and 38
-  Chromium e2e tests pass; the receipt checks pass at `bf02a31`. Deployed.
-- `speechrelay-docs` `60ffed9` — one commit (the pin). 165 tests in 22 files
-  pass; all five receipt checks pass at `60ffed9`. Deployed.
-- `speechrelay-status` `da55a06` — one commit (the pin). 84 tests in 9 files
-  pass; the receipt checks pass at `da55a06`. Not deployed.
+- `speechrelay-www` `66a3a77` — HEAD did not move. CI green.
+- `speechrelay-control` `8b07d16` — HEAD did not move. CI green.
+- `speechrelay-play` `fba9188` — four commits for #174/#176/#188 plus one
+  `AGENTS.md` trap note; app code is `31182ef`. 225 tests in 19 files and 42
+  Chromium e2e tests pass; all five receipt checks pass at `fba9188`. Deployed:
+  the live page chunk serves "Checking that you are signed in", "Session
+  details" and "No speech was transcribed". CI and the Dependency audit are
+  green on `fba9188`.
+- `speechrelay-docs` `60ffed9` — HEAD did not move. CI green.
+- `speechrelay-status` `da55a06` — HEAD did not move. CI green.
 - Workspace: 32 passed with
   `/home3/adnan/conda-envs/dicon-cpu/bin/python -m pytest tests -q`.
   `workspace_doctor.py --probe-github` reports all six repositories clean,
@@ -36,71 +30,71 @@ lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#113 and #114 are implemented, pushed, deployed and `status:review`.**
+**#174, #176 and #188 are implemented, pushed, deployed and `status:review`.**
 
-- **#113.** `tokens.css` states one 1.25 progression above `--text-base`
-  (20/25/31.25/39.06/48.83px) with a fluid `--text-display`, the 15px and 13px
-  interface steps justified off-ratio, and weight/tracking/leading tokens that
-  `base.css` consumes. A reference page keeps a document title one step down
-  (`article h1`, 600) while a hero takes the display step (700, leading 1.05),
-  so www, docs and the control sign-in page no longer share one h1 treatment.
-  `speechrelay-play` `globals.css` dropped its hardcoded `clamp()` and raw
-  margins.
-- **#114.** One column token used by chrome and page alike: `--layout-page` is
-  `var(--measure)` on paper surfaces and `var(--layout-wide)` (80rem) on the ink
-  app surfaces; `--page-gutter` and `--section-gap` join it. `speechrelay-play`
-  dropped its `1100px` main width and `speechrelay-control` dropped the
-  temporary `layout.module.css` override (#123).
-- **One pin update.** `speechrelay-www` `66a3a77` (the one supplier commit with
-  both tickets and one rehash), then
-  `vendor-pin.mjs update --supplier ../speechrelay-www` once in each of control,
-  play, docs and status; a comment-wording fix was amended before anything was
-  pushed and re-pinned once.
-- **Falsifications.** `--text-2xl` back to `2.25rem` fails
-  `tests/type-scale.test.ts`; the chrome rule back to `80rem` fails the new
-  one-column test in `tests/site-chrome.test.tsx`; both mutations reverted. The
-  design-system test failed on the unrehashed design files and passed after
-  `vendor-pin.mjs rehash`. `grep` finds no raw `font-size` in `src/app/**` of
-  the four front ends and no `1100px` in play's globals.
-- **Evidence limit, stated.** On control the signed-out page is a deliberately
-  centred sign-in panel (#163), so the shared container edge is at 80px while
-  the panel's h1 sits at 545px. Left-aligning the panel is the per-page redesign
-  #114 excludes; the container alignment is what changed. No assistive
-  technology was run; this was a visual and CSS change.
-- **Receipts.** `.speechrelay/state/evidence/66a3a77….json` (www),
-  control's at `8b07d16`, play's at `bf02a31`, docs' at `60ffed9`, status' at
-  `da55a06`. CI green on all five pushed SHAs.
+- **#174.** A new `checking` phase covers the sign-in and availability checks.
+  The status line says what is being checked, then "Waiting for you to allow
+  microphone access in your browser.", and "Connecting to SpeechRelay." only
+  once the token request is under way. Start stays disabled from the first
+  press (the phase leaves `idle` before the first await) and the pending state
+  is that sentence, so no colour or motion carries it. A unit test presses
+  Start without awaiting; an e2e holds the availability route open and checks
+  the order in Chromium.
+- **#176.** Exports say "Copy transcript so far" / "Download transcript so
+  far" while the session runs and keep their plain names once it ends (an
+  unconfirmed ending is never called final). A completed session with no words
+  shows "No speech was transcribed" and #164's microphone advice instead of a
+  final-transcript claim; the dropped-audio note stays beside it when present,
+  because that may be why nothing was transcribed (the backpressure e2e covers
+  both at once). An unmapped close leads with plain recovery copy and keeps
+  its code as a trailing footnote.
+- **#188.** One strip above the transcript while streaming: state words
+  ("Listening", or "No sound reaching SpeechRelay" after five seconds of
+  silence), an elapsed `mm:ss` clock from the local clock, and the existing
+  level meter. The clock is a `role="timer"` outside every live region and is
+  computed from `Date.now()` each tick, so it is never announced each second
+  and does not drift in a throttled tab; the status sentence is visually
+  hidden while the strip carries the same state and returns with the silent
+  advice. On Finish the duration freezes into the result summary ("Session
+  length: 01:05"), including the unconfirmed ending, and the observed delay
+  moved behind a native "Session details" disclosure.
+- **Checks and evidence.** At `fba9188`: `pnpm format:check`, `lint`,
+  `typecheck`, `test` (225 passed), `build`, `doctor`; `pnpm test:e2e` 42
+  passed at `31182ef` and again in the finishing suite after the keyboard
+  edit. Screenshots looked at 375, 768 and 1440px in the listening and silent
+  states; the disclosure was opened from the keyboard. Receipt:
+  `.speechrelay/state/evidence/fba9188….json`.
+- **One deploy.** The push to `main` auto-deployed `speechrelay-play`;
+  production serves the new build. `speechrelay-play` `AGENTS.md` now records
+  the page-style guard's hex-colour trap (`(#188)` in a CSS comment fails it).
 
 ## Next session
 
-The playground's session states and their copy, in one repository and mostly one
-file. All three touch `speechrelay-play/src/app/playground.tsx` plus
-`src/lib/messages.ts` and `page.module.css`; land each ticket as its own commit,
-and do not change `src/design/` — the pins just moved, and a shared-system
-change means another re-pin cycle.
+The shared header and footer across every site. #179 changes the header in the
+supplier (`speechrelay-www/src/design/`), and #177 passes the legal links the
+footer already accepts from each consumer, so land both in one supplier change
+and one re-pin cycle: `vendor-pin.mjs rehash` in www, then `update --supplier
+../speechrelay-www` once in control, play, docs and status. No other change to
+`src/design/` in between.
 
-1. **#174 — say what the playground is checking before it says it is
-   connecting** (P2, play). Distinguish checking access/fleet, waiting for mic
-   permission, and connecting (only once the token request is under way). Keep
-   #129's no-microphone-before-sign-in, #154's refusal cap and #119's focus
-   moves pinned by their tests; the Start button stays disabled through the
-   checks with a perceivable pending state.
-2. **#176 — label live transcript exports, name the no-speech result, hide raw
-   close codes** (P2, play). Copy/Download must say "so far" while streaming and
-   "final" after; a completed no-speech session gets #164's silence wording;
-   visitor-met close outcomes get plain-language recovery copy. #146's clear
-   labelling and #161's announced result notes stay.
-3. **#188 — a live-session strip: listening state and elapsed time** (P2, play).
-   Above the transcript while streaming: text state, local `mm:ss` timer, the
-   existing meter; freeze the duration into the result summary on Finish; move
-   the observed delay behind "Session details". Load `frontend-design` on Claude
-   Code (others read its `SKILL.md` and `DESIGN_PRINCIPLES.md`); screenshots at
-   375, 768 and 1440px, keyboard focus and `prefers-reduced-motion`; no accuracy
-   or latency claim.
+1. **#179 — give the shared header task grouping and a real mobile menu**
+   (P2, cross-repo). Group product destinations (Product, Pricing, Playground,
+   Docs) apart from access (Sign in or Dashboard), reflecting what is actually
+   available; at 375px use a deliberate compact layout or a labelled menu
+   button with keyboard operation, Escape to close and focus return. Keep
+   #135's current-page marker. Changed in `speechrelay-www/src/design/` and
+   re-pinned in the four consumers. Load `frontend-design` on Claude Code
+   (others read its `SKILL.md` and `DESIGN_PRINCIPLES.md`); screenshots at 375,
+   768 and 1440px, keyboard and reduced motion.
+2. **#177 — link Privacy and Terms from the playground, dashboard and docs
+   footers** (P2, cross-repo). `SiteFooter` already takes `legalLinks`; pass it
+   at each consumer pointing at the canonical www `/privacy` and `/terms`,
+   and update the content-policy URL-origin allowlists to admit exactly those
+   first-party URLs. No legal wording changes. Do it in #179's pin cycle.
 
-Each ticket's Verification requires `pnpm test`, `pnpm lint`, `pnpm typecheck`,
-`pnpm build`, `pnpm doctor` and `pnpm test:e2e` in `speechrelay-play`, and the
-three overlap each other's tests and state.
+Each ticket's Verification needs `pnpm format:check`, `pnpm lint`,
+`pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm doctor` and `pnpm test:e2e`
+in every repository it touches, plus the supplier pin checks.
 
 ## Pending owner question
 
@@ -119,17 +113,21 @@ None. No owner input needed for the next session.
   not start the fleet solely for that check. #196 remains research-only.
 - #137 remains open until the first scheduled Dependency audit run appears; the
   audits run on every push and are green on every new SHA this session.
+- #174, #176 and #188 are deployed at play `fba9188` and `status:review`; the
+  owner's look at the checking states, the live strip and the no-speech result
+  on the running playground is the open review item. #201's unconfirmed ending
+  and #187's unsaved notice were exercised in the same suite and are unchanged.
 - #113 and #114 are deployed and `status:review`: the owner's look at the type
   and column changes is the open review item. #114's control sign-in panel is
   centred by design (#163) and is the one place the wordmark-edge ruler does not
   land on the h1; the container edges do align there.
 - #127, #133 and #140 are deployed and `status:review`; they close after the
   owner eyeballs `/streaming`, `/quickstart`, `/errors` and `/limits`.
-- #142 and #148 are deployed at play `bf02a31` and `status:review`; #142's
+- #142 and #148 are deployed at play `fba9188` and `status:review`; #142's
   trimmed-text notice still needs a screenshot in a real long session at 375,
   768 and 1440px.
 - #125, #160 and #162 are deployed at www `66a3a77`, docs `60ffed9`, play
-  `bf02a31` and control `8b07d16` and `status:review`; #125's report-only CSP
+  `fba9188` and control `8b07d16` and `status:review`; #125's report-only CSP
   residual and #160's deploy-visibility spot-check are the open review items.
 - #153, #181, #121, #122 and #180 are deployed at docs `60ffed9` and
   `status:review`; #121 wants a look at the grouped nav and the current-page
