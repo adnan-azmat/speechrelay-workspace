@@ -11,18 +11,17 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## Baseline — measured 2026-09-21
 
-- `dicon_serve` `3d495b4` — unchanged this session. Docs-only: two
-  owner-decision entries in `docs/DECISIONS.md`. Clean receipt and valid
-  manifest; the last full core-environment suite, at `0be951a`, passed 784 tests
-  with 13 skips.
+- `dicon_serve` `3d495b4` — unchanged this session.
 - `speechrelay-www` `cc62ac5` — unchanged this session.
 - `speechrelay-control` `cfc9ad4` — unchanged this session.
 - `speechrelay-play` `e9615e2` — unchanged this session.
-- `speechrelay-docs` `87d7ca8` — three commits this session: `7275cb2` (#153,
-  #181), `c2cecef` (#121) and `87d7ca8` (the inline-link trap in `AGENTS.md`).
-  145 passed (19 files); all five receipt checks pass at `87d7ca8`; CI and the
-  Dependency audit green. Deployed, so `docs.speechrelay.online` serves the
-  linked waitlist, the home topic links and the grouped nav.
+- `speechrelay-docs` `e9e09c6` — one commit this session (#122, #180). 155 tests
+  in 20 files pass; all five receipt checks pass at `e9e09c6`; CI and the
+  Dependency audit are green. Deployed: `docs.speechrelay.online` serves the
+  contents nav and heading anchors on `/streaming`, a pager on every page (`/`
+  next only, `/retention` prev only) and the Quickstart client example.
+  `pnpm check-bundle` reports 168.6 kB gzipped on the largest route against the
+  180 kB budget.
 - `speechrelay-status` `7040400` — unchanged this session. 84 passed (9 files);
   all five receipt checks pass.
 - Workspace: 32 passed at this handoff with
@@ -32,59 +31,59 @@ in `docs/STANDING.md`, and lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#153, #181 and #121 are implemented, pushed, deployed and `status:review`** in
-`speechrelay-docs`, as three commits that leave the tree green after each.
-`7275cb2` added one inline link form to prose — `[label](href)` in the article
-renderer, limited to site-relative paths and https URLs, with `//` and `/\`
-rejected because a browser reads both as protocol-relative — the shared
-`WAITLIST_NOTICE` used by Quickstart, Limits, Pricing and the home availability
-paragraph, a home topic map whose entries link every `nav.ts` route except the
-home page (checked by a parity test), and first-party links for the playground
-and dashboard mentions. `c2cecef` grouped the ten topics in `NAV_GROUPS` and
-rendered them from a docs-local client component reading `usePathname()`; the
-current-page marker is in the prerendered HTML, so the served page needs no
-JavaScript, and the shared chrome was not touched (no re-pin). `87d7ca8`
-records the inline-link markup trap and its guard in the repository's
-`AGENTS.md`.
+**#122 and #180 are implemented, pushed, deployed and `status:review`** in
+`speechrelay-docs` as one commit, `e9e09c6`, because the handoff asked for the
+code-block copy control to land once. Every `h2` now carries an anchor to its
+own id and `tabindex="-1"`, so the fragment moves focus to the heading; pages
+with more than four headings get an "On this page" nav; every page ends with
+previous/next from `NAV_ITEMS` with the ends omitted; a section boundary is a
+rule plus a full step of space; code blocks have a language label, a
+keyboard-focusable scroll area and one copy control whose result is announced
+and whose failure still leaves the code selectable. Quickstart gained the
+playground/waitlist availability sentence and a complete browser client example
+built only from fields `API.md` names — `transcript.final` has no named field
+there, so the example treats the whole event as the speaker's finished turn.
 
-- **Falsifications, run before the commits.** An off-origin waitlist target
-  failed `content-policy`; a home topic link that disagreed with `nav.ts` failed
-  the parity test; `aria-current="step"` failed the marker test; a `DocsNav`
-  that ignored `usePathname` failed the wiring test. Two blocking review-lane
-  findings — protocol-relative hrefs that the origin test's `https?://` pattern
-  never sees, and a wiring test that only proved the list — were fixed and each
-  re-falsified.
-- **Browser evidence.** With the production build on a local server: header
-  200px of 812 at 375px (25%), 170px at 768 (21%), 103px at 1440 (13%); no
-  page-level horizontal scroll at any width; a keyboard pass rings all ten nav
-  links. Screenshots at 375, 768 and 1440 were examined for `/`, `/quickstart`
-  and `/streaming`. Live, `curl docs.speechrelay.online/streaming` carries three
-  `aria-current="page"` markers: header Docs, the docs nav Streaming (new), and
-  footer Docs.
-- **Receipts.** `.speechrelay/state/evidence/87d7ca8….json` in
-  `speechrelay-docs`; `pnpm check-bundle` reports 167.7 kB gzipped against the
-  180 kB budget on every route.
+- **Falsifications, run before the commit.** Removing the heading anchor, moving
+  the contents threshold to 5, giving the first page a dangling previous,
+  returning success when the clipboard is missing, relabelling the Quickstart
+  example and duplicating a home topic-map entry each failed its guard and was
+  reverted.
+- **Browser evidence.** Production build on a local server at 375, 768 and
+  1440px on `/`, `/quickstart`, `/streaming` and `/errors`: no page-level
+  horizontal scroll; code blocks scroll inside the block; contents entries and
+  heading anchors take a 3px accent ring; a contents entry sets the fragment,
+  scrolls its heading to the top and moves focus to it; ArrowRight scrolls a
+  focused block; Copy writes the block's text and reports "Copied"; the console
+  is clean on all four routes. The first pass caught a real defect: wrapping the
+  `pre` in a figure made the figure the grid item, whose automatic minimum size
+  widened the page to 1030px at 375 — `min-width: 0` on the wrapper fixed it
+  (LESSONS).
+- **Receipt.** `.speechrelay/state/evidence/e9e09c6….json` in
+  `speechrelay-docs`.
 
 ## Next session
 
-The **docs article presentation cluster**, two related `speechrelay-docs`
-issues that share `src/components/article.tsx`, `article.module.css` and the
-code-block presentation. Land the code-block copy control once, not twice.
+The docs accessibility and accuracy pair, both in `speechrelay-docs`:
 
-1. **#122 — heading anchors, in-page contents and previous/next links.** Give
-   every `h2` a link (an anchor on the heading and/or a contents list above a
-   threshold of headings), render previous/next from `NAV_ITEMS` order with the
-   ends degrading, make section spacing read as structure, and make code blocks
-   distinct and still keyboard-scrollable at 375px. Presentation only — do not
-   rewrite prose.
-2. **#180 — the Quickstart as a copyable first integration.** A start-here path
-   with a complete client example and language-labelled, keyboard-copyable
-   blocks whose result is announced; it states the public API is not open and
-   links the waitlist and playground (#153 landed that link form). The copy
-   action #180 needs is the one #122 says to share.
+1. **#143 — scroll containers reachable from the keyboard.** The docs half
+   landed partially in `e9e09c6` and is deployed: every code block has
+   `tabindex="0"` and an `aria-label`. What remains: a block that does not
+   overflow must not be a tab stop, so measure `scrollWidth > clientWidth` in
+   the existing `CodeBlock` client component (watch resize) and set `tabIndex`
+   only when it overflows; give the focusable container `role="region"` with its
+   name; then the dashboard half, `.tableScroll` in `speechrelay-control`. The
+   dashboard half needs a signed-in account with a stored session, which storage
+   still cannot produce (#107); if none exists, verify the docs half and say
+   plainly the dashboard half was not observed.
+2. **#158 — document `/health`, `/ready`, `/metrics` and `/v1/metadata`.**
+   Content-only: a new content module, nav entry, route and the home page's
+   endpoint list. `ApplicationHealthState` is omitted or labelled not shipped,
+   and the deliberate absence of `/openapi.json`, `/docs` and `/redoc` is
+   stated.
 
-#158 (document `/health`, `/ready`, `/metrics` and `/v1/metadata`) is the next
-candidate after the pair: content-only, no renderer changes.
+#144 (correct the quota prose in Limits and Pricing, and add the attach
+exemption sentence to `API.md`) is the candidate after the pair.
 
 ## Pending owner question
 
@@ -93,7 +92,8 @@ None. No owner input needed for the next session.
 ## Live holds
 
 - #107 remains held by the owner. Production schema is level with code, but
-  storage is not enabled and `store_content` still refuses it.
+  storage is not enabled and `store_content` still refuses it. #143's dashboard
+  half and #172's, #108's and #132's review items wait on the same thing.
 - #172, #108 and #132 are implemented and pushed and remain in review until
   storage is live enough to produce a stored session; #172's full detail view,
   #108's history states, and #132's session-delete and playground-start legs
@@ -111,10 +111,10 @@ None. No owner input needed for the next session.
 - #142 and #148 are deployed at play `e9615e2` and `status:review`; #142's
   trimmed-text notice still needs a screenshot in a real long session at 375,
   768 and 1440px.
-- #125, #160 and #162 are deployed at www `cc62ac5`, docs `c2cecef`, play
+- #125, #160 and #162 are deployed at www `cc62ac5`, docs `e9e09c6`, play
   `e9615e2`, control `cfc9ad4` and `status:review`; #125's report-only CSP
   residual and #160's deploy-visibility spot-check are the open review items.
-- #153, #181 and #121 are deployed at docs `87d7ca8` and `status:review`;
-  #121's open review item is a look at the grouped nav and the current-page
-  marker at the three widths, with the screenshots and live marker count on the
-  issue.
+- #153, #181, #121, #122 and #180 are deployed at docs `e9e09c6` and
+  `status:review`; #121 wants a look at the grouped nav and the current-page
+  marker, and #122/#180 a look at `/streaming` and `/quickstart` with one copy
+  press, at the three widths.

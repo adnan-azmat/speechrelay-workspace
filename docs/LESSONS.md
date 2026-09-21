@@ -188,6 +188,16 @@ separate and take `current` as a prop, so tests render every route with
 `react-dom/server`; one test mocking `next/navigation` proves the hook wiring,
 and the rest need no mock.
 
+**Wrapping a scroll container in a block breaks its scrolling.**
+2026-09-21 (#122): `pre { overflow-x: auto }` scrolled only while the `pre` was
+itself the grid item. Adding a `<figure>` wrapper for the language bar made the
+figure the grid item, and a grid item's automatic minimum size is its content's,
+so a long code line widened the page to 1030px at a 375px viewport and the
+block never scrolled. `min-width: 0` on the wrapper restores the inner scroll.
+After any change to a scroll container's box, read
+`document.documentElement.scrollWidth` at 375px — a `pre` whose
+`scrollWidth === clientWidth` is no longer scrolling.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current
