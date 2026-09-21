@@ -172,6 +172,22 @@ strict script policy as `Content-Security-Policy-Report-Only`, as the ticket
 allowed. A report-only strict policy logs a violation for that inline bootstrap
 by design, so console noise there is not a broken deployment.
 
+**A link renderer that accepts `/path` also accepts `//host`, and the origin test never sees it.**
+2026-09-21 (#153): the inline-link parser accepted any relative reference, so
+`[x](//evil.com)` rendered a protocol-relative anchor, and
+`tests/content-policy.test.tsx` — which matches `https?://` — stayed green. A
+browser reads `//host` and `/\host` as protocol-relative, so reject both at the
+parser and test both. The origin test catches a wrong absolute origin; only the
+parser stops a scheme it never emits as absolute.
+
+**A layout cannot read the route, but a client component can — and static prerendering still puts its output in the HTML.**
+2026-09-21 (#121): `usePathname()` in a client component resolved during
+prerendering of every static docs route, so `aria-current="page"` was in the
+served HTML and the nav needed no JavaScript. Keep the presentational list
+separate and take `current` as a prop, so tests render every route with
+`react-dom/server`; one test mocking `next/navigation` proves the hook wiring,
+and the rest need no mock.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

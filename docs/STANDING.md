@@ -192,10 +192,11 @@ When a fact here stops being true, change it or delete it.
   retired, and the mark goes before the home page"; "2026-09-18 — The identity
   is finished")
 - **`www.speechrelay.online` is the canonical host** (owner, 2026-09-18, #126),
-  which is what `SITE_ORIGIN`, the sitemap, the canonical links and the share
-  cards already emit; the shared header still links the apex and is the one
-  thing left to move. (DECISIONS: "2026-09-18 — The home page replays a
-  recorded transcript, and www is the canonical host")
+  and the links that matter use it: `SITE_ORIGIN`, the sitemap, the canonical
+  links, the share cards and the shared header's lockup. The apex still answers;
+  `speechrelay-control`'s sign-in page still links it for Privacy, Terms and the
+  product home. (DECISIONS: "2026-09-18 — The home page replays a recorded
+  transcript, and www is the canonical host")
 - **The home page carries a moving recorded transcript** (owner, 2026-09-18,
   #178), labelled a recorded example, completely still under
   `prefers-reduced-motion` with its full text as a static state, never
