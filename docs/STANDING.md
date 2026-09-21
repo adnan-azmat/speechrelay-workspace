@@ -49,15 +49,19 @@ When a fact here stops being true, change it or delete it.
   owner decisions taken at the end of the sixth session")
 - **Production Neon migrations need authorization.** Never run `pnpm db:migrate`
   against production on your own; `speechrelay-control/.claude/settings.json`
-  denies it so the question has to be asked. **Production is now level with the
+  denies it so the question has to be asked. **Production is level with the
   code**: `0000`–`0013` were applied by the authorized migration on 2026-09-19,
   after unapplied migrations were found to have broken the playground for every
-  user (#198). Direct production inspection and `/api/health` both report all
-  fourteen journal entries applied. Applying the schema did not enable storage,
-  which is still held by the `store_content` scope; #107 is unchanged.
+  user (#198), and `0014` (the waitlist's `name` and `organization`) was
+  applied and verified on 2026-09-22 (#155). Direct production inspection
+  reports fifteen applied entries, `name` NOT NULL with no default and
+  `organization` nullable, and `/api/health` reports `level` with fifteen
+  expected and applied. Applying the schema did not enable storage, which is
+  still held by the `store_content` scope; #107 is unchanged.
   (DECISIONS: "2026-09-18 — The playground was broken by unapplied migrations";
   "2026-09-19 — The account-deletion migration is approved, and the home hero
-  is Direction A")
+  is Direction A"; "2026-09-22 — The waitlist collects name and email, and
+  migration 0014 is live")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -292,6 +296,11 @@ When a fact here stops being true, change it or delete it.
 
 **Front ends and mail**
 
+- The waitlist collects a name (required), an email (required) and an
+  organization (optional) into `api_access_waitlist`; the page promises no
+  date, no position and no reply, and the owner reviews or exports the rows
+  when access opens. (DECISIONS: "2026-09-22 — The waitlist collects name and
+  email, and migration 0014 is live (#155)")
 - `speechrelay-www/src/design/` is the one design system, vendored into the
   other four; copies are now pinned to a supplier commit with
   `scripts/vendor-pin.mjs` (`check`/`update --supplier ../speechrelay-www`,
@@ -380,7 +389,6 @@ When a fact here stops being true, change it or delete it.
 - An independently signed-in OAuth account, driven by the owner, for #107's
   final verification.
 - Approval of the concrete release receipt and of any public exposure.
-- Authorization to apply migrations `0007`–`0012` to production Neon.
 
 Ask only when the relevant task has a reviewable result.
 

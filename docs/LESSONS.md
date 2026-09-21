@@ -10,6 +10,13 @@ lesson when it stops applying, and merge lessons that say the same thing.
 2026-09-07: the prompt called #78 "Not started" after `ae431c0` landed, and #99 said "nothing exists" over 29 passing tests.
 2026-09-15: #102's "worker writes `type`, control reads `event`" was half right; #96 misnamed a build cause.
 2026-09-17: "the sandbox blocks identity creation" was false; `az account show` worked. Check before acting.
+2026-09-22: #155's handoff planned a form over the existing columns with no schema change, while the owner's comment on the issue three days earlier required a name and an organization and said the schema change was needed. Read the issue's comments, not only its body, before fixing the shape of a task.
+
+**A cross-origin 429 cannot carry `Retry-After` by default.**
+2026-09-22 (#155): `Retry-After` is not a CORS-safelisted response header, so a browser `fetch` reads it as absent unless the response also sets `Access-Control-Expose-Headers`. The waitlist form would have shown a vague "try again later" while the endpoint sent an exact wait. Test the pair — the route sets the header, the client reads it — because a route test alone and a mocked response without the expose header both pass while the live page degrades.
+
+**Chromium's accessibility tree does not carry `aria-current`.**
+2026-09-22 (#135): Playwright's `ariaSnapshot()` and the full AX tree over CDP print a nav's links with no `aria-current`/`current` property, on both an index and a sub-page. Verify the attribute in the served HTML and say the tree tooling does not carry it; do not record a tree dump as the announcement check or call an AT pass done when it was not run.
 
 **On the loaded login node, a timeout is not a failure.**
 vitest `Timeout calling "fetch"` fails a file with zero failing tests (load ~50); control's `integration.test.ts` hits 5 s (load ~18).
