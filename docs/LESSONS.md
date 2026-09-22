@@ -75,9 +75,6 @@ Formatting `speechrelay-www/src/design/` changes its hashes: `vendor-pin.mjs reh
 **pnpm re-resolution is not deterministic on a circular peer dependency.**
 2026-09-17 (#169): each `pnpm install --fix-lockfile` switched the `eslint-plugin-import` snapshot key between a long and a short suffix. Compare parsed lockfiles, not bytes, before claiming no dependency changed.
 
-**`pnpm format` can leave a file `format:check` still flags.** (unverified 2026-09-17)
-Run `pnpm exec prettier --write <file>` on it directly before believing the formatter finished.
-
 **Prove a front-end CI gate on a throwaway branch of `speechrelay-status`.**
 It has no Vercel project, so a branch push creates no preview deploy. 2026-09-17 (#137): restoring next 16.3.2 there failed the audit job; delete the branch after.
 
@@ -141,6 +138,9 @@ A palette with more than one surface needs the worst pair, not a representative 
 
 **Deployed code and an unapplied migration drift silently, and every gate stays green.**
 2026-09-18 (#198): the playground returned 500 to every user for an unknown length of time. Production Neon was on migration `0005`; the deployed code was built against `0012` and named a column `0009` adds. CI could not see it — the tests build a fresh database and apply *every* migration, so they always run against the newest schema. The build never connects. The health route returned `{"status":"ok"}` unconditionally. The doctor is offline and local. A schema gap is invisible from every angle until a user hits the exact statement, so check the applied level against the expected one somewhere that is actually deployed (#199).
+
+**A migration goes to production before the code whose journal includes it.**
+2026-09-23 (#215): control's `/api/health` answers 503 whenever the database is behind the committed journal, and every control push deploys. Pushing a commit that only *adds* a migration would therefore have degraded production health even though no code used the new tables. Ask for the migration with the reviewed SQL first, apply it, confirm `ahead` with HTTP 200, then push; `level` follows the deployment.
 
 **A bare `catch` turns an outage into a mystery.**
 2026-09-18 (#198): the handler caught the failure and returned a generic 500, so the deployment's log line carried an empty message and the cause could not be found from outside at all. One commit adding `console.error(describeError(error))` turned a day of guessing into one reproduction. Log the reason — through a redactor, because an SDK message is one `AccountKey=` away from a credential — and keep the catch narrow enough that naming the error narrows the cause.

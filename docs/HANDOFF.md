@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (approved Café demo finalized)
+Last updated: **2026-09-23** (#221 closed; #215 checkpoint 1 and migration 0015)
 
 ## Maintenance contract
 
@@ -11,101 +11,86 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest UI follow-up: [final Café receipt](planning/2026-09-23/cafe-final/PUBLICATION.md).
-Prior shared demo: [compact demo receipt](planning/2026-09-22/compact-demo/PUBLICATION.md).
-Recovery and print verification: [session receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
-The previous [follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md)
-retains earlier legal/menu/recovery evidence. No production migration, cloud
-resource, live account mutation, worker, storage/API activation or legal wording
-change occurred.
+Latest session: [diagnostics and continuation receipt](planning/2026-09-23/diagnostics-continuation/PUBLICATION.md).
+Prior: [final Café receipt](planning/2026-09-23/cafe-final/PUBLICATION.md),
+[recovery and print receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
+The only production change this session was the owner-authorized additive
+migration `0015`. No cloud resource, storage/API activation, legal change or
+live-account mutation occurred.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `30468ff` | Owner Café selection, final approval and preview removal; governance receipt |
-| speechrelay-www | `3c639a8` | Approved Café demo; temporary preview route removed |
-| speechrelay-docs | `2eada31` | Complete printable code/helper and final shared pin |
-| speechrelay-play | `a607527` | Café demo with two speakers and synchronized audio |
-| speechrelay-control | `c390608` | Recovery discovery conclusion and final shared pin |
-| speechrelay-status | `9ffe803` | Final shared pin; still an undeployed scaffold |
+| dicon_serve | `35bdc8f` | DECISIONS: migration 0015 authorized and applied |
+| speechrelay-control | `efbf289` | #221 at `b8bfaae`; #215 checkpoint 1 at `39bffce`; traps |
+| speechrelay-www | `3c639a8` | Unchanged |
+| speechrelay-docs | `2eada31` | Unchanged |
+| speechrelay-play | `a607527` | Unchanged |
+| speechrelay-status | `9ffe803` | Unchanged; still an undeployed scaffold |
 
-All consumers pin committed producer `389609c`. The later www-only commit removes
-the preview route; it does not change the shared files. Check completion and deployment
-correlation are recorded in the session receipt; never infer live account or
-worker behavior from the offline/browser fixtures. Builds here use the documented
-webpack/WASM fallback; native CI is checked separately.
+Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
+pin www producer `389609c`. Builds here use the webpack/WASM fallback; CI is
+authoritative.
 
 ## This session
 
-- **#223 complete.** The owner selected Café, approved the final conversation and
-  requested deletion of the choice-only `/demo-preview` route. The homepage has
-  three speakers; playground retains two. Longer replies have staggered starts
-  and finishes with 1.325 seconds of authored overlap. “Together” and the two
-  unwanted labels are gone. Audio preloads muted with sound/pause/replay; words
-  follow media time. Three-width paper/ink screenshots and timing, keyboard,
-  reduced-motion/no-JS/print/failure checks pass. These are authored examples,
-  not live ASR evidence. Final local/public checks are in the linked receipt.
-  This owner-directed follow-up did not start #221/#215.
-
-- **#213 discovery complete.** Eleven installed-SDK/offline transport cases,
-  three actual-handler cases on disposable private-socket PostgreSQL, sixteen
-  prior handler faults and 39 existing targeted tests pass. Independent review
-  accepts a negative feasibility result: current interfaces cannot establish
-  finite accounting/writer quiescence for terminal erasure. Keep #217/#218
-  blocked on bounded validated recovery/inventory, durable cleanup and a reviewed
-  quiescence protocol. Do not repeat primitive tests or treat prototypes as
-  implemented adapters. No repair or recovery activation landed.
-- **#219 docs criterion complete and published.** Local print-only CSS wraps long code,
-  expands closed helpers and permits pagination. Screen disclosure/copy and
-  source bytes remain unchanged. Three-width print/screens, no-JS helper and
-  seven-page PDF checked; all four complete code sources present, no out-of-page
-  words. Earlier published legal selector correction remains unchanged.
-- **#222 compact demo follow-up.** The owner rejected #220 as still too long and
-  explanatory. It is replaced with a short question and two simultaneous replies,
-  speaker waveforms and one icon control. Demo disclosure and static/accessibility
-  fallbacks remain. Three-width paper/ink review accepted; details and publication
-  revisions are in the compact-demo receipt. This follow-up does not start the
-  next session's backend work.
-- **#221 filed ready** for the independently reproduced diagnostic gap: raw
-  SDK entity errors can pass salt/digest and attribution into projection logs.
-  Actual generated plaintext remained absent from SQL/status/logs in the test.
-  This is a fixture finding, not evidence of a real production leak.
+- **#221 closed** (speechrelay-control `b8bfaae`). The token route's
+  projection-failure log is the step plus a constant `classifyFailure` class and
+  a checked status. It carries no error text, entity or SQL parameters. The
+  sentinel tests cover an installed-SDK 400, a plain object, a nested cause and
+  wrapped SQL; re-adding `describeError` fails all four. Security review
+  accepted, with both notes applied. CI, the audit and the Vercel deploy
+  succeeded.
+- **#215 checkpoint 1 landed** (speechrelay-control `39bffce`).
+  - Migration `0015` and the one-page `ContentBlobPageClient` adapter; the
+    bounded, If-Match `readText`; exact Azure SDK pins.
+  - Review accepted with notes, and three fail-closed gaps were fixed: the
+    empty-marker EOF, missing headers and non-canonical encoding.
+  - The owner authorized `0015`. It was applied to production before the push
+    and verified: 16 entries, 13 constraints, 4 indexes, rows unchanged,
+    health `ahead` → 200.
+  - Nothing uses the new code yet. #215 stays `status:in-progress` with its
+    next steps in the checkpoint comment.
+- **#216** stays blocked. The schema/adapter half of its prerequisite is done;
+  it still needs #215's shared scan-progress module.
 
 ## Next session
 
-Recheck current issue comments, owned-path history and checkouts. Two related
-control tasks, with diagnostic safety first:
+Recheck #215's latest comment, speechrelay-control history and checkouts. Both
+tasks finish #215; do them in order and keep storage off:
 
-1. **#221 — bound key projection diagnostics.** Replace raw SDK payload logging
-   at the context-specific boundary with allowlisted failure classes. Preserve
-   useful unrelated diagnostics and HTTP/projection semantics. Port sentinel
-   assertions to the deterministic fast tier; inspect linked callers and run
-   independent security review. Discovery evidence is in recovery-print.
-2. **#215 — persist bounded history synchronization progress.** Use the reviewed
-   `docs/designs/history-continuation.md` and the issue's normative snapshot.
-   Review the adapter/schema checkpoint before consumers. Preserve #206/#207,
-   storage-off behavior, source authorization, tombstones, and separate SQL
-   pagination. Generate/replay additive migration locally against populated
-   fixtures; that is not permission to apply it in production. Keep #216 blocked
-   until the shared adapter/schema is accepted; #107 stays held.
+1. **#215 checkpoint 2 — consumers first.** `dashboard/types.ts`, the data
+   loader, `src/app/dashboard/requests.ts` and `history-panel.tsx` accept the old
+   payload and the new `sync_progress` (absent means unconfirmed). Add the
+   issue's partial/complete/retry copy and Check again control, and preserve
+   #206/#207. Inventory external `/api/sessions` consumers. Use the SpeechRelay UI
+   skill, with 375/768/1440 and keyboard/focus evidence for loading, partial,
+   complete-empty, failure, expired-auth and storage-off.
+2. **#215 checkpoint 3 — the producer.** A shared scan-progress module:
+   claims/leases, fenced commits, retries, owner-row locks, bounded deletion
+   retry and cleanup, exactly per the design's scheduling and decision sections.
+   Session-sync adopts `ContentBlobPageClient` (its fakes gain the page methods),
+   and `GET /api/sessions` adds `sync_progress` with the legacy `sync` mapping.
+   Port the #212 harness and write acceptance tests 1–9. Run the independent
+   reviewer and security review. No further migration is needed. If this is too
+   large for one session, land it in reviewed steps and keep #216 blocked until
+   the module is accepted.
 
 ## Pending owner question
 
-No owner input needed for the next session. The Café choice, final conversation
-approval and preview removal are recorded in DECISIONS and #223. Both selected
-control tasks are ready. Existing legal/live-account/storage/exposure gates remain;
-any eventual production migration needs its own concrete reviewed proposal.
+No owner input needed for the next session. Migration `0015` is authorized and
+applied (DECISIONS 2026-09-23). The UI copy for #215 is already fixed by the
+issue and design. Existing legal, storage, live-account and exposure gates are
+unchanged; any further migration needs its own ask.
 
-The owner requested a read-only view of future UI/UX work:
-[remaining UI/UX queue](planning/2026-09-23/cafe-final/UI-QUEUE.md). It separates
-new residual work from implemented features awaiting review; it does not activate
-storage or the fleet, or change the next-session ordering.
+The read-only [remaining UI/UX queue](planning/2026-09-23/cafe-final/UI-QUEUE.md)
+from the previous session is still current.
 
 ## Live holds and prior-session evidence
 
 
-- #107 remains held. Read-only public health now reports schema expected/applied **15**;
-  the prior `0014` note is stale. This session performed no migration. Storage is not enabled
+- #107 remains held. Production schema is at `0015` (16 applied); the migration
+  enabled nothing. Storage is not enabled
   and `store_content` refuses it. #172/#108/#132 and #143 dashboard half remain
   under the same gate. Legal edits, CRON_SECRET, monitored-mailbox confirmation,
   owner-driven independently signed-in OAuth and release receipt keep their rules.

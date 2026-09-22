@@ -52,16 +52,19 @@ When a fact here stops being true, change it or delete it.
   denies it so the question has to be asked. **Production is level with the
   code**: `0000`–`0013` were applied by the authorized migration on 2026-09-19,
   after unapplied migrations were found to have broken the playground for every
-  user (#198), and `0014` (the waitlist's `name` and `organization`) was
-  applied and verified on 2026-09-22 (#155). Direct production inspection
-  reports fifteen applied entries, `name` NOT NULL with no default and
-  `organization` nullable, and `/api/health` reports `level` with fifteen
-  expected and applied. Applying the schema did not enable storage, which is
-  still held by the `store_content` scope; #107 is unchanged.
-  (DECISIONS: "2026-09-18 — The playground was broken by unapplied migrations";
-  "2026-09-19 — The account-deletion migration is approved, and the home hero
-  is Direction A"; "2026-09-22 — The waitlist collects name and email, and
-  migration 0014 is live")
+  user (#198); `0014` (the waitlist's `name` and `organization`) was applied on
+  2026-09-22 (#155); and `0015` (the #215 continuation tables
+  `content_scan_progress` and `content_scan_retry`) was applied on 2026-09-23
+  before the code that expects it was pushed. Direct inspection then reported
+  sixteen applied entries. Apply a migration before pushing the code that
+  expects it: `/api/health` returns 503 whenever the database is behind the
+  journal. None of these enabled storage, which is still held by the
+  `store_content` scope; #107 is unchanged. Each migration was authorized
+  separately. (DECISIONS: "2026-09-18 — The playground was broken by unapplied
+  migrations"; "2026-09-19 — The account-deletion migration is approved, and the
+  home hero is Direction A"; "2026-09-22 — The waitlist collects name and
+  email, and migration 0014 is live"; "2026-09-23 — Migration 0015 is
+  authorized ahead of the #215 checkpoint")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")

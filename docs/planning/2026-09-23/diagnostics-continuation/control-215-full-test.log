@@ -1,0 +1,14 @@
+
+> speechrelay-control@0.0.0 test /tmp/claude-1079/-home3-adnan-repos-SpeechRelay/aa614b4e-993e-4d18-9b53-9e11f366c8eb/scratchpad/control-215
+> vitest run
+
+
+ RUN  v4.1.11 /tmp/claude-1079/-home3-adnan-repos-SpeechRelay/aa614b4e-993e-4d18-9b53-9e11f366c8eb/scratchpad/control-215
+
+Switched to a new branch 'not-main'
+
+ Test Files  50 passed (50)
+      Tests  427 passed (427)
+   Start at  02:01:18
+   Duration  268.01s (transform 1.35s, setup 0ms, import 18.28s, tests 243.30s, environment 6ms)
+

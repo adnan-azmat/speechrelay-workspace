@@ -1,0 +1,6 @@
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/tmp/claude-1079/-home3-adnan-repos-SpeechRelay/aa614b4e-993e-4d18-9b53-9e11f366c8eb/scratchpad/control-215/drizzle.config.ts'
+Using 'pg' driver for database querying
+
+
+[2K[1G[⣯] applying migrations...[2K[1G[✓] migrations applied successfully!
