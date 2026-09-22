@@ -1,0 +1,9 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 81601.25it/s]
+/home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+question [{'text': 'Where', 'start': 0.35, 'end': 0.575}, {'text': 'shall', 'start': 0.575, 'end': 0.7125}, {'text': 'we', 'start': 0.7125, 'end': 0.85}, {'text': 'meet', 'start': 0.85, 'end': 1.45}, {'text': '?', 'start': 1.45, 'end': 1.625}]
+cafe [{'text': 'The', 'start': 0.175, 'end': 0.25}, {'text': 'cafe', 'start': 0.25, 'end': 1.05}, {'text': '?', 'start': 1.05, 'end': 1.275}]
+river [{'text': 'By', 'start': 0.4, 'end': 0.5625}, {'text': 'the', 'start': 0.5625, 'end': 0.675}, {'text': 'river', 'start': 0.675, 'end': 1.4}, {'text': '.', 'start': 1.4, 'end': 1.6}]
+river-playground [{'text': 'By', 'start': 0.35, 'end': 0.5125}, {'text': 'the', 'start': 0.5125, 'end': 0.625}, {'text': 'river', 'start': 0.625, 'end': 1.3}, {'text': '.', 'start': 1.3, 'end': 1.5}]

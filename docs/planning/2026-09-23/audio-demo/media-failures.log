@@ -1,0 +1,1 @@
+PASS: delayed play keeps words on media time; mute cancels pending errors; retry succeeds; missing media recovers after retry. Controlled browser failure fixtures, not live network outages.

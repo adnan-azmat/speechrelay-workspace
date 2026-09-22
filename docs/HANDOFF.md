@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-22** (compact demo follow-up after recovery/print session)
+Last updated: **2026-09-23** (three audio previews awaiting owner selection)
 
 ## Maintenance contract
 
@@ -11,7 +11,8 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest UI follow-up: [compact demo receipt](planning/2026-09-22/compact-demo/PUBLICATION.md).
+Latest UI follow-up: [audio preview receipt](planning/2026-09-23/audio-demo/PUBLICATION.md).
+Prior shared demo: [compact demo receipt](planning/2026-09-22/compact-demo/PUBLICATION.md).
 Recovery and print verification: [session receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
 The previous [follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md)
 retains earlier legal/menu/recovery evidence. No production migration, cloud
@@ -21,8 +22,8 @@ change occurred.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `c3ab78b` | Owner compact-demo direction; governance receipt |
-| speechrelay-www | `7d49a20` | Compact streaming exchange and icon playback control |
+| dicon_serve | `39b9e8b` | Owner synthetic-audio and three-preview direction; governance receipt |
+| speechrelay-www | `54e7732` | Three muted audio previews; homepage remains the prior compact demo |
 | speechrelay-docs | `5863987` | Complete printable code/helper and shared pin |
 | speechrelay-play | `4522e17` | Compact two-speaker demo via shared pin |
 | speechrelay-control | `569ff07` | Recovery discovery conclusion and shared pin |
@@ -34,6 +35,16 @@ worker behavior from the offline/browser fixtures. Builds here use the documente
 webpack/WASM fallback; native CI is checked separately.
 
 ## This session
+
+- **#223 previews ready for selection.** Clean, Café and Riverside live on the
+  separate noindex `/demo-preview` page. Each preloads a self-hosted synthetic
+  clip, starts muted and has sound/pause/replay controls. Words follow media time;
+  two replies overlap. The two unwanted labels are absent in these previews.
+  Homepage/shared design and consumer pins remain unchanged until owner selection.
+  Three-width paper/ink browser evidence, keyboard focus, reduced motion, no-JS,
+  print, decoding, timing, cancellation and audio retry pass. These are authored
+  examples, not live ASR evidence. The prior recovery/print outcomes below remain
+  complete; this owner-directed follow-up did not start #221/#215.
 
 - **#213 discovery complete.** Eleven installed-SDK/offline transport cases,
   three actual-handler cases on disposable private-socket PostgreSQL, sixteen
@@ -61,15 +72,20 @@ webpack/WASM fallback; native CI is checked separately.
 
 ## Next session
 
-Recheck current issue comments, owned-path history and checkouts. Two related
-control tasks, with the security repair first:
+Recheck current issue comments, owned-path history and checkouts. Finish the demo
+if the owner has selected an option; otherwise take the two ready control tasks.
 
-1. **#221 — bound key projection diagnostics.** Replace raw SDK payload logging
+1. **#223 — finalize the selected audio demo.** Await Clean/Café/Riverside choice.
+   Record the answer in DECISIONS and the issue. Integrate producer-first, remove
+   the two visible labels, retain muted preload/sound/replay and accessible static
+   fallbacks, preserve the playground's two-speaker limit, and re-pin consumers
+   once after verification. Do not treat silence as a choice.
+2. **#221 — bound key projection diagnostics.** Replace raw SDK payload logging
    at the context-specific boundary with allowlisted failure classes. Preserve
    useful unrelated diagnostics and HTTP/projection semantics. Port sentinel
    assertions to the deterministic fast tier; inspect linked callers and run
    independent security review. Discovery evidence is in recovery-print.
-2. **#215 — persist bounded history synchronization progress.** Use the reviewed
+3. **#215 — persist bounded history synchronization progress.** Use the reviewed
    `docs/designs/history-continuation.md` and the issue's normative snapshot.
    Review the adapter/schema checkpoint before consumers. Preserve #206/#207,
    storage-off behavior, source authorization, tombstones, and separate SQL
@@ -79,11 +95,16 @@ control tasks, with the security repair first:
 
 ## Pending owner question
 
-No owner input needed for the next session. Both selected tasks are open/ready.
-Engineering review is not an owner gate. Any eventual production migration must
-come with its concrete reviewed proposal before asking; do not ask now or infer
-approval from this handoff. Existing legal/live-account/storage/exposure gates
-remain unchanged.
+**#223:** Which demo should replace the homepage example: [Clean](https://www.speechrelay.online/demo-preview#clean),
+[Café](https://www.speechrelay.online/demo-preview#cafe), or
+[Riverside](https://www.speechrelay.online/demo-preview#river)? Recommend **Clean**
+because the simultaneous voices are easiest to judge without ambience. The chosen
+option will be finalized in the shared illustration and the consumers re-pinned.
+The owner explicitly requested this selection step. No choice has been received.
+If unanswered, keep #223 blocked/needs-owner and take #221, then #215.
+Synthetic voices, preloading, initial mute and replay are already answered and
+recorded; do not ask again. Existing legal/live-account/storage/exposure gates
+remain unchanged. Any eventual production migration needs its own concrete proposal.
 
 ## Live holds and prior-session evidence
 

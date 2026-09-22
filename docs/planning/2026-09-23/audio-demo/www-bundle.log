@@ -1,0 +1,14 @@
+
+> speechrelay-www@0.0.0 check-bundle /home3/adnan/repos/SpeechRelay/speechrelay-www
+> node scripts/check-bundle-budget.mjs
+
+First-load JavaScript per prerendered route (raw / gzipped):
+  /                           563.4 kB     174.3 kB  (budget 180 kB)
+  /demo-preview               570.4 kB     176.8 kB  (budget 180 kB)
+  /dpa                        559.2 kB     172.6 kB  (budget 180 kB)
+  /pricing                    559.3 kB     172.7 kB  (budget 180 kB)
+  /privacy                    559.2 kB     172.6 kB  (budget 180 kB)
+  /terms                      559.2 kB     172.6 kB  (budget 180 kB)
+  /waitlist                   563.9 kB     174.4 kB  (budget 180 kB)
+
+All routes are within their committed budget.

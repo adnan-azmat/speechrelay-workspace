@@ -1,0 +1,1 @@
+PASS: public HTTPS page 200/noindex, all three same-origin clips preload muted and play/pause/replay/mute. No external requests or browser exceptions.

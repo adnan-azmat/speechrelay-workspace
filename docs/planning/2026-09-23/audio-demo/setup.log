@@ -1,0 +1,186 @@
+Collecting kokoro==0.9.4
+  Downloading kokoro-0.9.4-py3-none-any.whl (32 kB)
+Collecting misaki[en]==0.9.4
+  Downloading misaki-0.9.4-py3-none-any.whl (3.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 21.7 MB/s eta 0:00:00
+Requirement already satisfied: numpy in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from kokoro==0.9.4) (1.26.4)
+Requirement already satisfied: torch in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from kokoro==0.9.4) (2.6.0+cu124)
+Requirement already satisfied: transformers in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from kokoro==0.9.4) (4.57.6)
+Requirement already satisfied: huggingface-hub in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from kokoro==0.9.4) (0.36.2)
+Collecting loguru
+  Downloading loguru-0.7.3-py3-none-any.whl (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.6/61.6 kB 11.3 MB/s eta 0:00:00
+Requirement already satisfied: regex in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from misaki[en]==0.9.4) (2026.6.28)
+Collecting addict
+  Downloading addict-2.4.0-py3-none-any.whl (3.8 kB)
+Collecting spacy-curated-transformers
+  Downloading spacy_curated_transformers-2.1.2-py2.py3-none-any.whl (240 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 38.9 MB/s eta 0:00:00
+Collecting espeakng-loader
+  Downloading espeakng_loader-0.2.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.1/10.1 MB 71.1 MB/s eta 0:00:00
+Collecting num2words
+  Downloading num2words-0.5.14-py3-none-any.whl (163 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 163.5/163.5 kB 49.9 MB/s eta 0:00:00
+Collecting phonemizer-fork
+  Downloading phonemizer_fork-3.3.2-py3-none-any.whl (82 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.7/82.7 kB 28.5 MB/s eta 0:00:00
+Collecting spacy
+  Downloading spacy-3.8.16-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (33.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 33.4/33.4 MB 14.7 MB/s eta 0:00:00
+Requirement already satisfied: pyyaml>=5.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (6.0.3)
+Requirement already satisfied: fsspec>=2023.5.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (2024.12.0)
+Requirement already satisfied: packaging>=20.9 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (26.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (1.5.1)
+Requirement already satisfied: filelock in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (3.29.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (4.15.0)
+Requirement already satisfied: tqdm>=4.42.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (4.68.3)
+Requirement already satisfied: requests in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from huggingface-hub->kokoro==0.9.4) (2.34.2)
+Requirement already satisfied: docopt>=0.6.2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from num2words->misaki[en]==0.9.4) (0.6.2)
+Collecting segments
+  Downloading segments-2.4.0-py2.py3-none-any.whl (16 kB)
+Requirement already satisfied: joblib in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from phonemizer-fork->misaki[en]==0.9.4) (1.5.3)
+Requirement already satisfied: attrs>=18.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from phonemizer-fork->misaki[en]==0.9.4) (26.1.0)
+Collecting dlinfo
+  Downloading dlinfo-2.0.0-py3-none-any.whl (3.7 kB)
+Collecting catalogue<2.1.0,>=2.0.6
+  Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
+Collecting thinc<8.4.0,>=8.3.12
+  Downloading thinc-8.3.13-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 63.7 MB/s eta 0:00:00
+Collecting wasabi<1.2.0,>=0.9.1
+  Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
+Collecting spacy-legacy<3.1.0,>=3.0.11
+  Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl (29 kB)
+Collecting cymem<2.1.0,>=2.0.2
+  Downloading cymem-2.0.13-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (229 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.7/229.7 kB 46.1 MB/s eta 0:00:00
+Collecting srsly<3.0.0,>=2.5.3
+  Downloading srsly-2.5.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 43.1 MB/s eta 0:00:00
+Requirement already satisfied: pydantic<3.0.0,>=2.0.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from spacy->misaki[en]==0.9.4) (2.13.4)
+Collecting spacy-loggers<2.0.0,>=1.0.0
+  Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
+Requirement already satisfied: click<9.0.0,>=8.2.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from spacy->misaki[en]==0.9.4) (8.4.2)
+Collecting murmurhash<1.1.0,>=0.28.0
+  Downloading murmurhash-1.0.15-cp310-cp310-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (122 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 122.6/122.6 kB 36.1 MB/s eta 0:00:00
+Requirement already satisfied: typer<1.0.0,>=0.3.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from spacy->misaki[en]==0.9.4) (0.26.8)
+Collecting confection<2.0.0,>=1.3.2
+  Downloading confection-1.3.3-py3-none-any.whl (35 kB)
+Collecting preshed<3.1.0,>=3.0.2
+  Downloading preshed-3.0.13-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (779 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 779.7/779.7 kB 49.1 MB/s eta 0:00:00
+Requirement already satisfied: setuptools in /home3/adnan/.cache/speechrelay-audio/venv/lib/python3.10/site-packages (from spacy->misaki[en]==0.9.4) (79.0.1)
+Collecting weasel<2.0.0,>=1.0.0
+  Downloading weasel-1.0.0-py3-none-any.whl (50 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 kB 16.4 MB/s eta 0:00:00
+Requirement already satisfied: jinja2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from spacy->misaki[en]==0.9.4) (3.1.6)
+Collecting curated-transformers<3.0.0,>=2.0.0
+  Downloading curated_transformers-2.0.1-py2.py3-none-any.whl (363 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.5/363.5 kB 44.6 MB/s eta 0:00:00
+Collecting curated-tokenizers<3.0.0,>=2.0.0
+  Downloading curated_tokenizers-2.0.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.4/6.4 MB 11.4 MB/s eta 0:00:00
+Collecting spacy-curated-transformers
+  Downloading spacy_curated_transformers-2.1.1-py2.py3-none-any.whl (240 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 16.3 MB/s eta 0:00:00
+  Downloading spacy_curated_transformers-2.0.0-py2.py3-none-any.whl (240 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 43.5 MB/s eta 0:00:00
+Collecting spacy
+  Downloading spacy-4.0.0.dev3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 9.4 MB/s eta 0:00:00
+Collecting spacy-curated-transformers
+  Downloading spacy_curated_transformers-0.3.1-py2.py3-none-any.whl (237 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 237.9/237.9 kB 21.6 MB/s eta 0:00:00
+Collecting curated-tokenizers<0.1.0,>=0.0.9
+  Downloading curated_tokenizers-0.0.10-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 25.2 MB/s eta 0:00:00
+Collecting curated-transformers<0.2.0,>=0.1.0
+  Downloading curated_transformers-0.1.1-py2.py3-none-any.whl (25 kB)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.127)
+Requirement already satisfied: networkx in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (3.4.2)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.127)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (10.3.5.147)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (0.6.2)
+Requirement already satisfied: triton==3.2.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (3.2.0)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.3.1.170)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (11.6.1.9)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.127)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.5.8)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (2.21.5)
+Requirement already satisfied: sympy==1.13.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (1.13.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (11.2.1.3)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (9.1.0.70)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from torch->kokoro==0.9.4) (12.4.127)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from sympy==1.13.1->torch->kokoro==0.9.4) (1.3.0)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from transformers->kokoro==0.9.4) (0.22.2)
+Requirement already satisfied: safetensors>=0.4.3 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from transformers->kokoro==0.9.4) (0.8.0)
+Requirement already satisfied: pydantic-core==2.46.4 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from pydantic<3.0.0,>=2.0.0->spacy->misaki[en]==0.9.4) (2.46.4)
+Requirement already satisfied: annotated-types>=0.6.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from pydantic<3.0.0,>=2.0.0->spacy->misaki[en]==0.9.4) (0.7.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from pydantic<3.0.0,>=2.0.0->spacy->misaki[en]==0.9.4) (0.4.2)
+Requirement already satisfied: certifi>=2023.5.7 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from requests->huggingface-hub->kokoro==0.9.4) (2026.6.17)
+Requirement already satisfied: idna<4,>=2.5 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from requests->huggingface-hub->kokoro==0.9.4) (3.18)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from requests->huggingface-hub->kokoro==0.9.4) (3.4.7)
+Requirement already satisfied: urllib3<3,>=1.26 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from requests->huggingface-hub->kokoro==0.9.4) (2.7.0)
+Collecting blis<1.4.0,>=1.3.0
+  Downloading blis-1.3.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (11.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 60.1 MB/s eta 0:00:00
+Requirement already satisfied: shellingham>=1.3.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (0.0.4)
+Requirement already satisfied: rich>=13.8.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (15.0.0)
+Collecting cloudpathlib>=0.7.0
+  Downloading cloudpathlib-0.25.0-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.1/66.1 kB 18.2 MB/s eta 0:00:00
+Requirement already satisfied: httpx>=0.24.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (0.28.1)
+Collecting smart-open>=5.2.1
+  Downloading smart_open-8.0.1-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 22.3 MB/s eta 0:00:00
+Requirement already satisfied: MarkupSafe>=2.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from jinja2->spacy->misaki[en]==0.9.4) (3.0.3)
+Collecting csvw>=1.5.6
+  Downloading csvw-4.1.0-py2.py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.5/69.5 kB 22.7 MB/s eta 0:00:00
+Collecting isodate
+  Using cached isodate-0.7.2-py3-none-any.whl (22 kB)
+Collecting language-tags
+  Downloading language_tags-1.3.1-py3-none-any.whl (216 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.7/216.7 kB 57.9 MB/s eta 0:00:00
+Collecting jsonschema
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 29.1 MB/s eta 0:00:00
+Collecting rfc3986<2
+  Downloading rfc3986-1.5.0-py2.py3-none-any.whl (31 kB)
+Requirement already satisfied: python-dateutil in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from csvw>=1.5.6->segments->phonemizer-fork->misaki[en]==0.9.4) (2.9.0.post0)
+Collecting babel
+  Downloading babel-2.18.0-py3-none-any.whl (10.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 90.9 MB/s eta 0:00:00
+Collecting uritemplate>=3.0.0
+  Downloading uritemplate-4.2.0-py3-none-any.whl (11 kB)
+Collecting rdflib
+  Downloading rdflib-7.6.0-py3-none-any.whl (615 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 615.4/615.4 kB 28.2 MB/s eta 0:00:00
+Collecting termcolor
+  Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Requirement already satisfied: anyio in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from httpx>=0.24.0->weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (4.14.1)
+Requirement already satisfied: httpcore==1.* in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from httpx>=0.24.0->weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from httpcore==1.*->httpx>=0.24.0->weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (0.16.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (2.20.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (4.2.0)
+Requirement already satisfied: wrapt in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from smart-open>=5.2.1->weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (2.2.2)
+Requirement already satisfied: mdurl~=0.1 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy->misaki[en]==0.9.4) (0.1.2)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from anyio->httpx>=0.24.0->weasel<2.0.0,>=1.0.0->spacy->misaki[en]==0.9.4) (1.3.1)
+Collecting rpds-py>=0.25.0
+  Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 390.5/390.5 kB 35.9 MB/s eta 0:00:00
+Collecting referencing>=0.28.4
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting jsonschema-specifications>=2023.03.6
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Requirement already satisfied: six>=1.5 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from python-dateutil->csvw>=1.5.6->segments->phonemizer-fork->misaki[en]==0.9.4) (1.17.0)
+Requirement already satisfied: pyparsing<4,>=2.1.0 in /home3/adnan/conda-envs/dicon-cpu/lib/python3.10/site-packages (from rdflib->csvw>=1.5.6->segments->phonemizer-fork->misaki[en]==0.9.4) (3.3.2)
+Installing collected packages: rfc3986, addict, wasabi, uritemplate, termcolor, spacy-loggers, spacy-legacy, smart-open, rpds-py, num2words, murmurhash, misaki, loguru, language-tags, isodate, espeakng-loader, dlinfo, cymem, curated-tokenizers, confection, cloudpathlib, catalogue, blis, babel, srsly, referencing, rdflib, preshed, thinc, jsonschema-specifications, weasel, jsonschema, curated-transformers, spacy-curated-transformers, spacy, csvw, segments, phonemizer-fork, kokoro
+Successfully installed addict-2.4.0 babel-2.18.0 blis-1.3.3 catalogue-2.0.10 cloudpathlib-0.25.0 confection-1.3.3 csvw-4.1.0 curated-tokenizers-0.0.10 curated-transformers-0.1.1 cymem-2.0.13 dlinfo-2.0.0 espeakng-loader-0.2.4 isodate-0.7.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kokoro-0.9.4 language-tags-1.3.1 loguru-0.7.3 misaki-0.9.4 murmurhash-1.0.15 num2words-0.5.14 phonemizer-fork-3.3.2 preshed-3.0.13 rdflib-7.6.0 referencing-0.37.0 rfc3986-1.5.0 rpds-py-0.30.0 segments-2.4.0 smart-open-8.0.1 spacy-3.8.16 spacy-curated-transformers-0.3.1 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.3 termcolor-3.3.0 thinc-8.3.13 uritemplate-4.2.0 wasabi-1.1.3 weasel-1.0.0
+
+[notice] A new release of pip is available: 23.0.1 -> 26.2.1
+[notice] To update, run: /home3/adnan/.cache/speechrelay-audio/venv/bin/python -m pip install --upgrade pip

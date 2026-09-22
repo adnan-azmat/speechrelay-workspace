@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "width": 375,
+      "mode": "paper",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 375,
+      "mode": "paper",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 375,
+      "mode": "paper",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 375,
+      "mode": "ink",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 375,
+      "mode": "ink",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 375,
+      "mode": "ink",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "paper",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "paper",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "paper",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "ink",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "ink",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 768,
+      "mode": "ink",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "paper",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "paper",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "paper",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "ink",
+      "id": "clean",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "ink",
+      "id": "cafe",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "mode": "ink",
+      "id": "river",
+      "preloadedMuted": true,
+      "mediaClockSync": true,
+      "pauseReplayMute": true,
+      "keyboard": true
+    }
+  ],
+  "oneAudibleAtATime": true,
+  "decodedAudioSignal": true,
+  "reducedMotion": true,
+  "nojs": true,
+  "print": true,
+  "rejectedPlayHandled": true
+}

@@ -1,0 +1,11 @@
+dicon_serve           ok       main@39b9e8b dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-www       ok       main@54e7732 dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-control   ok       main@569ff07 dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-play      ok       main@4522e17 dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-docs      ok       main@5863987 dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-status    ok       main@88975d0 dirty=False ahead=0 behind=0 doctor=ok ci=success
+handoff               ok
+    next task #223: OPEN
+    next task #221: OPEN
+    next task #215: OPEN
+OVERALL: ok

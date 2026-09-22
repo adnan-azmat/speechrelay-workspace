@@ -1,0 +1,31 @@
+const path=require('node:path'),fs=require('node:fs');
+const {chromium,expect}=require(path.resolve(__dirname,'../../../../speechrelay-play/node_modules/@playwright/test'));
+const cues=require(path.resolve(__dirname,'../../../../speechrelay-www/src/lib/demo-cues.json'));
+(async()=>{const browser=await chromium.launch();const rows=[];try{
+for(const width of [375,768,1440])for(const mode of ['paper','ink']){
+ const p=await browser.newPage({viewport:{width,height:1050}});const errors=[];p.on('pageerror',e=>errors.push(e.message));const media=[];p.on('request',r=>{if(r.url().endsWith('.mp3'))media.push(r.url())});await p.goto('http://127.0.0.1:3250/demo-preview');await p.evaluate(mode=>document.documentElement.dataset.mode=mode,mode);await expect(p.locator('figure')).toHaveCount(3);await expect(p.locator('meta[name=robots]')).toHaveAttribute('content','noindex, nofollow');
+ expect(await p.locator('audio').evaluateAll(es=>es.every(a=>a.muted&&a.paused))).toBe(true);
+ await expect.poll(()=>new Set(media).size).toBe(3);
+ for(const id of ['clean','cafe','river']){
+  const section=p.locator('#'+id),fig=section.locator('figure'),audio=fig.locator('audio');await fig.scrollIntoViewIfNeeded();await fig.getByRole('button',{name:'Turn sound on',exact:true}).click();await fig.getByRole('button',{name:'Replay example',exact:true}).click();await expect.poll(()=>audio.evaluate(a=>!a.paused&&!a.muted&&a.currentTime>0.1)).toBe(true);
+  await expect.poll(()=>audio.evaluate(a=>a.currentTime)).toBeGreaterThan(0.95);
+  const pause=fig.getByRole('button',{name:'Pause example',exact:true});await pause.focus();await p.keyboard.press('Enter');await expect(fig).toHaveAttribute('data-playback','paused');const stopped=await audio.evaluate(a=>a.currentTime);await p.waitForTimeout(220);expect(await audio.evaluate(a=>a.currentTime)).toBeCloseTo(stopped,2);await expect(fig.getByRole('button',{name:'Play example',exact:true})).toBeFocused();expect(await fig.getByRole('button',{name:'Play example',exact:true}).evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
+  await p.keyboard.press('Enter');await expect.poll(()=>audio.evaluate(a=>a.currentTime)).toBeGreaterThan(2.7);
+  const sample=await fig.evaluate(el=>({time:el.querySelector('audio').currentTime,visible:[...el.querySelectorAll('[data-turn] p span')].map(e=>getComputedStyle(e).opacity==='1'),speaking:[...el.querySelectorAll('[data-speaking=true]')].map(e=>e.dataset.turn)}));
+  cues[id].turns.flatMap(t=>t.words).forEach((at,i)=>{if(Math.abs(sample.time-at)>0.12)expect(sample.visible[i]).toBe(sample.time>=at)});
+  expect(sample.speaking).toContain('cafe');expect(sample.speaking).toContain('river');
+  await section.screenshot({path:path.join(__dirname,`${id}-${mode}-${width}.png`)});
+  await expect(fig).toHaveAttribute('data-playback','complete',{timeout:6000});expect(await audio.evaluate(a=>a.paused)).toBe(true);
+  await fig.getByRole('button',{name:'Replay example',exact:true}).click();await expect.poll(()=>audio.evaluate(a=>a.currentTime)).toBeLessThan(1);await fig.getByRole('button',{name:'Mute example',exact:true}).click();expect(await audio.evaluate(a=>a.muted&&a.paused)).toBe(true);
+  rows.push({width,mode,id,preloadedMuted:true,mediaClockSync:true,pauseReplayMute:true,keyboard:true});
+ }
+ expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);await p.close();
+}
+const p=await browser.newPage({viewport:{width:375,height:950},reducedMotion:'reduce'});await p.goto('http://127.0.0.1:3250/demo-preview');expect(await p.locator('[data-turn] p span').evaluateAll(es=>es.every(e=>getComputedStyle(e).opacity==='1'))).toBe(true);expect(await p.locator('[data-turn] i').evaluateAll(es=>es.every(e=>getComputedStyle(e).animationName==='none'))).toBe(true);
+await p.locator('#clean').getByRole('button',{name:'Turn sound on',exact:true}).click();await p.locator('#cafe').getByRole('button',{name:'Turn sound on',exact:true}).click();await expect.poll(()=>p.locator('audio').evaluateAll(es=>es.filter(a=>!a.paused&&!a.muted).length)).toBe(1);expect(await p.locator('#clean audio').evaluate(a=>a.muted&&a.paused)).toBe(true);
+await p.evaluate(()=>{window.__mediaContexts=[];const a=document.querySelector('#cafe audio');const ctx=new AudioContext();const source=ctx.createMediaElementSource(a),analyser=ctx.createAnalyser();source.connect(analyser);analyser.connect(ctx.destination);window.__demoAnalyser=analyser;window.__mediaContexts.push(ctx);return ctx.resume()});await expect.poll(()=>p.evaluate(()=>{const data=new Float32Array(window.__demoAnalyser.fftSize);window.__demoAnalyser.getFloatTimeDomainData(data);return Math.max(...data.map(Math.abs))})).toBeGreaterThan(0.001);
+await p.goto('http://127.0.0.1:3250/');expect(await p.locator('audio').count()).toBe(0);await p.close();
+const failure=await browser.newPage();await failure.addInitScript(()=>HTMLMediaElement.prototype.play=function(){return Promise.reject(new DOMException('Blocked','NotAllowedError'))});await failure.goto('http://127.0.0.1:3250/demo-preview');await failure.locator('#clean').getByRole('button',{name:'Turn sound on',exact:true}).click();await expect(failure.getByRole('status')).toHaveText('Audio couldn’t play. Try sound again.');expect(await failure.locator('audio').evaluateAll(es=>es.every(a=>a.muted&&a.paused))).toBe(true);await failure.close();
+const nojs=await browser.newPage({javaScriptEnabled:false});await nojs.goto('http://127.0.0.1:3250/demo-preview');expect(await nojs.locator('[data-turn] p span').evaluateAll(es=>es.every(e=>getComputedStyle(e).opacity==='1'))).toBe(true);await nojs.emulateMedia({media:'print'});expect(await nojs.locator('[data-turn] p span').evaluateAll(es=>es.every(e=>getComputedStyle(e).opacity==='1'))).toBe(true);await nojs.close();
+fs.writeFileSync(path.join(__dirname,'browser.json'),JSON.stringify({rows,oneAudibleAtATime:true,decodedAudioSignal:true,reducedMotion:true,nojs:true,print:true,rejectedPlayHandled:true},null,2));console.log('PASS: all three audio options, three widths/two modes; preload/mute/sync/pause/replay/focus; one audible player; decoded output signal; reduced motion/no-JS/print; rejected play');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

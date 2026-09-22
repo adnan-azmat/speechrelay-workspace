@@ -1,0 +1,120 @@
+{
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "weights_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+  "rate": 24000,
+  "utterances": [
+    {
+      "id": "question",
+      "text": "Where shall we meet?",
+      "voice": "af_heart",
+      "seconds": 1.725,
+      "tokens": [
+        {
+          "text": "Where",
+          "start": 0.35,
+          "end": 0.575
+        },
+        {
+          "text": "shall",
+          "start": 0.575,
+          "end": 0.7125
+        },
+        {
+          "text": "we",
+          "start": 0.7125,
+          "end": 0.85
+        },
+        {
+          "text": "meet",
+          "start": 0.85,
+          "end": 1.45
+        },
+        {
+          "text": "?",
+          "start": 1.45,
+          "end": 1.625
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "text": "The cafe?",
+      "voice": "am_fenrir",
+      "seconds": 1.375,
+      "tokens": [
+        {
+          "text": "The",
+          "start": 0.175,
+          "end": 0.25
+        },
+        {
+          "text": "cafe",
+          "start": 0.25,
+          "end": 1.05
+        },
+        {
+          "text": "?",
+          "start": 1.05,
+          "end": 1.275
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "text": "By the river.",
+      "voice": "af_bella",
+      "seconds": 1.7,
+      "tokens": [
+        {
+          "text": "By",
+          "start": 0.4,
+          "end": 0.5625
+        },
+        {
+          "text": "the",
+          "start": 0.5625,
+          "end": 0.675
+        },
+        {
+          "text": "river",
+          "start": 0.675,
+          "end": 1.4
+        },
+        {
+          "text": ".",
+          "start": 1.4,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "id": "river-playground",
+      "text": "By the river.",
+      "voice": "af_heart",
+      "seconds": 1.6,
+      "tokens": [
+        {
+          "text": "By",
+          "start": 0.35,
+          "end": 0.5125
+        },
+        {
+          "text": "the",
+          "start": 0.5125,
+          "end": 0.625
+        },
+        {
+          "text": "river",
+          "start": 0.625,
+          "end": 1.3
+        },
+        {
+          "text": ".",
+          "start": 1.3,
+          "end": 1.5
+        }
+      ]
+    }
+  ]
+}
