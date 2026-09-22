@@ -42,7 +42,8 @@ lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#138 and #189 are implemented, pushed, deployed and `status:review`.**
+**#138 is implemented, pushed, deployed and closed after the owner's fresh
+sign-in pass; #189 is deployed and `status:review` for its play half.**
 
 - **#138.** The first authenticated view recovers instead of throwing.
   `/dashboard` and `/dashboard/usage` load through `ensureOrganizations`, which
@@ -113,13 +114,6 @@ it is recorded in `dicon_serve/docs/DECISIONS.md` and implemented.
 
 ## Live holds
 
-- #138 is deployed at control `132e31f` and `status:review`. The owner's pass
-  on 2026-09-22 confirmed the sign-in page, a cancelled consent, the dashboard
-  and the next-step line; the identity used already had an account, so its
-  organization kept the old name. One sign-in with a never-used Google or
-  GitHub identity (different email) remains to see **Personal** / **Default**,
-  or the owner may waive it and close on the provisioning test; the issue then
-  closes.
 - #189 is deployed at play `81ebd2c` and control `132e31f` and
   `status:review`. The owner confirmed the control next-step line live on
   2026-09-22; the finished-session hand-off waits for the next time the fleet
@@ -130,7 +124,7 @@ it is recorded in `dicon_serve/docs/DECISIONS.md` and implemented.
   same thing.
 - #172, #108 and #132 are implemented and pushed and remain in review until
   storage is live enough to produce a stored session.
-- #157, #191, #159 and #155 are closed.
+- #138, #157, #191, #159 and #155 are closed.
 - #201 remains in review until a Finish flow is run against a running fleet; do
   not start the fleet solely for that check. #196 remains research-only.
 - #137 remains open until the first scheduled Dependency audit run appears; the
