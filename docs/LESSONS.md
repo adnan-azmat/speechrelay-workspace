@@ -243,6 +243,9 @@ class of change in a browser.
 **An ORM's wrapped error carries the row's values.**
 2026-09-22 (#138): Drizzle's `DrizzleQueryError` message ends with `\nparams: <bound values>`, so the provisioning-failure log held the email-derived slug through `describeError`, whose redactor only removes credential shapes. Strip the bound-values tail before any error helper records a message; a person's data is not a credential and no existing pattern catches it.
 
+**A throwaway route probe leaves dev artifacts that break `tsc`, and a folder starting with `_` is not a route.**
+2026-09-22 (#167): forcing an error boundary meant a temporary `src/app/error-probe/page.tsx`; `__error-probe` returned 404 because Next treats an `_`-prefixed folder as private. After the probe was deleted, `next dev`'s `.next/dev/types` still declared the deleted route module and `pnpm typecheck` failed until `.next` was removed. Delete the probe and clear `.next` before writing the receipt.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current

@@ -316,6 +316,19 @@ When a fact here stops being true, change it or delete it.
   absolute URLs. (DECISIONS: "One design system, vendored byte-for-byte, and
   Status is not linked (#100, 2026-09-07)"; the `vendor-pin.mjs` mechanism,
   `speechrelay-www` `f0cae6f`/`484f18d`, has no entry of its own.)
+- **Motion, route states and the browser colour contract live in the shared
+  design system.** Duration and easing are `--duration-fast`,
+  `--duration-base` and `--ease-standard`; transitions are spent only on a
+  control or link answering an action, and one guard in `base.css` collapses
+  every animation and transition under `prefers-reduced-motion`. A
+  `forced-colors: active` block keeps edges and the focus ring, and a print
+  block serves the docs and legal pages (white sheet, chrome hidden, external
+  addresses printed). Every deployed site has a branded `not-found.tsx` and
+  `error.tsx` inside the shared chrome, and control also has
+  `dashboard/loading.tsx` and `dashboard/error.tsx`. Each layout emits
+  `theme-color` and `color-scheme` from its mode's `--color-bg`, and a per-repo
+  test compares the two. (#167, #193; www `1ca0fa9`, re-pinned docs `619fb8a`,
+  play `e385a5d`, control `8f093a7`, status `55abbb1`.)
 - **The shared header and footer group the product destinations (Product,
   Pricing, Playground, Docs) apart from access (Sign in, or the signed-in
   account); Dashboard is access, not a destination.** At 48rem and below they
@@ -398,6 +411,11 @@ When a fact here stops being true, change it or delete it.
   labelled placeholder, not an operational monitor.
 - A single git commit cannot span repositories; #107 must coordinate worker,
   consumer and policy revisions, keeping legal publication last.
+- The interaction-state evidence in #167 was partly stale when it was
+  implemented: #152 and #179 had already defined the control and menu states,
+  #195 had removed the underline-on-filled-button, #138 had replaced the
+  dashboard's three bare throws with `AccountNotReady`, and #159 had removed
+  its serial query chain. Do not rebuild those defects from the issue text.
 - Email routing, DKIM (`cf2024-1`) and DMARC are done; do not re-open them.
 - The control receipt can record `test: fail` from login-node load alone; CI on
   the same SHA is authoritative.
