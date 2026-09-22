@@ -234,6 +234,12 @@ class of change in a browser.
 **A shared link list and a page's own list can carry the same destination twice.**
 2026-09-22 (#179): adding Pricing to the shared surfaces nav put it in www's footer twice — once in the surfaces nav, once in the page's own legal list — and no test failed; only the screenshot showed it. After adding a destination to the shared chrome, grep each consumer for the same href or label and decide which list owns it.
 
+**A recoverable state's action must be the action the code actually takes.**
+2026-09-22 (#138): the dashboard's not-ready state said "Reloading this page tries again" for every missing piece, but provisioning reruns only when no organization exists, so the project variants promised a repair the reload could not make. Write each variant's next step from the code path that follows it.
+
+**An ORM's wrapped error carries the row's values.**
+2026-09-22 (#138): Drizzle's `DrizzleQueryError` message ends with `\nparams: <bound values>`, so the provisioning-failure log held the email-derived slug through `describeError`, whose redactor only removes credential shapes. Strip the bound-values tail before any error helper records a message; a person's data is not a credential and no existing pattern catches it.
+
 ## Lane lessons
 
 Lane mechanics (worktrees, specs, kill rule, review, integration) are current
