@@ -1,0 +1,32 @@
+[
+  {
+    "preferenceChanges": "reduce -> motion -> reduce -> motion passed"
+  },
+  {
+    "width": 375,
+    "twoSpeakers": true,
+    "paused": true,
+    "resumedComplete": true,
+    "noOverflow": true,
+    "errors": [],
+    "api": "unconfigured local build; API requests intercepted if made; no worker call"
+  },
+  {
+    "width": 768,
+    "twoSpeakers": true,
+    "paused": true,
+    "resumedComplete": true,
+    "noOverflow": true,
+    "errors": [],
+    "api": "unconfigured local build; API requests intercepted if made; no worker call"
+  },
+  {
+    "width": 1440,
+    "twoSpeakers": true,
+    "paused": true,
+    "resumedComplete": true,
+    "noOverflow": true,
+    "errors": [],
+    "api": "unconfigured local build; API requests intercepted if made; no worker call"
+  }
+]

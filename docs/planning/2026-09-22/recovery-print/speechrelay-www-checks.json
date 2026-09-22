@@ -1,0 +1,22 @@
+[
+  {
+    "check": "format:check",
+    "exit": 0,
+    "seconds": 3.22
+  },
+  {
+    "check": "lint",
+    "exit": 0,
+    "seconds": 43.89
+  },
+  {
+    "check": "typecheck",
+    "exit": 0,
+    "seconds": 9.43
+  },
+  {
+    "check": "test",
+    "exit": 1,
+    "seconds": 26.54
+  }
+]

@@ -1,0 +1,7 @@
+Completed and published: producer speechrelay-www `2b43cf0`; consumer pins docs `eae69be`, play `5a864cb`, control `ec64a4c`, status `dd658c1` (undeployed).
+
+The requested Astra low lane used the SpeechRelay UI skill. The illustration now reveals words over a finite sequence, animates coloured speaker signals and shows both overlapping turns simultaneously. Pause/resume/replay retains keyboard focus. Complete text remains accessible with JavaScript disabled, reduced motion and print. Marketing has three speakers; the playground remains two. No dependencies, network/audio playback or live inference claims were added.
+
+Main rendered critique at 375/768/1440 in paper/ink fixed mobile caption reflow; independent review prompted the fixed reduced-motion preference transition. Final built checks cover overlap, stable bounds, controls, focus, completion, print and static fallbacks. Marketing 227 unit tests pass; all 53 playground Chromium fixture journeys pass. Configured idle/complete/signed-out fixture screenshots inspected at three widths. Homepage gzip 174.3 kB / 180 kB budget; playground 185.9 kB / 200 kB.
+
+Final clean receipts pass in every changed repository. Read-only public checks verify both deployed replays at all three widths; GitHub deployment statuses correlate to final SHAs. Full evidence: workspace docs/planning/2026-09-22/recovery-print/PUBLICATION.md. Fixture results are not real microphone, worker or signed-in account integration proof. Existing gates remain unchanged. Acceptance complete; no remaining owner question.

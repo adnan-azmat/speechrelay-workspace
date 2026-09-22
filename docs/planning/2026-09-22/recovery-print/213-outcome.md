@@ -1,0 +1,9 @@
+Discovery complete after independent security/data-integrity review; implementation remains blocked.
+
+Control `f5d83c4` records actual SDK/application adapter retries, inventory errors, real-handler concurrency and an explicit negative feasibility finding: existing worker/control interfaces cannot establish finite accounting/writer quiescence for terminal erasure. Keep durable cleanup pending; never substitute expiry/cache delay or unconditional replacement.
+
+Evidence: 11 installed-SDK/offline-transport cases; 3 actual-handler cases on disposable private-socket PostgreSQL; 16 prior handler faults rerun; 39 existing store/ledger/deletion tests pass. Independent reviewer reran 11/11 and 16/16 and reviewed concurrency/source evidence. The race reproduces late publication after deletion finalization, not attacker possession or live erasure. SDK transport responses and discovery prototypes are not Azure writes or a production recovery adapter.
+
+#217/#218 remain blocked on a bounded validated adapter, allowlisted diagnostics (SDK entity error payloads currently reach logs), durable replacement cleanup intent, and an independently verifiable worker-wide/operator-assisted quiescence protocol. Conditional compaction must preserve final settlement and exact ETag; 412/unknown keeps intent pending, and the inert key-ID fence remains. No production handler/schema change, migration, storage/API activation or live account action. Next safe work is resolving those explicit interfaces in a separately reviewed proposal, not repeating the discovery tests.
+
+Workspace evidence: `docs/planning/2026-09-22/recovery-print/213-review.md`, adapter/concurrency harnesses and logs. Clean final receipt and publication correlation will be attached at session closeout after the independent shared-demo pin.

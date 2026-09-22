@@ -1,0 +1,4 @@
+speechrelay-www format:check 0
+speechrelay-www lint 0
+speechrelay-www typecheck 0
+speechrelay-www test 1

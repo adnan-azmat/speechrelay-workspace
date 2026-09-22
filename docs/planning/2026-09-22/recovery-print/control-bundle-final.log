@@ -1,0 +1,5 @@
+
+> speechrelay-control@0.0.0 check-bundle /home3/adnan/repos/SpeechRelay/speechrelay-control
+> node scripts/check-bundle-budget.mjs
+
+No prerendered page routes found in .next. Nothing to check for this repository.

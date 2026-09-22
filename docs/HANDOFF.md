@@ -1,107 +1,91 @@
 # Handoff
 
-Last updated: **2026-09-22** (follow-through review and shared UI publication)
+Last updated: **2026-09-22** (recovery discovery, printable docs and streaming illustration)
 
 ## Maintenance contract
 
-Every session must leave this file true. Every session rewrites this file from
-measurements made at the named SHAs. It keeps the next tasks, the measured
-baseline, pending owner questions and live holds; owner decisions belong in
-`dicon_serve/docs/DECISIONS.md`, standing rules in `docs/STANDING.md`, and
-lessons in `docs/LESSONS.md`. Live task status belongs only in GitHub.
+Every session must leave this file true. Rewrite from measurements at the named
+SHAs. Keep next tasks, baseline, pending questions and live holds here; decisions
+belong in `dicon_serve/docs/DECISIONS.md`, standing rules in `docs/STANDING.md`,
+lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-See [follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md)
-for exact commits, checks, deployment correlation and evidence limits. This
-session changed recovery design documentation and the shared conversation/print
-presentation. It did not migrate data, enable storage/API access, start workers,
-submit public forms or exercise real accounts/deletion.
+Final publication and verification: [session receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
+The previous [follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md)
+retains earlier legal/menu/recovery evidence. No production migration, cloud
+resource, live account mutation, worker, storage/API activation or legal wording
+change occurred.
 
-| Repository | HEAD | Work / verification |
+| Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | `9ab409d` | Session start; the follow-through record commit carries this handoff |
-| dicon_serve | `a3b2925` | Unchanged; existing clean receipt and current CI checked |
-| speechrelay-www | `02d05f6` | Three-person illustration and legal print selector; 227 tests/25 files |
-| speechrelay-docs | `96273ef` | Shared producer pin; 187 tests/25 files |
-| speechrelay-play | `cdbad97` | Two-person illustration and shared pin; 264 tests/23 files, 53 Chromium fixture journeys |
-| speechrelay-control | `a011dd7` | Recovery design evidence and shared pin; 404 tests/48 files |
-| speechrelay-status | `4071aad` | Shared pin; 91 tests/10 files; undeployed scaffold |
+| workspace | session record commit | This handoff and durable evidence |
+| dicon_serve | `5463f88` | Owner animated-demo direction; governance receipt |
+| speechrelay-www | `2b43cf0` | Streaming conversation and playback controls |
+| speechrelay-docs | `eae69be` | Complete printable code/helper and shared pin |
+| speechrelay-play | `5a864cb` | Two-speaker animated illustration via shared pin |
+| speechrelay-control | `ec64a4c` | Recovery discovery conclusion and shared pin |
+| speechrelay-status | `dd658c1` | Shared pin; still an undeployed scaffold |
 
-Consumer design/script pins all name committed www `02d05f6`, with independent
-byte comparisons. Local builds use webpack/WASM because of the host glibc;
-native-SWC CI is separately checked. Control uses the documented placeholder
-DATABASE_URL for offline checks. Live environment values were not exposed.
+All consumers pin committed producer `2b43cf0`. Check completion and deployment
+correlation are recorded in the session receipt; never infer live account or
+worker behavior from the offline/browser fixtures. Builds here use the documented
+webpack/WASM fallback; native CI is checked separately.
 
 ## This session
 
-- **#213 remains partial.** Control `a873d51` documents 16 actual-handler fault
-  cases (including rejected and lost-acknowledgement COMMIT), actual worker
-  compatibility for a full inert tombstone, six protocol-model interleavings,
-  and a real two-client PostgreSQL lock primitive. The model is not an adapter
-  test; the lock primitive is not handler concurrency proof. Independent review
-  leaves actual adapter retries, handler races, inventory failures, broader
-  no-secret assertions and terminal cleanup/accounting quiescence unresolved.
-  #217/#218 remain blocked; no backend repair or implementation approval.
-- **#211 completed its bounded evidence sweep.** Public GET/HEAD deployment
-  evidence, targeted docs links/anchors/pagers/copy and menus at 375/768/1440
-  accepted #153, #181, #121 and #122. Those four issues and #211 are closed.
-  #179/#177/#167/#193 retain specific mixed live or coverage criteria; no blanket
-  closure. Clipboard tests used a stub and unavailable fallback, not native OS
-  clipboard proof. Signed-in control and worker inference remain untested.
-- **#214 complete.** Repeated named turns with explicit overlap; marketing has
-  three speakers and an explicit two-speaker free-playground note. Playground
-  has two speakers. Full static text works without JS or motion, once in reading
-  order. Independent rendered review accepted paper/ink and play fixture states.
-- **#219 legal fix verified; broader docs criterion remains.** Only explicit
-  shared site chrome disappears in print. Privacy/Terms/DPA retain title/date
-  once, and legal body text matches published content unchanged. Screen keyboard
-  checks and Chromium PDFs pass. Docs titles/prose/lists remain readable, but
-  long Quickstart code clips on narrow print views and its helper stays collapsed.
-  These existing docs rules were not changed by the selector fix. Keep #219 in
-  review until the printable-code criterion is resolved; do not claim full print
-  acceptance from legal evidence alone. Physical-phone/AT gates stay with #193.
-
-All source review, commands/results, inspected screenshots and PDFs are in
-[follow-through](planning/2026-09-22/follow-through/). Playground fixtures prove
-browser behavior only. Public checks do not sign in, submit forms or run inference.
-A custom-port e2e attempt failed three origin/clipboard assertions; the unchanged
-standard-port Chromium suite passed 53/53. No assertion was weakened to pass.
+- **#213 discovery complete.** Eleven installed-SDK/offline transport cases,
+  three actual-handler cases on disposable private-socket PostgreSQL, sixteen
+  prior handler faults and 39 existing targeted tests pass. Independent review
+  accepts a negative feasibility result: current interfaces cannot establish
+  finite accounting/writer quiescence for terminal erasure. Keep #217/#218
+  blocked on bounded validated recovery/inventory, durable cleanup and a reviewed
+  quiescence protocol. Do not repeat primitive tests or treat prototypes as
+  implemented adapters. No repair or recovery activation landed.
+- **#219 docs criterion complete and published.** Local print-only CSS wraps long code,
+  expands closed helpers and permits pagination. Screen disclosure/copy and
+  source bytes remain unchanged. Three-width print/screens, no-JS helper and
+  seven-page PDF checked; all four complete code sources present, no out-of-page
+  words. Earlier published legal selector correction remains unchanged.
+- **#220 owner side request complete and published, using the requested Astra low lane.** Finite
+  streaming words, simultaneous overlap, named speaker colours/signals and
+  pause/resume/replay. Stable dimensions; complete accessible static/no-JS/
+  reduced-motion/print content. Main rendered critique fixed caption reflow;
+  independent review prompted a preference-switch fix. Marketing uses three
+  speakers, playground two. No dependencies or live-service claims added.
+- **#221 filed ready** for the independently reproduced diagnostic gap: raw
+  SDK entity errors can pass salt/digest and attribution into projection logs.
+  Actual generated plaintext remained absent from SQL/status/logs in the test.
+  This is a fixture finding, not evidence of a real production leak.
 
 ## Next session
 
-Check each issue's latest comments and owned-path history before editing. Do not
-repeat the completed acceptance sweep or reimplement the conversation component.
-Take these unfinished tasks first (two tasks because recovery is large):
+Recheck current issue comments, owned-path history and checkouts. Two related
+control tasks, with the security repair first:
 
-1. **#213 — finish recovery discovery and interface review.** Read control
-   `docs/designs/key-projection-recovery.md` at `a873d51` or later and the
-   follow-through independent review. Prove actual adapter retry/conflict behavior,
-   actual handler scheduling and inventory faults. Define durable cleanup intent,
-   accounting quiescence and conditional terminal removal before #217/#218 can
-   become ready. Keep worker compatibility and no-secret negative assertions.
-2. **#219 — finish the docs printable-code criterion.** The legal selector fix
-   is already published and must not be repeated. Reconcile the original
-   pin-only consumer scope with this newly confirmed existing docs limitation;
-   use the smallest reviewed docs print change or a clearly recorded criterion
-   split with its own ready follow-up. Inspect narrow views and actual PDF code,
-   including the complete helper; preserve normal disclosure/copy behavior,
-   source bytes, legal wording and shared producer ownership.
-
-Safe alternate: **#215 bounded history continuation**, verified open/ready and
-reviewed against `docs/designs/history-continuation.md` at `bc3d92f`. Its adapter/
-schema checkpoint needs engineering/security review before consumers. Additive
-migration generation/testing is local work, not permission to run it in production.
-Keep #216 blocked on that adapter/schema, and preserve #107's storage hold.
+1. **#221 — bound key projection diagnostics.** Replace raw SDK payload logging
+   at the context-specific boundary with allowlisted failure classes. Preserve
+   useful unrelated diagnostics and HTTP/projection semantics. Port sentinel
+   assertions to the deterministic fast tier; inspect linked callers and run
+   independent security review. Discovery evidence is in recovery-print.
+2. **#215 — persist bounded history synchronization progress.** Use the reviewed
+   `docs/designs/history-continuation.md` and the issue's normative snapshot.
+   Review the adapter/schema checkpoint before consumers. Preserve #206/#207,
+   storage-off behavior, source authorization, tombstones, and separate SQL
+   pagination. Generate/replay additive migration locally against populated
+   fixtures; that is not permission to apply it in production. Keep #216 blocked
+   until the shared adapter/schema is accepted; #107 stays held.
 
 ## Pending owner question
 
-No owner input needed for the next session. The remaining decisions are ordinary
-engineering review and evidence work. Existing brand, legal, live-account,
-storage/access and deployment gates remain authoritative. Ask only if a concrete
-proposal actually needs a new reserved decision; do not ask settled questions.
+No owner input needed for the next session. Both selected tasks are open/ready.
+Engineering review is not an owner gate. Any eventual production migration must
+come with its concrete reviewed proposal before asking; do not ask now or infer
+approval from this handoff. Existing legal/live-account/storage/exposure gates
+remain unchanged.
 
 ## Live holds and prior-session evidence
+
 
 - #107 remains held. Read-only public health now reports schema expected/applied **15**;
   the prior `0014` note is stale. This session performed no migration. Storage is not enabled
@@ -124,8 +108,8 @@ proposal actually needs a new reserved decision; do not ask settled questions.
   tests/43 fixture e2e. Original <10 kB raw failed. #211 explicitly adopted the
   measured purpose-based criterion and closed it; do not repeat the split.
 - #180 publication/served-source prerequisite is now verified by #208. #193 retains
-  physical-device/browser criteria. #219 restores legal identity; its broader docs
-  printable-code criterion remains open (long lines and collapsed helper).
+  physical-device/browser criteria. #219 restores legal identity and now also
+  completes the docs printable-code criterion (long lines and collapsed helper).
   Other review residuals live in their issues and acceptance-211.md, not an
   owner-only blanket hold. Routine fixture acceptance does not replace live gates.
 - #116/#117/#137/#138/#155/#157/#159/#191 remain previously closed. #155's prior
@@ -136,11 +120,7 @@ proposal actually needs a new reserved decision; do not ask settled questions.
 
 [Audit](PRODUCT_AUDIT_2026-09-22.md), [roadmap](PRODUCT_ROADMAP.md),
 [original specifications](planning/2026-09-22/README.md),
-[prior publication](planning/2026-09-22/implementation/PUBLICATION.md), and
-[current publication](planning/2026-09-22/follow-through/PUBLICATION.md).
-Current issue comments are authoritative for live residuals; evidence snapshots
-are historical, not another tracker. Final workspace tests: 32 passed. GitHub-probing doctor: OVERALL ok; all six
-product checkouts clean and synchronized, valid receipts and green CI. The four
-production deployment records match their pushed site SHAs. Exact receipts and
-CI/deployment records are in the current publication receipt. Earlier handoffs and original implementation evidence remain
-under planning/2026-09-22; no release hold or original evidence was discarded.
+[implementation receipt](planning/2026-09-22/implementation/PUBLICATION.md),
+[follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md),
+[current receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
+Current issue comments remain authoritative for live residuals.

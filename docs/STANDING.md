@@ -219,8 +219,10 @@ When a fact here stops being true, change it or delete it.
   #214): repeated named turns and explicit overlap, three speakers on marketing
   and two in the free playground. Label it illustrative; preserve the full static
   transcript, existing Transcript identity and the two-speaker playground limit.
-  This supersedes the earlier recorded-example treatment. (DECISIONS:
-  2026-09-22 experience and conversation-example direction.)
+  The owner subsequently requested lightweight streaming-word animation and
+  simultaneous turns (#220), with playback controls and a complete static
+  fallback. This supersedes the earlier recorded-example treatment. (DECISIONS:
+  2026-09-22 experience/conversation-example and animated-demo directions.)
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby

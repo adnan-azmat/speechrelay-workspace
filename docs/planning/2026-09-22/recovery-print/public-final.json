@@ -1,0 +1,75 @@
+[
+  {
+    "site": "www",
+    "width": 375,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 3,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 2,
+    "noOverflow": true
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 3,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 2,
+    "noOverflow": true
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 3,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "status": 200,
+    "pauseResumeComplete": true,
+    "speakers": 2,
+    "noOverflow": true
+  },
+  {
+    "site": "docs",
+    "printBlocks": [
+      {
+        "wrap": "pre-wrap",
+        "visible": true,
+        "noClip": true
+      },
+      {
+        "wrap": "pre-wrap",
+        "visible": true,
+        "noClip": true
+      },
+      {
+        "wrap": "pre-wrap",
+        "visible": true,
+        "noClip": true
+      },
+      {
+        "wrap": "pre-wrap",
+        "visible": true,
+        "noClip": true
+      }
+    ]
+  }
+]

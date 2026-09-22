@@ -1,0 +1,7 @@
+speechrelay-docs format:check 0
+speechrelay-docs lint 0
+speechrelay-docs typecheck 0
+speechrelay-docs test 0
+speechrelay-docs build 0
+speechrelay-docs check-bundle 0
+speechrelay-docs text-hygiene 0

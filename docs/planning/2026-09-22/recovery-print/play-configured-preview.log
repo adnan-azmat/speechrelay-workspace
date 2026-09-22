@@ -1,0 +1,7 @@
+▲ Next.js 16.3.5
+- Local:         http://127.0.0.1:3254
+- Network:       http://127.0.0.1:3254
+✓ Ready in 411ms
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+✓ Running next.config.ts took 347ms

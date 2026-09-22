@@ -1,0 +1,50 @@
+[
+  {
+    "width": 375,
+    "state": "idle",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  },
+  {
+    "width": 375,
+    "state": "complete",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  },
+  {
+    "width": 768,
+    "state": "idle",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  },
+  {
+    "width": 768,
+    "state": "complete",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "state": "idle",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "state": "complete",
+    "fixture": true,
+    "twoSpeakers": true,
+    "turns": 6,
+    "noOverflow": true
+  }
+]

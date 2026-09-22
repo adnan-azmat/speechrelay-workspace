@@ -1,0 +1,178 @@
+[
+  {
+    "width": 375,
+    "mode": "paper",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.53678"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.53678"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "width": 375,
+    "mode": "ink",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.536915"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.536915"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "mode": "paper",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.537638"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.537638"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "mode": "ink",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.537435"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.537435"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "mode": "paper",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.283553"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.283553"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "mode": "ink",
+    "overlap": [
+      {
+        "speaker": "mara",
+        "words": [
+          "1",
+          "0.536316"
+        ],
+        "signal": "1"
+      },
+      {
+        "speaker": "jon",
+        "words": [
+          "1",
+          "0.536316"
+        ],
+        "signal": "1"
+      }
+    ],
+    "paused": true,
+    "completed": true,
+    "stableBounds": true,
+    "replayFocus": true,
+    "printFull": true,
+    "errors": []
+  },
+  {
+    "js": false,
+    "staticFull": true
+  },
+  {
+    "js": true,
+    "staticFull": true
+  }
+]

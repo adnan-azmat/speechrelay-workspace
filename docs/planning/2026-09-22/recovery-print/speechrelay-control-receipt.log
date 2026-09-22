@@ -1,0 +1,16 @@
+session-doctor — read-only report
+repo:      /home3/adnan/repos/SpeechRelay/speechrelay-control
+sha:       ec64a4c6ec7746cb654e74dfa30708c4a98f7cdc
+branch:    main (expected: main) [ok]
+tree:      clean [ok]
+worktrees: 5 [ok]
+  - /home3/adnan/repos/SpeechRelay/speechrelay-control (main)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-206 (detached)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-207 (detached)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-212 (detached)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-213 (detached)
+manifest:  .speechrelay/manifest.json [ok]
+tools:     git 2.43.7, node v24.3.0, pnpm 10.15.0 [ok]
+env:       AUTH_GITHUB_ID absent, AUTH_GITHUB_SECRET absent, AUTH_GOOGLE_ID absent, AUTH_GOOGLE_SECRET absent, AUTH_SECRET absent, AUTH_URL absent, CONTENT_STORAGE_LIVE absent, DATABASE_URL present, KEYSTORE_BACKEND absent, KEYSTORE_FILE_PATH absent, KEYSTORE_TABLE_ENDPOINT absent, KEYSTORE_TABLE_NAME absent, NODE_ENV absent, PLAYGROUND_AUDIO_SECONDS absent, PLAYGROUND_GRANTS_PER_DAY absent, PLAYGROUND_LIFETIME_AUDIO_SECONDS absent, PLAYGROUND_ORIGIN absent, PLAYGROUND_TOKEN_TTL_SECONDS absent, WORKER_HEALTH_URL absent [reported]
+evidence:  all 5 required checks pass at ec64a4c6ec7746cb654e74dfa30708c4a98f7cdc [ok]
+OVERALL:   ok (exit 0)
