@@ -1,0 +1,16 @@
+[
+  {
+    "issue": 203,
+    "mutation": "void stream;",
+    "compiled": true,
+    "test_exit": 1,
+    "detected": true
+  },
+  {
+    "issue": 206,
+    "mutation": "return { kind: \"rejected\", code: \"request_rejected\", status: 400 };",
+    "compiled": true,
+    "test_exit": 1,
+    "detected": true
+  }
+]

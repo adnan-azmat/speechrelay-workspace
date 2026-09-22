@@ -1,0 +1,22 @@
+[
+  {
+    "draft": "212-history-sync",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/215",
+    "status": "status:ready"
+  },
+  {
+    "draft": "212-retention-sweep",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/216",
+    "status": "status:blocked"
+  },
+  {
+    "draft": "213-projection-intents",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/217",
+    "status": "status:blocked"
+  },
+  {
+    "draft": "213-projection-reconciliation",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/218",
+    "status": "status:blocked"
+  }
+]

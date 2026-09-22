@@ -1,0 +1,40 @@
+{
+  "body": "## Outcome\n\nBefore commercial key access opens, issuance and revocation have an evidence-backed recovery design for partial external writes.\n\n## Evidence and reconciliation\n\nAudit date: 2026-09-22. Repository baseline: `3b1ba2e`.\n\n`src/app/api/projects/[projectId]/keys/route.ts` explicitly notes SQL COMMIT failure after KeyStore.put can leave an authenticating store record without api_keys ownership. Current API issuance is disabled by apiAccessForPlan. Inspect playground projection separately: its reservation/expiry semantics are not identical. Linked #34/#87/#190.\n\n## Scope and owned paths\n\nOwner: `speechrelay-control`. Discovery only: issuance/revocation handlers, keystore implementations, playground-ledger, existing tests; design document and implementation issues. No real keys, external store changes, workers or API activation.\n\nNo model, inference, GPU, serving architecture, Azure arrangement, deployment, storage/access activation, or legal publication work. Do not claim another session's paths or broaden its active issue.\n\n## Implementation specification\n\n- Inject store failure, store success then SQL commit failure, ambiguous put result, failed revocation, repeated retry and account deletion racing issuance in an offline harness.\n- Determine what orphan records are usable without a returned plaintext token; separate operational inconsistency from demonstrated exploitability.\n- Specify usable-before-response, idempotency and ownership rules for both issuance surfaces. Never persist plaintext or recover it after issuance.\n- Determine how a repair intent survives the very database failure it repairs before proposing an outbox. Compare supported store lookup/revocation capabilities; identify any missing application interface explicitly.\n- Deliver a reviewed transaction/repair state machine, safe additive migration and rollback ordering if needed, redacted diagnostic fields, and bounded implementation follow-ups. Do not silently turn a proposed design into authorization to enable paid/API access.\n\n### Failure matrix and compatibility deliverable\n\nUse a standalone offline harness/proxy around existing transaction/store interfaces to inject \u201cput wrote then threw\u201d and \u201cCOMMIT failed after put\u201d; if a seam is absent, specify the minimal future test seam explicitly and label the scenario unexecuted until demonstrated. Do not change production handlers merely to conduct this discovery.\n\nCompare store-first compensation, database-first pending projection and inventory reconciliation. The current KeyStore supports put/revoke/list, not arbitrary lookup/delete; decide whether bounded inventory is sufficient and document cost/limits. Never add synchronous worker-admission changes. Write separate API and playground state machines; playground reservation/expiry behaviour is preserved unless a later explicitly reviewed task changes it.\n\nAccount deletion must win over new issuance once its deletion marker is established; completed deletion must leave no usable unrevoked projected credential. Specify linearization/repair behaviour around that invariant. Compare any chosen migration with the current journal/schema level15, rechecking before implementation; provide additive rollout and rollback order, or say no schema change is needed with evidence. All fixtures use fake credentials and API_ACCESS_PLAN_CODES remains empty in the live application. No real token or permission is created.\n\n## Acceptance criteria\n\n- Every failure boundary has a reproducible offline outcome and specified recovery/unknown state.\n- Repair cannot widen permissions or resurrect a revoked/deleting account\u2019s credential.\n- Follow-ups state safe release ordering and no-secret assertions; unresolved interface decisions block implementation.\n\n## Design and visual evidence\n\nNo visual change required; do not modify application UI.\n\n## Verification\n\nThis is a documentation/discovery task. Run `pnpm doctor` and `pnpm text-hygiene` in control, plus the targeted offline checks below when they supply evidence; do not run production builds or write check receipts merely for this design document.\n\nRun relevant existing integration/file-store/table-store/playground-ledger/account-deletion tests offline as needed; list exact subset used in discovery report. No network store or production account required. Markdown-only design does not require product build.\n\nLocal/fake-store/browser-fixture proof does not discharge real OAuth, live credentials, worker integration, or storage gates. No new production account, form submission, or destructive live check without its existing authorization.\n\n## Dependencies and execution guidance\n\nNo dependency for offline discovery. Schedule in later commercial-readiness milestone; actual access stays held. This is not part of the first current-product sequence.\n\nMedium/high discovery; strong application/security designer plus independent security review.\n\nPriority `P2` uses the existing queue meanings (P0 ship-blocker, P1 needed for launch, P2 needed to scale, P3 later). This issue does not silently amend #93's owner-approved release bar.\n\n## Completion evidence\n\nAttach final SHA, exact owned-path diff, actual command results, acceptance-by-acceptance reviewer findings, behavioural regression evidence, screenshots where required, and deployed versus local status. State unknowns explicitly. Recheck current issue comments and `git log -- <owned paths>` before editing and before completion. Keep live task status in this central issue; preserve linked issues' historical evidence and gates.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABWCdprQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Batch 4: assigned to a distinct Astra low lane in an isolated worktree. Main owns review, integration, browser evidence and queue adjudication. No commit, push, deployment or activation in this session.",
+      "createdAt": "2026-09-22T09:10:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/213#issuecomment-5773945261",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCHQ",
+      "name": "status:in-progress",
+      "description": "Actively being implemented",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+      "name": "repo:speechrelay-control",
+      "description": "Control plane repository",
+      "color": "0052cc"
+    }
+  ]
+}

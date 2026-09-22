@@ -1,0 +1,50 @@
+[
+  {
+    "width": 375,
+    "javascript": true,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "verified"
+  },
+  {
+    "width": 375,
+    "javascript": false,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "not applicable"
+  },
+  {
+    "width": 768,
+    "javascript": true,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "verified"
+  },
+  {
+    "width": 768,
+    "javascript": false,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "not applicable"
+  },
+  {
+    "width": 1440,
+    "javascript": true,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "verified"
+  },
+  {
+    "width": 1440,
+    "javascript": false,
+    "allElevenLinksKeyboard": true,
+    "currentHref": "/streaming",
+    "helperNativeDisclosure": true,
+    "clipboardFallback": "not applicable"
+  }
+]

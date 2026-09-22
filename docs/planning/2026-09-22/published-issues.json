@@ -1,0 +1,62 @@
+{
+  "A": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/202",
+    "number": 202,
+    "title": "Add portable, scoped UI design skills for SpeechRelay"
+  },
+  "B": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/203",
+    "number": 203,
+    "title": "Bound and cancel playground startup without leaking microphone capture"
+  },
+  "C": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/204",
+    "number": 204,
+    "title": "Keep playground controls, progress and transcript in one working region"
+  },
+  "D": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/205",
+    "number": 205,
+    "title": "Make playground unavailability copy match what the probe actually knows"
+  },
+  "E": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/206",
+    "number": 206,
+    "title": "Recover settings and deletion actions from uncertain mutation outcomes"
+  },
+  "F": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/207",
+    "number": 207,
+    "title": "Explain storage-off settings without disabling legacy data cleanup"
+  },
+  "G": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/208",
+    "number": 208,
+    "title": "Make the Quickstart helper executable and preserve authoritative final text"
+  },
+  "H": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/209",
+    "number": 209,
+    "title": "Make developer entry and mobile documentation topics discoverable"
+  },
+  "I": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/210",
+    "number": 210,
+    "title": "Connect pricing directly to the currently available playground"
+  },
+  "J": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/211",
+    "number": 211,
+    "title": "Complete routine UI acceptance with durable per-issue evidence"
+  },
+  "K": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/212",
+    "number": 212,
+    "title": "Design continuation-safe history synchronization and retention scans"
+  },
+  "L": {
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/213",
+    "number": 213,
+    "title": "Specify recovery for database and key-store projection disagreement"
+  }
+}

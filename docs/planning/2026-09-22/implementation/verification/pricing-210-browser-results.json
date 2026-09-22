@@ -1,0 +1,17 @@
+[
+  {
+    "width": 375,
+    "keyboardWaitlist": true,
+    "playgroundHref": "https://play.speechrelay.online"
+  },
+  {
+    "width": 768,
+    "keyboardWaitlist": true,
+    "playgroundHref": "https://play.speechrelay.online"
+  },
+  {
+    "width": 1440,
+    "keyboardWaitlist": true,
+    "playgroundHref": "https://play.speechrelay.online"
+  }
+]

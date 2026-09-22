@@ -1,0 +1,89 @@
+{
+  "dicon_serve": {
+    "head": "eb29c64b8e49278ed8babb59e30bdaec3cd9261a",
+    "localOwnedFileSha256": {
+      "docs/API.md": "c07160c9773f161d8a1919a01fafa90cf08c4e0ab0e928b65c1e9bde6b0edfe0",
+      "docs/DECISIONS.md": "1c431869add245edbf47b51f02c9e6db1afae1f46f2e829ed2731e9591f08e6c"
+    }
+  },
+  "speechrelay-www": {
+    "head": "1ca0fa9359a5914eb74a0ffca84383028c6baed5",
+    "localOwnedFileSha256": {
+      "src/app/pricing/page.module.css": "1012be556127e6078669362068b9ccbfb3905a086adb8d688d785913588d6a48",
+      "src/app/pricing/page.tsx": "c46eea982666f3b7068c6c51a84a354388d8308490d244cc9b9c98cef4de7ec2",
+      "src/lib/pricing.ts": "c1cdbbf5432978d2abf455139a1ad5b2d42bbae048a4d627e6d1142bb25d8df1",
+      "tests/pricing.test.tsx": "79616a8e68c5886ba8a18e138d41d62cc517976ccfe7f3b0f051e79f238414db"
+    }
+  },
+  "speechrelay-control": {
+    "head": "3b1ba2ee09208dd3624e483d1ece136e219025b5",
+    "localOwnedFileSha256": {
+      "src/app/dashboard/requests.ts": "0721d436b01a41affd6ffb5c3e3654ecaa1abf6c7657fb3c0c6dcbb7e4d8caf7",
+      "src/app/dashboard/retention-panel.tsx": "6b1df0ccbb24d19c55d95312e3d2b0e4dcc032c2356c136c68f0da2eb464c1dc",
+      "src/app/dashboard/settings/account-deletion-panel.tsx": "8fba45fab29538f263cdee2cd886e9f96297f931a78d7c07b608667771b151f4",
+      "src/app/dashboard/settings/erasure-panel.tsx": "a32e5ff336d12af6081c497362acadd6c9d40b5dca634c1c08f64a7a8b59ecff",
+      "src/app/dashboard/settings/page.tsx": "31f139a4d5084b8b93f60016760b22baf697b60f164b43478d2b9ffa791de26a",
+      "tests/dashboard-requests.test.tsx": "c9a8b0e8a7863d579c53cd2648d72cc8d448254136ae83273541597fe562e6a5",
+      "tests/dashboard.test.tsx": "a22ae8cb03e09ad565191e2fe7d8f65886e0c314f864bccd95bfc4bfa37c4738",
+      "docs/designs/history-continuation.md": "6641b8dc46e3a759f8b483cbbb5a77cdcd42a8a6cf325261f95ce1ed1a3091ab",
+      "docs/designs/key-projection-recovery.md": "74c1402a764528de75a39c1b608ef434f46afeb7febdd2f6f285bef61af01bd8",
+      "docs/planning/212-history-sync.md": "dff787daeb2655560e00e417de0e1de07f7b1aa5e01288009261036cb016c0ee",
+      "docs/planning/212-retention-sweep.md": "b91137a0cedb81a4f7d6a8a4b5456dba720235113893c40aed353f3f54c00d4a",
+      "docs/planning/213-projection-intents.md": "21eb43e1b953f5950b99482cc05e0379e3b50277d74284f60db1fbb2f5fc6e79",
+      "docs/planning/213-projection-reconciliation.md": "de884606e9407f8551b9db36a80eb6e9802bb0b4771b8b2c3b7011e69ad1892a",
+      "tests/settings-recovery.test.ts": "e89f577e786cf27d6f48e325ae44f952cacf22ec440ac731f72819a4a4be5077"
+    }
+  },
+  "speechrelay-play": {
+    "head": "f02dbfd584401684442be9968c5e740abc5f6ba2",
+    "localOwnedFileSha256": {
+      "e2e/accessibility.spec.ts": "399850bfe35f23d8941d03a1b61fc88acbfd907fccc32b6cfea7c422bd5c5b42",
+      "e2e/account.spec.ts": "d2696fb44afa9c388db3daa75d6d9819ab044f709670f07c5c12bd011d1c2722",
+      "e2e/fixtures.ts": "46ff21de32e4b9d357d219ea915bc6320346d29e6c4746252eb10fc1c61a65b3",
+      "e2e/results.spec.ts": "886a29d97bb704dad3f7ee3187d47bde152bb02bfc6e4bca28a3b010087a2a81",
+      "e2e/session.spec.ts": "ea15e7d73b2a754db3cb319aa770982bf8ad85c533c7587cdad2fcd3bd01a439",
+      "src/app/page.module.css": "351ad21aee6e63206f2f4ffb58959e137674b87cb611b452ea1283448e975486",
+      "src/app/page.tsx": "c073f4e351e7b448a1516a4829d5912389e2d80a9de2c35be11344edc2367a2a",
+      "src/app/playground.tsx": "f1e5f3dfe78ce78b4c723f9e39eec1a64aa803599b1d05020b273aaa297b7750",
+      "src/lib/account.ts": "9f32ddb1f8e4290d532ed1af52f59e8e5dfb796a13cb00c3437c2a282f0d5d5c",
+      "src/lib/fleet.ts": "cc4d4e9e792a9ea93beedb6ad58101957f41e6cc04aa7ad07816d6c846c4f9b4",
+      "src/lib/messages.ts": "7215882489b673b1cac0ec69a2669252a68137cb10f654d8b6199bcb652e1dae",
+      "src/lib/session.ts": "81f9793b83d91f74a5b86367e79cb93211aec64c35ca519c2495feaff4d4cc96",
+      "tests/account.test.ts": "118af56f497aee388f12b9813b7ee98cca260a4b07fa7e18fcea08ffc1b68f69",
+      "tests/content-policy.test.tsx": "31b697770d69269864b78bc355732491b550a38d2fbf6a33c52c04db97291629",
+      "tests/fleet.test.ts": "fa2d7f749c12b78ecc13c0ad8c8535c37a2a1284ee4826333bfa52fe4ca971b8",
+      "tests/messages.test.ts": "caa8d3dc84a9247642a3c433122fecc87d785d80f826f58603e666dd0c19c51e",
+      "tests/playground-chunk-failure.test.tsx": "29bbba2dd6b39a9a695a9ec35fd6f4fcf3bc19c0d5067e98b81a5f12416a15a0",
+      "tests/playground-lifecycle.test.tsx": "de9526297d4d14f9164792b42c7cae97abd0edd91bcc9f6de0092c86a53ae631",
+      "tests/playground-recovery.test.tsx": "6081d35cd9d56876ef31c41b93d6b8538b1c362c9b99d27a6dfdccdf398f2243",
+      "tests/playground-terminal-state.test.tsx": "63dec05ec093a7fbc0fb009bf5af2c0a428bbfb36d5f7ac296b3ab1c4aea9c45",
+      "tests/session.test.ts": "34ae6272e2f0a15c2151cea61b69c3a7b30090a6652699ee428833e401966a60",
+      "e2e/availability.spec.ts": "e8172e01ff419be2747640d8311ac342034785055f0ff2938d0ca1e071c2b241",
+      "e2e/startup.spec.ts": "f23870bbf9692f60816f2f3c36c4ed5dc191b08440f2358844806dcd4f4fabf7",
+      "src/lib/deadline.ts": "e7ea5d772818195eb8946646e9d88207e4c280fccd7840fde4963ce07f3bbd7d",
+      "tests/deadline.test.ts": "45b08371d6808007e8fb422ab9d21aceef421918a644c8ec06af3eb3fd4386a0"
+    }
+  },
+  "speechrelay-docs": {
+    "head": "619fb8aeae0f1907eab6a7a769043e2f3f0d147c",
+    "localOwnedFileSha256": {
+      "src/components/article.module.css": "5eaf07faa003e9e1bae2371abcabd2c52e6081d0d6d120f4bd08534dfb09d272",
+      "src/components/article.tsx": "9dbd8d8f6af08ad9e1c04fd809ad6a9487367ddfe5af87d8763ef833f5e9bde3",
+      "src/components/docs-nav.module.css": "0975e95c4fc1fc6580b8e8ce53702a9e28a38c0ab51153915423685054c36eb9",
+      "src/components/docs-nav.tsx": "f1530b2c4e521486e7483010cdc9f649f33d3e0d1a4b43030735d2aae68d4c57",
+      "src/lib/content/blocks.ts": "8bddfd7ccde5069d67acfd68d3e0135e08343d07f4b4f7245548dee8aa502647",
+      "src/lib/content/home.ts": "ce9790a9ffbf4203a9d43ad5863c610fe2922ff145f5b1ec5f7805df030ad36c",
+      "src/lib/content/quickstart.ts": "569c0667bce0360b445e21b21a94ce5e32b4c49b9574dbea4c012901a59a2647",
+      "tests/availability.test.ts": "1adf7c0822e5dd16bb24808787228c5479ecd2714dab1ad9a0ca1ffa11d21076",
+      "tests/docs-nav.test.tsx": "1e74dc176a9e29c9c1bbf3ec1936425cc4e578ee3512a9987b1738b4e8329f42",
+      "tests/nav.test.tsx": "34fe8ba852f7b9a44ecf3362e3dfd2504b48e9cd86740b832c6f8f6740add933",
+      "tests/pages.test.tsx": "220e61bbaa6d8c41b4967c5ef7a36f4dbcc9f4cb1c9283f5ed4597080534fd80",
+      "src/lib/examples/quickstart-client.ts": "fa732f253eb2a06afec8ccd76b492c1d5e1419cd3625aa8a59310124dcc9a0a9",
+      "tests/quickstart-client.test.ts": "2385f9bb07abc8ee33cad2b86e30a027a013b9bfd528a17a33bbb8e8930be7ca"
+    }
+  },
+  "speechrelay-status": {
+    "head": "0fba1fec45d0ffc0adf4adee3d275da5cb406249",
+    "localOwnedFileSha256": {}
+  }
+}

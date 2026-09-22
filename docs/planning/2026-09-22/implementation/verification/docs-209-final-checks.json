@@ -1,0 +1,17 @@
+[
+  {
+    "command": "pnpm format:check",
+    "exit": 0,
+    "seconds": 4.8
+  },
+  {
+    "command": "pnpm build",
+    "exit": 0,
+    "seconds": 35.6
+  },
+  {
+    "command": "pnpm check-bundle",
+    "exit": 0,
+    "seconds": 1.2
+  }
+]

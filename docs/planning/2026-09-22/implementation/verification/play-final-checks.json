@@ -1,0 +1,22 @@
+[
+  {
+    "command": "pnpm format:check",
+    "exit": 0,
+    "seconds": 5.0
+  },
+  {
+    "command": "pnpm test",
+    "exit": 0,
+    "seconds": 34.2
+  },
+  {
+    "command": "pnpm test:e2e",
+    "exit": 0,
+    "seconds": 70.8
+  },
+  {
+    "command": "pnpm check-bundle",
+    "exit": 0,
+    "seconds": 1.0
+  }
+]

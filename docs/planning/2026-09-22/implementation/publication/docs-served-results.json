@@ -1,0 +1,23 @@
+[
+  {
+    "width": 375,
+    "elevenTopicsKeyboard": true,
+    "currentHref": "/streaming",
+    "servedHelperMatches": true,
+    "sha256": "bbfea9618fc7cc229499e29cbb27da4a55446745d19fb0568bba747b5e44c8fa"
+  },
+  {
+    "width": 768,
+    "elevenTopicsKeyboard": true,
+    "currentHref": "/streaming",
+    "servedHelperMatches": true,
+    "sha256": "bbfea9618fc7cc229499e29cbb27da4a55446745d19fb0568bba747b5e44c8fa"
+  },
+  {
+    "width": 1440,
+    "elevenTopicsKeyboard": true,
+    "currentHref": "/streaming",
+    "servedHelperMatches": true,
+    "sha256": "bbfea9618fc7cc229499e29cbb27da4a55446745d19fb0568bba747b5e44c8fa"
+  }
+]

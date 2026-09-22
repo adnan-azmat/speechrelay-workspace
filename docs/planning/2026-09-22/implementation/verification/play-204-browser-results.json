@@ -1,0 +1,92 @@
+[
+  {
+    "width": 375,
+    "state": "idle",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "state": "active",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "state": "finishing",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "state": "complete",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "state": "no-speech",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "state": "disconnected",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "idle",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "active",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "finishing",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "complete",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "no-speech",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "state": "disconnected",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "idle",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "active",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "finishing",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "complete",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "no-speech",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "state": "disconnected",
+    "fixture": true
+  }
+]

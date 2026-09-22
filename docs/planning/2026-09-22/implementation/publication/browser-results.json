@@ -1,0 +1,194 @@
+[
+  {
+    "name": "pricing",
+    "width": 375,
+    "url": "https://www.speechrelay.online/pricing",
+    "status": 200,
+    "expected": "Start with the free playground.",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "pricing",
+    "width": 768,
+    "url": "https://www.speechrelay.online/pricing",
+    "status": 200,
+    "expected": "Start with the free playground.",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "pricing",
+    "width": 1440,
+    "url": "https://www.speechrelay.online/pricing",
+    "status": 200,
+    "expected": "Start with the free playground.",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "docs",
+    "width": 375,
+    "url": "https://docs.speechrelay.online/",
+    "status": 200,
+    "expected": "Integrate",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "docs",
+    "width": 768,
+    "url": "https://docs.speechrelay.online/",
+    "status": 200,
+    "expected": "Integrate",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "docs",
+    "width": 1440,
+    "url": "https://docs.speechrelay.online/",
+    "status": 200,
+    "expected": "Integrate",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "quickstart",
+    "width": 375,
+    "url": "https://docs.speechrelay.online/quickstart",
+    "status": 200,
+    "expected": "Complete stream helper",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    },
+    "helperExpanded": true,
+    "helperLength": 5704
+  },
+  {
+    "name": "quickstart",
+    "width": 768,
+    "url": "https://docs.speechrelay.online/quickstart",
+    "status": 200,
+    "expected": "Complete stream helper",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    },
+    "helperExpanded": true,
+    "helperLength": 5704
+  },
+  {
+    "name": "quickstart",
+    "width": 1440,
+    "url": "https://docs.speechrelay.online/quickstart",
+    "status": 200,
+    "expected": "Complete stream helper",
+    "matched": true,
+    "overflow": false,
+    "blocked": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    },
+    "helperExpanded": true,
+    "helperLength": 5704
+  },
+  {
+    "name": "play",
+    "width": 375,
+    "url": "https://play.speechrelay.online/",
+    "status": 200,
+    "expected": "Follow who said what",
+    "matched": true,
+    "overflow": false,
+    "blocked": [
+      "POST /api/playground/attempts"
+    ],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "play",
+    "width": 768,
+    "url": "https://play.speechrelay.online/",
+    "status": 200,
+    "expected": "Follow who said what",
+    "matched": true,
+    "overflow": false,
+    "blocked": [
+      "POST /api/playground/attempts"
+    ],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "play",
+    "width": 1440,
+    "url": "https://play.speechrelay.online/",
+    "status": 200,
+    "expected": "Follow who said what",
+    "matched": true,
+    "overflow": false,
+    "blocked": [
+      "POST /api/playground/attempts"
+    ],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to main content"
+    }
+  },
+  {
+    "name": "control-health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "schema": {
+        "state": "level",
+        "expected": 15,
+        "applied": 15
+      }
+    }
+  }
+]

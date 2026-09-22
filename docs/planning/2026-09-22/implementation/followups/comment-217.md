@@ -1,0 +1,1 @@
+Blocked on #213 completing the missing adapter/COMMIT/retention design evidence. P1 reflects the reproduced current free-playground deletion race; it does not reopen API access or amend #93. No token theft or live exploit was demonstrated.

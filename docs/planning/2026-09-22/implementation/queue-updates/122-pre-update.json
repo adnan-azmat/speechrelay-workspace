@@ -1,0 +1,76 @@
+{
+  "body": "Docs pages give headings ids but never link to them, and long reference pages have no contents or next step.\n\n## Evidence\n`speechrelay-docs/src/components/article.tsx` renders `case \"heading\": return <h2 id={block.id}>{block.text}</h2>`. The ids are emitted \u2014 the live `/streaming` page contains `id=\"create-a-session-on-the-stream\"`, `id=\"session-ownership\"`, `id=\"message-fields\"`, `id=\"target-speaker-enrollment\"`, `id=\"sending-audio\"` and more \u2014 but nothing in the renderer ever produces a link to one. A reader cannot copy a link to a section, and the ids exist purely as dead anchors.\n\nThe same `/streaming` page is six-plus `h2` sections of protocol detail with `<pre><code>` blocks, and it ends with no \"what to read next\". `speechrelay-docs/src/lib/nav.ts` knows the page order, so a previous/next pair is derivable, but no page renders one. A reader who finishes Quickstart has no in-page route onward to Authentication or Streaming.\n\n`speechrelay-docs/src/components/article.module.css` is five rules totalling seventeen lines: `gap: var(--space-3)` between every block, `margin-top: var(--space-6)` on `h2`, a border on `pre`, a table margin and a list-item margin. So the vertical distance between a section heading and unrelated prose above it is close to the distance between two paragraphs of the same thought, and the page reads as one continuous column with no scannable structure. There is only one heading level in the block model (`h2`), so a long page cannot express sub-structure at all.\n\nCode blocks inherit `base.css` (`background: var(--color-surface)`, `overflow-x: auto`) with no language indication and no copy affordance, on a site whose main job is getting a developer to paste a `session.create` message into a client.\n\n## Owned paths\n`speechrelay-docs/src/components/article.tsx`, `speechrelay-docs/src/components/article.module.css`, `speechrelay-docs/src/lib/content/blocks.ts` (block model, if a sub-heading level or a code-block language field is needed), `speechrelay-docs/src/lib/nav.ts` (read-only for ordering, or a small helper for previous/next), and `speechrelay-docs/tests/`. Use existing design tokens; do not edit `speechrelay-docs/src/design/`.\n\nProse in `speechrelay-docs/src/lib/content/*.ts` should not be rewritten in this issue \u2014 this is presentation and navigation. Adding a `lede`-adjacent field or a heading slug is fine; rewording the documentation is not.\n\n## Acceptance criteria\n- Every `h2` exposes a way to link to it \u2014 an anchor link on the heading, or an in-page contents list, or both \u2014 and the resulting URL scrolls to that section.\n- A page with more than a threshold number of headings renders an in-page contents list; short pages do not.\n- Every documentation page ends with previous/next navigation derived from `NAV_ITEMS` order, so the first and last pages degrade correctly (no dangling \"previous\" on Overview).\n- Section boundaries are visible: the space above an `h2` is clearly greater than the space between paragraphs, and headings are not mistakable for bold prose.\n- Code blocks are visually distinct from surrounding prose at a glance and remain horizontally scrollable without causing page-level horizontal scroll at 375px.\n- If a copy-to-clipboard affordance is added, it works from the keyboard, states the result in text, and degrades to a still-selectable code block where the clipboard API is unavailable.\n- Anchor links and contents entries are keyboard reachable with a visible focus ring, and moving the target section into view also moves focus there.\n\n## Falsification\nOpen https://docs.speechrelay.online/streaming, activate the link for \"Message fields\", and read the address bar: no fragment, or a fragment that does not scroll, means this is not fixed. Scroll to the bottom of `/quickstart`: no link to the next page means this is not fixed. At 375px, if the page scrolls horizontally because of a code block, the responsive criterion is not met. Diff the rendered prose of every docs page before and after: changed sentences mean documentation copy was edited outside this issue's scope.\n\n## Verification\n`pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm doctor`, `pnpm text-hygiene` in `speechrelay-docs` (AGENTS.md `## Checks`). Manual browser review of `/`, `/quickstart`, `/streaming` and `/errors` at 375px, 768px and 1440px, plus a keyboard tab pass over anchors, contents entries and any copy control; record viewports and findings.\n\n## Dependencies / owner action\nNone. Independent of the docs navigation issue (different files: that one owns `layout.tsx` and the nav chrome, this one owns the article renderer); if both are in flight, serialise edits to `src/lib/nav.ts`. No owner input required.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABVEO4Tw",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Read #168 before starting this ticket.** It specifies `src/design/DESIGN_PRINCIPLES.md` \u2014 the written design standard for this project (typographic hierarchy, colour restraint, spacing rhythm, avoiding templated defaults, motion and interaction polish, writing, and the accessibility floor), adapted to SpeechRelay's hard invariants: system-stack typography only, no external fonts or network calls on `speechrelay-www`, no unmeasured claims, and the single-supplier `src/design/` vendoring rule.\n\nIf #168 has landed, the file is in this repo's `src/design/` and is required reading. If it has not landed yet, the full drafted text is in #168's body and is the standard this ticket will be reviewed against either way.\n\nIf you are implementing on Claude Code you can additionally load the `frontend-design` skill for the same guidance in more general terms. That is optional: this ticket's acceptance and falsification criteria are written to be satisfiable by any coding agent, and #168 is tool-neutral by design.\n",
+      "createdAt": "2026-09-17T04:43:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/122#issuecomment-5708691535",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV1D2bQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Claimed by the orchestrator (session 2026-09-21).\n\n**Spec.** Heading anchors on every `h2` with `tabindex=\"-1\"` so the fragment moves focus, an in-page contents nav above a threshold of headings (5+), previous/next from `NAV_ITEMS` order with the ends omitted, section rules and spacing above `h2`, code blocks with a language label and a keyboard copy control shared with #180. Owned paths: `src/components/`, `src/lib/content/blocks.ts`, `tests/`. `src/design/` and all prose under `src/lib/content/*.ts` stay untouched (labels and the new example are #180).\n\n**Invariants.** Content rule (no unmeasured number or claim), no third-party anything, no new dependency, static pages only, vendored design untouched.\n\n**Tests and evidence.** `pnpm format:check`, `lint`, `typecheck`, `test`, `build`, `doctor`, `text-hygiene`, `check-bundle`; falsification of the anchor, contents-threshold, pager-end and copy-degrade behaviours; browser review at 375/768/1440 and a keyboard pass; before/after prose diff to prove no copy was rewritten.\n",
+      "createdAt": "2026-09-21T11:41:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/122#issuecomment-5759891053",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV1efew",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Implemented, pushed, deployed, `status:review`** at `e9e09c6` (with #180, one commit: they share the copy control and the handoff asked for one landing).\n\n**What changed.** Every `h2` carries an anchor to its own id and is the fragment's focus target (`tabindex=\"-1\"`); pages with more than four headings render an \"On this page\" nav; every page ends with previous/next from `NAV_ITEMS`, with the first page's previous and the last page's next omitted; section boundaries are a rule plus a full step of space above the `h2`; code blocks have a bar with a language label and one copy control. No prose was rewritten outside #180's Quickstart additions; the other pages' content diff is `lang` labels only.\n\n**Checks run.** `pnpm format:check`, `lint`, `typecheck`, `test` (155 passed in 20 files), `build`, `text-hygiene` (22 changed files, 0 violations), `check-bundle` (168.6 kB gzipped worst route against the 180 kB budget). Doctor green and the receipt is at `.speechrelay/state/evidence/e9e09c6\u2026.json`. CI and the Dependency audit green. Deployed: `docs.speechrelay.online/streaming` serves the contents nav, the heading anchors and the pager; `/` has next only and `/retention` prev only.\n\n**Falsifications.** Removing the heading anchor failed the anchor test; moving the threshold to 5 failed the contents test; giving the first page a dangling previous failed the pager tests in both files; returning success from `copyText` when the clipboard is missing failed the degrade test; changing the example's label failed the Quickstart test; duplicating a topic-map entry failed the home map test.\n\n**Browser evidence (local production build).** 375/768/1440 on `/`, `/quickstart`, `/streaming`, `/errors`: no page-level horizontal scroll at any width (before the fix the wrapper let a code line widen the page to 1030px; `.codeBlock` now has `min-width: 0`). Code blocks scroll inside the block (`pre` 1012/341 at 375). Contents and heading anchors stop in the tab order with a 3px solid accent ring; clicking or Entering a contents entry sets the fragment, scrolls the heading to the top and moves focus to it. Copy writes the block's text to the clipboard and reports \"Copied\" in the success colour. Console clean on all four routes.\n\nOpen review item: the owner's look at the three widths; local screenshots exist if wanted.\n",
+      "createdAt": "2026-09-21T12:15:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/122#issuecomment-5760327547",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFwgA",
+      "name": "epic-d",
+      "description": "Web presence",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCjA",
+      "name": "status:review",
+      "description": "Implementation awaiting review or verification",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+      "name": "repo:speechrelay-docs",
+      "description": "Documentation repository",
+      "color": "0052cc"
+    }
+  ]
+}

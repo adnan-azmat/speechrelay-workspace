@@ -1,0 +1,12 @@
+[
+  {
+    "command": "pnpm format:check",
+    "exit": 0,
+    "seconds": 6.0
+  },
+  {
+    "command": "pnpm test",
+    "exit": 0,
+    "seconds": 28.7
+  }
+]

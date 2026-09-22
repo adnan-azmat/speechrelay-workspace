@@ -1,0 +1,55 @@
+{
+  "body": "The playground says audio is sent to SpeechRelay, but its footer has no Privacy or Terms link; only the marketing site passes legal links to the shared footer.\n\n## Evidence\n`speechrelay-www/src/app/layout.tsx:23` is the only layout calling `<SiteFooter legalLinks={FOOTER_LINKS} />`; `speechrelay-play`, `-control`, `-docs` and `-status` render `<SiteFooter />` (checked 2026-09-18).\n\n## Acceptance criteria\n- Privacy and Terms (on the marketing origin) are reachable by keyboard from the playground, dashboard and docs footers, at 375px.\n- Links point at existing published pages; no legal wording changes (legal copy is owner-gated, #99).\n- Content-policy URL-origin tests are updated to allow exactly those first-party URLs.\n\n## Overlap\n#117 (legal page layout), #126 (canonical marketing host; use it), #49 (consent). Belongs with the design-system group if the shared footer's link list moves into `src/design/`.\n\nRead `speechrelay-www/src/design/DESIGN_PRINCIPLES.md` once #168 lands; until then #168's drafted text is the review standard. No external network call, remote font, unmeasured claim, testimonial or logo wall.\n\nSource: design and UX audit, 2026-09-18 (Codex `gpt-5.6-luna`, high), reviewed by the orchestrator, with the evidence below checked against the code. The audit worked from source; the live sites were not reachable from its sandbox.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV7Qx7w",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Session 2026-09-22 (opencode). Claimed, landing in the same supplier change and one re-pin cycle as #179.\n\n**User-visible outcome.** The playground, dashboard, docs and status footers link Privacy and Terms on the canonical marketing host. No legal wording changes.\n\n**Acceptance criteria.**\n- Privacy and Terms reachable by keyboard from the playground, dashboard and docs footers at 375px.\n- Links point at the existing published `https://www.speechrelay.online/privacy` and `/terms`; no legal wording change.\n- Content-policy URL-origin checks admit exactly those first-party URLs.\n\n**Owned paths.** The shared footer link data in `speechrelay-www/src/design/`, each consumer layout (`src/app/layout.tsx`) and the consumer tests that police link origins.\n\n**Invariants.** Static sites, no third-party network call, legal copy is owner-gated, vendored byte-for-byte from the supplier, never `git add -A`.\n\n**Evidence planned.** Same check set as #179 in every touched repository, plus `vendor-pin.mjs check` and the screenshots that cover the footers at 375.",
+      "createdAt": "2026-09-21T19:38:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/177#issuecomment-5766394351",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV7664Q",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Implemented, tested, deployed and in review, landed in #179's supplier change and single re-pin cycle.\n\n**Outcome.** The shared design system now carries `LEGAL_LINKS` \u2014 Privacy Policy and Terms of Service on the canonical marketing host, `https://www.speechrelay.online/privacy` and `/terms` \u2014 and the playground, dashboard, docs and status layouts pass it to `SiteFooter`. www already linked its own legal pages locally and is unchanged. No legal wording changed.\n\n**Revisions.** www `2e89e87`; control `ad25c61`; play `e26484f`; docs `fd83de4`; status `57aa7f1`.\n\n**Checks.** Same runs as #179: play 226 + 42 e2e, control 362, docs 166, status 85, each with lint, typecheck, build and a vendor-pin check; receipts at each SHA. Browser at 375px: tabbing reaches both footer links on play, docs and control, each visible with a 3px focus ring, and no page scrolls horizontally.\n\n**Allowlists.** No origin allowlist needed widening. docs's content-policy test already asserts the origin (`/^https:\\/\\/(?:[a-z]+\\.)?speechrelay\\.online$/`) rather than an exact URL list, so the two canonical URLs pass as first-party. play's and status's content-policy tests render the page, not the layout, so the footer is outside their URL check; control has no URL-policy test. Nothing was weakened; the supplier test now pins the two URLs exactly (`tests/site-chrome.test.tsx`).\n\n**Deployed.** Production HTML at docs, play and `app.speechrelay.online/signin` serves the footer Legal nav with the two canonical URLs; status is not deployed. CI green on all five SHAs.\n\n**Next safe action.** The owner's look at the footers on the running sites; no code action pending. Moving to `status:review`.",
+      "createdAt": "2026-09-21T20:30:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/177#issuecomment-5767084769",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCjA",
+      "name": "status:review",
+      "description": "Implementation awaiting review or verification",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YFfA",
+      "name": "repo:cross-repo",
+      "description": "Coordinated change across repositories",
+      "color": "6f42c1"
+    }
+  ]
+}

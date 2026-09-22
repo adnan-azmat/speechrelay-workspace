@@ -1,0 +1,1 @@
+import React from "/home3/adnan/repos/SpeechRelay/speechrelay-control/node_modules/react"; export default function Link({href,children,...props}) {return <a href={href} {...props}>{children}</a>;}

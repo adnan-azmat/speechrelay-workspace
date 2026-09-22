@@ -1,0 +1,76 @@
+{
+  "body": "The docs navigation renders as an unstyled bulleted list with no current-page indication.\n\n## Evidence\n`speechrelay-docs/src/app/layout.tsx` passes the documentation nav to the shared chrome as a bare `<ul>` with no class:\n\n```\n<nav aria-label=\"Documentation\"><ul>{NAV_ITEMS.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul></nav>\n```\n\n`speechrelay-www/src/design/site-chrome.module.css` styles only `.navList` and `.legalList`; `.secondary` has a `margin-top` and nothing else. So the docs nav falls through to `base.css` `ul { padding-left: var(--space-6) }` with no `list-style` reset \u2014 on every docs page the ten links render as an indented, bulleted, one-per-line column inside the site header. The live HTML at https://docs.speechrelay.online confirms the `<ul>` has no class while the site nav directly above it has `site-chrome_navList__\u2026`. Two navigations, five pixels apart, one styled and one not.\n\nNo item carries `aria-current`, so neither sighted nor assistive-technology users can tell which page they are on \u2014 the site nav in the same header does set `aria-current=\"page\"`, so the inconsistency is within one header.\n\n`speechrelay-docs/src/lib/nav.ts` is a flat list of ten entries that mixes three different kinds of page: getting started (Overview, Quickstart, Authentication), protocol reference (Streaming, Resume, Batch, Errors, Limits) and commercial/policy (Pricing, Data retention). A reader looking for the stream protocol has to scan all ten. There is also no indication that `/batch` documents an endpoint that is not open yet, which the page body says but the nav does not.\n\n## Owned paths\n`speechrelay-docs/src/lib/nav.ts` (introduce grouping), `speechrelay-docs/src/app/layout.tsx`, and a docs-local nav CSS module under `speechrelay-docs/src/components/`. Tests in `speechrelay-docs/tests/`.\n\nPrefer fixing this in `speechrelay-docs` with a local class rather than changing the shared chrome. Only if a shared `.secondary` nav style is genuinely the right home should it change \u2014 and then it must land in `speechrelay-www/src/design/site-chrome.module.css` first, be rehashed with `node scripts/vendor-pin.mjs rehash`, and each consumer repo updates its pin with `node scripts/vendor-pin.mjs update --supplier ../speechrelay-www`. Do not hand-edit `speechrelay-docs/src/design/`.\n\n## Acceptance criteria\n- The documentation nav is styled: no default list bullets, no stray left indent, and it reads as navigation rather than as page content.\n- The active page is marked with `aria-current=\"page\"` and is visually distinguishable, matching how the site nav above it already behaves.\n- `NAV_ITEMS` is grouped into labelled sections so a reader can find the protocol reference without scanning every entry, and the grouping is data in `nav.ts`, not markup hardcoded in the layout.\n- The nav is usable at 375px: it does not push the header taller than the content it precedes, and it produces no horizontal page scroll.\n- Internal navigation uses the same link component and path conventions across all docs pages.\n- A test asserts that the current route's nav item, and only that one, carries `aria-current=\"page\"`.\n\n## Falsification\nLoad https://docs.speechrelay.online/streaming and inspect the documentation nav: a visible list bullet, or a left indent inherited from `base.css`, means this is not fixed. `curl -s https://docs.speechrelay.online/streaming | grep -c 'aria-current'` \u2014 a count of 1 (the site nav only) means the docs nav still has no current-page marker. At 375px, if the header occupies more than roughly half the viewport height before any content, the narrow-viewport criterion is not met.\n\n## Verification\n`pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm doctor`, `pnpm text-hygiene` in `speechrelay-docs` (AGENTS.md `## Checks`). If the shared chrome was touched, run the full check set in `speechrelay-www` and in every consumer repo after the pin update, and confirm `node scripts/vendor-pin.mjs check --supplier ../speechrelay-www` reports a match. Manual browser review of `/`, `/quickstart` and `/streaming` at 375px, 768px and 1440px with a keyboard tab pass; record viewports and findings.\n\n## Dependencies / owner action\nNone, if fixed locally in `speechrelay-docs`. If the shared chrome route is taken instead, serialise against the other design-system issues so consumers take one pin update rather than several. No owner input required.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABVEO3VQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Read #168 before starting this ticket.** It specifies `src/design/DESIGN_PRINCIPLES.md` \u2014 the written design standard for this project (typographic hierarchy, colour restraint, spacing rhythm, avoiding templated defaults, motion and interaction polish, writing, and the accessibility floor), adapted to SpeechRelay's hard invariants: system-stack typography only, no external fonts or network calls on `speechrelay-www`, no unmeasured claims, and the single-supplier `src/design/` vendoring rule.\n\nIf #168 has landed, the file is in this repo's `src/design/` and is required reading. If it has not landed yet, the full drafted text is in #168's body and is the standard this ticket will be reviewed against either way.\n\nIf you are implementing on Claude Code you can additionally load the `frontend-design` skill for the same guidance in more general terms. That is optional: this ticket's acceptance and falsification criteria are written to be satisfiable by any coding agent, and #168 is tool-neutral by design.\n",
+      "createdAt": "2026-09-17T04:43:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/121#issuecomment-5708691285",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV0KGYw",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Session 2026-09-21 \u2014 claimed with #153 and #181 in the same pass (shared files).\n\nPlan, all local to `speechrelay-docs`: group the ten topics in `src/lib/nav.ts` (`NAV_GROUPS`: Getting started / Protocol reference / Pricing and policy), render them in the shared header through a docs-local `src/components/docs-nav.tsx` + `docs-nav.module.css` instead of the bare `<ul>`. The current page is marked from `usePathname()` \u2014 the one client component, because a layout cannot read the route \u2014 and the marker is in the prerendered HTML. Styling: no bullets or inherited indent, group labels, the current item in ink with a weight change as well as the marker, and one horizontally scrollable line below 48rem so the header stays shorter than the content it precedes at 375px. Test: for every nav route, exactly one item carries `aria-current=\"page\"` and it is the right one. No shared chrome change, so no re-pin.",
+      "createdAt": "2026-09-21T10:22:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/121#issuecomment-5758944867",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV0kDHA",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Landed and deployed in docs `c2cecef`, review at https://docs.speechrelay.online/streaming.\n\n- `NAV_GROUPS` in `src/lib/nav.ts` (Getting started / Protocol reference / Pricing and policy); the layout renders a docs-local `src/components/docs-nav.tsx` with `docs-nav.module.css` and no markup change to the shared chrome, so no re-pin.\n- The current route is marked from `usePathname()` \u2014 the one client component, because a layout cannot read the route \u2014 and the marker is in the prerendered HTML. Styling: no bullets or inherited indent, muted group labels, the current item in ink with a weight change as well as `aria-current=\"page\"`.\n- Narrow widths: below 40rem the groups are one horizontally scrollable line (thin scrollbar, focus ring given room); above, they wrap. No page-level horizontal scroll.\n\nFalsified before commit: `aria-current=\"step\"` fails the marker test, and a `DocsNav` that ignores `usePathname` fails the wiring test. Checks: format:check, lint, typecheck, test (145 passed, 19 files), build, doctor, text-hygiene, check-bundle (167.7 kB gz, budget 180); receipt at `c2cecef0...`.\n\nBrowser evidence (headless Chromium against the production build): header height 200px of 812 at 375px (25%), 170px at 768 (21%), 103px at 1440 (13%); no page horizontal scroll at any width; a keyboard tab pass rings all ten nav links; screenshots at 375/768/1440 examined. Live: `curl https://docs.speechrelay.online/streaming | grep -o 'aria-current=\"page\"'` counts 3 \u2014 header Docs, the docs nav Streaming (the new marker), footer Docs. Before this change the docs nav carried none. Moving to status:review.",
+      "createdAt": "2026-09-21T10:56:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/121#issuecomment-5759370012",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFwgA",
+      "name": "epic-d",
+      "description": "Web presence",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCjA",
+      "name": "status:review",
+      "description": "Implementation awaiting review or verification",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+      "name": "repo:speechrelay-docs",
+      "description": "Documentation repository",
+      "color": "0052cc"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "width": 375,
+    "scenario": "down",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "scenario": "unknown",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "scenario": "refused",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "scenario": "report-failed",
+    "fixture": true
+  },
+  {
+    "width": 375,
+    "scenario": "disconnected",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "scenario": "down",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "scenario": "unknown",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "scenario": "refused",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "scenario": "report-failed",
+    "fixture": true
+  },
+  {
+    "width": 768,
+    "scenario": "disconnected",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "scenario": "down",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "scenario": "unknown",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "scenario": "refused",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "scenario": "report-failed",
+    "fixture": true
+  },
+  {
+    "width": 1440,
+    "scenario": "disconnected",
+    "fixture": true
+  }
+]

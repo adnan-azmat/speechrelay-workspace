@@ -1,0 +1,1 @@
+export const usePathname=()=>"/dashboard/settings"; export const useRouter=()=>({refresh(){}});

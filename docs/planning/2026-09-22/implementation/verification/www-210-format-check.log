@@ -1,0 +1,6 @@
+
+> speechrelay-www@0.0.0 format:check /home3/adnan/repos/SpeechRelay/speechrelay-www
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!

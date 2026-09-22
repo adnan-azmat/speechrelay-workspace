@@ -1,0 +1,40 @@
+{
+  "body": "## Outcome\n\nA bounded application-only design unblocks reliable discovery and expiration of content beyond the first listing page.\n\n## Evidence and reconciliation\n\nAudit date: 2026-09-22. Repository baseline: `3b1ba2e`.\n\n`content-blob.ts:listSessionDirectories` accepts only prefix/limit; `session-sync.ts` restarts from first500 directories and inserts at most25. `retention-sweep.ts` stores failed owner then resumes using ownerKey>cursor, and recordExpiredUnsynced lists without limit/deadline inside owner. Follow-up to #109 and #47/#99; #109 closure did not prove more-than500 continuation.\n\n## Scope and owned paths\n\nOwner: `speechrelay-control`. Discovery only: existing content-blob/session-sync/retention-sweep/schema/tests read-only, reviewed design in control docs and precise central implementation follow-ups. No application change, migration run or Blob access.\n\nNo model, inference, GPU, serving architecture, Azure arrangement, deployment, storage/access activation, or legal publication work. Do not claim another session's paths or broaden its active issue.\n\n## Implementation specification\n\n- Produce a minimal offline reproduction for >500 directories with the first page already materialized, >25 unknown sessions, failed middle owner, deadline reached inside owner, and content arriving after a complete scan.\n- Inspect installed Azure SDK paging types; specify bounded page input/output, continuation token lifecycle and abort/deadline propagation. Do not guess SDK behaviour.\n- Specify additive persisted per-owner/tier progress, SQL transaction/checkpoint order, concurrent callers, reset/wrap and invalid continuation recovery. Never advance beyond unprocessed content when the25 insertion bound is reached.\n- Specify inclusive retry of failed owners, fair scheduling, tombstone/no-resurrection treatment and cleanup of obsolete cursor rows.\n- Specify UI/API distinction between complete scan and bounded partial progress; current SyncResult only complete/unconfigured/failed is insufficient to claim completion after a cap.\n- Deliver two independently verifiable implementation issues: history synchronization and retention sweeping using the same interface. Include exact schema, migrations, old/new app compatibility, rollback and tests. Mark them blocked until this design is reviewed.\n- Preserve #107 storage hold and #109 classification as growth follow-up, not a newly invented release gate.\n\n### Discovery boundaries clarified\n\nInspect the exact @azure/storage-blob version pinned in package.json/lockfile and its installed declaration files. Quote the supported byPage/continuation API and cancellation semantics in the deliverable; an opaque Azure continuation token is not a session ID or the UI\u2019s SQL history cursor. Discovery must choose the checkpoint key, checkpoint retention and additive migration compatibility, not delegate those choices to the later implementer.\n\nRequire an explicit decision for every listed directory at the25-insert boundary (already known, newly inserted, malformed, oversized, transiently failed) and a proof it cannot be skipped or starve later content. Specify fairness/wrap for new directories and concurrent checkpoint ownership. Deliver the exact proposed SyncResult partial/complete discriminant and old/new consumer ordering in the follow-up specifications. These are discovery outputs, not a secretly ready implementation schema.\n\n## Acceptance criteria\n\n- Reproductions demonstrate each current failure without production access; no fake result is reported as Azure proof.\n- Design specifies every checkpoint/crash boundary and how later pages are eventually reached.\n- Two follow-up specs are implementable without inventing schema or resume semantics; exact unresolved questions are blocked rather than guessed.\n\n## Design and visual evidence\n\nNo visual change required; do not modify application UI.\n\n## Verification\n\nThis is a documentation/discovery task. Run `pnpm doctor` and `pnpm text-hygiene` in control, plus the targeted offline checks below when they supply evidence; do not run production builds or write check receipts merely for this design document.\n\nDiscovery may run existing targeted tests: pnpm test -- tests/session-sync.test.ts tests/retention-sweep.test.ts tests/content-deletion.test.ts. Do not run a production scan. This task does not require a site build for Markdown-only output; run doctor/text hygiene and any changed planning validation.\n\nLocal/fake-store/browser-fixture proof does not discharge real OAuth, live credentials, worker integration, or storage gates. No new production account, form submission, or destructive live check without its existing authorization.\n\n## Dependencies and execution guidance\n\nNo owner input for offline design; serialize with #99 descendants. Live storage verification/activation remains held under #107. Implementation is not authorized by completing this discovery.\n\nMedium/high discovery; strong backend designer and independent security/data-integrity reviewer.\n\nPriority `P2` uses the existing queue meanings (P0 ship-blocker, P1 needed for launch, P2 needed to scale, P3 later). This issue does not silently amend #93's owner-approved release bar.\n\n## Completion evidence\n\nAttach final SHA, exact owned-path diff, actual command results, acceptance-by-acceptance reviewer findings, behavioural regression evidence, screenshots where required, and deployed versus local status. State unknowns explicitly. Recheck current issue comments and `git log -- <owned paths>` before editing and before completion. Keep live task status in this central issue; preserve linked issues' historical evidence and gates.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABWCP-uA",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Batch 3: assigned to a distinct Astra low lane in an isolated worktree. Main orchestrator owns integration/review and browser evidence. No commits, pushes, deployment or activation in this session. Existing owned-path baseline rechecked; #212 scope retained.",
+      "createdAt": "2026-09-22T08:51:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/212#issuecomment-5773721272",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCHQ",
+      "name": "status:in-progress",
+      "description": "Actively being implemented",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+      "name": "repo:speechrelay-control",
+      "description": "Control plane repository",
+      "color": "0052cc"
+    }
+  ]
+}

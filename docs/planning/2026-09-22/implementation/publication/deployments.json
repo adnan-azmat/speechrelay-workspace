@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "speechrelay-www",
+    "sha": "d56efdae49caf718886478a82ac3be6da06c1e02",
+    "environment": "Production",
+    "statuses": [
+      {
+        "state": "success",
+        "environment_url": "https://speechrelay-ouw48oac0-speech-relay.vercel.app",
+        "created_at": "2026-09-22T11:08:39Z"
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-docs",
+    "sha": "21541a289b033a9c7be2fa70b5e7ba34be121e9a",
+    "environment": "Production",
+    "statuses": [
+      {
+        "state": "success",
+        "environment_url": "https://speechrelay-docs-nv11w13ly-speech-relay.vercel.app",
+        "created_at": "2026-09-22T11:09:19Z"
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-play",
+    "sha": "419f0cccc0b464d18d9f2eda6071efac0b97b163",
+    "environment": "Production",
+    "statuses": [
+      {
+        "state": "success",
+        "environment_url": "https://speechrelay-play-gl3gtr4rt-speech-relay.vercel.app",
+        "created_at": "2026-09-22T11:09:54Z"
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-control",
+    "sha": "bc3d92f0660c07dbb7c0f888cf84b64a366a873c",
+    "environment": "Production",
+    "statuses": [
+      {
+        "state": "success",
+        "environment_url": "https://speechrelay-gqzskoahi-speech-relay.vercel.app",
+        "created_at": "2026-09-22T11:12:27Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay-lanes/issue-212
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:10:42
+   Duration  20.19s (transform 835ms, setup 0ms, import 11.53s, tests 8.40s, environment 0ms)

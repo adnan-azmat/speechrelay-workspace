@@ -1,0 +1,42 @@
+[
+  {
+    "repository": "dicon_serve",
+    "sha": "d53f085ae174e9c1b17c41fc743446a196f185ad",
+    "message": "docs: clarify final transcript and completion fields (#208)"
+  },
+  {
+    "repository": "dicon_serve",
+    "sha": "a3b29256ac8c8c0812786c7db8d88204bc58eeac",
+    "message": "docs: record product review and publication authorizations"
+  },
+  {
+    "repository": "speechrelay-www",
+    "sha": "d56efdae49caf718886478a82ac3be6da06c1e02",
+    "message": "Make free playground the primary pricing path (#210)"
+  },
+  {
+    "repository": "speechrelay-docs",
+    "sha": "a8fc515e0213efce83a12b40d7956dfc673dbed5",
+    "message": "Provide executable Quickstart helper with authoritative final text (#208)"
+  },
+  {
+    "repository": "speechrelay-docs",
+    "sha": "21541a289b033a9c7be2fa70b5e7ba34be121e9a",
+    "message": "Clarify developer entry and make documentation topics discoverable (#209)"
+  },
+  {
+    "repository": "speechrelay-play",
+    "sha": "419f0cccc0b464d18d9f2eda6071efac0b97b163",
+    "message": "Bound playground startup and preserve a coherent recording journey (#203-#205)"
+  },
+  {
+    "repository": "speechrelay-control",
+    "sha": "7027365d7fa387656408b45f386028de629ed752",
+    "message": "Recover uncertain settings mutations and explain storage availability (#206-#207)"
+  },
+  {
+    "repository": "speechrelay-control",
+    "sha": "bc3d92f0660c07dbb7c0f888cf84b64a366a873c",
+    "message": "docs: preserve continuation and credential recovery investigations (#212-#213)"
+  }
+]

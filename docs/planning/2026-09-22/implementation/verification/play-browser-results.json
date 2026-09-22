@@ -1,0 +1,77 @@
+[
+  {
+    "width": 375,
+    "state": "checking",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 375,
+    "state": "permission",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 375,
+    "state": "connecting",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 375,
+    "state": "startup-timeout",
+    "focus": "Unable to continue"
+  },
+  {
+    "width": 375,
+    "state": "recovered",
+    "focus": "Finish session"
+  },
+  {
+    "width": 768,
+    "state": "checking",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 768,
+    "state": "permission",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 768,
+    "state": "connecting",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 768,
+    "state": "startup-timeout",
+    "focus": "Unable to continue"
+  },
+  {
+    "width": 768,
+    "state": "recovered",
+    "focus": "Finish session"
+  },
+  {
+    "width": 1440,
+    "state": "checking",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 1440,
+    "state": "permission",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 1440,
+    "state": "connecting",
+    "focus": "Skip to main contentSpeechRelayMenuProductPricingPlaygroundDocsAdaDashboardSign outHear th"
+  },
+  {
+    "width": 1440,
+    "state": "startup-timeout",
+    "focus": "Unable to continue"
+  },
+  {
+    "width": 1440,
+    "state": "recovered",
+    "focus": "Finish session"
+  }
+]

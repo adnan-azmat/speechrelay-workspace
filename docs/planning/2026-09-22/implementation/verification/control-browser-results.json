@@ -1,0 +1,404 @@
+[
+  {
+    "width": 375,
+    "scenario": "lost",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scenario": "readback-failed",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scenario": "pending",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scenario": "401",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scenario": "blocked",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "keyboard": "Enter opens confirmation and focuses action/input; Escape restores initiator",
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "width": 768,
+    "scenario": "lost",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scenario": "readback-failed",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scenario": "pending",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scenario": "401",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scenario": "blocked",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "keyboard": "Enter opens confirmation and focuses action/input; Escape restores initiator",
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "width": 1440,
+    "scenario": "lost",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scenario": "readback-failed",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scenario": "pending",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scenario": "401",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scenario": "blocked",
+    "requests": [
+      {
+        "url": "/api/settings/retention",
+        "method": "PUT"
+      },
+      {
+        "url": "/api/settings/retention",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "POST"
+      },
+      {
+        "url": "/api/account/content-erasure",
+        "method": "GET"
+      },
+      {
+        "url": "/api/account/deletion",
+        "method": "POST"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "keyboard": "Enter opens confirmation and focuses action/input; Escape restores initiator",
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    }
+  }
+]

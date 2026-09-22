@@ -1,0 +1,40 @@
+{
+  "body": "## Outcome\n\nA reader can choose evaluation versus integration and find every topic on a phone without horizontal hunting.\n\n## Evidence and reconciliation\n\nAudit date: 2026-09-22. Repository baseline: `619fb8a`.\n\n`content/home.ts` Getting a key introduces fleet operator credentials. `components/docs-nav.tsx` and CSS render horizontally clipped groups at 375px, verified in live screenshots. Follow-up to #121/#181, preserving their working links/current-page marker.\n\n## Scope and owned paths\n\nOwner: `speechrelay-docs`. `src/lib/content/home.ts`, `src/lib/nav.ts` if needed, `src/components/docs-nav.tsx`, `docs-nav.module.css`, focused nav/content tests.\n\nNo model, inference, GPU, serving architecture, Azure arrangement, deployment, storage/access activation, or legal publication work. Do not claim another session's paths or broaden its active issue.\n\n## Implementation specification\n\n- Overview starts with two explicitly named paths: \u201cTry the playground\u201d (current free Google/GitHub gated two-speaker evaluation) and \u201cIntegrate with the API\u201d (authorized access required, API not open, waitlist link). Keep operator credentials under \u201cOperator reference\u201d.\n- Below 48rem use a native details/summary \u201cDocumentation topics \u2014 <current topic>\u201d containing existing grouped links vertically. Native disclosure leaves links available without JS; enhance Escape to close and focus summary when open. Preserve aria-current on the link. Closing via summary uses native keyboard behaviour.\n- At 48rem and above render the established expanded grouped navigation. All topics remain ordinary anchors in existing order; no duplicate visible navigation or duplicate focus targets.\n- Keep current label visible when collapsed. No search, versioning, framework, new auth or route renaming. Preserve existing previous/next links and anchors.\n\n## Acceptance criteria\n\n- At 375px a keyboard user opens topics, reaches every route, sees current page and closes with focus restored. No horizontal hunting or overflow.\n- At 768/1440 the groups remain expanded and usable, with exactly one aria-current page.\n- Overview does not imply current public key issuance. Screenshots: overview, quickstart and later /endpoints topic, disclosure closed/open; no-JS navigation works.\n\n## Design and visual evidence\n\nRead `speechrelay-www/src/design/DESIGN_PRINCIPLES.md` (or its byte-identical vendored copy). Use repository frontend-design guidance; once the scoped SpeechRelay UI skill exists, use its flow/content/adaptation/critique references as appropriate. Preserve Transcript identity, tokens, existing components, and reduced-motion behaviour. No consumer edits to `src/design/`. Any necessary shared change must be separately specified in www, committed there first, then re-pinned once in consumers after producer work finishes.\n\nAttach and personally inspect screenshots at 375, 768, and 1440px for the states listed below. Record keyboard order, visible focus, relevant Escape/confirmation behaviour, no page overflow, and reduced motion when animated. Label each artifact local, fixture, or live. Static markup does not prove keyboard behaviour.\n\n## Verification\n\nRun in the owning site: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm text-hygiene`, `pnpm doctor`. In control use `DATABASE_URL=postgresql://replace-me pnpm build`. Run `pnpm check-bundle` after build where available; control currently measures no dynamic dashboard routes, so its empty result is not a dashboard performance pass. Playground interaction changes also run `pnpm test:e2e`.\n\nExisting nav/link parity tests plus actual browser keyboard checks and no-JS inspection. Do not add Playwright dependency to this static repository; use available external browser harness.\n\nLocal/fake-store/browser-fixture proof does not discharge real OAuth, live credentials, worker integration, or storage gates. No new production account, form submission, or destructive live check without its existing authorization.\n\n## Dependencies and execution guidance\n\nNo hard dependency; prefer after [#208](https://github.com/adnan-azmat/speechrelay/issues/208) for coherent docs session. Preserve #194 decision to omit search.\n\nMedium; bounded implementation model with the owning repository reviewer.\n\nPriority `P2` uses the existing queue meanings (P0 ship-blocker, P1 needed for launch, P2 needed to scale, P3 later). This issue does not silently amend #93's owner-approved release bar.\n\n## Completion evidence\n\nAttach final SHA, exact owned-path diff, actual command results, acceptance-by-acceptance reviewer findings, behavioural regression evidence, screenshots where required, and deployed versus local status. State unknowns explicitly. Recheck current issue comments and `git log -- <owned paths>` before editing and before completion. Keep live task status in this central issue; preserve linked issues' historical evidence and gates.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABWCP8OQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Batch 3: assigned to a distinct Astra low lane in an isolated worktree. Main orchestrator owns integration/review and browser evidence. No commits, pushes, deployment or activation in this session. Existing owned-path baseline rechecked; #209 scope retained.",
+      "createdAt": "2026-09-22T08:51:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/209#issuecomment-5773720633",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCHQ",
+      "name": "status:in-progress",
+      "description": "Actively being implemented",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+      "name": "repo:speechrelay-docs",
+      "description": "Documentation repository",
+      "color": "0052cc"
+    }
+  ]
+}

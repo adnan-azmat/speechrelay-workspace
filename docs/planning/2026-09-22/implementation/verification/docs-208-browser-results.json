@@ -1,0 +1,35 @@
+[
+  {
+    "width": 375,
+    "copiedExact": true,
+    "unexpectedNetwork": [],
+    "code": {
+      "scroll": 842,
+      "client": 341,
+      "tab": 0
+    },
+    "fixtureClipboard": true
+  },
+  {
+    "width": 768,
+    "copiedExact": true,
+    "unexpectedNetwork": [],
+    "code": {
+      "scroll": 842,
+      "client": 678,
+      "tab": 0
+    },
+    "fixtureClipboard": true
+  },
+  {
+    "width": 1440,
+    "copiedExact": true,
+    "unexpectedNetwork": [],
+    "code": {
+      "scroll": 842,
+      "client": 678,
+      "tab": 0
+    },
+    "fixtureClipboard": true
+  }
+]

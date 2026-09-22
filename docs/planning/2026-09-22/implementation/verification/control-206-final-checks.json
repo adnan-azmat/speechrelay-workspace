@@ -1,0 +1,17 @@
+[
+  {
+    "command": "pnpm format:check",
+    "exit": 0,
+    "seconds": 6.5
+  },
+  {
+    "command": "pnpm lint",
+    "exit": 0,
+    "seconds": 57.1
+  },
+  {
+    "command": "pnpm typecheck",
+    "exit": 0,
+    "seconds": 18.3
+  }
+]

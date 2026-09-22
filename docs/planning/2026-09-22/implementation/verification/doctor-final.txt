@@ -1,0 +1,17 @@
+dicon_serve           ok       main@eb29c64 dirty=True ahead=0 behind=0 doctor=ok ci=success
+    note: uncommitted changes: preserve them
+speechrelay-www       ok       main@1ca0fa9 dirty=True ahead=0 behind=0 doctor=fail ci=success
+    note: uncommitted changes: preserve them
+speechrelay-control   ok       main@3b1ba2e dirty=True ahead=0 behind=0 doctor=fail ci=success
+    note: uncommitted changes: preserve them
+speechrelay-play      ok       main@f02dbfd dirty=True ahead=0 behind=0 doctor=fail ci=success
+    note: uncommitted changes: preserve them
+speechrelay-docs      ok       main@619fb8a dirty=True ahead=0 behind=0 doctor=fail ci=success
+    note: uncommitted changes: preserve them
+speechrelay-status    ok       main@0fba1fe dirty=False ahead=0 behind=0 doctor=ok ci=success
+handoff               ok
+    next task #213: OPEN
+    next task #211: OPEN
+    next task #214: OPEN
+    next task #219: OPEN
+OVERALL: fail

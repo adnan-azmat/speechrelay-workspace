@@ -1,0 +1,37 @@
+[
+  {
+    "command": "pnpm format:check",
+    "exit": 0,
+    "seconds": 5.1
+  },
+  {
+    "command": "pnpm lint",
+    "exit": 0,
+    "seconds": 47.4
+  },
+  {
+    "command": "pnpm typecheck",
+    "exit": 0,
+    "seconds": 11.1
+  },
+  {
+    "command": "pnpm test",
+    "exit": 1,
+    "seconds": 30.3
+  },
+  {
+    "command": "pnpm test:e2e",
+    "exit": 0,
+    "seconds": 76.0
+  },
+  {
+    "command": "pnpm text-hygiene",
+    "exit": 0,
+    "seconds": 1.2
+  },
+  {
+    "command": "pnpm check-bundle",
+    "exit": 0,
+    "seconds": 0.9
+  }
+]

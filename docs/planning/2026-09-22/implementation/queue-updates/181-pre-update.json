@@ -1,0 +1,55 @@
+{
+  "body": "The docs home lists every topic as plain text, and mentions of the playground and waitlist are not links.\n\n## Evidence\n`speechrelay-docs/src/lib/content/home.ts:33-48`: \"In this documentation\" is a `list` of strings; the block model (`src/lib/content/blocks.ts`) has no link block.\n\n## Acceptance criteria\n- Every topic on the docs home is a link, and the list matches `src/lib/nav.ts` (a test fails when a route is missing or extra).\n- Mentions of the playground, dashboard and waitlist link to their first-party origins; the content-policy origin test covers them.\n- No search or versioning added.\n\n## Overlap\n#121 (docs navigation), #122 (in-page navigation), #153 (waitlist).\n\nRead `speechrelay-www/src/design/DESIGN_PRINCIPLES.md` once #168 lands; until then #168's drafted text is the review standard. No external network call, remote font, unmeasured claim, testimonial or logo wall.\n\nSource: design and UX audit, 2026-09-18 (Codex `gpt-5.6-luna`, high), reviewed by the orchestrator, with the evidence below checked against the code. The audit worked from source; the live sites were not reachable from its sandbox.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV0KGJQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Session 2026-09-21 \u2014 claimed with #153 and #121 in the same pass (shared files).\n\nPlan: every item in the home page's 'In this documentation' list becomes a link, and a new test asserts the rendered internal hrefs equal `NAV_ITEMS` minus `/` exactly, so a route added to or removed from `nav.ts` fails the suite. Add the missing Data retention item. Link the first playground mention on the home and pricing pages to play.speechrelay.online, the waitlist notice to www/waitlist, and the 'dashboard' and 'playground' mentions on the errors page to app.speechrelay.online and play.speechrelay.online. The content-policy origin test covers each one.",
+      "createdAt": "2026-09-21T10:22:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/181#issuecomment-5758944805",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABV0j-mg",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Landed and deployed in docs `7275cb2`, review at https://docs.speechrelay.online/.\n\n- The home page's 'In this documentation' list links every topic; the missing Data retention entry was added. `tests/nav.test.tsx` asserts the home page's rendered internal hrefs equal `NAV_ITEMS` minus `/` exactly, so a route added, removed or renamed in nav.ts fails the suite.\n- Mentions now link to their first-party origins: the first playground mention on home and pricing, the waitlist notice on quickstart/limits/pricing (from #153), and both the playground and dashboard mentions on /errors. `tests/links.test.tsx` pins each.\n- `tests/content-policy.test.tsx` renders /pricing and /retention as well, so every page carrying these links is origin-checked.\n\nChecks: format:check, lint, typecheck, test (145 passed, 19 files), build, doctor, text-hygiene, check-bundle (167.7 kB gz, budget 180); receipt at `c2cecef0...`. Falsified before commit: changing the Data retention home link to `/data-retention` fails the parity test ('+ \"/data-retention\" - \"/retention\"'). Live: the home page carries the playground and waitlist anchors, /errors the dashboard one. Moving to status:review.",
+      "createdAt": "2026-09-21T10:56:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/181#issuecomment-5759368858",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCjA",
+      "name": "status:review",
+      "description": "Implementation awaiting review or verification",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+      "name": "repo:speechrelay-docs",
+      "description": "Documentation repository",
+      "color": "0052cc"
+    }
+  ]
+}

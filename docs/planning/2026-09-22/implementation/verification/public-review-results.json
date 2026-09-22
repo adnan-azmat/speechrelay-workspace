@@ -1,0 +1,530 @@
+[
+  {
+    "site": "www",
+    "width": 375,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 375,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "width": 375,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "www",
+    "width": 375,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 375,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 375,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 375,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "docs",
+    "width": 375,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 768,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 768,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 768,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "docs",
+    "width": 768,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 1440,
+    "route": "/",
+    "status": 200,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 1440,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#f4f2ec",
+    "scheme": "light",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "docs",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "docs",
+    "width": 1440,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 1
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 375,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 375,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 375,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "control",
+    "width": 375,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 768,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 768,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 768,
+    "menu": "Enter opens; Escape closes and restores focus"
+  },
+  {
+    "site": "control",
+    "width": 768,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 1440,
+    "route": "/",
+    "status": 200,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 1440,
+    "route": "/audit-missing-page",
+    "status": 404,
+    "theme": "#1a1a18",
+    "scheme": "dark",
+    "overflow": false,
+    "blockedMutations": 0
+  },
+  {
+    "site": "control",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "outline": "solid",
+      "outlineWidth": "3px"
+    }
+  },
+  {
+    "site": "control",
+    "width": 1440,
+    "forcedFocus": {
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "site": "www",
+    "print": {
+      "body": "rgb(255, 255, 255)",
+      "header": "none",
+      "footer": "none",
+      "external": [
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online/pricing)\"",
+        "\" (https://play.speechrelay.online)\"",
+        "\" (https://docs.speechrelay.online)\"",
+        "\" (https://app.speechrelay.online/signin)\"",
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online/pricing)\"",
+        "\" (https://play.speechrelay.online)\"",
+        "\" (https://docs.speechrelay.online)\""
+      ]
+    }
+  },
+  {
+    "site": "docs",
+    "print": {
+      "body": "rgb(255, 255, 255)",
+      "header": "none",
+      "footer": "none",
+      "external": [
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online/pricing)\"",
+        "\" (https://play.speechrelay.online)\"",
+        "\" (https://docs.speechrelay.online)\"",
+        "\" (https://app.speechrelay.online/signin)\"",
+        "\" (https://play.speechrelay.online)\"",
+        "\" (https://app.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online/pricing)\"",
+        "\" (https://play.speechrelay.online)\"",
+        "\" (https://docs.speechrelay.online)\"",
+        "\" (https://www.speechrelay.online/privacy)\"",
+        "\" (https://www.speechrelay.online/terms)\""
+      ]
+    }
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "body": "## Outcome\n\nThe visitor sees the result next to the action that produced it, during recording and after completion.\n\n## Evidence and reconciliation\n\nAudit date: 2026-09-22. Repository baseline: `f02dbfd`.\n\n`page.tsx` supplies `staticSections`; `playground.tsx` renders it unconditionally between controls and SessionStrip/results. Personally inspected active/completed browser fixtures at all widths: at 375px Finish y\u2248535 and transcript heading y\u22481677. Follow-up to closed #175 and review #151/#188, not a repeat of their completed work.\n\n## Scope and owned paths\n\nOwner: `speechrelay-play`. `src/app/page.tsx`, `src/app/playground.tsx`, `src/app/static-sections.tsx`, `src/app/page.module.css`, focused tests and e2e. No design vendor edits.\n\nNo model, inference, GPU, serving architecture, Azure arrangement, deployment, storage/access activation, or legal publication work. Do not claim another session's paths or broaden its active issue.\n\n## Implementation specification\n\n- Keep introduction/replay/explanations server-rendered through slots; retain #151 capture-triggered imports.\n- Idle: compact value statement, mandatory sign-in/storage/two-speaker preflight, account/action, labelled recorded example, supporting explanation.\n- Checking/permission/connecting/recording/finishing: controls then relevant status/SessionStrip, Session details and user transcript/export area, with no static example or marketing material between them.\n- Terminal with results: outcome, transcript, unsaved notice, Copy/Download, then \u201cClear transcript and start over\u201d. Explanations may follow the entire working region; do not interleave them. Terminal without text: outcome and existing retry; supporting example remains separately labelled below.\n- One column at 375px, established readable width at 768/1440. No sticky overlay or new card design. Preserve speaker markers, partial text styling, scroll/follow controls, export feedback and leave guard.\n- Do not auto-scroll every transcript update or take focus from a reader. Preserve established focus on user-triggered terminal headings; hide unavailable sections from tab order.\n\n## Acceptance criteria\n\n- DOM and visual order keep outcome/controls/progress/output contiguous in each active and terminal phase.\n- Recorded example cannot be mistaken for own audio; mandatory preflight remains before permission.\n- All terminal paths with text retain Copy/Download; deliberate clear remains explicit.\n- Screenshots: signed-out idle, signed-in idle, active two-speaker, finishing, complete, no speech and disconnected-with-results at all widths; no overflow.\n\n## Design and visual evidence\n\nRead `speechrelay-www/src/design/DESIGN_PRINCIPLES.md` (or its byte-identical vendored copy). Use repository frontend-design guidance; once the scoped SpeechRelay UI skill exists, use its flow/content/adaptation/critique references as appropriate. Preserve Transcript identity, tokens, existing components, and reduced-motion behaviour. No consumer edits to `src/design/`. Any necessary shared change must be separately specified in www, committed there first, then re-pinned once in consumers after producer work finishes.\n\nAttach and personally inspect screenshots at 375, 768, and 1440px for the states listed below. Record keyboard order, visible focus, relevant Escape/confirmation behaviour, no page overflow, and reduced motion when animated. Label each artifact local, fixture, or live. Static markup does not prove keyboard behaviour.\n\n## Verification\n\nRun in the owning site: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm text-hygiene`, `pnpm doctor`. In control use `DATABASE_URL=postgresql://replace-me pnpm build`. Run `pnpm check-bundle` after build where available; control currently measures no dynamic dashboard routes, so its empty result is not a dashboard performance pass. Playground interaction changes also run `pnpm test:e2e`.\n\nAdd fake-browser ordering/visibility assertions for idle, active and terminal states. Inspect keyboard transcript scrolling/follow mode and copy/download. Retain 43-test fixture behaviour baseline rather than adding source-only layout assertions.\n\nLocal/fake-store/browser-fixture proof does not discharge real OAuth, live credentials, worker integration, or storage gates. No new production account, form submission, or destructive live check without its existing authorization.\n\n## Dependencies and execution guidance\n\nNo semantic dependency. Prefer after [#203](https://github.com/adnan-azmat/speechrelay/issues/203) to serialize shared playground files; if taken independently preserve both existing and later startup states. Do not broaden #151 in review.\n\nMedium; bounded implementation model with the owning repository reviewer.\n\nPriority `P2` uses the existing queue meanings (P0 ship-blocker, P1 needed for launch, P2 needed to scale, P3 later). This issue does not silently amend #93's owner-approved release bar.\n\n## Completion evidence\n\nAttach final SHA, exact owned-path diff, actual command results, acceptance-by-acceptance reviewer findings, behavioural regression evidence, screenshots where required, and deployed versus local status. State unknowns explicitly. Recheck current issue comments and `git log -- <owned paths>` before editing and before completion. Keep live task status in this central issue; preserve linked issues' historical evidence and gates.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOT-8AWc8AAAABWCCvUQ",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Owner-requested Astra low batch 2 started for #204, isolated worktree `SpeechRelay-lanes/issue-204` with reviewed batch 1 changes overlaid. Main owns review, browser verification and integration. No commits/pushes/deployments or changes to activation/legal/live gates.",
+      "createdAt": "2026-09-22T08:33:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/204#issuecomment-5773504337",
+      "viewerDidAuthor": true
+    },
+    {
+      "id": "IC_kwDOT-8AWc8AAAABWCj2Ow",
+      "author": {
+        "login": "adnan-azmat"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Owner requested an editorial/experience pass during main review. Main is additionally compacting the existing server heading and hiding preparation prose after capture starts or results exist, while preserving pre-permission information and return-to-start behavior. Separating supporting examples from recovery/results was also corrected from screenshots. Existing lane diff/evidence retained; new full checks and screenshots required before final acceptance. No brand, serving, storage or access change.",
+      "createdAt": "2026-09-22T09:18:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/adnan-azmat/speechrelay/issues/204#issuecomment-5774046779",
+      "viewerDidAuthor": true
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+      "name": "P2",
+      "description": "Needed to scale",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YCHQ",
+      "name": "status:in-progress",
+      "description": "Actively being implemented",
+      "color": "1d76db"
+    },
+    {
+      "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+      "name": "repo:speechrelay-play",
+      "description": "Playground repository",
+      "color": "0052cc"
+    }
+  ]
+}
