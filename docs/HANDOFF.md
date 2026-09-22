@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-22** (second session)
+Last updated: **2026-09-22** (third session)
 
 ## Maintenance contract
 
@@ -10,24 +10,31 @@ baseline, pending owner questions and live holds; owner decisions belong in
 `dicon_serve/docs/DECISIONS.md`, standing rules in `docs/STANDING.md`, and
 lessons in `docs/LESSONS.md`.
 
-## Baseline — measured 2026-09-22 (second session)
+## Baseline — measured 2026-09-22 (third session)
 
-- `dicon_serve` `4945fc5` — HEAD did not move this session. CI green.
-- `speechrelay-www` `2e89e87` — the supplier change for #179/#177. 209 tests in
-  22 files; `format:check`, `lint`, `typecheck`, `build`, `check-bundle`
-  (548.4 kB / 167.9 kB first load against the 180 kB budget) and `text-hygiene`
-  (8 files, 0 violations) pass; receipt written at `2e89e87`. Deployed:
-  production serves the grouped header, the Menu disclosure and the canonical
-  legal nav. CI green.
-- `speechrelay-control` `ad25c61` — re-pin plus legal links. 362 tests in 42
-  files; build with the placeholder `DATABASE_URL`; receipt; deployed at
-  `app.speechrelay.online`. CI green.
-- `speechrelay-play` `e26484f` — re-pin plus legal links. 226 tests in 19 files
-  and 42 Chromium e2e tests; build; receipt; deployed. CI green.
-- `speechrelay-docs` `fd83de4` — re-pin plus legal links. 166 tests in 22
-  files; build; receipt; deployed. CI green.
-- `speechrelay-status` `57aa7f1` — re-pin, legal links and a sign-in slot. 85
-  tests in 9 files; build; receipt; not deployed. CI green.
+- `dicon_serve` `caa226f` — the decisions entry for the account journey. Fast
+  tier 784 passed / 13 skipped; governance tests 17 passed; receipt records
+  governance and text hygiene pass at `caa226f`. CI green.
+- `speechrelay-www` `2e89e87` — unchanged this session; receipt at `2e89e87`.
+  209 tests in 22 files, the full check set and `check-bundle` (548.4 kB /
+  167.9 kB first load against the 180 kB budget) as recorded last session.
+  Deployed. CI green.
+- `speechrelay-control` `132e31f` — #138 and #189. 371 tests in 44 files;
+  `format:check`, `lint`, `typecheck`, `text-hygiene` (11 files, 0 violations)
+  and build with the placeholder `DATABASE_URL` pass; `check-bundle` reports no
+  prerendered page routes to check (the dashboard pages are dynamic); receipt
+  written at `132e31f`. Deployed: the production deployment
+  `speechrelay-1z0huxfg4` is Ready and aliased to `app.speechrelay.online`.
+  CI and the Dependency audit are green on `132e31f`.
+- `speechrelay-play` `81ebd2c` — #189. 227 tests in 19 files and 43 Chromium
+  e2e tests; `format:check`, `lint`, `typecheck`, `text-hygiene` (4 files,
+  0 violations), build and `check-bundle` (181.3 kB / 200 kB budget) pass;
+  receipt written at `81ebd2c`. Deployed: production's page chunk carries the
+  new copy. CI and the Dependency audit are green on `81ebd2c`.
+- `speechrelay-docs` `fd83de4` — unchanged this session; receipt at `fd83de4`.
+  166 tests in 22 files, build; deployed. CI green.
+- `speechrelay-status` `57aa7f1` — unchanged this session; receipt at
+  `57aa7f1`. 85 tests in 9 files, build; not deployed. CI green.
 - Workspace: 32 passed with
   `/home3/adnan/conda-envs/dicon-cpu/bin/python -m pytest tests -q`.
   `workspace_doctor.py --probe-github` reports all six repositories clean,
@@ -35,81 +42,83 @@ lessons in `docs/LESSONS.md`.
 
 ## This session
 
-**#179 and #177 are implemented, pushed, deployed and `status:review`.**
+**#138 and #189 are implemented, pushed, deployed and `status:review`.**
 
-- **#179.** The shared header and footer link one product group — Product,
-  Pricing, Playground, Docs — and access moved entirely into the account slot:
-  Sign in, or the signed-in name, Dashboard and Sign out. Dashboard left the
-  product group, Pricing joined it. At 48rem and below the same links fold
-  behind one labelled `Menu` button (`aria-expanded`, `aria-controls`), a
-  disclosure rather than a modal; Escape closes it from anywhere in the document
-  and returns focus to the button, and nothing moves under
-  `prefers-reduced-motion`. The panel is in the served HTML at every width, so
-  the desktop header holds no state. #135's marker is unchanged; Pricing also
-  takes `aria-current="page"` on `/pricing` while the marketing root stays
-  `aria-current="true"`.
-- **#177.** The shared `LEGAL_LINKS` carry Privacy Policy and Terms of Service
-  on the canonical www host, and play, control, docs and status pass them to
-  `SiteFooter`. No legal wording changed and no origin allowlist needed
-  widening: docs' content-policy test already asserts the origin, and play's and
-  status's render the page rather than the layout.
-- **One supplier change, one re-pin cycle.** www `2e89e87`; `vendor-pin.mjs
-  update --supplier ../speechrelay-www` once each in control, play, docs and
-  status; `check --supplier` ok in all four. www's footer dropped its own
-  Pricing link, which the surfaces nav now carries, so the page does not list it
-  twice.
-- **Checks and evidence.** All check numbers are in the baseline. Browser at
-  375, 768 and 1440: Menu button 74x40 with a 3px/3px focus ring; Enter opens;
-  Escape after tabbing out closes and returns focus; no transition under reduced
-  motion; `document.scrollWidth` equals the viewport. Tabbing at 375 reaches
-  both footer legal links on play, docs and control, each visible with a focus
-  ring. Screenshots looked at in closed and open states.
-- **One deploy each.** The pushes auto-deployed www, docs, play and control;
-  production HTML was checked for the new nav and the legal links. Status is not
-  deployed.
+- **#138.** The first authenticated view recovers instead of throwing.
+  `/dashboard` and `/dashboard/usage` load through `ensureOrganizations`, which
+  retries `provisionUser` once when the caller has no organization; a failure is
+  logged through `describeError`, which now also drops the bound values Drizzle
+  appends to a failed query, and the page renders `AccountNotReady` — what is
+  missing, a `Try again` link and `contact@speechrelay.online`. The project and
+  keys variants say "Reloading this page checks again" rather than promising a
+  repair they cannot make. `provisionUser` locks the user row and returns when a
+  membership exists, so a parallel retry cannot create a second organization.
+  The owner answered the naming question: a new account's organization is
+  **Personal** (project stays "Default"); the email local part names only the
+  slug. The overview's next step links the playground and the waitlist.
+- **#189.** In play, a finished session says "Not saved. Download this
+  transcript before you leave — it is the only copy." (the dashboard Sessions
+  page's words) and an `Open dashboard` link follows the export buttons; no
+  link claims a saved session history. In control, the overview's next step
+  follows product state: **Open the playground** for every account, **Join the
+  API waitlist** while API access is closed, and the docs Quickstart only once
+  key issuance is enabled for the plan (not today).
+- **Falsification and the browser.** With organization inserts blocked in a
+  seeded Postgres, `/dashboard` and `/dashboard/usage` both served the readable
+  state (no 500); dropping the block and reloading provisioned
+  `Personal`/`Default` and rendered the dashboard. Browser pass at 375, 768 and
+  1440px: no horizontal overflow anywhere, 14 tab stops with a 3px focus ring,
+  0 animations under reduced motion, and the play hand-off link takes focus from
+  the keyboard. Screenshots were looked at in both repositories.
+- **One commit each repository.** Control `132e31f` (11 files), play `81ebd2c`
+  (4 files), `dicon_serve` `caa226f` (the decisions entry). Production was
+  checked for play (the served page chunk contains the new copy) and the
+  control deployment is Ready and aliased; the authenticated control copy was
+  not read live, because that needs a sign-in.
 
 ## Next session
 
-**The account journey: #138 and #189.** The owner chose this group on
-2026-09-22 and answered #138's verification question (`DECISIONS.md`, "The next
-session takes the account journey").
+**#116 and #117** (www only; both `status:ready`; no design-system change, no
+owner action). They are the ready alternates the previous session named.
 
-1. **#138 — the control sign-in and first-run front door** (P2, control).
-   `/` is currently "SpeechRelay Control" and a bare NextAuth page; the
-   signed-out landing must say what an account is for, that it is free and that
-   Google or GitHub is how the playground unlocks; the sign-in screen becomes a
-   first-party page in the shared chrome listing only configured providers; an
-   OAuth failure or cancellation returns a readable retry; and a first
-   authenticated view with missing organization, project or keys renders a
-   recoverable state instead of throwing. Owned paths and falsification are on
-   the issue; `src/design/` is out of bounds. **Owner answer:** the owner will
-   drive one fresh Google or GitHub sign-in at review time, the same pattern as
-   #107; implement and verify offline first, then the owner's recorded pass
-   closes it.
-2. **#189 — the next step between playground and dashboard** (P2, play +
-   control). Play: the account link reads "Open dashboard"; no "View sessions"
-   until storage is live. Control: a next-step line on the dashboard overview —
-   "Open the playground" for every account, "Join the API waitlist" while the
-   API is closed, docs Quickstart only once keys are usable. No secret or
-   session id in any cross-site URL.
+1. **#116 — the pricing page's structure** (P2, www). `PRICING.blocks` gains a
+   kind discriminant; `/pricing` gets a page module and renders each kind
+   distinctly, with the planned price as the anchor, "Planned" and "Prices may
+   change." beside it, and what is free today separated from what is not open.
+   No wording or numbers change; do not touch `src/design/`.
+2. **#117 — navigable legal pages from one renderer** (P3, www). One shared
+   legal renderer replaces the three copy-pasted `LegalPage` bodies, every
+   heading gets a stable id, each document gets an in-page contents list, the
+   effective date is set apart, and the three documents cross-link. **No legal
+   wording may change**; `src/lib/legal.ts` prose is frozen and the test asserts
+   the full text of each document.
 
 Each ticket's Verification needs `pnpm format:check`, `pnpm lint`,
-`pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm doctor` and, in play,
-`pnpm test:e2e`. #189 is a cross-repo change, so run both repositories' checks
-and write both receipts.
+`pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm doctor` and
+`pnpm text-hygiene` in www, plus browser review at the widths the ticket names
+(375/768/1440 for pricing, 375/1440 plus a keyboard pass for legal), and a
+receipt at the pushed SHA. They share the footer's legal links, so run them as
+one session and land them in the order #116 then #117.
 
-Ready alternates, in the order to take them if the owner redirects: #116 + #117
-(www pricing structure and navigable legal pages; no design-system change), then
-#167 + #193 (interaction states, loading and error pages, theme-color, forced
-colours and print; one design-system cycle with a single re-pin).
+Ready alternates, in order: #167 + #193 (interaction states, loading and error
+pages, theme-color, forced colours and print; one design-system cycle with a
+single re-pin), then #151 (shrink the playground's client island), #173 (key
+actions in the inventory row) and #182 (the status scaffold).
 
 ## Pending owner question
 
-None. The owner answered both questions at the end of this session: the next
-group is #138 + #189, and the owner drives #138's fresh sign-in at review time.
+None for the next session. This session asked one question — what a new
+account's first organization should be named — and the owner chose "Personal";
+it is recorded in `dicon_serve/docs/DECISIONS.md` and implemented.
 
 ## Live holds
 
+- #138 is deployed at control `132e31f` and `status:review`; the owner drives
+  one fresh Google or GitHub sign-in against production, the same pattern as
+  #107, and the issue closes after that recorded pass.
+- #189 is deployed at play `81ebd2c` and control `132e31f` and
+  `status:review`; the owner's look at the finished-session hand-off and the
+  dashboard next-step line is the open review item.
 - #107 remains held by the owner. Production schema is level with the code at
   `0014`, but storage is not enabled and `store_content` still refuses it.
   #143's dashboard half and #172's, #108's and #132's review items wait on the
@@ -124,11 +133,13 @@ group is #138 + #189, and the owner drives #138's fresh sign-in at review time.
 - #179 and #177 are deployed at www `2e89e87`, control `ad25c61`, play
   `e26484f`, docs `fd83de4` and status `57aa7f1` and `status:review`; the
   owner's look at the grouped header, the Menu disclosure and the footers at the
-  three widths is the open review item.
-- #174, #176 and #188 are deployed at play `fba9188` and `status:review`; the
-  owner's look at the checking states, the live strip and the no-speech result
-  on the running playground is the open review item. #201's unconfirmed ending
-  and #187's unsaved notice were exercised in the same suite and are unchanged.
+  three widths is the open review item. (Control's own SHA moved to `132e31f`
+  this session; the chrome is unchanged.)
+- #174, #176 and #188 are deployed at play `fba9188`/`e26484f` and
+  `status:review`; the owner's look at the checking states, the live strip and
+  the no-speech result on the running playground is the open review item.
+  #201's unconfirmed ending and #187's unsaved notice were exercised in the
+  same suite and are unchanged.
 - #113 and #114 are deployed and `status:review`: the owner's look at the type
   and column changes is the open review item. #114's control sign-in panel is
   centred by design (#163) and is the one place the wordmark-edge ruler does not

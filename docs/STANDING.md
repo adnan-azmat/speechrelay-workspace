@@ -325,6 +325,17 @@ When a fact here stops being true, change it or delete it.
   published Privacy and Terms pages on the canonical www host. (#179, #177; www
   `2e89e87`, re-pinned in control `ad25c61`, play `e26484f`, docs `fd83de4`,
   status `57aa7f1`.)
+- **A new account's organization is named "Personal" and its project
+  "Default"; the email local part names only the slug, which is never shown.**
+  A first authenticated view with no organization retries provisioning once on
+  `/dashboard` and `/dashboard/usage`, then renders a recoverable state
+  (what is missing, Try again, `contact@speechrelay.online`) instead of
+  throwing; provisioning is idempotent per user. The dashboard overview's next
+  step follows product state — Open the playground for every account, Join the
+  API waitlist while API access is closed, the docs Quickstart only when key
+  issuance is enabled — and a finished playground session offers "Open
+  dashboard" beside its exports while nothing claims a saved session history.
+  (#138, #189; control `132e31f`, play `81ebd2c`.)
 - Every front end runs a "Dependency audit" workflow on push, pull request and
   weekly (Mondays 06:17 UTC) that fails on a high or critical advisory, and a
   Dependabot config with version-update PRs off and security updates grouped
