@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-22** (fifth session)
+Last updated: **2026-09-22** (sixth implementation session and product audit handoff)
 
 ## Maintenance contract
 
@@ -10,166 +10,171 @@ baseline, pending owner questions and live holds; owner decisions belong in
 `dicon_serve/docs/DECISIONS.md`, standing rules in `docs/STANDING.md`, and
 lessons in `docs/LESSONS.md`.
 
-## Baseline — measured 2026-09-22 (fifth session)
+## Baseline — measured 2026-09-22 (sixth session)
 
-- `dicon_serve` `eb29c64` — unchanged this session. The core doctor reports the
-  governance tests and text hygiene passing at `eb29c64`; clean; CI green.
-- `speechrelay-www` `1ca0fa9` — #167 and #193. 226 tests in 25 files; the full
-  check set, `doctor` and `text-hygiene` pass; `check-bundle` reports `/` at
-  172.8 kB, `/waitlist` at 174.4 kB and the legal and pricing routes at 172.6 kB
-  gzipped, all against the 180 kB budget. Receipt written at `1ca0fa9`. All
-  deployed; live checks below. CI and the Dependency audit are green.
-- `speechrelay-docs` `619fb8a` — #167 and #193. 170 tests in 24 files; the full
-  check set passes; `check-bundle` reports the route pages between 172.9 kB and
-  174 kB gzipped against 180 kB. Receipt at `619fb8a`. Deployed. CI and the
-  Dependency audit are green.
-- `speechrelay-play` `e385a5d` — #167 and #193. 231 tests in 21 files and 43
-  Chromium e2e tests; the full check set passes; `check-bundle` reports `/` at
-  185.8 kB gzipped against 200 kB (the error boundary added about 4.5 kB).
-  Receipt at `e385a5d`. Deployed. CI and the Dependency audit are green.
-- `speechrelay-control` `8f093a7` — #167 and #193. 378 tests in 47 files;
-  `format:check`, `lint`, `typecheck`, `text-hygiene`, `doctor` and build with
-  the placeholder `DATABASE_URL` pass; `check-bundle` reports no prerendered
-  page routes to check (the dashboard pages are dynamic); receipt written at
-  `8f093a7`. Deployed. CI and the Dependency audit are green.
-- `speechrelay-status` `55abbb1` — #193's pin and viewport only. 87 tests in 10
-  files; the full check set passes; receipt at `55abbb1`. Not deployed. CI and
-  the Dependency audit are green.
+- `dicon_serve` `eb29c64` — unchanged this session, **but its working tree is
+  dirty**: `docs/DECISIONS.md` carries an uncommitted owner decision made during
+  this session by the parallel product audit ("delegate routine UI acceptance").
+  Preserve it; see Live holds. The core doctor reports the governance tests and
+  text hygiene passing at `eb29c64`; CI green.
+- `speechrelay-www` `1ca0fa9` — unchanged. 226 tests in 25 files; the full check
+  set, receipts and CI stay as the previous session recorded.
+- `speechrelay-docs` `619fb8a` — unchanged; CI green.
+- `speechrelay-control` `3b1ba2e` — #173. 381 tests in 47 files; `format:check`,
+  `lint`, `typecheck`, `text-hygiene`, `doctor` and build with the placeholder
+  `DATABASE_URL` pass; `check-bundle` reports no prerendered page routes to
+  check. Receipt at `3b1ba2e`. Deployed by push (`speechrelay-app`). CI green.
+- `speechrelay-play` `f02dbfd` — #151. 232 tests in 22 files and 43 Chromium e2e
+  tests; the full check set passes; `check-bundle` reports `/` at 591.6 kB raw /
+  183.7 kB gzipped against 200 kB, and the route chunk `page-*.js` at 31,127
+  bytes raw / 10,548 gzipped (it was 38,387 raw before the change). Receipt at
+  `f02dbfd`. Deployed by push. CI green.
+- `speechrelay-status` `0fba1fe` — #182. 91 tests in 10 files; the full check set
+  passes; receipt at `0fba1fe`. Not deployed. CI green.
 - Workspace: 32 passed with
   `/home3/adnan/conda-envs/dicon-cpu/bin/python -m pytest tests -q`.
-  `workspace_doctor.py --probe-github` reports all six repositories clean,
-  their doctors green and CI success on every default branch.
+  `workspace_doctor.py --probe-github` reports all six repositories clean (bar
+  the `dicon_serve` doc edit above), their doctors green and CI success on every
+  default branch.
 
 ## This session
 
-**#167 and #193 are implemented, pushed to all five front ends, deployed,
-verified live and left `status:review` for the owner's look.**
+**#151, #173 and #182 are implemented, pushed and left `status:review`.**
 
-- **#167, shared design system (www first, one re-pin per consumer).**
-  `--duration-fast`, `--duration-base` and `--ease-standard` are tokens; a
-  prose link takes ink on hover; the shared controls transition their edge and
-  surface, and `.button` now sets `font: inherit` so a real `<button>` can use
-  it. One `@media (prefers-reduced-motion: reduce)` guard in `base.css`
-  collapses every animation and transition product-wide. Branded
-  `not-found.tsx` and `error.tsx` landed on the four deployed sites, plus
-  `dashboard/loading.tsx` and `dashboard/error.tsx` in control. www `8889b95`
-  (design system) and `1ca0fa9` (route states and viewport).
-- **#193.** Each layout emits `theme-color` and `color-scheme` from its mode's
-  `--color-bg` (paper `#f4f2ec`, ink `#1a1a18`), pinned by a per-repo test that
-  parses `tokens.css`. The shared `base.css` gained a `forced-colors: active`
-  block (edges and focus ring) and a print block (white sheet, chrome hidden,
-  external addresses printed) that serves the docs and legal pages.
-- **Reality vs the issues' evidence.** #152, #179 and #195 had already defined
-  the control states and removed the underline-on-filled-button; #138 had
-  replaced the dashboard's three bare throws and #159 its serial query chain.
-  The remaining gap is what landed. Recorded in `docs/STANDING.md` so it is not
-  rebuilt from issue text.
-- **Verification.** Per repo: `format:check`, `lint`, `typecheck`, `test`,
-  `build`, `doctor`, `text-hygiene`, `check-bundle`, and `pnpm test:e2e` in
-  play (43 passed); `vendor-pin.mjs check --supplier ../speechrelay-www` is
-  `ok` in all four consumers. Live Chromium at 375, 768 and 1440: `/nope`
-  returns a real 404 with the branded heading and no stock copy on all four
-  domains, no horizontal overflow; `theme-color` and `color-scheme` match the
-  mode on all four origins; reduced motion leaves zero running animations and
-  collapses every duration to 0.01ms; www's primary control changes its edge on
-  hover with no underline; the first Tab draws a solid 3px focus ring; forced
-  colours keep the ring and the borders; print hides the chrome, whitens the
-  sheet and prints the docs external link's address. A forced boundary was
-  exercised in a local control dev build and rendered inside the chrome.
-  **Not verified live:** the throttled dashboard load and disabled control
-  states, which need a signed-in session.
-- **#137 closed.** The first scheduled Dependency audit runs fired on
-  2026-09-21 in all five repositories and succeeded; that was the recorded open
-  condition, and the unobservable Dependabot-PR half was accepted earlier.
-- **Receipts** written at `1ca0fa9`, `619fb8a`, `e385a5d`, `8f093a7` and
-  `55abbb1`; CI and the Dependency audit are green on all five.
-- **Lesson recorded.** A throwaway error-boundary probe taught that an
-  `_`-prefixed folder is not a Next route and that `.next/dev/types` breaks
-  `tsc` after the probe is deleted; `docs/LESSONS.md` now says to clear `.next`
-  before writing the receipt.
+- **#151 — the playground is now a server shell around a capture-time island**
+  (play `f02dbfd`). `page.tsx` renders the h1, intro, preflight, replay, How it
+  works and the speaker-limit notice, and slots that copy back into the island
+  through `staticSections` so the reading order is unchanged. `StreamSession`,
+  `PcmResampler` and the worklet source load on the Start press; the level
+  helpers moved to `src/lib/level.ts`. A failed chunk load shows the error state
+  instead of staying on "checking", with a regression test. The route chunk fell
+  from 38,387 to 31,127 bytes raw and first-load from 185.8 to 183.7 kB gzipped.
+  **The issue's "below 10 kB raw" target is not met and the issue says so:** the
+  18.2 kB baseline predated #174/#176/#188/#189/#201, and the interactive island
+  alone is ~17.7 kB minified. The issue asks whether to re-derive or drop the
+  number.
+- **#173 — one key inventory with row-local actions** (control `3b1ba2e`).
+  `KeyTable` became `KeyInventory` (`key-inventory.tsx`): active and revoked keys
+  in one rule-separated list, each row carrying its label, key id, created, last
+  used, status and, for an active key, its revoke action. #157's confirmation,
+  pending, Escape, focus-restore and one-time-token behaviour is the same code
+  moved. Dates go through `LocalTime`, which also removes the server-timezone
+  formatter. Rows stack below 48rem; a 64-character unbroken label now wraps
+  rather than widening the page (the adversarial review found that defect after
+  the first render had looked clean).
+- **#182 — the status scaffold cannot look live** (status `0fba1fe`). The page
+  renders a component's state only from an explicit `StatusSource`; the
+  scaffold's source is `none`, so every component and the overall area read "Not
+  monitored yet" and the incident area says data is not configured. A live
+  source must state each component; an unstated component stays unobserved and a
+  partial reading makes no overall claim. The layout gained an overall-state
+  area, component groups and a separate incident history, with a shape plus text
+  for every state, and the cards became rule-separated rows.
+- **Adversarial review passes** ran for all three changes. They confirmed the
+  measurable claims, found the #173 long-label overflow, two latent copy-seam
+  defects and stale pointers in #182, and the composition-order change in #151
+  (fixed with the `staticSections` slot). The chunk-failure handling in #151 was
+  added before review and its test was mutation-checked.
+- **The parallel product audit filed #202–#213** at today's SHAs and the owner
+  selected "Delegate routine UI acceptance"; both are recorded in Live holds.
+  The audit read the code this session pushed (`#203`/`#204` name play
+  `f02dbfd`, `#205`/`#206` name control `3b1ba2e`).
+- **Lessons recorded:** a numeric acceptance target goes stale as the codebase
+  grows (re-measure the baseline before treating a target as the goal), and
+  removing a scrolling container removes its overflow fallback (re-measure with
+  the worst input the API accepts).
 
 ## Next session
 
-**#151, then #173, then #182** (all `status:ready`, independent repositories, no
-shared-file serialization and no owner action).
+The audit is synchronized as #202–#213. Preserve the concurrent session's
+P1-first recommendation, then establish skills and continue the playground:
 
-1. **#151 — shrink the playground's client island** (P2, play, the largest of
-   the three). Split `page.tsx`/`playground.tsx` so the eyebrow, `h1`, intro
-   and `SpeakerLimitNotice` are server-rendered, and load `StreamSession` and
-   `PcmResampler` through a dynamic `import()` triggered by capture. Target:
-   the `/` route chunk below 10 kB raw from 18.2 kB, with `pnpm test:e2e`
-   unchanged. #119 and #120, which the issue asked to coordinate with, are
-   closed.
-2. **#173 — keep key actions in the key inventory row** (P3, control). Row-local
-   revoke actions at 375px, following #157's pending/confirmation/token
-   behaviour, which is closed.
-3. **#182 — make the status scaffold impossible to mistake for live status**
-   (P3, status). "Not monitored yet" instead of "Operational", an explicit
-   unconfigured incident area, and a test that fails an all-operational render
-   without a data source. Status stays undeployed.
+1. **#203 — bounded/cancellable startup** (P1, play). Preserve #151 imports and
+   #201 finishing; prove timeout/cancellation stops late microphone capture.
+2. **#206 — honest mutation outcomes** (P1, control). Typed outcomes and bounded
+   readback; no false rollback claim, no live destructive check.
+3. **#202 — portable scoped UI skills** (P2, workspace). Fully scoped: adapt
+   pinned Impeccable prose, preserve Transcript, no downloader/new authority.
+4. **#204 — contiguous controls/progress/results** (P2, play). Keep explanations
+   out of the working region; preserve server-rendered slots and export recovery.
+5. **#205 — truthful unavailable state** (P2, play). Probe failure does not prove
+   shutdown; bound best-effort attempt reporting without blocking recovery.
 
-If #151 runs long, finish it rather than starting another; there is no
-half-done work to pick up.
+Take fewer if large. These are ready, but recheck current comments/owned paths
+before claiming. Prefer consecutive #204/#205 edits and no unrelated shared
+vendor changes. #151/#173/#182 are now review work, not unfinished implementation
+to repeat. No owner answer is needed.
+
+Safe alternate if play/control paths are occupied: #202, then #208 (Quickstart),
+#209 (docs navigation), #210 (pricing). #211 specifies the routine acceptance
+pass and is blocked on #202; do not close #180 while its substantive #208 gap
+remains. Explicit live/brand/legal/physical-device criteria remain distinct.
+#212/#213 are offline discovery tasks, not storage or API implementation.
 
 ## Pending owner question
 
-None for the next session. All three tasks name no owner action and this
-session asked no question.
+No owner input needed for the next session. The routine UI acceptance question
+was answered during the audit and recorded in DECISIONS. Do not ask it again.
 
 ## Live holds
 
-- #167 is deployed at www `1ca0fa9`, docs `619fb8a`, play `e385a5d` and control
-  `8f093a7` and `status:review`. The owner's look at a 404 on each domain and at
-  the error copy is the open item; the throttled dashboard load and the
-  disabled states wait for a signed-in session (#107) and were not verified
-  live.
-- #193 is deployed at www `1ca0fa9`, docs `619fb8a`, play `e385a5d`, control
-  `8f093a7` and status `55abbb1` and `status:review`. Printing a docs page and a
-  legal page, and the address-bar colour on a phone, are the owner's items.
-- #189 is deployed at play `e385a5d` and control `8f093a7` and
-  `status:review`. The owner confirmed the control next-step line live on
-  2026-09-22; the finished-session hand-off waits for the next time the fleet
-  is up (do not start the fleet just for it).
+- **The 2026-09-22 "delegate routine UI acceptance" decision is uncommitted in
+  `dicon_serve/docs/DECISIONS.md`**, written by the parallel audit session. Do
+  not discard or overwrite it; commit it as the owner's when next in
+  `dicon_serve` after confirming it is complete. The owner answer is explicit authorization now; committing the record is
+  not an additional approval gate. This audit session must leave planning edits
+  uncommitted under its no-commit/no-push boundary.
+- #151 is `status:review` at play `f02dbfd` and deployed. The split needs no
+  owner look; the only open item is the issue's stale sub-10 kB target and
+  whether to re-derive or drop it.
+- #173 is `status:review` at control `3b1ba2e` and deployed. Screenshots exist at
+  the three widths; a real signed-in keyboard/focus pass waits on #107, so the
+  acceptance pass should treat its structural criteria as verified and its live
+  criteria as open.
+- #182 is `status:review` at status `0fba1fe`; not deployed. It can be accepted
+  from the built static app with a browser keyboard pass.
+- #203, #204, #205 (play), #206, #207, #212, #213 (control), #209 (docs), #210
+  (www), #208 (cross-repo) and #202 (cross-repo) are the audit's new ready
+  issues, baselines at today's SHAs. #202 is the invited design-skills work and
+  is fully scoped in #202; no further owner choice is required.
 - #107 remains held by the owner. Production schema is level with the code at
   `0014`, but storage is not enabled and `store_content` still refuses it.
-  #143's dashboard half and #172's, #108's and #132's review items wait on the
-  same thing.
-- #172, #108 and #132 are implemented and pushed at control `8f093a7` and
-  remain in review until storage is live enough to produce a stored session.
-- #116, #117, #138, #157, #191, #159, #155 and #137 are closed.
-- #201 remains in review at play `e385a5d` until a Finish flow is run against a
-  running fleet; do not start the fleet solely for that check. #196 remains
-  research-only.
-- #179 and #177 are deployed at www `1ca0fa9` (the chrome is unchanged since
-  the review copy), control `8f093a7`, play `e385a5d`, docs `619fb8a` and
-  status `55abbb1` and `status:review`; the owner's look at the grouped header,
-  the Menu disclosure and the footers at the three widths is the open review
-  item.
-- #174, #176 and #188 are deployed at play `e385a5d` and `status:review`; the
-  owner's look at the checking states, the live strip and the no-speech result
-  on the running playground is the open review item. #201's unconfirmed ending
-  and #187's unsaved notice were exercised in the same suite and are unchanged.
-- #113 and #114 are deployed at www `1ca0fa9` and control `8f093a7` and
-  `status:review`: the owner's look at the type and column changes is the open
-  review item. #114's control sign-in panel is centred by design (#163) and is
-  the one place the wordmark-edge ruler does not land on the h1; the container
-  edges do align there.
-- #127, #133 and #140 are deployed at docs `619fb8a` and `status:review`; they
-  close after the owner eyeballs `/streaming`, `/quickstart`, `/errors` and
-  `/limits`.
-- #142 and #148 are deployed at play `e385a5d` and `status:review`; #142's
-  trimmed-text notice still needs a screenshot in a real long session at 375,
-  768 and 1440px.
-- #125, #160 and #162 are deployed at www `1ca0fa9`, docs `619fb8a`, play
-  `e385a5d` and control `8f093a7` and `status:review`; #125's report-only CSP
-  residual and #160's deploy-visibility spot-check are the open review items.
-- #153, #181, #121, #122 and #180 are deployed at docs `619fb8a` and
-  `status:review`; #121 wants a look at the grouped nav and the current-page
-  marker, and #122/#180 a look at `/streaming` and `/quickstart` with one copy
-  press, at the three widths.
-- #143 and #158 are deployed at docs `619fb8a` and control `8f093a7` and
-  `status:review`; #158 wants a read of `/endpoints`, and #143's dashboard half
-  the same keyboard pass in production once storage is live (#107).
-- The waitlist table holds the one throwaway live-check row from #155, for the
-  owner to export or remove when access opens. #118 remains the prerequisite
-  for the playground's waitlist link to reach the page at all.
+  #172, #108, #132 and #143's dashboard half wait on the same thing.
+- #201 remains in review at play `f02dbfd` until a Finish flow is run against a
+  running fleet; #142's long-session screenshot and #189's finished-session
+  hand-off wait for the same. Do not start the fleet solely for them. #196
+  remains research-only.
+- Routine visual review items still open: #179/#177, #113/#114, #127/#133/#140,
+  #153/#181/#121/#122/#180, #167/#193, #125 (report-only CSP residual) / #160
+  (deploy-visibility spot-check) / #162, #143/#158. The acceptance pass above
+  takes them in order.
+- #116, #117, #137, #138, #155, #157, #159, #191 are closed. The waitlist table
+  holds the one throwaway live-check row from #155, for the owner to export or
+  remove when access opens. #118 remains the prerequisite for the playground's
+  waitlist link to reach the page at all.
+
+## Product audit deliverables and verification
+
+[Audit](PRODUCT_AUDIT_2026-09-22.md), [roadmap](PRODUCT_ROADMAP.md), and
+[specification/evidence snapshots](planning/2026-09-22/README.md) are local
+planning changes for review. GitHub #202–#213 contains the complete synchronized
+specifications; all twelve remote bodies were compared with their snapshots.
+#211 is blocked on #202; all other new issues are ready implementation or explicitly
+bounded discovery. Five existing issues received reconciliation comments
+(#180/#109/#87/#151/#183); none was closed or taken over by the audit.
+
+The audit's final workspace test run: 32 passed in 3.34s. Its doctor with GitHub
+probing reported OVERALL:ok, all repository doctors/CI passing, core dirty only
+for the owner decision, and next issues open. No new check receipt was written.
+The concurrent implementation session's measurements above remain its evidence;
+this audit did not claim its code changes or commits.
+
+The audit preserved 30 inspected screenshots (public pages, intercepted playground
+fixtures and the old local status baseline), not live OAuth/inference/storage
+proof. #182 subsequently landed at 0fba1fe; do not treat its old screenshots as
+review of the new implementation. Its current issue carries the new evidence.
+
+No product implementation, deployment, migration, storage/API activation,
+commit or push was performed by the audit. Skills are a specified future task,
+not installed during this planning session. The historical pre-audit handoff and
+the concurrent implementation handoff are preserved under the evidence directory.

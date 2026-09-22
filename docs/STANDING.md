@@ -83,6 +83,13 @@ When a fact here stops being true, change it or delete it.
 - Any coding agent may run a session; durable state is Markdown, issues, git and
   check records; delegation is optional. (DECISIONS: "2026-09-15 — reusable
   kickoff and owner decisions at session closeout")
+- **Routine UI acceptance may be delegated (owner, 2026-09-22).** Agents may
+  complete routine UI acceptance after recording and inspecting screenshots at
+  375, 768 and 1440px and keyboard/focus checks; the orchestrator reviews the
+  evidence and updates the central issue. Brand changes, legal wording,
+  storage/access activation and explicitly required live-account checks keep
+  their owner gates, and fixture evidence is never live integration proof.
+  (DECISIONS: "Owner decision — 2026-09-22: delegate routine UI acceptance".)
 
 **Launch, legal and retention**
 
@@ -425,6 +432,16 @@ When a fact here stops being true, change it or delete it.
   guards first-load JavaScript against a committed per-route budget. The strict
   CSP is `Content-Security-Policy-Report-Only`: a nonce would forfeit the static
   caching (#125, #160, #162).
+- The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
+  around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
+  the worklet source load on the Start press (#151, play `f02dbfd`). Do not
+  rebuild the old single-module page.
+- The control dashboard's key list is `KeyInventory` in `key-inventory.tsx`,
+  one list of active and revoked keys with row-local actions; `KeyTable` no
+  longer exists (#173, control `3b1ba2e`).
+- The status scaffold renders only from an explicit `StatusSource`;
+  `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
+  operational by default (#182, status `0fba1fe`).
 
 ## Handled by the owner — do not wait on it or do it
 
@@ -480,3 +497,13 @@ Ask only when the relevant task has a reviewable result.
 - The control plane's Vercel project is `speechrelay-app`, not
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).
+
+## Routine UI acceptance — owner decision, 2026-09-22
+
+The owner delegated routine UI acceptance to agents with personally inspected
+375/768/1440px screenshots and keyboard/focus evidence. See the dated entry in
+`dicon_serve/docs/DECISIONS.md`. Brand changes, legal wording, storage/access
+activation and explicitly required live-account checks retain their gates.
+Routine review packets distinguish local, fixture and live evidence; only the
+orchestrator changes central issue status after checking every criterion.
+The product audit does not close review issues or discharge live gates.

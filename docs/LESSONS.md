@@ -11,6 +11,7 @@ lesson when it stops applying, and merge lessons that say the same thing.
 2026-09-15: #102's "worker writes `type`, control reads `event`" was half right; #96 misnamed a build cause.
 2026-09-17: "the sandbox blocks identity creation" was false; `az account show` worked. Check before acting.
 2026-09-22: #155's handoff planned a form over the existing columns with no schema change, while the owner's comment on the issue three days earlier required a name and an organization and said the schema change was needed. Read the issue's comments, not only its body, before fixing the shape of a task.
+2026-09-22: #151's "18.2 kB route chunk" target predated features that tripled the chunk to 38.4 kB; re-measure a numeric baseline before treating its target as the goal.
 
 **A cross-origin 429 cannot carry `Retry-After` by default.**
 2026-09-22 (#155): `Retry-After` is not a CORS-safelisted response header, so a browser `fetch` reads it as absent unless the response also sets `Access-Control-Expose-Headers`. The waitlist form would have shown a vague "try again later" while the endpoint sent an exact wait. Test the pair — the route sets the header, the client reads it — because a route test alone and a mocked response without the expose header both pass while the live page degrades.
@@ -217,6 +218,9 @@ grid item was the dashboard's `.region` rather than the scroll wrapper, so a
 528px table widened a 343px page instead of scrolling inside its box;
 `.shell > * { min-width: 0 }` was the fix. Find the grid item before fixing the
 box.
+2026-09-22 (#173): removing a scrolling table removed the overflow fallback; a
+64-character label widened the page at 375px until rows allowed breaks. After
+removing a scroller, re-measure with the worst input the API accepts.
 
 **An attribute a client component computes is absent from the served HTML.**
 2026-09-21 (#143): docs code blocks now take `tabindex`, `role="region"` and an
