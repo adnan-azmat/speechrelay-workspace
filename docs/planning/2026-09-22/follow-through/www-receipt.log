@@ -1,0 +1,13 @@
+session-doctor — read-only report
+repo:      /home3/adnan/repos/SpeechRelay/speechrelay-www
+sha:       02d05f65ea6bd5e7fb7df82b57a2274c0f88f539
+branch:    main (expected: main) [ok]
+tree:      clean [ok]
+worktrees: 2 [ok]
+  - /home3/adnan/repos/SpeechRelay/speechrelay-www (main)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-210 (detached)
+manifest:  .speechrelay/manifest.json [ok]
+tools:     git 2.43.7, node v24.3.0, pnpm 10.15.0 [ok]
+env:       (none declared) [reported]
+evidence:  all 5 required checks pass at 02d05f65ea6bd5e7fb7df82b57a2274c0f88f539 [ok]
+OVERALL:   ok (exit 0)

@@ -1,0 +1,156 @@
+
+Running 53 tests using 1 worker
+
+(node:3951680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › e2e/accessibility.spec.ts:4:5 › has the baseline accessible document structure (360ms)
+  ✓   2 [chromium] › e2e/accessibility.spec.ts:30:5 › announces phases, focuses a refusal and returns focus to Start (535ms)
+  ✓   3 [chromium] › e2e/account.spec.ts:15:5 › a signed-out visitor is told to sign in and never asked for the microphone (497ms)
+  ✘   4 [chromium] › e2e/account.spec.ts:59:5 › a signed-in visitor sees their account and starts with one click (299ms)
+(node:3951993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [chromium] › e2e/account.spec.ts:93:5 › a visitor who signed out after the page loaded is stopped before the microphone (434ms)
+  ✓   6 [chromium] › e2e/account.spec.ts:118:5 › an unavailable account check keeps Start primary (258ms)
+  ✓   7 [chromium] › e2e/audio.spec.ts:10:5 › sends 320 ms PCM audio only after session acceptance (789ms)
+  ✓   8 [chromium] › e2e/audio.spec.ts:33:5 › shows the microphone level while sound arrives (905ms)
+  ✓   9 [chromium] › e2e/audio.spec.ts:54:5 › says when no sound reaches the microphone (5.7s)
+  ✓  10 [chromium] › e2e/audio.spec.ts:70:5 › keeps the level as text without moving bars under reduced motion (423ms)
+  ✓  11 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report success (434ms)
+  ✓  12 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report failure (436ms)
+  ✓  13 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report timeout (405ms)
+  ✓  14 [chromium] › e2e/availability.spec.ts:53:5 › unknown status allows a session attempt and distinguishes a failed handshake (427ms)
+  ✓  15 [chromium] › e2e/backpressure.spec.ts:14:5 › holds audio back under sustained backpressure and says so at the end (14.5s)
+  ✓  16 [chromium] › e2e/cleanup.spec.ts:17:5 › cleans up the socket and microphone tracks after stopping without a final transcript (444ms)
+  ✓  17 [chromium] › e2e/failures.spec.ts:20:7 › reports NotAllowedError with its own fix (290ms)
+  ✓  18 [chromium] › e2e/failures.spec.ts:20:7 › reports NotFoundError with its own fix (304ms)
+  ✓  19 [chromium] › e2e/failures.spec.ts:20:7 › reports NotReadableError with its own fix (286ms)
+  ✓  20 [chromium] › e2e/failures.spec.ts:31:5 › does not turn a spent allowance into a sign-in or retry loop (333ms)
+  ✓  21 [chromium] › e2e/failures.spec.ts:49:5 › offers sign-in for an unauthorized token request (332ms)
+  ✓  22 [chromium] › e2e/failures.spec.ts:61:5 › renders the daily session limit for a throttled token request (354ms)
+  ✓  23 [chromium] › e2e/failures.spec.ts:79:5 › stops offering to try again after repeated at-capacity refusals (819ms)
+  ✓  24 [chromium] › e2e/finishing.spec.ts:16:5 › ends the session when the final transcript never arrives (499ms)
+  ✓  25 [chromium] › e2e/finishing.spec.ts:43:5 › keeps its ordinary ending when the final transcript arrives (478ms)
+  ✓  26 [chromium] › e2e/finishing.spec.ts:66:5 › shows the listening state and elapsed time, and freezes it on Finish (543ms)
+  ✘  27 [chromium] › e2e/finishing.spec.ts:96:5 › warns that the transcript is unsaved until it is exported (5.6s)
+(node:3955330) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  28 [chromium] › e2e/reconnect.spec.ts:4:5 › does not reconnect after an unexpected close, and keeps the transcript (528ms)
+  ✓  29 [chromium] › e2e/reconnect.spec.ts:23:5 › starts a clean second session and ignores the old socket (681ms)
+  ✓  30 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after close 1006 (807ms)
+  ✓  31 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after drain then close 1001 (703ms)
+  ✓  32 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after overload (724ms)
+  ✓  33 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after completed (774ms)
+  ✓  34 [chromium] › e2e/results.spec.ts:65:5 › hands a finished session to the dashboard (448ms)
+  ✘  35 [chromium] › e2e/results.spec.ts:85:5 › copies the completed transcript locally (526ms)
+(node:3955804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 [chromium] › e2e/results.spec.ts:102:5 › downloads the completed transcript as plain text (539ms)
+  ✓  37 [chromium] › e2e/results.spec.ts:130:5 › announces that copy is unavailable (378ms)
+  ✓  38 [chromium] › e2e/session.spec.ts:11:5 › keeps the final transcript visible after session completion (776ms)
+  ✓  39 [chromium] › e2e/session.spec.ts:102:5 › says what it is checking before it says it is connecting (1.2s)
+  ✓  40 [chromium] › e2e/session.spec.ts:135:5 › names a completed session that transcribed no speech (513ms)
+  ✓  41 [chromium] › e2e/session.spec.ts:172:5 › gives an unexpected close plain words and a footnote code (414ms)
+  ✓  42 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled account request (349ms)
+  ✓  43 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled status request (406ms)
+  ✓  44 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled token request (443ms)
+  ✓  45 [chromium] › e2e/startup.spec.ts:73:5 › cancels a pending permission prompt and stops its late stream (602ms)
+  ✓  46 [chromium] › e2e/startup.spec.ts:118:5 › times out an open silent socket and starts again only after a fresh gesture (632ms)
+  ✓  47 [chromium] › e2e/startup.spec.ts:145:5 › cancels checking before any microphone request and recovers (499ms)
+  ✓  48 [chromium] › e2e/transcript-semantics.spec.ts:41:5 › names every speaker as a heading, so navigation can move between them (456ms)
+  ✓  49 [chromium] › e2e/transcript-semantics.spec.ts:66:5 › says which word is still being transcribed, and which text is not speech (438ms)
+  ✓  50 [chromium] › e2e/transcript-semantics.spec.ts:81:5 › keeps transcript words out of every live region (447ms)
+  ✓  51 [chromium] › e2e/transcript.spec.ts:31:5 › follows new words, stays put when scrolled up, and jumps back (614ms)
+  ✓  52 [chromium] › e2e/transcript.spec.ts:91:5 › keeps transcript lines to a readable measure at 1440px (441ms)
+  ✓  53 [chromium] › e2e/transcript.spec.ts:114:5 › marks unsettled words with a legend and moves nothing under reduced motion (469ms)
+
+
+  1) [chromium] › e2e/account.spec.ts:59:5 › a signed-in visitor sees their account and starts with one click 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "http://127.0.0.1:3100"
+    Received: "http://127.0.0.1:3241"
+
+      75 |     `${appOrigin}/api/auth/signout`,
+      76 |   );
+    > 77 |   expect(signOut.searchParams.get("callbackUrl")).toBe("http://127.0.0.1:3100");
+         |                                                   ^
+      78 |
+      79 |   await expectInOrder(
+      80 |     page.getByText(/This playground handles two speakers per session/),
+        at /home3/adnan/repos/SpeechRelay/speechrelay-play/e2e/account.spec.ts:77:51
+
+    Error Context: ../docs/planning/2026-09-22/follow-through/playwright-results/account-a-signed-in-visito-d9003-t-and-starts-with-one-click-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../docs/planning/2026-09-22/follow-through/playwright-results/account-a-signed-in-visito-d9003-t-and-starts-with-one-click-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../docs/planning/2026-09-22/follow-through/playwright-results/account-a-signed-in-visito-d9003-t-and-starts-with-one-click-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e/finishing.spec.ts:96:5 › warns that the transcript is unsaved until it is exported 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('Not saved. Download this transcript before you leave — it is the only copy.')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByText('Not saved. Download this transcript before you leave — it is the only copy.')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      112 |   await page.getByRole("button", { name: "Copy transcript" }).click();
+      113 |
+    > 114 |   await expect(page.getByText(TRANSCRIPT_NOT_SAVED)).toHaveCount(0);
+          |                                                      ^
+      115 |   expect(
+      116 |     await page.evaluate(() => window.__leaveGuardRegistered === true),
+      117 |   ).toBe(false);
+        at /home3/adnan/repos/SpeechRelay/speechrelay-play/e2e/finishing.spec.ts:114:54
+
+    Error Context: ../docs/planning/2026-09-22/follow-through/playwright-results/finishing-warns-that-the-t-913b0-nsaved-until-it-is-exported-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../docs/planning/2026-09-22/follow-through/playwright-results/finishing-warns-that-the-t-913b0-nsaved-until-it-is-exported-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../docs/planning/2026-09-22/follow-through/playwright-results/finishing-warns-that-the-t-913b0-nsaved-until-it-is-exported-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e/results.spec.ts:85:5 › copies the completed transcript locally ───────────────
+
+    Error: page.evaluate: NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.
+
+       95 |   // the assertion that reports it instead of silently dropping copy coverage.
+       96 |   await expect
+    >  97 |     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+          |                      ^
+       98 |     .toContain("alpha transcript words");
+       99 |   assertNoUnexpectedApiRequests();
+      100 | });
+        at /home3/adnan/repos/SpeechRelay/speechrelay-play/e2e/results.spec.ts:97:22
+        at /home3/adnan/repos/SpeechRelay/speechrelay-play/e2e/results.spec.ts:96:3
+
+    Error Context: ../docs/planning/2026-09-22/follow-through/playwright-results/results-copies-the-completed-transcript-locally-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../docs/planning/2026-09-22/follow-through/playwright-results/results-copies-the-completed-transcript-locally-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../docs/planning/2026-09-22/follow-through/playwright-results/results-copies-the-completed-transcript-locally-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › e2e/account.spec.ts:59:5 › a signed-in visitor sees their account and starts with one click 
+    [chromium] › e2e/finishing.spec.ts:96:5 › warns that the transcript is unsaved until it is exported 
+    [chromium] › e2e/results.spec.ts:85:5 › copies the completed transcript locally ────────────────
+  50 passed (55.4s)

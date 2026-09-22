@@ -1,0 +1,36 @@
+
+> speechrelay-www@0.0.0 test /home3/adnan/repos/SpeechRelay/speechrelay-www
+> vitest run
+
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-www
+
+Switched to a new branch 'not-main'
+ ❯ tests/page.test.tsx (5 tests | 1 failed) 35ms
+     × renders the recorded example as a static accessible transcript 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/page.test.tsx > landing page > renders the recorded example as a static accessible transcript
+AssertionError: expected '<div class="_home_78b82c"><script typ…' to contain 'The room is ready when you are.'
+
+Expected: "The room is ready when you are."
+Received: "<div class="_home_78b82c"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SpeechRelay","url":"https://www.speechrelay.online","logo":"https://www.speechrelay.online/icon.svg"},{"@type":"SoftwareApplication","name":"SpeechRelay","url":"https://www.speechrelay.online","description":"SpeechRelay turns streaming audio from several talkers into a transcript, with each voice kept in its own turn."}]}</script><section class="_hero_78b82c" aria-labelledby="hero-heading"><div class="_heroIntro_78b82c"><h1 id="hero-heading">Turn overlapping speech into a transcript.</h1><p class="_heroLede_78b82c">SpeechRelay turns streaming audio from several talkers into a transcript, with each voice kept in its own turn.</p><div class="_heroActions_78b82c"><a class="_button_38b19e" href="https://play.speechrelay.online">Try the free playground</a><a class="_buttonSecondary_38b19e" href="https://docs.speechrelay.online">Read the docs</a></div><p class="_note_78b82c">Requires sign-in. The playground has limited availability, so a session may be refused.</p></div><figure class="_replay_d7a1bf"><figcaption class="_caption_d7a1bf">Conversation transcript</figcaption><div class="_stage_d7a1bf"><div class="_turn_d7a1bf" data-speaker="mara" data-turn="question"><span class="_speaker_d7a1bf">Mara</span><p class="_text_d7a1bf">Can we move the interview to Thursday?</p></div><div class="_turn_d7a1bf" data-speaker="jon" data-turn="room"><span class="_speaker_d7a1bf">Jon</span><p class="_text_d7a1bf">Thursday works. I can book the room.</p></div><div class="_overlap_d7a1bf"><p class="_overlapLabel_d7a1bf">Speaking at the same time</p><div class="_overlapTurns_d7a1bf"><div class="_turn_d7a1bf" data-speaker="mara" data-turn="lunch"><span class="_speaker_d7a1bf">Mara</span><p class="_text_d7a1bf">After lunch?</p></div><div class="_turn_d7a1bf" data-speaker="jon" data-turn="time"><span class="_speaker_d7a1bf">Jon</span><p class="_text_d7a1bf">Around two?</p></div></div></div><div class="_turn_d7a1bf" data-speaker="noor" data-turn="invite"><span class="_speaker_d7a1bf">Noor</span><p class="_text_d7a1bf">Two works for me. I’ll send the invite.</p></div><div class="_turn_d7a1bf" data-speaker="jon" data-turn="goodbye"><span class="_speaker_d7a1bf">Jon</span><p class="_text_d7a1bf">Great, see you then.</p></div></div><p class="_note_d7a1bf">Illustrative conversation. The free playground supports two speakers.</p></figure><p class="_futureNote_78b82c">API access is not open yet. <a href="/waitlist">Join the API waitlist</a> to ask for access when it opens.</p></section><section aria-labelledby="what-it-does"><h2 id="what-it-does">What it does</h2><div class="_featureGroups_78b82c"><section aria-labelledby="available-features" class="_featureGroup_78b82c"><h3 id="available-features">Available now</h3><ul class="_features_78b82c"><li class="_feature_78b82c" data-status="available"><h4>Streaming transcription</h4><p>Audio goes in over a streaming connection and transcript text comes back over the same stream.</p><p class="_availability_78b82c"><strong class="_availabilityLabel_78b82c">Available now</strong><span>Requires sign-in. Limited availability.</span></p></li><li class="_feature_78b82c" data-status="available"><h4>Multi-talker transcription</h4><p>Speech from several speakers in one conversation is transcribed and told apart.</p><p class="_availability_78b82c"><strong class="_availabilityLabel_78b82c">Available now</strong><span>Requires sign-in. The free playground supports recordings with up to two speakers.</span></p></li></ul></section><section aria-labelledby="planned-features" class="_featureGroup_78b82c"><h3 id="planned-features">Planned</h3><ul class="_features_78b82c"><li class="_feature_78b82c" data-status="planned"><h4>Target-speaker transcription</h4><p>Given one voice to follow, SpeechRelay returns that speaker&#x27;s words from a mix of voices.</p><p class="_availability_78b82c"><strong class="_availabilityLabel_78b82c">Planned</strong><span>Not open yet. It is not available in the playground or the API.</span></p></li></ul></section></div></section></div>"
+
+ ❯ tests/page.test.tsx:48:18
+     46|     const html = renderToStaticMarkup(<Page />);
+     47|     expect(html).toContain("Conversation transcript");
+     48|     expect(html).toContain("The room is ready when you are.");
+       |                  ^
+     49|     expect(html).toContain("Join the API waitlist");
+     50|     expect(html).toContain('aria-hidden="true"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 24 passed (25)
+      Tests  1 failed | 225 passed (226)
+   Start at  19:50:01
+   Duration  24.97s (transform 2.51s, setup 0ms, import 3.83s, tests 16.78s, environment 3ms)
+
+ ELIFECYCLE  Test failed. See above for more details.

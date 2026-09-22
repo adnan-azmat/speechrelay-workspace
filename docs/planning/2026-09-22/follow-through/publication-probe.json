@@ -1,0 +1,145 @@
+[
+  {
+    "repo": "speechrelay-www",
+    "sha": "02d05f65ea6bd5e7fb7df82b57a2274c0f88f539",
+    "remote": "02d05f65ea6bd5e7fb7df82b57a2274c0f88f539",
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "02d05f65ea6bd5e7fb7df82b57a2274c0f88f539",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-www/actions/runs/35725045307"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "02d05f65ea6bd5e7fb7df82b57a2274c0f88f539",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-www/actions/runs/35725045188"
+      }
+    ],
+    "production": [
+      {
+        "sha": "02d05f65ea6bd5e7fb7df82b57a2274c0f88f539",
+        "created_at": "2026-09-22T12:05:19Z",
+        "statuses": [
+          {
+            "state": "success",
+            "created_at": "2026-09-22T12:05:20Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-docs",
+    "sha": "96273ef72e822aa18ad95ce8a239e3ece069c487",
+    "remote": "96273ef72e822aa18ad95ce8a239e3ece069c487",
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "96273ef72e822aa18ad95ce8a239e3ece069c487",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-docs/actions/runs/35725419971"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "96273ef72e822aa18ad95ce8a239e3ece069c487",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-docs/actions/runs/35725419886"
+      }
+    ],
+    "production": [
+      {
+        "sha": "96273ef72e822aa18ad95ce8a239e3ece069c487",
+        "created_at": "2026-09-22T12:09:08Z",
+        "statuses": [
+          {
+            "state": "success",
+            "created_at": "2026-09-22T12:09:08Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-play",
+    "sha": "cdbad970d64aa4087c6faacef8e9188359332b74",
+    "remote": "cdbad970d64aa4087c6faacef8e9188359332b74",
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "cdbad970d64aa4087c6faacef8e9188359332b74",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-play/actions/runs/35725421624"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "cdbad970d64aa4087c6faacef8e9188359332b74",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-play/actions/runs/35725421631"
+      }
+    ],
+    "production": [
+      {
+        "sha": "cdbad970d64aa4087c6faacef8e9188359332b74",
+        "created_at": "2026-09-22T12:09:52Z",
+        "statuses": [
+          {
+            "state": "success",
+            "created_at": "2026-09-22T12:09:52Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-control",
+    "sha": "a011dd757240e13a75d3278e042fcbd166c7b1cf",
+    "remote": "a011dd757240e13a75d3278e042fcbd166c7b1cf",
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "a011dd757240e13a75d3278e042fcbd166c7b1cf",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-control/actions/runs/35725460019"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "a011dd757240e13a75d3278e042fcbd166c7b1cf",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-control/actions/runs/35725459940"
+      }
+    ],
+    "production": [
+      {
+        "sha": "a011dd757240e13a75d3278e042fcbd166c7b1cf",
+        "created_at": "2026-09-22T12:10:38Z",
+        "statuses": [
+          {
+            "state": "success",
+            "created_at": "2026-09-22T12:10:39Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "speechrelay-status",
+    "sha": "4071aade844f69dcad24c7ae59daf3c5f3d79281",
+    "remote": "4071aade844f69dcad24c7ae59daf3c5f3d79281",
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "4071aade844f69dcad24c7ae59daf3c5f3d79281",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-status/actions/runs/35725423605"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "4071aade844f69dcad24c7ae59daf3c5f3d79281",
+        "status": "completed",
+        "url": "https://github.com/adnan-azmat/speechrelay-status/actions/runs/35725423645"
+      }
+    ]
+  }
+]

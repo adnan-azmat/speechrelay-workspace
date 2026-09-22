@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-control
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  19:35:41
+   Duration  24.20s (transform 877ms, setup 0ms, import 1.89s, tests 22.12s, environment 0ms)
+

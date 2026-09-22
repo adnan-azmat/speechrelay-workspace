@@ -1,0 +1,50 @@
+[
+  {
+    "route": "quickstart",
+    "width": 375,
+    "title": "Quickstart",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  },
+  {
+    "route": "limits",
+    "width": 375,
+    "title": "Limits",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  },
+  {
+    "route": "quickstart",
+    "width": 768,
+    "title": "Quickstart",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  },
+  {
+    "route": "limits",
+    "width": 768,
+    "title": "Limits",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  },
+  {
+    "route": "quickstart",
+    "width": 1440,
+    "title": "Quickstart",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  },
+  {
+    "route": "limits",
+    "width": 1440,
+    "title": "Limits",
+    "chromeHidden": true,
+    "contentVisible": true,
+    "noOverflow": true
+  }
+]

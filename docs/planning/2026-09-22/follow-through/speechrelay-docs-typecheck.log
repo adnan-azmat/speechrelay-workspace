@@ -1,0 +1,4 @@
+
+> speechrelay-docs@0.0.0 typecheck /home3/adnan/repos/SpeechRelay/speechrelay-docs
+> tsc --noEmit
+

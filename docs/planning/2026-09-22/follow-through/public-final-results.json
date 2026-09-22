@@ -1,0 +1,110 @@
+[
+  {
+    "site": "www",
+    "width": 375,
+    "status": 200,
+    "speakers": 3,
+    "turns": 6,
+    "blockedPosts": 0,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 375,
+    "status": 200,
+    "speakers": 2,
+    "turns": 6,
+    "blockedPosts": 0,
+    "noOverflow": true
+  },
+  {
+    "route": "privacy",
+    "width": 375,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "terms",
+    "width": 375,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "dpa",
+    "width": 375,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "site": "www",
+    "width": 768,
+    "status": 200,
+    "speakers": 3,
+    "turns": 6,
+    "blockedPosts": 0,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 768,
+    "status": 200,
+    "speakers": 2,
+    "turns": 6,
+    "blockedPosts": 0,
+    "noOverflow": true
+  },
+  {
+    "route": "privacy",
+    "width": 768,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "terms",
+    "width": 768,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "dpa",
+    "width": 768,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "site": "www",
+    "width": 1440,
+    "status": 200,
+    "speakers": 3,
+    "turns": 6,
+    "blockedPosts": 0,
+    "noOverflow": true
+  },
+  {
+    "site": "play",
+    "width": 1440,
+    "status": 200,
+    "speakers": 2,
+    "turns": 6,
+    "blockedPosts": 1,
+    "noOverflow": true
+  },
+  {
+    "route": "privacy",
+    "width": 1440,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "terms",
+    "width": 1440,
+    "printTitleDate": true,
+    "chromeHidden": true
+  },
+  {
+    "route": "dpa",
+    "width": 1440,
+    "printTitleDate": true,
+    "chromeHidden": true
+  }
+]

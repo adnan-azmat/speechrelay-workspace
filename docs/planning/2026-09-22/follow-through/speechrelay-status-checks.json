@@ -1,0 +1,32 @@
+[
+  {
+    "check": "format:check",
+    "exit": 0,
+    "seconds": 3.67
+  },
+  {
+    "check": "lint",
+    "exit": 0,
+    "seconds": 56.65
+  },
+  {
+    "check": "typecheck",
+    "exit": 0,
+    "seconds": 11.71
+  },
+  {
+    "check": "test",
+    "exit": 0,
+    "seconds": 21.82
+  },
+  {
+    "check": "build",
+    "exit": 0,
+    "seconds": 61.3
+  },
+  {
+    "check": "text-hygiene",
+    "exit": 0,
+    "seconds": 1.46
+  }
+]

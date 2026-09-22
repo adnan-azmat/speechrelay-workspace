@@ -1,0 +1,131 @@
+[
+  {
+    "width": 375,
+    "javascript": true,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "width": 375,
+    "javascript": false,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "width": 768,
+    "javascript": true,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "width": 768,
+    "javascript": false,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "width": 1440,
+    "javascript": true,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "width": 1440,
+    "javascript": false,
+    "turns": 6,
+    "accessibleOnce": true,
+    "noOverflow": true,
+    "controls": 0
+  },
+  {
+    "route": "privacy",
+    "width": 375,
+    "title": "Privacy Policy",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "privacy",
+    "width": 768,
+    "title": "Privacy Policy",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "privacy",
+    "width": 1440,
+    "title": "Privacy Policy",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "terms",
+    "width": 375,
+    "title": "Terms of Service",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "terms",
+    "width": 768,
+    "title": "Terms of Service",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "terms",
+    "width": 1440,
+    "title": "Terms of Service",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "dpa",
+    "width": 375,
+    "title": "Data Processing Addendum",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "dpa",
+    "width": 768,
+    "title": "Data Processing Addendum",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  },
+  {
+    "route": "dpa",
+    "width": 1440,
+    "title": "Data Processing Addendum",
+    "dateVisible": true,
+    "chromeHidden": true,
+    "legalTextUnchanged": true,
+    "noOverflow": true
+  }
+]

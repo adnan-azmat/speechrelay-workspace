@@ -1,0 +1,1002 @@
+{
+  "capturedAt": "2026-09-22T11:45:38.586Z",
+  "results": [
+    {
+      "site": "docs",
+      "route": "/",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "overflow": false,
+      "current": "/",
+      "pager": [
+        {
+          "rel": "next",
+          "href": "/quickstart"
+        }
+      ],
+      "topicLinks": [
+        "/quickstart",
+        "/authentication",
+        "/streaming",
+        "/resume",
+        "/batch",
+        "/errors",
+        "/limits",
+        "/endpoints",
+        "/pricing",
+        "/retention"
+      ],
+      "topicActivation": true
+    },
+    {
+      "site": "docs",
+      "route": "/quickstart",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/quickstart",
+      "status": 200,
+      "overflow": false,
+      "current": "/quickstart",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/"
+        },
+        {
+          "rel": "next",
+          "href": "/authentication"
+        }
+      ],
+      "clipboard": "stub exact bytes",
+      "clipboardFallback": true
+    },
+    {
+      "site": "docs",
+      "route": "/limits",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/limits",
+      "status": 200,
+      "overflow": false,
+      "current": "/limits",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/errors"
+        },
+        {
+          "rel": "next",
+          "href": "/endpoints"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/pricing",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/pricing",
+      "status": 200,
+      "overflow": false,
+      "current": "/pricing",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/endpoints"
+        },
+        {
+          "rel": "next",
+          "href": "/retention"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/streaming",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/streaming",
+      "status": 200,
+      "overflow": false,
+      "current": "/streaming",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/authentication"
+        },
+        {
+          "rel": "next",
+          "href": "/resume"
+        }
+      ],
+      "allTopicsTabbed": true,
+      "anchorFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "fragment": {
+        "hash": "#message-fields",
+        "top": 0.484375
+      }
+    },
+    {
+      "site": "docs",
+      "route": "/errors",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/errors",
+      "status": 200,
+      "overflow": false,
+      "current": "/errors",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/batch"
+        },
+        {
+          "rel": "next",
+          "href": "/limits"
+        }
+      ],
+      "crossReferences": [
+        {
+          "href": "https://play.speechrelay.online",
+          "finalURL": "https://play.speechrelay.online/",
+          "status": 200
+        },
+        {
+          "href": "https://app.speechrelay.online",
+          "finalURL": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/retention",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/retention",
+      "status": 200,
+      "overflow": false,
+      "current": "/retention",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/pricing"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "width": 375,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "www",
+      "width": 375,
+      "url": "https://www.speechrelay.online/pricing",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "play",
+      "width": 375,
+      "url": "https://play.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "control",
+      "width": 375,
+      "url": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "docs",
+      "route": "/",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "overflow": false,
+      "current": "/",
+      "pager": [
+        {
+          "rel": "next",
+          "href": "/quickstart"
+        }
+      ],
+      "topicLinks": [
+        "/quickstart",
+        "/authentication",
+        "/streaming",
+        "/resume",
+        "/batch",
+        "/errors",
+        "/limits",
+        "/endpoints",
+        "/pricing",
+        "/retention"
+      ],
+      "topicActivation": true
+    },
+    {
+      "site": "docs",
+      "route": "/quickstart",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/quickstart",
+      "status": 200,
+      "overflow": false,
+      "current": "/quickstart",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/"
+        },
+        {
+          "rel": "next",
+          "href": "/authentication"
+        }
+      ],
+      "clipboard": "stub exact bytes",
+      "clipboardFallback": true
+    },
+    {
+      "site": "docs",
+      "route": "/limits",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/limits",
+      "status": 200,
+      "overflow": false,
+      "current": "/limits",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/errors"
+        },
+        {
+          "rel": "next",
+          "href": "/endpoints"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/pricing",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/pricing",
+      "status": 200,
+      "overflow": false,
+      "current": "/pricing",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/endpoints"
+        },
+        {
+          "rel": "next",
+          "href": "/retention"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/streaming",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/streaming",
+      "status": 200,
+      "overflow": false,
+      "current": "/streaming",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/authentication"
+        },
+        {
+          "rel": "next",
+          "href": "/resume"
+        }
+      ],
+      "allTopicsTabbed": true,
+      "anchorFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "fragment": {
+        "hash": "#message-fields",
+        "top": 0.421875
+      }
+    },
+    {
+      "site": "docs",
+      "route": "/errors",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/errors",
+      "status": 200,
+      "overflow": false,
+      "current": "/errors",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/batch"
+        },
+        {
+          "rel": "next",
+          "href": "/limits"
+        }
+      ],
+      "crossReferences": [
+        {
+          "href": "https://play.speechrelay.online",
+          "finalURL": "https://play.speechrelay.online/",
+          "status": 200
+        },
+        {
+          "href": "https://app.speechrelay.online",
+          "finalURL": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/retention",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/retention",
+      "status": 200,
+      "overflow": false,
+      "current": "/retention",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/pricing"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "width": 768,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "www",
+      "width": 768,
+      "url": "https://www.speechrelay.online/pricing",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "play",
+      "width": 768,
+      "url": "https://play.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "control",
+      "width": 768,
+      "url": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "menuLinks": [
+        "Product",
+        "Pricing",
+        "Playground",
+        "Docs",
+        "Sign in"
+      ],
+      "escapeReturnsFocus": true,
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "docs",
+      "route": "/",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "overflow": false,
+      "current": "/",
+      "pager": [
+        {
+          "rel": "next",
+          "href": "/quickstart"
+        }
+      ],
+      "topicLinks": [
+        "/quickstart",
+        "/authentication",
+        "/streaming",
+        "/resume",
+        "/batch",
+        "/errors",
+        "/limits",
+        "/endpoints",
+        "/pricing",
+        "/retention"
+      ],
+      "topicActivation": true
+    },
+    {
+      "site": "docs",
+      "route": "/quickstart",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/quickstart",
+      "status": 200,
+      "overflow": false,
+      "current": "/quickstart",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/"
+        },
+        {
+          "rel": "next",
+          "href": "/authentication"
+        }
+      ],
+      "clipboard": "stub exact bytes",
+      "clipboardFallback": true
+    },
+    {
+      "site": "docs",
+      "route": "/limits",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/limits",
+      "status": 200,
+      "overflow": false,
+      "current": "/limits",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/errors"
+        },
+        {
+          "rel": "next",
+          "href": "/endpoints"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/pricing",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/pricing",
+      "status": 200,
+      "overflow": false,
+      "current": "/pricing",
+      "waitlistFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "waitlistURL": "https://www.speechrelay.online/waitlist",
+      "waitlistStatus": 200,
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/endpoints"
+        },
+        {
+          "rel": "next",
+          "href": "/retention"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/streaming",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/streaming",
+      "status": 200,
+      "overflow": false,
+      "current": "/streaming",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/authentication"
+        },
+        {
+          "rel": "next",
+          "href": "/resume"
+        }
+      ],
+      "allTopicsTabbed": true,
+      "anchorFocus": {
+        "outline": "solid",
+        "width": "3px"
+      },
+      "fragment": {
+        "hash": "#message-fields",
+        "top": 0.421875
+      }
+    },
+    {
+      "site": "docs",
+      "route": "/errors",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/errors",
+      "status": 200,
+      "overflow": false,
+      "current": "/errors",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/batch"
+        },
+        {
+          "rel": "next",
+          "href": "/limits"
+        }
+      ],
+      "crossReferences": [
+        {
+          "href": "https://play.speechrelay.online",
+          "finalURL": "https://play.speechrelay.online/",
+          "status": 200
+        },
+        {
+          "href": "https://app.speechrelay.online",
+          "finalURL": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "route": "/retention",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/retention",
+      "status": 200,
+      "overflow": false,
+      "current": "/retention",
+      "pager": [
+        {
+          "rel": "prev",
+          "href": "/pricing"
+        }
+      ]
+    },
+    {
+      "site": "docs",
+      "width": 1440,
+      "url": "https://docs.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "www",
+      "width": 1440,
+      "url": "https://www.speechrelay.online/pricing",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts"
+      ],
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "play",
+      "width": 1440,
+      "url": "https://play.speechrelay.online/",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "site": "control",
+      "width": 1440,
+      "url": "https://app.speechrelay.online/signin?callbackUrl=%2Fdashboard",
+      "status": 200,
+      "blocked": [
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts",
+        "/api/playground/attempts"
+      ],
+      "footer": [
+        {
+          "label": "Privacy",
+          "href": "https://www.speechrelay.online/privacy",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/privacy",
+          "status": 200
+        },
+        {
+          "label": "Terms",
+          "href": "https://www.speechrelay.online/terms",
+          "ring": {
+            "outline": "solid",
+            "width": "3px"
+          },
+          "url": "https://www.speechrelay.online/terms",
+          "status": 200
+        }
+      ],
+      "overflow": false
+    }
+  ]
+}

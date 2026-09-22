@@ -1,0 +1,8 @@
+
+> speechrelay-play@0.0.0 check-bundle /home3/adnan/repos/SpeechRelay/speechrelay-play
+> node scripts/check-bundle-budget.mjs
+
+First-load JavaScript per prerendered route (raw / gzipped):
+  /                           595.2 kB     184.7 kB  (budget 200 kB)
+
+All routes are within their committed budget.

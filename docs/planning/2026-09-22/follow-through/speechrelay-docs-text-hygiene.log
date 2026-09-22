@@ -1,0 +1,5 @@
+
+> speechrelay-docs@0.0.0 text-hygiene /home3/adnan/repos/SpeechRelay/speechrelay-docs
+> node scripts/check-text-hygiene.mjs
+
+text-hygiene: mode=changed base=21541a289b033a9c7be2fa70b5e7ba34be121e9a checked=6 violations=0 excluded=0 binary=0

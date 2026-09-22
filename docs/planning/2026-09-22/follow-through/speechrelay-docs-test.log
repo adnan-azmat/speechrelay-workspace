@@ -1,0 +1,14 @@
+
+> speechrelay-docs@0.0.0 test /home3/adnan/repos/SpeechRelay/speechrelay-docs
+> vitest run
+
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-docs
+
+Switched to a new branch 'not-main'
+
+ Test Files  25 passed (25)
+      Tests  187 passed (187)
+   Start at  20:00:57
+   Duration  25.29s (transform 3.41s, setup 0ms, import 5.03s, tests 16.95s, environment 3ms)
+
