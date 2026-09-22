@@ -10,7 +10,11 @@
 /wt-*/
 
 # Fetched agent tooling is ignored, not tracked (#95 in dicon_serve/docs/DECISIONS.md).
-.agents/
+/.agents/*
+# Track only the reviewed repository UI skill; other skills and fetched tools stay ignored.
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/speechrelay-ui/
 .claude/skills/neon*/
 skills-lock.json
 .claude/settings.local.json

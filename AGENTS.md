@@ -154,14 +154,22 @@ repository being changed) once #168 has landed. The shared design system is
 changed in `speechrelay-www` first and then re-pinned in the consumers, never
 edited in a consumer.
 
-Every UI or UX task uses the design skills that fit it (owner, 2026-09-18), and
-its issue names them. On Claude Code: `frontend-design` for any page or
-component (plan tokens and layout, check the plan against generic defaults,
-build, critique from screenshots), `design` when the owner should pick between
-visual options, `dataviz` for charts and stat displays, and `svg-design` from
-<https://github.com/tryopendata/skills> for logos and icons. Other agents read
-the same skills' `SKILL.md` files or #168's principles. A visual change is not
-done until it has been looked at in screenshots at 375, 768 and 1440px.
+Every UI or UX task uses the repository-local
+[SpeechRelay UI skill](.agents/skills/speechrelay-ui/SKILL.md), and its issue
+names the applicable references. Any agent can read this Markdown directly.
+Ordinary page/component work follows plan → implement → rendered critique;
+brand alternatives are reserved for actual owner decisions. Existing decisions,
+design principles and tokens remain authoritative. A standalone site checkout
+without this workspace skill uses its own AGENTS.md and vendored principles;
+absence of an optional provider or design tool is not a blocker.
+
+Use other available design skills when the task benefits from them, such as
+`dataviz` for charts or `svg-design` for icons, within the same authorities.
+Routine UI acceptance requires inspected screenshots at 375, 768 and 1440px
+and keyboard/focus evidence (owner, 2026-09-22). Agents may accept that evidence;
+brand changes, legal wording, storage/access activation and explicitly required
+live-account checks retain their existing owner gates. Fixture evidence is not
+live integration proof. The skill grants no deployment or exposure permission.
 
 ## Rules that apply everywhere
 

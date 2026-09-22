@@ -61,6 +61,23 @@ commits and integrates**. When delegation is used, lanes type implementation
 from a decided spec and hand back a working tree; they never commit. One agent
 commits at a time. Single-agent operation follows the portability rules above.
 
+## UI skill handoff
+
+For UI tasks, give the lane the canonical
+[SpeechRelay UI skill](../.agents/skills/speechrelay-ui/SKILL.md), the owning
+repository's AGENTS.md, relevant decisions and design principles. Name only
+the references needed by the task and its rendered evidence requirements.
+The skill is plain Markdown and requires no provider-specific installation.
+A standalone site without it retains the vendored principles fallback.
+
+Ordinary page/component work follows plan → implement → rendered critique.
+Keep Transcript and existing tokens authoritative; brand alternatives need an
+actual owner decision. The orchestrator runs browser/socket checks and reviews
+375, 768 and 1440px screenshots plus keyboard/focus evidence before routine UI
+acceptance. Lanes report evidence gaps and never close issues. Existing owner,
+live-integration and producer-before-consumer pinning gates still apply; this
+skill does not authorize storage, commercial access or public exposure.
+
 ## Which model gets the work
 
 Route by **task shape** — blast radius, and how much judgement about the
