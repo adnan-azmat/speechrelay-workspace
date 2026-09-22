@@ -113,12 +113,17 @@ it is recorded in `dicon_serve/docs/DECISIONS.md` and implemented.
 
 ## Live holds
 
-- #138 is deployed at control `132e31f` and `status:review`; the owner drives
-  one fresh Google or GitHub sign-in against production, the same pattern as
-  #107, and the issue closes after that recorded pass.
+- #138 is deployed at control `132e31f` and `status:review`. The owner's pass
+  on 2026-09-22 confirmed the sign-in page, a cancelled consent, the dashboard
+  and the next-step line; the identity used already had an account, so its
+  organization kept the old name. One sign-in with a never-used Google or
+  GitHub identity (different email) remains to see **Personal** / **Default**,
+  or the owner may waive it and close on the provisioning test; the issue then
+  closes.
 - #189 is deployed at play `81ebd2c` and control `132e31f` and
-  `status:review`; the owner's look at the finished-session hand-off and the
-  dashboard next-step line is the open review item.
+  `status:review`. The owner confirmed the control next-step line live on
+  2026-09-22; the finished-session hand-off waits for the next time the fleet
+  is up (do not start the fleet just for it).
 - #107 remains held by the owner. Production schema is level with the code at
   `0014`, but storage is not enabled and `store_content` still refuses it.
   #143's dashboard half and #172's, #108's and #132's review items wait on the
