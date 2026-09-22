@@ -234,6 +234,9 @@ class of change in a browser.
 **A shared link list and a page's own list can carry the same destination twice.**
 2026-09-22 (#179): adding Pricing to the shared surfaces nav put it in www's footer twice — once in the surfaces nav, once in the page's own legal list — and no test failed; only the screenshot showed it. After adding a destination to the shared chrome, grep each consumer for the same href or label and decide which list owns it.
 
+**A full-text test built from the document data proves the renderer, not the wording.**
+2026-09-22 (#117): the new legal test asserts the rendered text equals every string in `legal.ts` in order, so a dropped, added or reordered block fails — but a wording edit to `legal.ts` moves both sides together and passes. A ticket that promises "no wording changes" needs a before/after diff of the rendered text: capture the deployed pages before the push, then diff the new rendering with the navigation removed.
+
 **A recoverable state's action must be the action the code actually takes.**
 2026-09-22 (#138): the dashboard's not-ready state said "Reloading this page tries again" for every missing piece, but provisioning reruns only when no organization exists, so the project variants promised a repair the reload could not make. Write each variant's next step from the code path that follows it.
 
