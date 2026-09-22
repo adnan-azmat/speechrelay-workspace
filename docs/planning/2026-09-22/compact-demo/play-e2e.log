@@ -1,0 +1,154 @@
+
+> speechrelay-play@0.0.0 test:e2e /home3/adnan/repos/SpeechRelay/speechrelay-play
+> playwright test --project=chromium
+
+[WebServer] (node:138726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:138737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:139350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:140169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:140234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:141551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:141535) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:141564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] (node:138725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:143699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+
+Running 53 tests using 14 workers
+
+(node:143753) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143746) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143771) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143813) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143765) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:143799) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report success (1.3s)
+  ✓  12 [chromium] › e2e/failures.spec.ts:20:7 › reports NotAllowedError with its own fix (1.4s)
+  ✓   7 [chromium] › e2e/accessibility.spec.ts:4:5 › has the baseline accessible document structure (1.5s)
+  ✓  10 [chromium] › e2e/reconnect.spec.ts:4:5 › does not reconnect after an unexpected close, and keeps the transcript (1.5s)
+  ✓  11 [chromium] › e2e/cleanup.spec.ts:17:5 › cleans up the socket and microphone tracks after stopping without a final transcript (1.5s)
+  ✓   5 [chromium] › e2e/finishing.spec.ts:16:5 › ends the session when the final transcript never arrives (1.5s)
+  ✓   2 [chromium] › e2e/transcript-semantics.spec.ts:41:5 › names every speaker as a heading, so navigation can move between them (1.6s)
+  ✓   3 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled account request (1.6s)
+  ✓   6 [chromium] › e2e/account.spec.ts:15:5 › a signed-out visitor is told to sign in and never asked for the microphone (1.7s)
+  ✓   8 [chromium] › e2e/audio.spec.ts:10:5 › sends 320 ms PCM audio only after session acceptance (1.8s)
+  ✓  16 [chromium] › e2e/failures.spec.ts:20:7 › reports NotFoundError with its own fix (648ms)
+  ✓   9 [chromium] › e2e/transcript.spec.ts:31:5 › follows new words, stays put when scrolled up, and jumps back (2.2s)
+  ✓  15 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report failure (874ms)
+  ✓  20 [chromium] › e2e/transcript-semantics.spec.ts:66:5 › says which word is still being transcribed, and which text is not speech (843ms)
+  ✓  21 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled status request (816ms)
+  ✓  17 [chromium] › e2e/accessibility.spec.ts:30:5 › announces phases, focuses a refusal and returns focus to Start (1.0s)
+  ✓  14 [chromium] › e2e/session.spec.ts:11:5 › keeps the final transcript visible after session completion (2.5s)
+  ✓  13 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after close 1006 (2.5s)
+  ✓  19 [chromium] › e2e/finishing.spec.ts:43:5 › keeps its ordinary ending when the final transcript arrives (1.1s)
+  ✓  24 [chromium] › e2e/failures.spec.ts:20:7 › reports NotReadableError with its own fix (665ms)
+  ✓  18 [chromium] › e2e/reconnect.spec.ts:23:5 › starts a clean second session and ignores the old socket (1.3s)
+  ✓  22 [chromium] › e2e/account.spec.ts:59:5 › a signed-in visitor sees their account and starts with one click (1.1s)
+  ✓  25 [chromium] › e2e/transcript.spec.ts:91:5 › keeps transcript lines to a readable measure at 1440px (817ms)
+  ✓  26 [chromium] › e2e/availability.spec.ts:16:7 › probe down keeps recovery usable with report timeout (786ms)
+  ✓  23 [chromium] › e2e/audio.spec.ts:33:5 › shows the microphone level while sound arrives (1.3s)
+  ✓  27 [chromium] › e2e/transcript-semantics.spec.ts:81:5 › keeps transcript words out of every live region (1.0s)
+  ✓  33 [chromium] › e2e/account.spec.ts:93:5 › a visitor who signed out after the page loaded is stopped before the microphone (651ms)
+  ✓  28 [chromium] › e2e/startup.spec.ts:30:7 › recovers from a stalled token request (1.1s)
+  ✓  32 [chromium] › e2e/failures.spec.ts:31:5 › does not turn a spent allowance into a sign-in or retry loop (792ms)
+  ✓  29 [chromium] › e2e/session.spec.ts:102:5 › says what it is checking before it says it is connecting (1.1s)
+  ✓  31 [chromium] › e2e/finishing.spec.ts:66:5 › shows the listening state and elapsed time, and freezes it on Finish (1.2s)
+  ✓  35 [chromium] › e2e/availability.spec.ts:53:5 › unknown status allows a session attempt and distinguishes a failed handshake (902ms)
+  ✓  37 [chromium] › e2e/account.spec.ts:118:5 › an unavailable account check keeps Start primary (537ms)
+  ✓  34 [chromium] › e2e/transcript.spec.ts:114:5 › marks unsettled words with a legend and moves nothing under reduced motion (981ms)
+  ✓  39 [chromium] › e2e/failures.spec.ts:49:5 › offers sign-in for an unauthorized token request (594ms)
+  ✓  30 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after drain then close 1001 (1.8s)
+  ✓  38 [chromium] › e2e/startup.spec.ts:73:5 › cancels a pending permission prompt and stops its late stream (955ms)
+  ✓  42 [chromium] › e2e/failures.spec.ts:61:5 › renders the daily session limit for a throttled token request (588ms)
+  ✓  40 [chromium] › e2e/session.spec.ts:135:5 › names a completed session that transcribed no speech (1.1s)
+  ✓  41 [chromium] › e2e/finishing.spec.ts:96:5 › warns that the transcript is unsaved until it is exported (912ms)
+  ✓  46 [chromium] › e2e/session.spec.ts:172:5 › gives an unexpected close plain words and a footnote code (532ms)
+  ✓  44 [chromium] › e2e/startup.spec.ts:118:5 › times out an open silent socket and starts again only after a fresh gesture (960ms)
+  ✓  43 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after overload (1.2s)
+  ✓  45 [chromium] › e2e/failures.spec.ts:79:5 › stops offering to try again after repeated at-capacity refusals (1.1s)
+  ✓  47 [chromium] › e2e/startup.spec.ts:145:5 › cancels checking before any microphone request and recovers (621ms)
+  ✓  48 [chromium] › e2e/results.spec.ts:13:7 › keeps earned text recoverable after completed (892ms)
+  ✓  49 [chromium] › e2e/results.spec.ts:65:5 › hands a finished session to the dashboard (544ms)
+  ✓  50 [chromium] › e2e/results.spec.ts:85:5 › copies the completed transcript locally (512ms)
+  ✓  51 [chromium] › e2e/results.spec.ts:102:5 › downloads the completed transcript as plain text (527ms)
+  ✓  52 [chromium] › e2e/results.spec.ts:130:5 › announces that copy is unavailable (555ms)
+  ✓  36 [chromium] › e2e/audio.spec.ts:54:5 › says when no sound reaches the microphone (6.2s)
+  ✓  53 [chromium] › e2e/audio.spec.ts:70:5 › keeps the level as text without moving bars under reduced motion (454ms)
+  ✓   1 [chromium] › e2e/backpressure.spec.ts:14:5 › holds audio back under sustained backpressure and says so at the end (15.4s)
+
+  53 passed (1.4m)

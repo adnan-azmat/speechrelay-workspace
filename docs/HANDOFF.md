@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-22** (recovery discovery, printable docs and streaming illustration)
+Last updated: **2026-09-22** (compact demo follow-up after recovery/print session)
 
 ## Maintenance contract
 
@@ -11,7 +11,8 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Final publication and verification: [session receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
+Latest UI follow-up: [compact demo receipt](planning/2026-09-22/compact-demo/PUBLICATION.md).
+Recovery and print verification: [session receipt](planning/2026-09-22/recovery-print/PUBLICATION.md).
 The previous [follow-through receipt](planning/2026-09-22/follow-through/PUBLICATION.md)
 retains earlier legal/menu/recovery evidence. No production migration, cloud
 resource, live account mutation, worker, storage/API activation or legal wording
@@ -20,14 +21,14 @@ change occurred.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `5463f88` | Owner animated-demo direction; governance receipt |
-| speechrelay-www | `2b43cf0` | Streaming conversation and playback controls |
-| speechrelay-docs | `eae69be` | Complete printable code/helper and shared pin |
-| speechrelay-play | `5a864cb` | Two-speaker animated illustration via shared pin |
-| speechrelay-control | `ec64a4c` | Recovery discovery conclusion and shared pin |
-| speechrelay-status | `dd658c1` | Shared pin; still an undeployed scaffold |
+| dicon_serve | `c3ab78b` | Owner compact-demo direction; governance receipt |
+| speechrelay-www | `7d49a20` | Compact streaming exchange and icon playback control |
+| speechrelay-docs | `5863987` | Complete printable code/helper and shared pin |
+| speechrelay-play | `4522e17` | Compact two-speaker demo via shared pin |
+| speechrelay-control | `569ff07` | Recovery discovery conclusion and shared pin |
+| speechrelay-status | `88975d0` | Shared pin; still an undeployed scaffold |
 
-All consumers pin committed producer `2b43cf0`. Check completion and deployment
+All consumers pin committed producer `7d49a20`. Check completion and deployment
 correlation are recorded in the session receipt; never infer live account or
 worker behavior from the offline/browser fixtures. Builds here use the documented
 webpack/WASM fallback; native CI is checked separately.
@@ -47,12 +48,12 @@ webpack/WASM fallback; native CI is checked separately.
   source bytes remain unchanged. Three-width print/screens, no-JS helper and
   seven-page PDF checked; all four complete code sources present, no out-of-page
   words. Earlier published legal selector correction remains unchanged.
-- **#220 owner side request complete and published, using the requested Astra low lane.** Finite
-  streaming words, simultaneous overlap, named speaker colours/signals and
-  pause/resume/replay. Stable dimensions; complete accessible static/no-JS/
-  reduced-motion/print content. Main rendered critique fixed caption reflow;
-  independent review prompted a preference-switch fix. Marketing uses three
-  speakers, playground two. No dependencies or live-service claims added.
+- **#222 compact demo follow-up.** The owner rejected #220 as still too long and
+  explanatory. It is replaced with a short question and two simultaneous replies,
+  speaker waveforms and one icon control. Demo disclosure and static/accessibility
+  fallbacks remain. Three-width paper/ink review accepted; details and publication
+  revisions are in the compact-demo receipt. This follow-up does not start the
+  next session's backend work.
 - **#221 filed ready** for the independently reproduced diagnostic gap: raw
   SDK entity errors can pass salt/digest and attribution into projection logs.
   Actual generated plaintext remained absent from SQL/status/logs in the test.

@@ -215,14 +215,12 @@ When a fact here stops being true, change it or delete it.
   `speechrelay-control`'s sign-in page still links it for Privacy, Terms and the
   product home. (DECISIONS: "2026-09-18 — The home page replays a recorded
   transcript, and www is the canonical host")
-- **The shared illustration is an authored conversation** (owner, 2026-09-22,
-  #214): repeated named turns and explicit overlap, three speakers on marketing
-  and two in the free playground. Label it illustrative; preserve the full static
-  transcript, existing Transcript identity and the two-speaker playground limit.
-  The owner subsequently requested lightweight streaming-word animation and
-  simultaneous turns (#220), with playback controls and a complete static
-  fallback. This supersedes the earlier recorded-example treatment. (DECISIONS:
-  2026-09-22 experience/conversation-example and animated-demo directions.)
+- **The shared illustration is a compact authored demo** (owner, 2026-09-22,
+  #222): a short question and simultaneous replies, named speaker waveforms,
+  streaming words and playback control. This replaces the long six-turn #214/#220
+  treatment at the owner's request. Keep the illustrative Demo label, complete
+  static fallback, Transcript identity and the two-speaker playground limit.
+  Marketing may illustrate three speakers. (DECISIONS: compact-example direction.)
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby

@@ -1,0 +1,3 @@
+
+> speechrelay-www@0.0.0 lint /home3/adnan/repos/SpeechRelay/speechrelay-www
+> eslint src tests eslint.config.mjs

@@ -1,0 +1,15 @@
+session-doctor — read-only report
+repo:      /home3/adnan/repos/SpeechRelay/speechrelay-play
+sha:       4522e1724730076774cb22f29f324a01a20ba1eb
+branch:    main (expected: main) [ok]
+tree:      clean [ok]
+worktrees: 4 [ok]
+  - /home3/adnan/repos/SpeechRelay/speechrelay-play (main)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-203 (detached)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-204 (detached)
+  - /home3/adnan/repos/SpeechRelay-lanes/issue-205 (detached)
+manifest:  .speechrelay/manifest.json [ok]
+tools:     git 2.43.7, node v24.3.0, pnpm 10.15.0 [ok]
+env:       NEXT_PUBLIC_API_WAITLIST_URL absent, NEXT_PUBLIC_APP_ORIGIN absent, NEXT_PUBLIC_WORKER_WS_URL absent [reported]
+evidence:  all 5 required checks pass at 4522e1724730076774cb22f29f324a01a20ba1eb [ok]
+OVERALL:   ok (exit 0)

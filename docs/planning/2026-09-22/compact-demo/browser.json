@@ -1,0 +1,62 @@
+[
+  {
+    "width": 375,
+    "mode": "paper",
+    "height": 316.1875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  },
+  {
+    "width": 375,
+    "mode": "ink",
+    "height": 316.1875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  },
+  {
+    "width": 768,
+    "mode": "paper",
+    "height": 345.6875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  },
+  {
+    "width": 768,
+    "mode": "ink",
+    "height": 345.6875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  },
+  {
+    "width": 1440,
+    "mode": "paper",
+    "height": 345.6875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  },
+  {
+    "width": 1440,
+    "mode": "ink",
+    "height": 345.6875,
+    "stable": true,
+    "overlap": true,
+    "keyboard": true,
+    "reducedMotion": true,
+    "noErrors": true
+  }
+]
