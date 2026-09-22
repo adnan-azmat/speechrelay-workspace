@@ -1,0 +1,190 @@
+{
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "weights_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+  "rate": 24000,
+  "utterances": [
+    {
+      "id": "question",
+      "text": "Where shall we meet?",
+      "voice": "af_heart",
+      "seconds": 1.725,
+      "tokens": [
+        {
+          "text": "Where",
+          "start": 0.35,
+          "end": 0.575
+        },
+        {
+          "text": "shall",
+          "start": 0.575,
+          "end": 0.7125
+        },
+        {
+          "text": "we",
+          "start": 0.7125,
+          "end": 0.85
+        },
+        {
+          "text": "meet",
+          "start": 0.85,
+          "end": 1.45
+        },
+        {
+          "text": "?",
+          "start": 1.45,
+          "end": 1.625
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "text": "The cafe has a table outside.",
+      "voice": "am_fenrir",
+      "seconds": 2.4,
+      "tokens": [
+        {
+          "text": "The",
+          "start": 0.175,
+          "end": 0.25
+        },
+        {
+          "text": "cafe",
+          "start": 0.25,
+          "end": 0.675
+        },
+        {
+          "text": "has",
+          "start": 0.675,
+          "end": 0.8375
+        },
+        {
+          "text": "a",
+          "start": 0.8375,
+          "end": 0.9
+        },
+        {
+          "text": "table",
+          "start": 0.9,
+          "end": 1.225
+        },
+        {
+          "text": "outside",
+          "start": 1.225,
+          "end": 2.1
+        },
+        {
+          "text": ".",
+          "start": 2.1,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "text": "By the river, if the weather holds.",
+      "voice": "af_bella",
+      "seconds": 2.8,
+      "tokens": [
+        {
+          "text": "By",
+          "start": 0.375,
+          "end": 0.5125
+        },
+        {
+          "text": "the",
+          "start": 0.5125,
+          "end": 0.6
+        },
+        {
+          "text": "river",
+          "start": 0.6,
+          "end": 1.1
+        },
+        {
+          "text": ",",
+          "start": 1.1,
+          "end": 1.2
+        },
+        {
+          "text": "if",
+          "start": 1.2,
+          "end": 1.3375
+        },
+        {
+          "text": "the",
+          "start": 1.3375,
+          "end": 1.425
+        },
+        {
+          "text": "weather",
+          "start": 1.425,
+          "end": 1.75
+        },
+        {
+          "text": "holds",
+          "start": 1.75,
+          "end": 2.525
+        },
+        {
+          "text": ".",
+          "start": 2.525,
+          "end": 2.7
+        }
+      ]
+    },
+    {
+      "id": "river-playground",
+      "text": "By the river, if the weather holds.",
+      "voice": "af_heart",
+      "seconds": 2.6,
+      "tokens": [
+        {
+          "text": "By",
+          "start": 0.275,
+          "end": 0.45
+        },
+        {
+          "text": "the",
+          "start": 0.45,
+          "end": 0.575
+        },
+        {
+          "text": "river",
+          "start": 0.575,
+          "end": 1.025
+        },
+        {
+          "text": ",",
+          "start": 1.025,
+          "end": 1.125
+        },
+        {
+          "text": "if",
+          "start": 1.125,
+          "end": 1.2625
+        },
+        {
+          "text": "the",
+          "start": 1.2625,
+          "end": 1.35
+        },
+        {
+          "text": "weather",
+          "start": 1.35,
+          "end": 1.675
+        },
+        {
+          "text": "holds",
+          "start": 1.675,
+          "end": 2.35
+        },
+        {
+          "text": ".",
+          "start": 2.35,
+          "end": 2.5
+        }
+      ]
+    }
+  ]
+}

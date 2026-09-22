@@ -1,0 +1,56 @@
+{
+  "base": "http://127.0.0.1:3250",
+  "rows": [
+    {
+      "width": 375,
+      "mode": "paper",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    },
+    {
+      "width": 375,
+      "mode": "ink",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    },
+    {
+      "width": 768,
+      "mode": "paper",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    },
+    {
+      "width": 768,
+      "mode": "ink",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    },
+    {
+      "width": 1440,
+      "mode": "paper",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    },
+    {
+      "width": 1440,
+      "mode": "ink",
+      "mediaClock": true,
+      "staggeredOverlap": true,
+      "keyboard": true,
+      "controls": true
+    }
+  ],
+  "reducedMotion": true,
+  "nojs": true,
+  "print": true
+}

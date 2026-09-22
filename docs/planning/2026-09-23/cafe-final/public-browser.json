@@ -1,0 +1,21 @@
+{
+  "rows": [
+    {
+      "variant": "marketing",
+      "base": "https://www.speechrelay.online",
+      "preloadedMuted": true,
+      "mediaPlayback": true,
+      "overlap": true,
+      "controls": true
+    },
+    {
+      "variant": "playground",
+      "base": "https://play.speechrelay.online",
+      "preloadedMuted": true,
+      "mediaPlayback": true,
+      "overlap": true,
+      "controls": true
+    }
+  ],
+  "preview404": true
+}

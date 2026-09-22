@@ -1,0 +1,9 @@
+Completed and published the owner-selected Café demo. The owner approved the final conversation and then asked to remove the choice-only page; /demo-preview now returns HTTP 404.
+
+The homepage uses Mara, Jon and Noor. Jon says “The café has a table outside.” Noor says “By the river, if the weather holds.” Their starts differ by 0.6 seconds, with 1.325 seconds of shared speech and distinct finishes. Playground uses a separately voiced two-speaker version. Together and the two unwanted demo/playground labels are removed. Audio preloads muted, with sound, pause and replay; words follow media time. This is authored synthetic audio, not live ASR/performance evidence.
+
+Pushed: www producer 389609c and final preview-removal 3c639a8; play a607527; docs 2eada31; control c390608; status 9ffe803 (still undeployed); core decisions 30468ff. All four consumers pin 389609c, verified against the supplier. The later www-only route removal changes no shared file.
+
+Verification: www 230 tests; play 264 unit/53 Chromium fixture journeys; docs 187; control 404; status 91; core governance 17. Required clean-SHA receipts and CI pass. Three-width paper/ink screenshots inspected, keyboard/focus and staggered overlap/media synchronization verified. Reduced motion/no-JS/print, muted preload, pause/replay, pending-play cancellation and missing-media retry checked. Public browser tests play the final audio on www/play and verify the preview 404. Homepage gzip 175.1 kB / 180 kB budget; play 186.7 kB / 200 kB. No live inference/account/storage operation or legal change.
+
+Durable evidence: workspace docs/planning/2026-09-23/cafe-final/PUBLICATION.md and adjacent logs/captures. UI-QUEUE.md records the owner's requested informational view of future UI/UX work. No further owner input needed. Next session: #221, then #215; existing live/storage/legal gates remain.

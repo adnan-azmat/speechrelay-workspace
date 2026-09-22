@@ -1,0 +1,1326 @@
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+* Deploy asset checks (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  * Check deploy assets
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+* Deploy asset checks (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  * Check deploy assets
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+* Deploy asset checks (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  * Check deploy assets
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+* Deploy asset checks (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  * Check deploy assets
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push less than a minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  * Install
+  * Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Fast test tier (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  * Fast tier
+  * Post Run actions/setup-python@v5
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Fast test tier in 2m28s (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  ✓ Fast tier
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+- Publish worker image by digest (ID 106851424790)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Fast test tier: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Fast test tier: .github#1
+
+✓ main CI · 35758576896
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Deploy asset checks in 43s (ID 106850512921)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Require the Azure CLI
+  ✓ Pin Bicep
+  ✓ Install PyYAML
+  ✓ Install pinned cloudflared
+  ✓ Check deploy assets
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Governance checks in 13s (ID 106850513313)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Install focused check tools
+  ✓ Validate repository manifest
+  ✓ Changed-file text hygiene
+  ✓ Focused governance tests
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Fast test tier in 2m28s (ID 106850513335)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ CPU topology diagnostic
+  ✓ Install
+  ✓ Verify the CPU torch pin is in force
+  ✓ Fast tier
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+- Publish worker image by digest (ID 106851424790)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Governance checks: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Governance checks: .github#1
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Fast test tier: .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Fast test tier: .github#1
+

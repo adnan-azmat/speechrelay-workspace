@@ -1,0 +1,10 @@
+
+> speechrelay-play@0.0.0 lint /home3/adnan/repos/SpeechRelay/speechrelay-play
+> eslint src tests eslint.config.mjs
+
+
+/home3/adnan/repos/SpeechRelay/speechrelay-play/src/app/playground.tsx
+  334:42  warning  React Hook useEffect has a missing dependency: 'cancelStartup'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 1 problem (0 errors, 1 warning)
+

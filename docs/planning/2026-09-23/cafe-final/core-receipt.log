@@ -1,0 +1,44 @@
+{
+  "branch": "main",
+  "branch_status": "expected",
+  "checks": {
+    "governance_tests": {
+      "sha": "30468ffec82fb65c0ea6ed80e9e4abc0a33451c8",
+      "status": "pass"
+    },
+    "text_hygiene": {
+      "sha": "30468ffec82fb65c0ea6ed80e9e4abc0a33451c8",
+      "status": "pass"
+    }
+  },
+  "dirty": false,
+  "environment": {
+    "DICON_AUTH_DISABLED": false,
+    "DICON_AUTH_HEADER": false,
+    "DICON_AUTH_HEADER_FILE": false,
+    "DICON_HOST": false,
+    "DICON_NEMO_PATH": false,
+    "HF_TOKEN": false
+  },
+  "manifest": {
+    "errors": [],
+    "valid": true
+  },
+  "network": "unknown",
+  "sha": "30468ffec82fb65c0ea6ed80e9e4abc0a33451c8",
+  "tools": {
+    "gh": true,
+    "git": true,
+    "python": true,
+    "ruff": true
+  },
+  "worktrees": [
+    "worktree /home3/adnan/repos/SpeechRelay/dicon_serve",
+    "HEAD 30468ffec82fb65c0ea6ed80e9e4abc0a33451c8",
+    "branch refs/heads/main",
+    "",
+    "worktree /home3/adnan/repos/SpeechRelay-lanes/issue-208-core",
+    "HEAD eb29c64b8e49278ed8babb59e30bdaec3cd9261a",
+    "detached"
+  ]
+}

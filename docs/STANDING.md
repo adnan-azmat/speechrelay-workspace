@@ -223,9 +223,9 @@ When a fact here stops being true, change it or delete it.
   speakers. The 2026-09-23 #223 direction removes the visible “Speech to text Demo”
   and “Free playground: two speakers” labels, and adds self-hosted synthetic
   voices with timed words, preloading, initial mute, sound and replay controls.
-  The owner requested three online options before choosing the final demo; keep
-  the existing homepage and shared pins until selection. Clean/Café/Riverside
-  previews are on /demo-preview. (DECISIONS: compact-example and audio directions.)
+  The owner selected Café, removed “Together”, and requested longer replies
+  with substantial but incomplete overlap: stagger both starts and finishes.
+  Final publication is authorized without another selection question (#223). (DECISIONS: compact-example and audio directions.)
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
