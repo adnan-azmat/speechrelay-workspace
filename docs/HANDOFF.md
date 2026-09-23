@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (#187 and #182 accepted on fixtures and closed)
+Last updated: **2026-09-23** (#197, #174, #176 and #188 accepted on fixtures and closed)
 
 ## Maintenance contract
 
@@ -11,8 +11,8 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [leave prompt and status keyboard evidence](planning/2026-09-23/leave-and-status/).
-Prior: [cron digest and spent-allowance receipt](planning/2026-09-23/spent-allowance/PUBLICATION.md).
+Latest session: [playground UI acceptance](planning/2026-09-23/ui-acceptance/README.md).
+Prior: [leave prompt and status keyboard evidence](planning/2026-09-23/leave-and-status/).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
@@ -23,14 +23,14 @@ live-account mutation happened this session.
 | speechrelay-control | `92e801a` | Unchanged; deployed |
 | speechrelay-www | `3c639a8` | Unchanged |
 | speechrelay-docs | `2eada31` | Unchanged |
-| speechrelay-play | `1f37475` | #187 e2e spec; receipt ok; deployed |
+| speechrelay-play | `1f37475` | Unchanged; receipt ok; deployed |
 | speechrelay-status | `9ffe803` | Unchanged; still an undeployed scaffold |
 
 Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
 pin www producer `389609c`. Builds here use the webpack/WASM fallback.
 
 **GitHub Actions still refuses every job for account billing** (a re-run of
-play CI on 2026-09-23 failed again with zero steps). The doctor's `ci=` reads
+play CI run 35809413253 later on 2026-09-23 again failed with zero steps). The doctor's `ci=` reads
 `failure` for dicon_serve, control and play; that is not a code failure. Push
 on the full local suite and close review issues on their local receipt
 (owner, DECISIONS 2026-09-23, both entries). Once Actions runs, re-run CI and
@@ -38,32 +38,34 @@ the Dependency audit as one batch for the SHAs listed in `docs/STANDING.md`.
 
 ## This session
 
-- **#187** (play `1f37475`), closed: `e2e/leave-prompt.spec.ts` observes the
-  browser's real `beforeunload` dialog. A reload or header link raises it with
-  unsaved text; after Download or "Clear transcript and start over" nothing
-  does. Falsified both ways. The temporary note and guard go with #99/#107.
-- **#182** (status `9ffe803`, unchanged), closed: screenshots at 375/768/1440
-  with 0 px overflow, a full Tab pass with visible outlines, and the mobile
-  menu works with Enter/Tab/Escape. Still undeployed (#36).
+- **#197, #174, #176 and #188** (play `1f37475`, unchanged), closed on fixture
+  evidence: screenshots at 375/768/1440 with 0 px overflow, a Tab pass with
+  visible 3 px outlines, and each issue's states (unused/part-used/spent
+  allowance; checking; "so far" exports, no-speech, close 1011 footnote; live
+  strip, details disclosure, frozen length, no running animation under reduced
+  motion). Not a live proof.
+- Filed **#227** (P3, ready): the allowance line starts lower-case.
+- Actions is still billing-blocked; nothing was pushed to a product repository.
 
 ## Next session
 
-No issue is `status:ready`. All four tasks are fixture-verifiable review
-residuals in speechrelay-play. Routine UI acceptance is agent-owned
-(DECISIONS 2026-09-22). Keep storage off and do not start the fleet.
+Docs review residuals, all in speechrelay-docs and waiting only on a rendered
+read (routine acceptance is agent-owned, DECISIONS 2026-09-22), plus one small
+play copy fix. Keep storage off and do not start the fleet.
 
 1. **If Actions runs again, re-run CI and the Dependency audit in one batch**
    for the SHAs in `docs/STANDING.md`, and reopen or file an issue on any failure.
    Otherwise say it is still blocked and continue.
-2. **#197: close on the spent state.** Its only open criterion was a distinct
-   "spent" display before Start; #226 (`ff63272`) added it. Confirm the three
-   states (unused, part-used, spent) against the fixtures and close if they hold.
-3. **#174, #176 and #188: routine UI acceptance.** Each waits only on a look at
-   the playground. Using the local production build and the e2e fake socket, take
-   375/768/1440 screenshots and do a keyboard/focus pass of the checking state (#174), the
-   no-speech result and plain close messages (#176), and the live strip
-   and details disclosure (#188). Close each whose acceptance holds; it is
-   fixture evidence, not a live proof.
+2. **#127 and #133: read `/streaming` and `/quickstart`** on a local production
+   build of speechrelay-docs at 375/768/1440 with a keyboard pass. Check the close
+   codes, drain notice and two-request session path against
+   `dicon_serve/docs/API.md`; close each whose acceptance holds.
+3. **#140 and #158: read `/errors`, `/limits` and `/endpoints`** the same way,
+   checking the error set against `dicon_serve/contracts/v1/` and the endpoints
+   against the service; close each whose acceptance holds.
+4. **#227: capitalise the allowance line** in speechrelay-play, with the full
+   local suite and a 375px screenshot; push on local checks and add the SHA to
+   the batch list in `docs/STANDING.md`.
 
 ## Pending owner question
 
