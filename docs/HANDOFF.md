@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (#197, #174, #176 and #188 accepted on fixtures and closed)
+Last updated: **2026-09-23** (docs issues #127, #133, #140 and #158 closed after a rendered read; #227 landed)
 
 ## Maintenance contract
 
@@ -11,8 +11,9 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [playground UI acceptance](planning/2026-09-23/ui-acceptance/README.md).
-Prior: [leave prompt and status keyboard evidence](planning/2026-09-23/leave-and-status/).
+Latest session: [docs rendered read](planning/2026-09-23/docs-review/README.md) and
+[#227 allowance line](planning/2026-09-23/allowance-227/README.md).
+Prior: [playground UI acceptance](planning/2026-09-23/ui-acceptance/README.md).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
@@ -23,7 +24,7 @@ live-account mutation happened this session.
 | speechrelay-control | `c7dc2a2` | Workflow rationing; CI and audit green; deployed |
 | speechrelay-www | `9968f20` | Workflow rationing; CI and audit green; deployed |
 | speechrelay-docs | `b6529d4` | Workflow rationing; CI and audit green; deployed |
-| speechrelay-play | `cbad602` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-play | `e0b2697` | #227 allowance line capitalised; CI green; deployed |
 | speechrelay-status | `c9d7866` | Workflow rationing; CI and audit green; undeployed |
 
 Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
@@ -37,32 +38,37 @@ repository once per finished task and the workspace once per session.
 
 ## This session
 
-- **#197, #174, #176 and #188** (play `1f37475`, unchanged), closed on fixture
-  evidence: screenshots at 375/768/1440 with 0 px overflow, a Tab pass with
-  visible 3 px outlines, and each issue's states (unused/part-used/spent
-  allowance; checking; "so far" exports, no-speech, close 1011 footnote; live
-  strip, details disclosure, frozen length, no running animation under reduced
-  motion). Not a live proof.
-- Filed **#227** (P3, ready): the allowance line starts lower-case.
-- **Actions rationing:** CI only on `main` and PRs with cancel-in-progress and
-  job timeouts; the audit weekly or on dependency change; one push per task.
-  Measured usage and the rule are in DECISIONS and `docs/STANDING.md`.
+- **#127, #133, #140, #158** (docs `b6529d4`, unchanged) closed. Each was
+  checked on a local production build at 375, 768 and 1440 px: 0 px overflow
+  and a solid focus outline on every Tab stop. The facts match
+  `dicon_serve/docs/API.md` and the contract: all 18 error codes appear, and
+  `ApplicationHealthState` is not published.
+- **#227** closed. Play `e0b2697` starts every allowance line with a capital
+  letter, and the tests now pin the exact wording. The full local suite passed
+  (265 tests). A 375 px fixture screenshot shows the change.
 
 ## Next session
 
-Docs review residuals, all in speechrelay-docs and waiting only on a rendered
-read (routine acceptance is agent-owned, DECISIONS 2026-09-22), plus one small
-play copy fix. Keep storage off and do not start the fleet.
+Accept three cross-site configuration issues that are in `status:review`. No
+issue is `status:ready`. Checking them needs only read-only `curl -sI` against
+the deployed sites, plus local builds. Keep storage off and do not start the
+fleet.
 
-1. **#127 and #133: read `/streaming` and `/quickstart`** on a local production
-   build of speechrelay-docs at 375/768/1440 with a keyboard pass. Check the close
-   codes, drain notice and two-request session path against
-   `dicon_serve/docs/API.md`; close each whose acceptance holds.
-2. **#140 and #158: read `/errors`, `/limits` and `/endpoints`** the same way,
-   checking the error set against `dicon_serve/contracts/v1/` and the endpoints
-   against the service; close each whose acceptance holds.
-3. **#227: capitalise the allowance line** in speechrelay-play, with the full
-   local suite and a 375px screenshot; push once with its CI run.
+1. **#125 and #160: security and cache headers.** Both come from the same
+   `next.config.ts` `headers()` rule in www, docs, play and control. Using
+   `curl -sI`, check each deployed host for HSTS, nosniff, frame-deny, the
+   referrer and permissions policies (play allows `microphone=(self)`), the
+   enforced and report-only CSP, and the cache control: public with
+   `max-age=300` on the three static sites, `private, no-store` on control,
+   and immutable `/_next/static`. Close each issue whose acceptance holds. Do
+   not move the report-only CSP to enforcing without an owner decision.
+2. **#162: first-load JavaScript budget.** Run `pnpm build && pnpm check-bundle`
+   in each front end, record the gzipped kB per route against each committed
+   budget, and redo the falsification on docs. Close the issue if its
+   acceptance holds.
+3. **#152: share cards and icons.** It was already verified live. Re-check the
+   icon and `og:` responses with `curl`, inspect one rendered share image, and
+   close it.
 
 ## Pending owner question
 
