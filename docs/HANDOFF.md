@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-23** (#166, #185 and #179 accepted and closed; #167
-blocked on live dashboard checks; a bounded live pass found #233)
+Last updated: **2026-09-23** (#233 measured, fixed in code and closed; its
+rollout, #234, is approved for the next session)
 
 ## Maintenance contract
 
@@ -12,72 +12,74 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [chrome and identity acceptance](planning/2026-09-23/chrome-acceptance/README.md).
-Prior: [design-system acceptance](planning/2026-09-23/design-acceptance/README.md).
-No migration, storage/API activation, legal change or live-account mutation
-happened. The fleet was up for one bounded, owner-approved pass (below) and is
-back at capacity 0.
+Latest session: [#233 long-session tail](planning/2026-09-23/session-tail/README.md).
+Prior: [chrome and identity acceptance](planning/2026-09-23/chrome-acceptance/README.md).
+No migration, storage/API activation or legal change happened. One bounded,
+owner-approved live pass ran (below); the fleet is back at capacity 0.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | This handoff and the evidence folder |
-| dicon_serve | `5309a36` | DECISIONS and AZURE_VALIDATION §28 only |
-| speechrelay-www | `7c1a5a9` | #185 footer fix in `src/design/`; deployed |
-| speechrelay-docs | `4c9eed8` | Re-pinned to the www producer; deployed |
-| speechrelay-play | `6164356` | Re-pinned; footer access follows the account; deployed |
-| speechrelay-control | `564594d` | Re-pinned; signed-in footer offers Dashboard; deployed |
-| speechrelay-status | `7aab6a8` | Re-pinned; undeployed |
+| workspace | session record commit | This handoff, a standing fact and the evidence folder |
+| dicon_serve | `c90242a` | #233 harness, end-of-stream fix, completion log, log capture, records |
+| speechrelay-www | `7c1a5a9` | unchanged; deployed |
+| speechrelay-docs | `4c9eed8` | unchanged; deployed |
+| speechrelay-play | `6164356` | unchanged; deployed |
+| speechrelay-control | `564594d` | unchanged; deployed |
+| speechrelay-status | `7aab6a8` | unchanged; undeployed |
 
 All four consumers pin www producer `7c1a5a9`. Production Neon has 16 applied
-migrations (`0000`–`0015`). Builds here need `next build --webpack` (the
-host has no native SWC). Runs are rationed: push each repository once per
-finished task and the workspace once per session.
+migrations (`0000`–`0015`). Builds here need `next build --webpack`. Runs are
+rationed: push each repository once per finished task and the workspace once
+per session. **The fleet still runs the image from before the #233 fix.**
 
 ## This session
 
-- **#166 closed.** Every criterion was verified; no token changed.
-- **#185 closed after two fixes.** The footer now stays at the bottom of
-  short pages. It ends its routes with Sign in (Dashboard where the site knows
-  the visitor is signed in) and links the DPA on every site.
-- **#179 closed.** The menu passes Enter, Escape and focus return on all five
-  sites. The owner confirmed the signed-in UI live.
-- **#167 is `status:blocked` + `needs-owner`.** It needs the dashboard's own
-  error and loading pages, and the Slow 3G navigation to the dashboard, both
-  signed in and live. Everything else is verified.
-- **Live pass:** 10:14:59Z–12:15:32Z, about $1.37 (AZURE_VALIDATION §28). The
-  owner's ~110 s session showed growing lag and lost the last words at Finish:
-  **#233**, filed P1. The worker logs were lost at scale-in.
-- **Filed from exploration:**
-  - #229: docs topics into a sidebar; one label, Pricing, has two targets.
-  - #230: rewrite the docs for callers, not implementers.
-  - #231: the play desktop layout leaves half the page empty, and its headings
-    look disabled.
-  - #232: status has the stock 404.
+- **#233 closed.** Measured on Slurm with real recordings, at 1× over the
+  WebSocket, on a service pinned to one worker's 8 cores:
+  - A (no right context at Finish) confirmed: ending mid-word lost 1–2
+    complete words. Fixed in `b2e27ff` by appending 2.4 s of silence once at
+    the end of a stream; reported audio and billing are unchanged. The
+    checkpoint-tier test fails on the old engine and passes on the fix.
+    Finish now takes 1.25–1.43 s instead of 0.31–0.46 s.
+  - B (diarizer tail) and C (per-session growth) refuted: lag slopes
+    0.000–0.003 s/s over 120 s, CPU flat after ~60 s of warm-up.
+  - The worker now logs `session.completed`; `scripts/capture_worker_logs.sh`
+    saves logs before scale-in (DEPLOYMENT.md).
+- **Live pass** (AZURE_VALIDATION §29): 15:42:23Z–16:12:26Z, about $0.34. Five
+  signed-in website sessions, scripted headless from a session file the owner
+  saved; all clean, no lag growth, no tail loss. The account's daily limit
+  (about five sessions) stopped the mid-speech runs. The file was deleted.
+- **Filed:** #234, rolling the fix to the fleet. Evidence from the live pass
+  was added to #201 and #142.
 
 ## Next session
 
-Why fewer: #233 is one large investigation in `dicon_serve` with Slurm runs;
-the docs pair #229 then #230 is the session after it.
-
-1. **#233: long sessions lag and lose the last words.** Build the offline
-   reproduction the issue specifies: a real ~120 s two-speaker WAV streamed
-   over the WebSocket at 1× on Slurm, never on the login node. Measure partial
-   lag per 10 s, merged partials and RTF, and compare the last 10 s against an
-   offline decode.
-   - Settle hypotheses A (no right-context padding on the final flush),
-     B (diarizer tail frames) and C (per-session growth) with numbers.
-   - Fix A with a regression test if it holds.
-   - Make worker logs survive scale-in, or document capturing them first.
-   - The owner did not notice whether the client reported dropped audio;
-     the reproduction must settle it.
-   - No fleet is needed for this. A later live check of the fix needs the
-     same bounded approval as this session's.
+1. **#234: roll the #233 fix to the fleet and check it live.** Approved
+   (DECISIONS 2026-09-23, "Roll the #233 fix to the fleet").
+   - Ask the owner at the start to save a fresh session file with
+     `docs/planning/2026-09-23/session-tail/signin.mjs` into
+     `/home3/adnan/data/TS_ASR/session_tail/live/` (`chmod 700`). Delete it
+     after the pass.
+   - Publish the image from `main` (CI `workflow_dispatch` with `publish`),
+     point the fleet at the digest, run `check_deploy_assets.py`.
+   - Scale both tiers to 1 for at most one hour, with a timer that returns them
+     to 0. Run at least three mid-speech endings through the website with
+     `live-play.mjs` (set `CLIP_SECONDS` to end inside a word), stay within
+     about five sessions, and compare tails with the offline decodes in
+     `/home3/adnan/data/TS_ASR/session_tail/run-13981`. Save worker logs
+     before scale-in; record hours and cost in AZURE_VALIDATION.
+2. **#229: move the docs topics into a sidebar;** one label, Pricing, has two
+   targets. Front-end work: UI skill, 375/768/1440 screenshots and keyboard
+   evidence.
+3. **#230: rewrite the docs for callers, not implementers.** Same repository
+   and area as #229; do it after #229.
 
 ## Pending owner questions
 
-No owner input needed for the next session. #167's remaining checks need the
-owner's signed-in run at the next live pass. Raising the ingress tier again
-needs its own approval (DECISIONS 2026-09-23); the approval was for one pass.
+No owner input needed for the next session beyond saving the session file for
+#234. #167's remaining checks need a signed-in dashboard run; it can use the
+same session-file approach during #234's pass if the owner agrees then.
+Raising the ingress tier again after #234 needs its own approval.
 
 ## Live holds and prior-session evidence
 
@@ -91,8 +93,8 @@ needs its own approval (DECISIONS 2026-09-23); the approval was for one pass.
 - **#87** stays P0 and blocked on deployed worker verification. API access stays
   closed. The #93 release bar is not silently changed.
 - **#201 finishing timeout, #142 long-session client cost, #189 finished-session
-  handoff:** these still need the running-fleet evidence already specified.
-  #233 overlaps #201 and #142; read them together.
+  handoff:** ~120 s evidence is on #201 and #142; longer sessions still need
+  the running-fleet evidence already specified.
 - **#173** (speechrelay-control `3b1ba2e`): its signed-in keyboard pass waits
   on #107.
 - **#151, #180, #193, #219:** as recorded in their issues.

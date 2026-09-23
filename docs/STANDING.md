@@ -531,6 +531,15 @@ Ask only when the relevant task has a reviewable result.
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).
 
+- **Signed-in website runs are scripted from an owner-saved session (#233,
+  2026-09-23).** The owner runs
+  `docs/planning/2026-09-23/session-tail/signin.mjs` on their own machine and
+  copies the session file to a `chmod 700` cluster folder; it is never pasted
+  and is deleted after the pass. Headless Chromium plays a WAV as the
+  microphone (`live-play.mjs`, secure origin only). Starting production
+  sessions without signing in would need an auth bypass and is declined. An
+  account gets about five playground sessions a day.
+
 ## Routine UI acceptance — owner decision, 2026-09-22
 
 The owner delegated routine UI acceptance to agents with personally inspected
