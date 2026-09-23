@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (docs issues #127, #133, #140 and #158 closed after a rendered read; #227 landed)
+Last updated: **2026-09-23** (#125, #160, #162 and #152 accepted and closed; control `8f1d0b1` form-action fix)
 
 ## Maintenance contract
 
@@ -11,9 +11,8 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [docs rendered read](planning/2026-09-23/docs-review/README.md) and
-[#227 allowance line](planning/2026-09-23/allowance-227/README.md).
-Prior: [playground UI acceptance](planning/2026-09-23/ui-acceptance/README.md).
+Latest session: [header, budget and share-card acceptance](planning/2026-09-23/headers-acceptance/README.md).
+Prior: [docs rendered read](planning/2026-09-23/docs-review/README.md).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
@@ -21,7 +20,7 @@ live-account mutation happened this session.
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
 | dicon_serve | `9b19001` | Actions-rationing decision; CI green |
-| speechrelay-control | `c7dc2a2` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-control | `8f1d0b1` | #125 no-JS form-action fix; receipt ok; CI green (a superseded duplicate run shows `cancelled`); deployed, live header checked |
 | speechrelay-www | `9968f20` | Workflow rationing; CI and audit green; deployed |
 | speechrelay-docs | `b6529d4` | Workflow rationing; CI and audit green; deployed |
 | speechrelay-play | `e0b2697` | #227 allowance line capitalised; CI green; deployed |
@@ -38,37 +37,36 @@ repository once per finished task and the workspace once per session.
 
 ## This session
 
-- **#127, #133, #140, #158** (docs `b6529d4`, unchanged) closed. Each was
-  checked on a local production build at 375, 768 and 1440 px: 0 px overflow
-  and a solid focus outline on every Tab stop. The facts match
-  `dicon_serve/docs/API.md` and the contract: all 18 error codes appear, and
-  `ApplicationHealthState` is not published.
-- **#227** closed. Play `e0b2697` starts every allowance line with a capital
-  letter, and the tests now pin the exact wording. The full local suite passed
-  (265 tests). A 375 px fixture screenshot shows the change.
+- **#125, #160, #162 and #152** closed on live `curl -sI` checks and local
+  builds. The evidence is linked above.
+- **Fixed a regression in #125.** The enforced `form-action 'self'` blocked the
+  no-JS sign-in redirect to the OAuth provider, and the sign-out redirect to www
+  or play. Control `8f1d0b1` lists exactly those origins, and the fix is live.
+- **Filed #228** (P3, needs-owner): enforce the strict script CSP through a
+  build-time hash pipeline. It is not a next-session task.
+- **Bundle headroom is small:** www `/` is at 175.1 of 180 kB and docs at 174.3
+  of 180 kB. A shared-chrome change may need a visible budget raise.
 
 ## Next session
 
-Accept three cross-site configuration issues that are in `status:review`. No
-issue is `status:ready`. Checking them needs only read-only `curl -sI` against
-the deployed sites, plus local builds. Keep storage off and do not start the
-fleet.
+Accept the four shared design-system issues in `status:review`. They are
+consecutive work on `speechrelay-www/src/design/`, and every consumer pins www
+`389609c`. Use the SpeechRelay UI skill. Take local production-build screenshots
+at 375, 768 and 1440 px, and do a keyboard/focus pass. Agents may accept that
+evidence (owner, 2026-09-22). Change nothing in `src/design/` unless a defect is
+found; if one is, fix it in www first and re-pin the consumers once at the end.
 
-1. **#125 and #160: security and cache headers.** Both come from the same
-   `next.config.ts` `headers()` rule in www, docs, play and control. Using
-   `curl -sI`, check each deployed host for HSTS, nosniff, frame-deny, the
-   referrer and permissions policies (play allows `microphone=(self)`), the
-   enforced and report-only CSP, and the cache control: public with
-   `max-age=300` on the three static sites, `private, no-store` on control,
-   and immutable `/_next/static`. Close each issue whose acceptance holds. Do
-   not move the report-only CSP to enforcing without an owner decision.
-2. **#162: first-load JavaScript budget.** Run `pnpm build && pnpm check-bundle`
-   in each front end, record the gzipped kB per route against each committed
-   budget, and redo the falsification on docs. Close the issue if its
-   acceptance holds.
-3. **#152: share cards and icons.** It was already verified live. Re-check the
-   icon and `og:` responses with `curl`, inspect one rendered share image, and
-   close it.
+1. **#168: design principles.** Check that `src/design/DESIGN_PRINCIPLES.md`
+   is identical in www and every vendored copy, and that it matches the tokens
+   and the content-policy test. Close it if both hold.
+2. **#113: type scale** and **#114: column and spacing rhythm.** On www, docs,
+   play and control's sign-in page, measure that the wordmark and the h1 share
+   a left edge. Check that the heading steps follow the tokens at the three
+   widths. Close each issue whose acceptance holds.
+3. **#192: semantic state tokens.** Run `tests/contrast.test.ts`. Find where
+   each consumer uses `--color-success`, `--color-danger`, `--color-info` and
+   `--focus-ring`, and check that no `--color-highlight` remains. Inspect one
+   rendered state per consumer.
 
 ## Pending owner question
 

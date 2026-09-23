@@ -48,7 +48,7 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 
 **A CI conclusion does not say whether the gate ran.**
 Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
-Red: 2026-09-23 (#215) every job "failed" with zero steps because Actions refused to start them for account billing; only the check-run annotations say so, and `--log-failed` prints nothing. The doctor's `ci=` probe reports the conclusion only.
+Red: 2026-09-23 (#215) every job "failed" with zero steps because Actions refused to start them for account billing; only the check-run annotations say so, and `--log-failed` prints nothing. The doctor's `ci=` probe reports the conclusion only. A `cancelled` conclusion can just mean a duplicate run on the same SHA was superseded (control `8f1d0b1`, 2026-09-23); list the runs for that SHA.
 
 **Credentials are not product availability.**
 2026-09-19 (#191): the control deployment already had content credentials while
@@ -62,6 +62,7 @@ state-changing requests before session or database work. Every state-changing
 test fixture therefore needs an explicit Origin header; otherwise a fixture can
 silently exercise the CSRF refusal instead of the route's authentication,
 authorization or mutation behavior.
+2026-09-23 (#125): the enforced CSP's `form-action 'self'` passed every check, yet it blocked sign-in and sign-out for users without JavaScript for two days. With JavaScript a server action is a fetch, but without it the form is a native POST whose `303` goes to github.com, and browsers apply `form-action` to that redirect. Test a CSP against the no-JS path: `curl` POST the form's hidden fields and read `Location`. Separately, `next.config.ts` loads as plain ESM, so importing a `src/` `.ts` module there passes vitest and typecheck but fails `pnpm build`.
 
 **A static page may intentionally omit an action when its public configuration is absent.**
 2026-09-18 (#175/#120): the playground's content-order test assumed `Start microphone` existed, but the CI build runs the honest unconfigured state without public origins. Guard ordering assertions on the control's presence, then run the configured fixture separately so both states stay covered.
