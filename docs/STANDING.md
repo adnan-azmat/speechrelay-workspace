@@ -509,7 +509,9 @@ Ask only when the relevant task has a reviewable result.
   `/home3/adnan/conda-envs/dicon-cpu/bin/python`; the suite passes in 1.4 s.
 - `next build` falls back to Next's slower JS compiler here
   (`@next/swc-linux-x64-gnu` needs `GLIBC_2.29`; the host has 2.28) and prints
-  warnings; judge it by exit code and route table. CI is unaffected.
+  warnings; judge it by exit code and route table. CI is unaffected. A bare
+  `npx next build` defaults to Turbopack and fails here; the repositories'
+  `pnpm build` passes `--webpack`, so use that or pass the flag yourself.
 - `speechrelay-control`'s `pnpm build` needs a placeholder
   `DATABASE_URL=postgresql://replace-me`. (DECISIONS: "`pnpm build` is a real
   repo check; it needs a placeholder `DATABASE_URL` (#96, 2026-09-06)")

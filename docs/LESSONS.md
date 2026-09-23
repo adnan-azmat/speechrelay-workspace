@@ -6,6 +6,14 @@ lesson when it stops applying, and merge lessons that say the same thing.
 
 ## Traps
 
+**Worker logs die with the scale-set instance: read them before scaling down.**
+2026-09-23 (#233): the fleet hit its cap while an owner-reported bad session was being investigated; scale-in destroyed the instance with only `session.created` read. Pull `docker logs` via `az vmss run-command` first.
+
+**Measure each acceptance criterion; a green build does not.**
+2026-09-23 (#185): "footer stays at the bottom of a short page" sat in review with every check green; measuring `footer.getBoundingClientRect().bottom` on a 404 showed it 300 px up on every site.
+
+**Local test-harness traps (2026-09-23).** Playwright role locators skip hidden elements, so read a collapsed-menu element with a CSS locator. `pkill -f <text>` can kill your own shell; kill the PID `ss -ltnp` reports. A 5 s vitest timeout at login-node load average 63 is load, not a regression: check `uptime`, rerun alone, let CI judge.
+
 **A recorded claim is a hypothesis until checked against the code — including the handoff.**
 2026-09-07: the prompt called #78 "Not started" after `ae431c0` landed, and #99 said "nothing exists" over 29 passing tests.
 2026-09-15: #102's "worker writes `type`, control reads `event`" was half right; #96 misnamed a build cause.
@@ -256,11 +264,8 @@ Lane mechanics (worktrees, specs, kill rule, review, integration) are current
 instructions in `docs/DELEGATION.md`; its *Measured history* holds the dated
 record. These are the lessons not already stated there.
 
-**Budget about half a session for the orchestrator's own verification.**
-2026-09-07 (sixth to eighth sessions): lanes cannot run a browser, bind a socket or reach a network; every lane that landed had defects only the orchestrator's full run found.
-
-**Ask lanes to report what they could not verify; they do it well.**
-2026-09-07: lanes flagged a 30 s pytest stop, an uninitialisable vitest and a 19%-complete run as not a pass, and returned exact unmapped-colour lists instead of inventing tokens.
+**Budget about half a session for the orchestrator's own verification, and ask lanes what they could not verify.**
+2026-09-07: lanes cannot run a browser, bind a socket or reach a network; every landed lane had defects only the orchestrator's run found. Asked, lanes reliably flagged unverified runs (a 30 s pytest stop, a 19%-complete run) instead of claiming a pass.
 
 **A lane faithfully implements a wrong spec; review the spec's claims too.**
 2026-09-07 (seventh session): the lifecycle containment check guarded impossible strings because the spec said so.
@@ -271,11 +276,8 @@ record. These are the lessons not already stated there.
 **A Codex audit lane gets no network, and its sub-agents are capped.**
 2026-09-18: launching `codex exec` with `sandbox_workspace_write.network_access=true` was refused by the Claude Code permission classifier; without it the lane could not resolve the live sites. Codex's `multi_agent` stopped at three sub-agents ("agent thread limit reached"). Fetch live pages into the lane's directory before launch, and expect a few sub-agents, not seven.
 
-**Check an audit lane's findings against the code before filing.**
-2026-09-18: the luna design audit's citations held, but it described the playground from issue text written before #164 and #165 landed. Its overlap table was right; reading the cited lines took minutes.
-
-**An audit lane reads the working tree, not the deployed site.**
-2026-09-18: a luna lane reported "production serves a different sign-in than the repository" because it read uncommitted #163 files next to live HTML. Audit from a clean checkout or say which files are uncommitted.
+**Check an audit lane's findings against the code and a clean checkout before filing.**
+2026-09-18: a luna audit described the playground from issue text written before #164/#165 landed, and another reported "production differs from the repository" because it read uncommitted #163 files. Reading the cited lines took minutes.
 
 **Codex `--search` gives a lane web search without sandbox network.**
 2026-09-18: `codex --search exec ...` let four luna lanes cite competitor pages (17 to 168 search entries each); the sandbox still had no network. The flag goes before `exec`.
@@ -283,11 +285,8 @@ record. These are the lessons not already stated there.
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.
 
-**A lane's `pnpm build` failure is usually its sandbox.**
-2026-09-07: three lanes reported "Could not parse output from TypeScript's --showConfig"; all builds exit 0 in the main checkout.
-
-**An OpenCode lane cannot spawn `git`; a codex lane can for reads.** (unverified 2026-09-17)
-2026-09-06/07: `spawnSync git EPERM` made git-shelling fixtures fail falsely; codex lanes ran `git diff`.
+**A lane's build or git failure is usually its sandbox.**
+2026-09-07: three lanes' "Could not parse output from TypeScript's --showConfig" builds exit 0 in the main checkout; OpenCode lanes hit `spawnSync git EPERM` (codex lanes could run `git diff`).
 
 **Run the suite on a cut-off lane's tree before touching it.**
 2026-09-07: the #101 lane changed 82 files without running pytest; testing first made it safe to finish rather than discard.

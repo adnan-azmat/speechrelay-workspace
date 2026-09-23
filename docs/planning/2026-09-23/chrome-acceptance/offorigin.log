@@ -1,0 +1,5 @@
+http://127.0.0.1:3301/: off-origin requests=0 
+http://127.0.0.1:3301/pricing: off-origin requests=0 
+http://127.0.0.1:3302/streaming: off-origin requests=0 
+http://127.0.0.1:3303/: off-origin requests=0 
+http://127.0.0.1:3304/signin: off-origin requests=0 

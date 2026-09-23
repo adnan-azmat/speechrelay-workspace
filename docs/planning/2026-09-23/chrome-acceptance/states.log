@@ -1,0 +1,54 @@
+www primary .button  (transition 0.12s, 0.12s)
+  rest   bg=rgb(31, 93, 76) border=rgb(31, 93, 76) color=rgb(247, 245, 240) deco=none outline=none/3px/rgb(247, 245, 240) shadow=none
+  hover  bg=rgb(31, 93, 76) border=rgb(26, 26, 24) color=rgb(247, 245, 240) deco=none outline=none/3px/rgb(247, 245, 240) shadow=none
+  active bg=rgb(31, 93, 76) border=rgb(26, 26, 24) color=rgb(247, 245, 240) deco=none outline=none/3px/rgb(247, 245, 240) shadow=none
+  focus  bg=rgb(31, 93, 76) border=rgb(31, 93, 76) color=rgb(247, 245, 240) deco=none outline=solid/3px/rgb(31, 93, 76) shadow=none
+www header nav link  (transition 0.12s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=none/3px/rgb(31, 93, 76) shadow=none
+  hover  bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  active bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=solid/3px/rgb(31, 93, 76) shadow=none
+www account link  (transition 0.12s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=none/3px/rgb(31, 93, 76) shadow=none
+  hover  bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  active bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=solid/3px/rgb(31, 93, 76) shadow=none
+www prose link  (transition 0.12s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=none/3px/rgb(31, 93, 76) shadow=none
+  hover  bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  active bg=rgba(0, 0, 0, 0) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=underline outline=none/3px/rgb(26, 26, 24) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(31, 93, 76) color=rgb(31, 93, 76) deco=underline outline=solid/3px/rgb(31, 93, 76) shadow=none
+www menu button (375)  (transition 0.12s, 0.12s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(128, 121, 102) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  hover  bg=rgb(233, 229, 220) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  active bg=rgb(233, 229, 220) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(128, 121, 102) color=rgb(26, 26, 24) deco=none outline=solid/3px/rgb(31, 93, 76) shadow=none
+docs copy button  (transition 0s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(128, 121, 102) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  hover  bg=rgb(233, 229, 220) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  active bg=rgb(233, 229, 220) border=rgb(26, 26, 24) color=rgb(26, 26, 24) deco=none outline=none/3px/rgb(26, 26, 24) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(128, 121, 102) color=rgb(26, 26, 24) deco=none outline=solid/3px/rgb(31, 93, 76) shadow=none
+play replay control  (transition 0s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(118, 118, 109) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  hover  bg=rgb(35, 35, 32) border=rgb(244, 242, 236) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  active bg=rgb(35, 35, 32) border=rgb(244, 242, 236) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(118, 118, 109) color=rgb(244, 242, 236) deco=none outline=solid/3px/rgb(111, 191, 163) shadow=none
+control secondary .buttonSecondary  (transition 0.12s, 0.12s)
+  rest   bg=rgba(0, 0, 0, 0) border=rgb(118, 118, 109) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  hover  bg=rgb(18, 18, 15) border=rgb(244, 242, 236) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  active bg=rgb(18, 18, 15) border=rgb(244, 242, 236) color=rgb(244, 242, 236) deco=none outline=none/3px/rgb(244, 242, 236) shadow=none
+  focus  bg=rgba(0, 0, 0, 0) border=rgb(118, 118, 109) color=rgb(244, 242, 236) deco=none outline=solid/3px/rgb(111, 191, 163) shadow=none
+control 404 primary .button  (transition 0.12s, 0.12s)
+  rest   bg=rgb(111, 191, 163) border=rgb(111, 191, 163) color=rgb(18, 18, 15) deco=none outline=none/3px/rgb(18, 18, 15) shadow=none
+  hover  bg=rgb(111, 191, 163) border=rgb(244, 242, 236) color=rgb(18, 18, 15) deco=none outline=none/3px/rgb(18, 18, 15) shadow=none
+  active bg=rgb(111, 191, 163) border=rgb(244, 242, 236) color=rgb(18, 18, 15) deco=none outline=none/3px/rgb(18, 18, 15) shadow=none
+  focus  bg=rgb(111, 191, 163) border=rgb(111, 191, 163) color=rgb(18, 18, 15) deco=none outline=solid/3px/rgb(111, 191, 163) shadow=none
+reduce www primary .button: transition-duration=1e-05s running-animations=0
+reduce www header nav link: transition-duration=1e-05s running-animations=0
+reduce www account link: transition-duration=1e-05s running-animations=0
+reduce www prose link: transition-duration=1e-05s running-animations=0
+reduce www menu button (375): transition-duration=1e-05s running-animations=0
+reduce docs copy button: transition-duration=1e-05s running-animations=0
+reduce play replay control: transition-duration=1e-05s running-animations=0
+reduce control secondary .buttonSecondary: transition-duration=1e-05s running-animations=0
+reduce control 404 primary .button: transition-duration=1e-05s running-animations=0

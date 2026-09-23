@@ -1,0 +1,27 @@
+reduce http://127.0.0.1:3301/: 0
+  
+reduce http://127.0.0.1:3303/: 0
+  
+reduce http://127.0.0.1:3302/: 0
+  
+reduce http://127.0.0.1:3304/signin: 0
+  
+no-preference http://127.0.0.1:3301/: 12
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+  CSSAnimation:transcript-replay_voice__eVWbr on  state=running dur=420 iter=Infinity
+no-preference http://127.0.0.1:3303/: 0
+  
+no-preference http://127.0.0.1:3302/: 0
+  
+no-preference http://127.0.0.1:3304/signin: 0
+  

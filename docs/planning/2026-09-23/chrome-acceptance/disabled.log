@@ -1,0 +1,2 @@
+www: active transform=matrix(1, 0, 0, 1, 0, 1) | disabled bg=rgb(233, 229, 220) border=rgb(128, 121, 102) color=rgb(92, 90, 83) cursor=not-allowed opacity=1
+control: active transform=matrix(1, 0, 0, 1, 0, 1) | disabled bg=rgb(18, 18, 15) border=rgb(118, 118, 109) color=rgb(168, 164, 154) cursor=not-allowed opacity=1

@@ -1,0 +1,6 @@
+play signed-in 375: overflow=0 account="AdaDashboardSign out" footer-access="Sign in"
+play signed-in 768: overflow=0 account="AdaDashboardSign out" footer-access="Sign in"
+play signed-in 1440: overflow=0 account="AdaDashboardSign out" footer-access="Sign in"
+play signed-in menu 375: opened, tabbed to "Sign out", Escape closed and returned focus to Menu
+  ✓  1 [chromium] › e2e/zz-accept.spec.ts:8:5 › signed-in header, footer and mobile menu (844ms)
+  1 passed (2.5s)

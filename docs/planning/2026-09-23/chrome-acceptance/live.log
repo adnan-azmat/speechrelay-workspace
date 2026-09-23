@@ -1,0 +1,12 @@
+play 375: overflow=0 account="Sign in" status="Sign in with Google or GitHub to start a session." buttons=Turn sound on,Pause example,Replay example gate="You are not signed in. A free account is needed to start a session.Sign in with Google or "
+www 375: overflow=0 account="Sign in" status="" buttons=Turn sound on,Pause example,Replay example
+docs 375: overflow=0 account="Sign in" status="" buttons=Copy,Copy,Copy,Copy
+app 375: overflow=0 account="Sign in" status="" buttons=Continue with GitHub,Continue with Google
+play 768: overflow=0 account="Sign in" status="Sign in with Google or GitHub to start a session." buttons=Turn sound on,Pause example,Replay example gate="You are not signed in. A free account is needed to start a session.Sign in with Google or "
+www 768: overflow=0 account="Sign in" status="" buttons=Turn sound on,Pause example,Replay example
+docs 768: overflow=0 account="Sign in" status="" buttons=Copy,Copy,Copy,Copy
+app 768: overflow=0 account="Sign in" status="" buttons=Continue with GitHub,Continue with Google
+play 1440: overflow=0 account="Sign in" status="Sign in with Google or GitHub to start a session." buttons=Turn sound on,Pause example,Replay example gate="You are not signed in. A free account is needed to start a session.Sign in with Google or "
+www 1440: overflow=0 account="Sign in" status="" buttons=Turn sound on,Pause example,Replay example
+docs 1440: overflow=0 account="Sign in" status="" buttons=Copy,Copy,Copy,Copy
+app 1440: overflow=0 account="Sign in" status="" buttons=Continue with GitHub,Continue with Google

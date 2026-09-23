@@ -1,0 +1,80 @@
+www 375 overflow=0 menuButton=true
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current Product=page
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+docs 375 overflow=0 menuButton=true
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online Overview→/ Quickstart→/quickstart Authentication→/authentication Streaming→/streaming Resume→/resume Batch→/batch Errors→/errors Limits→/limits Service endpoints→/endpoints Pricing→/pricing Data retention→/retention
+  current Docs=page Overview=page
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+play 375 overflow=0 menuButton=true
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current Playground=page
+  account 
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+control 375 overflow=0 menuButton=true
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current -
+  account Sign in→/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+status 375 overflow=0 menuButton=true
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current -
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+404 www 375: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 docs 375: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the documentation home" stockText=false
+404 play 375: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the playground" stockText=false
+404 control 375: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 status 375: footerBottom=1280/900 extraScroll=380 h1="404" way-back="" stockText=true
+www 768 overflow=0 menuButton=true
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+docs 768 overflow=0 menuButton=true
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+play 768 overflow=0 menuButton=true
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+control 768 overflow=0 menuButton=true
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+status 768 overflow=0 menuButton=true
+  menu: tabs-to-button=3 open expanded=true panel=true | walked Product(solid 3px), Pricing(solid 3px), Playground(solid 3px) | Escape expanded=false focusReturned=true
+404 www 768: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 docs 768: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the documentation home" stockText=false
+404 play 768: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the playground" stockText=false
+404 control 768: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 status 768: footerBottom=1243/900 extraScroll=343 h1="404" way-back="" stockText=true
+www 1440 overflow=0 menuButton=false
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current Product=page
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+docs 1440 overflow=0 menuButton=false
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online Overview→/ Quickstart→/quickstart Authentication→/authentication Streaming→/streaming Resume→/resume Batch→/batch Errors→/errors Limits→/limits Service endpoints→/endpoints Pricing→/pricing Data retention→/retention
+  current Docs=page Overview=page
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+play 1440 overflow=0 menuButton=false
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current Playground=page
+  account 
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+control 1440 overflow=0 menuButton=false
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current -
+  account Sign in→/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+status 1440 overflow=0 menuButton=false
+  nav Site: Product→https://www.speechrelay.online Pricing→https://www.speechrelay.online/pricing Playground→https://play.speechrelay.online Docs→https://docs.speechrelay.online
+  current -
+  account Sign in→https://app.speechrelay.online/signin
+  footer Surfaces: Product, Pricing, Playground, Docs | Access: Sign in | Legal: Privacy Policy, Terms of Service, Data Processing Addendum
+404 www 1440: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 docs 1440: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the documentation home" stockText=false
+404 play 1440: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the playground" stockText=false
+404 control 1440: footerBottom=900/900 extraScroll=0 h1="That page does not exist" way-back="Back to the home page" stockText=false
+404 status 1440: footerBottom=1235/900 extraScroll=335 h1="404" way-back="" stockText=true
