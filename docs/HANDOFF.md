@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (#125, #160, #162 and #152 accepted and closed; control `8f1d0b1` form-action fix)
+Last updated: **2026-09-23** (#168, #113, #114 and #192 accepted and closed; www `3263b3b` contrast-table test)
 
 ## Maintenance contract
 
@@ -11,62 +11,58 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [header, budget and share-card acceptance](planning/2026-09-23/headers-acceptance/README.md).
-Prior: [docs rendered read](planning/2026-09-23/docs-review/README.md).
+Latest session: [design-system acceptance](planning/2026-09-23/design-acceptance/README.md).
+Prior: [header, budget and share-card acceptance](planning/2026-09-23/headers-acceptance/README.md).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `9b19001` | Actions-rationing decision; CI green |
-| speechrelay-control | `8f1d0b1` | #125 no-JS form-action fix; receipt ok; CI green (a superseded duplicate run shows `cancelled`); deployed, live header checked |
-| speechrelay-www | `9968f20` | Workflow rationing; CI and audit green; deployed |
-| speechrelay-docs | `b6529d4` | Workflow rationing; CI and audit green; deployed |
-| speechrelay-play | `e0b2697` | #227 allowance line capitalised; CI green; deployed |
-| speechrelay-status | `c9d7866` | Workflow rationing; CI and audit green; undeployed |
+| dicon_serve | `9b19001` | Unchanged; CI green |
+| speechrelay-control | `8f1d0b1` | Unchanged; CI green |
+| speechrelay-www | `3263b3b` | #168 contrast-table test; receipt ok; CI green; deployed |
+| speechrelay-docs | `b6529d4` | Unchanged; CI green |
+| speechrelay-play | `e0b2697` | Unchanged; CI green |
+| speechrelay-status | `c9d7866` | Unchanged; undeployed |
 
 Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
-pin www producer `389609c`. Builds here use the webpack/WASM fallback.
-
-**GitHub Actions runs again** (owner moved to GitHub Pro). CI and the
-Dependency audit are green on every repository's `main` HEAD below, which
-covers every SHA pushed on local checks during the block. Runs are now rationed
-(DECISIONS 2026-09-23, "GitHub Actions runs are rationed"): push each
-repository once per finished task and the workspace once per session.
+pin www producer `389609c`; `3263b3b` changed only a test, so no re-pin is
+due. Builds here use the webpack/WASM fallback. Runs are rationed
+(DECISIONS 2026-09-23): push each repository once per finished task and the
+workspace once per session.
 
 ## This session
 
-- **#125, #160, #162 and #152** closed on live `curl -sI` checks and local
-  builds. The evidence is linked above.
-- **Fixed a regression in #125.** The enforced `form-action 'self'` blocked the
-  no-JS sign-in redirect to the OAuth provider, and the sign-out redirect to www
-  or play. Control `8f1d0b1` lists exactly those origins, and the fix is live.
-- **Filed #228** (P3, needs-owner): enforce the strict script CSP through a
-  build-time hash pipeline. It is not a next-session task.
-- **Bundle headroom is small:** www `/` is at 175.1 of 180 kB and docs at 174.3
-  of 180 kB. A shared-chrome change may need a visible budget raise.
+- **#168, #113, #114 and #192** closed on local production-build evidence at
+  375, 768 and 1440 px with a keyboard pass on www, docs, play and control.
+- **Fixed a gap in #168:** the principles claimed their contrast table was
+  re-measured, but the test only checked AA floors. www `3263b3b` now checks
+  every documented figure.
+- **Observation:** at 375 px the fluid display step (36px) is smaller than the
+  fixed docs title (39px). They are on different sites; nothing was filed.
 
 ## Next session
 
-Accept the four shared design-system issues in `status:review`. They are
-consecutive work on `speechrelay-www/src/design/`, and every consumer pins www
-`389609c`. Use the SpeechRelay UI skill. Take local production-build screenshots
-at 375, 768 and 1440 px, and do a keyboard/focus pass. Agents may accept that
-evidence (owner, 2026-09-22). Change nothing in `src/design/` unless a defect is
-found; if one is, fix it in www first and re-pin the consumers once at the end.
+Accept the shared-chrome and identity issues in `status:review`, in order.
+They are consecutive work on `speechrelay-www/src/design/`. Use the
+SpeechRelay UI skill; take local production-build screenshots at 375, 768 and
+1440 px and do a keyboard/focus pass (the drivers in the latest evidence folder
+can be reused). Change nothing in `src/design/` unless a defect is found; if
+one is, fix it in www first and re-pin the consumers once at the end.
 
-1. **#168: design principles.** Check that `src/design/DESIGN_PRINCIPLES.md`
-   is identical in www and every vendored copy, and that it matches the tokens
-   and the content-policy test. Close it if both hold.
-2. **#113: type scale** and **#114: column and spacing rhythm.** On www, docs,
-   play and control's sign-in page, measure that the wordmark and the h1 share
-   a left edge. Check that the heading steps follow the tokens at the three
-   widths. Close each issue whose acceptance holds.
-3. **#192: semantic state tokens.** Run `tests/contrast.test.ts`. Find where
-   each consumer uses `--color-success`, `--color-danger`, `--color-info` and
-   `--focus-ring`, and check that no `--color-highlight` remains. Inspect one
-   rendered state per consumer.
+1. **#166: Transcript identity in the tokens.** Check each acceptance
+   criterion in its last comment against `tokens.css` and the principles, and
+   both modes rendered. Close it if they hold. #195 (the mark) stays with the
+   owner.
+2. **#185: header route model** and **#179: task grouping and mobile menu.**
+   Check the account slot on all four sites, with play's signed-in state on
+   its e2e fixtures, and the mobile menu with Escape/focus. The signed-in
+   control header needs a live account; record that residual, do not fake it.
+   Status is undeployed: check it locally.
+3. **#167: interaction states and loading/error.** Cover the listed residuals
+   on fixtures: forced error and retry, and the control-state matrix. The live
+   throttled dashboard transition stays a live residual.
 
 ## Pending owner question
 

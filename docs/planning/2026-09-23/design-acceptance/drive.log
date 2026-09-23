@@ -1,0 +1,36 @@
+www-home 375 mode=paper overflow=0 edges mark/header/main/h1=12/0/16/16 h1=36px/700/-0.72px/37.8px h2=31.2496px/600/-0.312496px/37.4995px state=availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32) ; availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32)
+  tab stops=16 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | A:Try the free playground
+www-pricing 375 mode=paper overflow=0 edges mark/header/main/h1=12/0/16/16 h1=36px/700/-0.72px/37.8px h2=31.2496px/600/-0.312496px/37.4995px
+  tab stops=12 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | A:Try the free playground
+docs-home 375 mode=paper overflow=0 edges mark/header/main/h1=12/0/16/16 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+  tab stops=18 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | SUMMARY:Documentation topics — O
+docs-streaming 375 mode=paper overflow=0 edges mark/header/main/h1=12/0/16/16 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+  tab stops=19 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | SUMMARY:Documentation topics — S
+play-landing 375 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/41 h1=36px/700/-0.72px/37.8px h2=31.2496px/600/-0.312496px/37.4995px
+  tab stops=12 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | BUTTON:Turn sound on
+control-signin 375 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/41 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92)
+  tab stops=10 without-solid-outline=0 first: A:Skip to main content | A:SpeechRelay | BUTTON:Menu | A:Privacy Policy
+control-signin-error 375 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/41 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
+control-signin-deleted 375 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/41 h1=25px/700/-0.25px/26.25px h2=null state=notice:rgb(244, 242, 236)/rgb(147, 180, 234) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
+www-home 768 mode=paper overflow=0 edges mark/header/main/h1=12/0/44/44 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px state=availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32) ; availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32)
+www-pricing 768 mode=paper overflow=0 edges mark/header/main/h1=12/0/44/44 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px
+docs-home 768 mode=paper overflow=0 edges mark/header/main/h1=12/0/44/44 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+docs-streaming 768 mode=paper overflow=0 edges mark/header/main/h1=12/0/44/44 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+play-landing 768 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/55 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px
+control-signin 768 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/209 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92)
+control-signin-error 768 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/209 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
+control-signin-deleted 768 mode=ink overflow=0 edges mark/header/main/h1=12/0/16/209 h1=25px/700/-0.25px/26.25px h2=null state=notice:rgb(244, 242, 236)/rgb(147, 180, 234) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
+www-home 1440 mode=paper overflow=0 edges mark/header/main/h1=12/0/380/380 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px state=availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32) ; availabilityLabel:rgb(63, 100, 32)/rgb(63, 100, 32)
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=68ch --page-gutter=1rem --section-gap=4rem --color-danger=#b03a2b --color-info=#2b4c7e --color-success=#3f6420
+www-pricing 1440 mode=paper overflow=0 edges mark/header/main/h1=12/0/380/380 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=68ch --page-gutter=1rem --section-gap=4rem --color-danger=#b03a2b --color-info=#2b4c7e --color-success=#3f6420
+docs-home 1440 mode=paper overflow=0 edges mark/header/main/h1=12/0/380/380 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=68ch --page-gutter=1rem --section-gap=4rem --color-danger=#b03a2b --color-info=#2b4c7e --color-success=#3f6420
+docs-streaming 1440 mode=paper overflow=0 edges mark/header/main/h1=12/0/380/380 h1=39.0624px/600/-0.390624px/41.0155px h2=31.2496px/600/-0.312496px/37.4995px
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=68ch --page-gutter=1rem --section-gap=4rem --color-danger=#b03a2b --color-info=#2b4c7e --color-success=#3f6420
+play-landing 1440 mode=ink overflow=0 edges mark/header/main/h1=12/0/80/129 h1=48.8288px/700/-0.976576px/51.2702px h2=31.2496px/600/-0.312496px/37.4995px
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=80rem --page-gutter=1rem --section-gap=4rem --color-danger=#e8705c --color-info=#93b4ea --color-success=#b0cc82
+control-signin 1440 mode=ink overflow=0 edges mark/header/main/h1=12/0/80/545 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92)
+  tokens --text-display=clamp(2.25rem,1rem + 4.5vw,3.0518rem) --text-3xl=2.4414rem --text-2xl=1.9531rem --weight-display=700 --tracking-display=-0.02em --leading-display=1.05 --layout-page=80rem --page-gutter=1rem --section-gap=4rem --color-danger=#e8705c --color-info=#93b4ea --color-success=#b0cc82
+control-signin-error 1440 mode=ink overflow=0 edges mark/header/main/h1=12/0/80/545 h1=25px/700/-0.25px/26.25px h2=null state=error:rgb(244, 242, 236)/rgb(232, 112, 92) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
+control-signin-deleted 1440 mode=ink overflow=0 edges mark/header/main/h1=12/0/80/545 h1=25px/700/-0.25px/26.25px h2=null state=notice:rgb(244, 242, 236)/rgb(147, 180, 234) ; error:rgb(244, 242, 236)/rgb(232, 112, 92)
