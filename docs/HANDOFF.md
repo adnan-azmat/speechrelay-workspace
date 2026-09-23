@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (#225 and #226 landed; review issues closed on local receipts)
+Last updated: **2026-09-23** (#187 and #182 accepted on fixtures and closed)
 
 ## Maintenance contract
 
@@ -11,62 +11,59 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [cron digest and spent-allowance receipt](planning/2026-09-23/spent-allowance/PUBLICATION.md).
-Prior: [retention and rows receipt](planning/2026-09-23/retention-continuation/PUBLICATION.md).
+Latest session: [leave prompt and status keyboard evidence](planning/2026-09-23/leave-and-status/).
+Prior: [cron digest and spent-allowance receipt](planning/2026-09-23/spent-allowance/PUBLICATION.md).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `1950ced` | DECISIONS entry only; receipt ok |
-| speechrelay-control | `92e801a` | #225; receipt ok; deployed |
+| dicon_serve | `1950ced` | Unchanged; receipt ok |
+| speechrelay-control | `92e801a` | Unchanged; deployed |
 | speechrelay-www | `3c639a8` | Unchanged |
 | speechrelay-docs | `2eada31` | Unchanged |
-| speechrelay-play | `ff63272` | #226; receipt ok; deployed |
+| speechrelay-play | `1f37475` | #187 e2e spec; receipt ok; deployed |
 | speechrelay-status | `9ffe803` | Unchanged; still an undeployed scaffold |
 
-Production Neon has 16 applied migrations (`0000`–`0015`); control health reads
-`level` 16/16. All consumers still pin www producer `389609c`. Builds here use
-the webpack/WASM fallback.
+Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
+pin www producer `389609c`. Builds here use the webpack/WASM fallback.
 
-**GitHub Actions still refuses every job for account billing**, now in play
-too. The doctor's `ci=` reads `failure` for those repositories; that is not a
-code failure. Push on the full local suite, and close review issues on their
-local receipt (owner, DECISIONS 2026-09-23, both entries). Once Actions runs,
-re-run CI and the Dependency audit as one batch for the SHAs listed in
-`docs/STANDING.md`.
+**GitHub Actions still refuses every job for account billing** (a re-run of
+play CI on 2026-09-23 failed again with zero steps). The doctor's `ci=` reads
+`failure` for dicon_serve, control and play; that is not a code failure. Push
+on the full local suite and close review issues on their local receipt
+(owner, DECISIONS 2026-09-23, both entries). Once Actions runs, re-run CI and
+the Dependency audit as one batch for the SHAs listed in `docs/STANDING.md`.
 
 ## This session
 
-- **#225** (control `92e801a`), closed: the cron secret is compared as SHA-256
-  digests, so its length cannot leak; wrong-length test added; security review
-  clean.
-- **#226** (play `ff63272`), closed: at 0 seconds the account line shows the
-  refusal's own "used up" sentence, Start is hidden and the status region
-  announces it; 1–59 s keeps "less than a minute". Fixture screenshots and
-  keyboard evidence are in `planning/2026-09-23/spent-allowance/`.
-- **Owner answer:** review issues may close on local receipts while Actions is
-  blocked. #215, #216 and #224 were closed with it; their live residuals stay
-  under #107 and #143/#108.
+- **#187** (play `1f37475`), closed: `e2e/leave-prompt.spec.ts` observes the
+  browser's real `beforeunload` dialog. A reload or header link raises it with
+  unsaved text; after Download or "Clear transcript and start over" nothing
+  does. Falsified both ways. The temporary note and guard go with #99/#107.
+- **#182** (status `9ffe803`, unchanged), closed: screenshots at 375/768/1440
+  with 0 px overflow, a full Tab pass with visible outlines, and the mobile
+  menu works with Enter/Tab/Escape. Still undeployed (#36).
 
 ## Next session
 
-No issue is `status:ready`; these are fixture-verifiable residuals of review
-issues. Keep storage off and do not start the fleet.
+No issue is `status:ready`. All four tasks are fixture-verifiable review
+residuals in speechrelay-play. Routine UI acceptance is agent-owned
+(DECISIONS 2026-09-22). Keep storage off and do not start the fleet.
 
 1. **If Actions runs again, re-run CI and the Dependency audit in one batch**
-   for the SHAs in `docs/STANDING.md` and reopen or file on any failure.
+   for the SHAs in `docs/STANDING.md`, and reopen or file an issue on any failure.
    Otherwise say it is still blocked and continue.
-2. **#187: verify the leave-page prompt in a browser** (speechrelay-play).
-   - Drive a local production build with Playwright: with unsaved transcript
-     text, a reload or header link raises the `beforeunload` dialog. After a
-     copy, download or "Clear transcript and start over" it does not.
-   - Record fixture evidence; close #187 if its acceptance is met. Removing
-     the temporary not-saved copy waits for storage (#107).
-3. **#182: local keyboard acceptance of the status scaffold** (speechrelay-status).
-   - 375/768/1440 screenshots and a Tab/focus pass over the unmonitored and
-     no-source states. Do not deploy (#36).
+2. **#197: close on the spent state.** Its only open criterion was a distinct
+   "spent" display before Start; #226 (`ff63272`) added it. Confirm the three
+   states (unused, part-used, spent) against the fixtures and close if they hold.
+3. **#174, #176 and #188: routine UI acceptance.** Each waits only on a look at
+   the playground. Using the local production build and the e2e fake socket, take
+   375/768/1440 screenshots and do a keyboard/focus pass of the checking state (#174), the
+   no-speech result and plain close messages (#176), and the live strip
+   and details disclosure (#188). Close each whose acceptance holds; it is
+   fixture evidence, not a live proof.
 
 ## Pending owner question
 
@@ -92,8 +89,6 @@ unchanged, and any migration needs its own ask.
   fleet for them.
 - **#173** (speechrelay-control `3b1ba2e`): implemented and deployed. Its
   explicit signed-in keyboard pass waits on #107.
-- **#182** (speechrelay-status `0fba1fe`): implemented, not deployed. Its local
-  keyboard acceptance is still separate.
 - **#151** (speechrelay-play `f02dbfd`): closed under the criterion #211
   adopted. Do not repeat the split.
 - **#180, #193 and #219:** as recorded in their issues and in acceptance-211.md.

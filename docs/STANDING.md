@@ -25,7 +25,7 @@ When a fact here stops being true, change it or delete it.
   for every SHA pushed meanwhile once it runs, as one batch; a failure reopens
   or files an issue. SHAs pushed under this rule so far:
   speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1`, `9d460a8`, `92e801a`;
-  speechrelay-play `ff63272`;
+  speechrelay-play `ff63272`, `1f37475`;
   dicon_serve `7869f1c`, `1950ced`;
   plus the workspace session commits. Billing stays with the owner. (DECISIONS: "2026-09-23 — While
   GitHub Actions is blocked, reviewed commits may be pushed on full local
