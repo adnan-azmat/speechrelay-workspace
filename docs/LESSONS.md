@@ -40,6 +40,7 @@ vitest `Timeout calling "fetch"` fails a file with zero failing tests (load ~50)
 A `sed` that does not match proves nothing (docs' multi-line `<SiteHeader>` needed a line-range edit); check the file changed.
 A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see `docs/DELEGATION.md`, *Reviewing*).
 2026-09-17 (#134): a mutation inserted a duplicate `description` key above the real one; the later key won and the test "passed". Change the existing value instead.
+2026-09-23 (#216): a deadline hook "on the first listing" fired on an empty tier that sorts first (`30d` before `90d`), so a mutation survived; aim a hook at the exact call and see the mutation fail.
 
 **A stub must behave like the real thing, or you will "fix" correct code — or pass broken code.**
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.

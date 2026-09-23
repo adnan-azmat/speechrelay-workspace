@@ -1,0 +1,395 @@
+[
+  {
+    "width": 375,
+    "state": "loading",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 375,
+    "state": "partial-rows",
+    "overflow": false,
+    "rowHeights": [
+      284,
+      284
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @437,16",
+      "Show transcript @559,16",
+      "Download text transcript @568,170",
+      "Download JSON transcript @611,16",
+      "Download audio @611,214",
+      "Delete session @644,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "partial-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 375,
+    "state": "retry",
+    "overflow": false,
+    "rowHeights": [
+      284
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @437,16",
+      "Show transcript @559,16",
+      "Download text transcript @568,170",
+      "Download JSON transcript @611,16",
+      "Download audio @611,214",
+      "Delete session @644,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  },
+  {
+    "width": 375,
+    "state": "complete-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 375,
+    "state": "legacy-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 375,
+    "state": "failure",
+    "overflow": false,
+    "rowHeights": [
+      284,
+      284
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @462,16",
+      "Show transcript @585,16",
+      "Download text transcript @594,170",
+      "Download JSON transcript @636,16",
+      "Download audio @636,214",
+      "Delete session @670,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "expired-auth",
+    "overflow": false,
+    "rowHeights": [
+      284
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @437,16",
+      "Show transcript @559,16",
+      "Download text transcript @568,170",
+      "Download JSON transcript @611,16",
+      "Download audio @611,214",
+      "Delete session @644,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "storage-off",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 375,
+    "state": "worst-rows",
+    "overflow": false,
+    "rowHeights": [
+      284,
+      314,
+      284,
+      284
+    ],
+    "firstRowTabOrder": [
+      "Dec 31, 2026, 8:59 PM GMT-3 (America/Buenos_Aires) @369,16",
+      "Show transcript @492,16",
+      "Download text transcript @501,170",
+      "Download JSON transcript @543,16",
+      "Download audio @543,214",
+      "Delete session @577,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  },
+  {
+    "width": 768,
+    "state": "loading",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 768,
+    "state": "partial-rows",
+    "overflow": false,
+    "rowHeights": [
+      195,
+      195
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @411,16",
+      "Show transcript @478,16",
+      "Download text transcript @487,170",
+      "Download JSON transcript @487,358",
+      "Download audio @487,556",
+      "Delete session @530,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "partial-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 768,
+    "state": "retry",
+    "overflow": false,
+    "rowHeights": [
+      195
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @411,16",
+      "Show transcript @478,16",
+      "Download text transcript @487,170",
+      "Download JSON transcript @487,358",
+      "Download audio @487,556",
+      "Delete session @530,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  },
+  {
+    "width": 768,
+    "state": "complete-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 768,
+    "state": "legacy-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 768,
+    "state": "failure",
+    "overflow": false,
+    "rowHeights": [
+      195,
+      195
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @411,16",
+      "Show transcript @478,16",
+      "Download text transcript @487,170",
+      "Download JSON transcript @487,358",
+      "Download audio @487,556",
+      "Delete session @530,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "expired-auth",
+    "overflow": false,
+    "rowHeights": [
+      195
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @411,16",
+      "Show transcript @478,16",
+      "Download text transcript @487,170",
+      "Download JSON transcript @487,358",
+      "Download audio @487,556",
+      "Delete session @530,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 4,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "storage-off",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 768,
+    "state": "worst-rows",
+    "overflow": false,
+    "rowHeights": [
+      195,
+      195,
+      195,
+      195
+    ],
+    "firstRowTabOrder": [
+      "Dec 31, 2026, 8:59 PM GMT-3 (America/Buenos_Aires) @369,16",
+      "Show transcript @437,16",
+      "Download text transcript @446,170",
+      "Download JSON transcript @446,358",
+      "Download audio @446,556",
+      "Delete session @488,16"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  },
+  {
+    "width": 1440,
+    "state": "loading",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 1440,
+    "state": "partial-rows",
+    "overflow": false,
+    "rowHeights": [
+      144,
+      144
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @403,80",
+      "Show transcript @470,80",
+      "Download text transcript @479,234",
+      "Download JSON transcript @479,422",
+      "Download audio @479,620",
+      "Delete session @470,744"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 8,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "partial-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 1440,
+    "state": "retry",
+    "overflow": false,
+    "rowHeights": [
+      144
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @403,80",
+      "Show transcript @470,80",
+      "Download text transcript @479,234",
+      "Download JSON transcript @479,422",
+      "Download audio @479,620",
+      "Delete session @470,744"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  },
+  {
+    "width": 1440,
+    "state": "complete-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 1440,
+    "state": "legacy-empty",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 1440,
+    "state": "failure",
+    "overflow": false,
+    "rowHeights": [
+      144,
+      144
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @403,80",
+      "Show transcript @470,80",
+      "Download text transcript @479,234",
+      "Download JSON transcript @479,422",
+      "Download audio @479,620",
+      "Delete session @470,744"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 8,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "expired-auth",
+    "overflow": false,
+    "rowHeights": [
+      144
+    ],
+    "firstRowTabOrder": [
+      "Sep 20, 2026, 6:29 AM GMT-3 (America/Buenos_Aires) @403,80",
+      "Show transcript @470,80",
+      "Download text transcript @479,234",
+      "Download JSON transcript @479,422",
+      "Download audio @479,620",
+      "Delete session @470,744"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false,
+    "tabsToCheck": 8,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "storage-off",
+    "overflow": false,
+    "rowHeights": []
+  },
+  {
+    "width": 1440,
+    "state": "worst-rows",
+    "overflow": false,
+    "rowHeights": [
+      144,
+      144,
+      144,
+      144
+    ],
+    "firstRowTabOrder": [
+      "Dec 31, 2026, 8:59 PM GMT-3 (America/Buenos_Aires) @361,80",
+      "Show transcript @429,80",
+      "Download text transcript @438,234",
+      "Download JSON transcript @438,422",
+      "Download audio @438,620",
+      "Delete session @429,744"
+    ],
+    "describedBy": 5,
+    "overflowWithTranscript": false
+  }
+]

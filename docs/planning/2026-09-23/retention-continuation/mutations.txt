@@ -1,0 +1,13 @@
+M1_no_stored_recheck tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 6845ms      × leaves a session that history stored during the read to the SQL pass 1200ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯       Tests  2 failed | 9 passed (11) 
+M2_commit_after_deadline tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 7342ms      × a deadline that passes during a read commits nothing and starts nothing 1488ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯       Tests  2 failed | 9 passed (11) 
+M3_unshared_pages tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 7032ms      × shares one page allowance between discovery and deletion 4285ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯       Tests  2 failed | 9 passed (11) 
+M4_stale_retention tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 6613ms      × honours a retention setting raised while the manifest was being read 1251ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯       Tests  2 failed | 9 passed (11) 
+M5_no_listing_deadline_check tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 6607ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯       Tests  1 failed | 10 passed (11) 
+M6_attempt_cap_off tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 6857ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯       Tests  1 failed | 10 passed (11) 
+M7_finalize_no_deadline tsc_errors=0 ::      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 7306ms      × a deadline that passes during deletion deletes nothing more and skips finalization 1281ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯       Tests  2 failed | 9 passed (11) 
+restored
+
+[exited with code 0]
+M5_no_listing_deadline_check:       Tests  11 passed (11) 
+M6_attempt_cap_off:      × walks past 500 stored sessions and finishes the unsynced ones across bounded runs 7091ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯       Tests  1 failed | 10 passed (11) 
+M5:      × #212: a deadline that passes during listing starts no further I/O 1163ms ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯       Tests  1 failed | 10 passed (11) 

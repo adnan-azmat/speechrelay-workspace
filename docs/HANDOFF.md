@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: **2026-09-23** (#215 checkpoints 2 and 3 landed; Actions billing-blocked)
+Last updated: **2026-09-23** (#216 and #224 landed; Actions still billing-blocked)
 
 ## Maintenance contract
 
@@ -11,101 +11,88 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [history progress receipt](planning/2026-09-23/history-progress/PUBLICATION.md).
-Prior: [diagnostics and continuation receipt](planning/2026-09-23/diagnostics-continuation/PUBLICATION.md),
-[final Café receipt](planning/2026-09-23/cafe-final/PUBLICATION.md).
+Latest session: [retention and rows receipt](planning/2026-09-23/retention-continuation/PUBLICATION.md).
+Prior: [history progress receipt](planning/2026-09-23/history-progress/PUBLICATION.md),
+[diagnostics and continuation receipt](planning/2026-09-23/diagnostics-continuation/PUBLICATION.md).
 No migration, cloud resource, storage/API activation, legal change or
 live-account mutation happened this session.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `7869f1c` | DECISIONS: push on local checks while Actions is blocked |
-| speechrelay-control | `37d8d4e` | #215 consumers at `3989a3e`, producer at `37d8d4e` |
+| dicon_serve | `7869f1c` | Unchanged |
+| speechrelay-control | `9d460a8` | #216 at `ba783d1`, #224 at `9d460a8`; receipt ok |
 | speechrelay-www | `3c639a8` | Unchanged |
 | speechrelay-docs | `2eada31` | Unchanged |
 | speechrelay-play | `a607527` | Unchanged |
 | speechrelay-status | `9ffe803` | Unchanged; still an undeployed scaffold |
 
 Production Neon has 16 applied migrations (`0000`–`0015`); control health reads
-`level` 16/16 after the deploy. All consumers still pin www producer `389609c`.
-Builds here use the webpack/WASM fallback.
+`level` 16/16 after both deploys. All consumers still pin www producer
+`389609c`. Builds here use the webpack/WASM fallback.
 
-**GitHub Actions is refusing every job for account billing.** The workspace
-doctor's `ci=` therefore reads `failure` for any repository pushed since then.
-That is not a code failure: the check-run annotation says the job was not
-started. Until Actions runs again, push reviewed commits on the full local
-suite, recorded as evidence (owner, DECISIONS 2026-09-23). Then re-trigger CI
-and the Dependency audit for speechrelay-control `3989a3e` and `37d8d4e`,
-dicon_serve `7869f1c`, and the workspace session commit.
+**GitHub Actions is still refusing every job for account billing** (a re-run
+of control `37d8d4e` was refused on 2026-09-23). The doctor's `ci=` reads
+`failure` for control, dicon_serve and the workspace; that is not a code
+failure. Push on the full local suite, recorded as evidence (owner, DECISIONS
+2026-09-23). Once Actions runs, re-trigger CI and the Dependency audit for
+speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1` and `9d460a8`,
+dicon_serve `7869f1c`, and the latest workspace commit.
 
 ## This session
 
-- **#215 checkpoint 2** (speechrelay-control `3989a3e`): the dashboard reads
-  `sync_progress`.
-  - An absent value counts as unconfirmed. Only `complete` may say "No
-    sessions stored yet."
-  - The partial, retry and failure copy sits above the rows it keeps.
-  - One Check again control keeps focus (`aria-disabled`) and announces its
-    result.
-  - An expired sign-in gets its own message.
-  - `/api/sessions` has no consumer outside control.
-  - Fixture screenshots: nine states at 375, 768 and 1440px, with keyboard
-    checks.
-- **#215 checkpoint 3** (speechrelay-control `37d8d4e`): the producer.
-  - `src/lib/content-scan.ts` holds leases, fenced commits, pages, retries,
-    probes and cleanup. `session-sync.ts` is bounded and uses the owner lock.
-  - The request deletion retry is bounded, and `sync_progress` has the legacy
-    mapping.
-  - 22 acceptance tests; the #212 symptoms fail on the old code; mutations
-    fail their tests.
-  - Correctness and security review: all findings fixed, re-review accepts
-    with notes.
-  - Local suite: 51 files, 460 tests; clean receipt. #215 is in
-    `status:review` until CI runs green.
-- **#216** is unblocked (`status:ready`). **#224** is filed: the pre-existing
-  roughly 394px-tall session rows at 375px.
+- **#216** (speechrelay-control `ba783d1`), now `status:review`: the retention sweep runs on `content-scan.ts`
+  with purpose `retention`.
+  - Keys are chosen in SQL, least recently served first. Manifests only, with
+    a 64 KiB cap.
+  - Unsynced intents take the owner lock and recheck at commit, which closes
+    #215's residual.
+  - Shared caps: 200 pages, 200 attempts, 100 deletes, 100 intents, 20
+    finalizations. Scan work stops at 35 s, deletion at 48 s, and the absolute
+    deadline is 50 s.
+  - Both #212 ports fail on the old sweep; seven mutations each fail their
+    test. Correctness and security reviews found nothing blocking.
+  - An intent now completes on the run after the one that deleted its blobs, so
+    account deletion finalizes a day later (control `docs/TRAPS.md`).
+- **#224** (speechrelay-control `9d460a8`), now `status:review`: session history is a list of rule-separated rows.
+  - Rows are 284/195/144px at 375/768/1440 (was about 394px at 375).
+  - Fixture evidence is in `planning/2026-09-23/session-rows/`.
+- **#215** stays `status:review` until CI runs.
+- **Filed:** #225 (cron secret compare leaks length; from the security review)
+  and #226 (the used-up allowance says "less than a minute"; #197's residual).
+- **Queue state:** no other issue is `status:ready`. #217/#218 stay blocked on
+  their recorded interfaces.
 
 ## Next session
 
 Recheck Actions (`gh run list -R adnan-azmat/speechrelay-control`, then read the
-check-run annotations), #215's last comment and speechrelay-control history.
-Keep storage off.
+check-run annotations) and the last comments on #215, #216 and #224. Keep storage
+off.
 
-1. **Restore CI evidence, then close #215.**
-   - If Actions runs again, re-run CI and the Dependency audit for the SHAs
-     listed above.
-   - If #215's are green, close it. Its residuals move to #216 (sweep lock)
-     and #107 (live Azure).
+1. **Restore CI evidence, then close #215, #216 and #224.**
+   - If Actions runs, re-run CI and the Dependency audit for the SHAs above.
+   - Close each issue whose runs are green: residuals go to #107 (live Azure)
+     and #143/#108 (signed-in review).
    - If Actions is still blocked, say so and continue on local checks.
-2. **#216: the retention producer on the shared module.** Reuse
-   `content-scan.ts` with purpose `retention`, and `retryDeletionsBounded`
-   with the cron's page split (160 scan, 40 deletion), within the 50 s deadline
-   as the design specifies.
-   - Owner-lock the sweep's unsynced intents: owner, then progress, stored row,
-     intent. This closes #215's recorded no-resurrection residual.
-   - Bound account finalization.
-   - Port the #212 sweep symptoms (failed middle owner; deadline during
-     listing) and show they fail on the old sweep.
-   - Run the independent reviewer and security review. No migration.
-3. **#224: compact session rows at narrow widths**, in `history-panel.tsx` and
-   `dashboard.module.css`.
-   - Use the SpeechRelay UI skill. Reuse
-     `planning/2026-09-23/history-progress/build-history-fixture.cjs` and
-     `history-browser.cjs` for 375/768/1440 and keyboard evidence.
-   - Preserve #143's keyboard-scrollable region if a table remains, and the
-     #215 Check again placement.
+2. **#226: say the free playground time is used up before Start** (speechrelay-play).
+   - At 0 seconds, show used-up copy that follows the existing
+     spent-allowance behaviour; 1–59 seconds keeps "less than a minute".
+   - A spent allowance is never a sign-in prompt.
+   - Use the SpeechRelay UI skill: 375/768/1440 fixture screenshots and
+     keyboard evidence.
+3. **#225: compare the cron secret without revealing its length** (speechrelay-control).
+   - Compare fixed-length digests, and add a wrong-length test.
+   - Run the security reviewer.
 
 ## Pending owner question
 
-No owner input needed for the next session. The Actions question was answered
-(push on full local checks while blocked; DECISIONS 2026-09-23). Fixing the
-billing itself stays with the owner and is not a session task. Existing legal,
-storage, live-account and exposure gates are unchanged, and any migration needs
-its own ask.
+No owner input needed for the next session. Restoring GitHub Actions billing
+stays with the owner and is not a session task; until then, review issues cannot
+close on CI. Existing legal, storage, live-account and exposure gates are
+unchanged, and any migration needs its own ask.
 
 The read-only [remaining UI/UX queue](planning/2026-09-23/cafe-final/UI-QUEUE.md)
-is still current; add #224 to it when that queue is next revised.
+was revised for #224 and #226.
 
 ## Live holds and prior-session evidence
 

@@ -1,0 +1,52 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-control
+
+stderr | tests/retention-continuation.test.ts > retention continuation (#216) > #212: a failed middle owner is retried on the next run, not skipped
+content_sweep.scan_failed error=Error
+
+ ❯ tests/retention-continuation.test.ts (2 tests | 2 failed) 2618ms
+     × #212: a failed middle owner is retried on the next run, not skipped 1499ms
+     × #212: a deadline that passes during listing starts no further I/O 1118ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/retention-continuation.test.ts > retention continuation (#216) > #212: a failed middle owner is retried on the next run, not skipped
+AssertionError: expected [ 'key-a/s-key-a', 'key-c/s-key-c' ] to include 'key-b/s-key-b'
+ ❯ tests/retention-continuation.test.ts:106:31
+    104|     await nextDay(db);
+    105|     await runRetentionSweep(store, NOW);
+    106|     expect(await intents(db)).toContain("key-b/s-key-b");
+       |                               ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/retention-continuation.test.ts > retention continuation (#216) > #212: a deadline that passes during listing starts no further I/O
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "content/v1/90d/key-a/s1/manifest.json",
++   "content/v1/90d/key-a/s2/manifest.json",
++ ]
+
+ ❯ tests/retention-continuation.test.ts:120:25
+    118|     await runRetentionSweep(store, NOW);
+    119|
+    120|     expect(store.reads).toEqual([]);
+       |                         ^
+    121|     expect(store.names("content/v1/90d/key-a/")).toHaveLength(6);
+    122|     expect(await intents(db)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  08:19:56
+   Duration  3.81s (transform 341ms, setup 0ms, import 1.06s, tests 2.62s, environment 0ms)
+

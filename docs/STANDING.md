@@ -23,9 +23,9 @@ When a fact here stops being true, change it or delete it.
   as its evidence instead of CI. Re-trigger CI and the Dependency audit for
   every SHA pushed meanwhile once it runs; an issue whose acceptance needs CI
   stays in review until then. SHAs pushed under this rule so far:
-  speechrelay-control `3989a3e` and `37d8d4e`;
+  speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1` and `9d460a8`;
   dicon_serve `7869f1c`;
-  plus the workspace session commit. Billing stays with the owner.
+  plus the workspace session commits. Billing stays with the owner.
   (DECISIONS: "2026-09-23 — While GitHub Actions is blocked, reviewed commits
   may be pushed on full local checks")
 - **A push to a front end is a live publication.** `speechrelay-www`,
@@ -453,6 +453,12 @@ When a fact here stops being true, change it or delete it.
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not
   rebuild the old single-module page.
+- The retention sweep keeps leased per-owner, per-tier progress in
+  `content_scan_progress` (purpose `retention`) through `content-scan.ts`, the
+  same module history uses; `content_sweep_state` is kept only for rollback
+  (#216, control `ba783d1`). Do not bring back a single owner cursor.
+- Session history is a list of rule-separated rows (`sessionRow` in
+  `dashboard.module.css`), not a table (#224, control `9d460a8`).
 - The control dashboard's key list is `KeyInventory` in `key-inventory.tsx`,
   one list of active and revoked keys with row-local actions; `KeyTable` no
   longer exists (#173, control `3b1ba2e`).

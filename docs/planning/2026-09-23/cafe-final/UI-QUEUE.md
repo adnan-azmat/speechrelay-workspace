@@ -6,12 +6,12 @@ its original defect. This list is informational, not a new execution order.
 
 | Area | Remaining work | Issues / gate |
 | --- | --- | --- |
-| Session history | Resume bounded synchronization; then validate loading, empty, stale/error states, transcript review and session details against stored sessions | #215 ready; #108/#172 review, storage #107 held |
-| History navigation | Finish signed-in keyboard verification of the session table and long transcripts | #143/#108, storage held |
+| Session history | Bounded synchronization (#215) and compact rows (#224) are implemented; validate loading, empty, stale/error states, transcript review and session details against stored sessions | #215/#224 review pending CI; #108/#172 review, storage #107 held |
+| History navigation | Finish signed-in keyboard verification of the session rows and long transcripts | #143/#108, storage held |
 | End of a playground session | Validate Finish, late words, bounded timeout and usable final output with a running fleet | #201, implemented; next authorized fleet window |
 | Next steps after a session | Validate the playground-to-dashboard handoff; add session-history navigation when storage is released | #189, control half verified; playground/live and storage gates |
 | Longer conversations | Review the trimmed transcript notice and responsiveness in a real long session | #142, implementation tested; live evidence remains |
-| Free allowance | Distinguish exhausted allowance before Start; current remainingLabel(0) still says less than a minute | #197 review; existing issue retains this residual |
+| Free allowance | Distinguish exhausted allowance before Start; current remainingLabel(0) still says less than a minute | #226 ready (residual of #197) |
 | Protecting unsaved text | Browser verification of the actual leave-page prompt; coordinate removal of temporary not-saved copy when storage ships | #187, guard/export behavior already tested |
 | API key inventory | Signed-in review of row-local actions, long labels, confirmation and keyboard focus | #173, layout implemented; account/access gates |
 | Browser appearance/accessibility | Physical-device browser chrome/theme-color, forced colours and remaining browser checks | #193, theme/print code implemented; docs printable-code residual already complete |
