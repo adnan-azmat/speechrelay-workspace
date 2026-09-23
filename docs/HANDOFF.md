@@ -19,22 +19,21 @@ live-account mutation happened this session.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | This handoff and durable evidence |
-| dicon_serve | `1950ced` | Unchanged; receipt ok |
-| speechrelay-control | `92e801a` | Unchanged; deployed |
-| speechrelay-www | `3c639a8` | Unchanged |
-| speechrelay-docs | `2eada31` | Unchanged |
-| speechrelay-play | `1f37475` | Unchanged; receipt ok; deployed |
-| speechrelay-status | `9ffe803` | Unchanged; still an undeployed scaffold |
+| dicon_serve | `9b19001` | Actions-rationing decision; CI green |
+| speechrelay-control | `c7dc2a2` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-www | `9968f20` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-docs | `b6529d4` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-play | `cbad602` | Workflow rationing; CI and audit green; deployed |
+| speechrelay-status | `c9d7866` | Workflow rationing; CI and audit green; undeployed |
 
 Production Neon has 16 applied migrations (`0000`–`0015`). All consumers still
 pin www producer `389609c`. Builds here use the webpack/WASM fallback.
 
-**GitHub Actions still refuses every job for account billing** (a re-run of
-play CI run 35809413253 later on 2026-09-23 again failed with zero steps). The doctor's `ci=` reads
-`failure` for dicon_serve, control and play; that is not a code failure. Push
-on the full local suite and close review issues on their local receipt
-(owner, DECISIONS 2026-09-23, both entries). Once Actions runs, re-run CI and
-the Dependency audit as one batch for the SHAs listed in `docs/STANDING.md`.
+**GitHub Actions runs again** (owner moved to GitHub Pro). CI and the
+Dependency audit are green on every repository's `main` HEAD below, which
+covers every SHA pushed on local checks during the block. Runs are now rationed
+(DECISIONS 2026-09-23, "GitHub Actions runs are rationed"): push each
+repository once per finished task and the workspace once per session.
 
 ## This session
 
@@ -45,7 +44,9 @@ the Dependency audit as one batch for the SHAs listed in `docs/STANDING.md`.
   strip, details disclosure, frozen length, no running animation under reduced
   motion). Not a live proof.
 - Filed **#227** (P3, ready): the allowance line starts lower-case.
-- Actions is still billing-blocked; nothing was pushed to a product repository.
+- **Actions rationing:** CI only on `main` and PRs with cancel-in-progress and
+  job timeouts; the audit weekly or on dependency change; one push per task.
+  Measured usage and the rule are in DECISIONS and `docs/STANDING.md`.
 
 ## Next session
 
@@ -53,24 +54,19 @@ Docs review residuals, all in speechrelay-docs and waiting only on a rendered
 read (routine acceptance is agent-owned, DECISIONS 2026-09-22), plus one small
 play copy fix. Keep storage off and do not start the fleet.
 
-1. **If Actions runs again, re-run CI and the Dependency audit in one batch**
-   for the SHAs in `docs/STANDING.md`, and reopen or file an issue on any failure.
-   Otherwise say it is still blocked and continue.
-2. **#127 and #133: read `/streaming` and `/quickstart`** on a local production
+1. **#127 and #133: read `/streaming` and `/quickstart`** on a local production
    build of speechrelay-docs at 375/768/1440 with a keyboard pass. Check the close
    codes, drain notice and two-request session path against
    `dicon_serve/docs/API.md`; close each whose acceptance holds.
-3. **#140 and #158: read `/errors`, `/limits` and `/endpoints`** the same way,
+2. **#140 and #158: read `/errors`, `/limits` and `/endpoints`** the same way,
    checking the error set against `dicon_serve/contracts/v1/` and the endpoints
    against the service; close each whose acceptance holds.
-4. **#227: capitalise the allowance line** in speechrelay-play, with the full
-   local suite and a 375px screenshot; push on local checks and add the SHA to
-   the batch list in `docs/STANDING.md`.
+3. **#227: capitalise the allowance line** in speechrelay-play, with the full
+   local suite and a 375px screenshot; push once with its CI run.
 
 ## Pending owner question
 
-No owner input needed for the next session. Restoring Actions billing stays
-with the owner. Existing legal, storage, live-account and exposure gates are
+No owner input needed for the next session. Existing legal, storage, live-account and exposure gates are
 unchanged, and any migration needs its own ask.
 
 ## Live holds and prior-session evidence

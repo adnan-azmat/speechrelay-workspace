@@ -89,6 +89,10 @@ Never in agent-private memory or a scratch path.
    resources, public exposure, legal publication and spending keep their
    existing authorization. Where an issue's own text conflicts with this, such
    as "one PR per repo", ask the owner.
+   Actions minutes are metered (owner, 2026-09-23): push a repository once
+   when a task is finished, not after each commit, since CI runs only on the
+   pushed tip; push this workspace once, at step 15. Do not re-run a workflow
+   unless a flaky failure or an owner request needs it.
 8. Finish, verify and record each task before starting the next. Keep GitHub
    progress enough to recover if the session is interrupted.
 

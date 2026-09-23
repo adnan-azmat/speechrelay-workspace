@@ -16,20 +16,16 @@ When a fact here stops being true, change it or delete it.
   issuing `store_content`, creating or changing cloud resources, spending, or
   pushing unrelated or unreviewed work. (DECISIONS: "Pushing reviewed commits
   (owner, 2026-09-15, asked during #102)")
-- **While GitHub Actions is billing-blocked, push on full local checks (owner,
-  2026-09-23).** Actions refuses every job ("recent account payments have
-  failed or your spending limit needs to be increased"). Until it runs again, a
-  reviewed commit may be pushed with the repository's full local suite recorded
-  as its evidence instead of CI, and an issue whose acceptance is otherwise
-  verified may close on that receipt. Re-trigger CI and the Dependency audit
-  for every SHA pushed meanwhile once it runs, as one batch; a failure reopens
-  or files an issue. SHAs pushed under this rule so far:
-  speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1`, `9d460a8`, `92e801a`;
-  speechrelay-play `ff63272`, `1f37475`;
-  dicon_serve `7869f1c`, `1950ced`;
-  plus the workspace session commits. Billing stays with the owner. (DECISIONS: "2026-09-23 — While
-  GitHub Actions is blocked, reviewed commits may be pushed on full local
-  checks" and "… review issues may close on local check receipts")
+- **The Actions billing block is over (2026-09-23).** The owner moved to
+  GitHub Pro. The batch the block left pending ran green on every repository's
+  new `main` HEAD, which contains every SHA pushed on local checks:
+  - speechrelay-control up to `92e801a`;
+  - speechrelay-play up to `1f37475`;
+  - dicon_serve up to `1950ced`.
+
+  CI is the
+  push evidence again; the local-receipt rules apply only if Actions is blocked
+  again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
   project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not
@@ -85,6 +81,16 @@ When a fact here stops being true, change it or delete it.
 - **Never ask for a credential in chat or issues, and never print or copy one**,
   nor any Azure subscription, tenant or client ID, even though Actions logs show
   them.
+
+- **Use GitHub Actions sparingly (owner, 2026-09-23).** The account is on
+  GitHub Pro and the minutes are metered; the 2,000 free minutes ran out in
+  September, mostly from one push per commit (dicon_serve 214 CI runs in 30
+  days, control 97) and a Dependency audit on every push. Since then CI runs
+  only on pushes to `main` and on pull requests, a newer push cancels an older
+  run, site jobs time out after 15 minutes, and the audit runs weekly or when
+  `package.json` or the lockfile changes. Sessions push each repository once
+  per finished task and the workspace once per session. After a blocked
+  spell, one CI run per repository on its `main` HEAD covers the earlier SHAs. (DECISIONS: "2026-09-23 — GitHub Actions runs are rationed")
 
 ## Decisions already made — do not re-open
 
