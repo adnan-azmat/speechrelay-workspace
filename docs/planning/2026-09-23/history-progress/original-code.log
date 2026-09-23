@@ -1,0 +1,5 @@
+     × 1. reaches directory 501 behind 500 known ones without reading them 1479ms
+     × 1. thirty unknown directories: partial at 25, then complete 1137ms
+     × 2. twenty-five invalid directories cannot starve a valid later one 1075ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 15 skipped (18)

@@ -16,6 +16,18 @@ When a fact here stops being true, change it or delete it.
   issuing `store_content`, creating or changing cloud resources, spending, or
   pushing unrelated or unreviewed work. (DECISIONS: "Pushing reviewed commits
   (owner, 2026-09-15, asked during #102)")
+- **While GitHub Actions is billing-blocked, push on full local checks (owner,
+  2026-09-23).** Actions refuses every job ("recent account payments have
+  failed or your spending limit needs to be increased"). Until it runs again, a
+  reviewed commit may be pushed with the repository's full local suite recorded
+  as its evidence instead of CI. Re-trigger CI and the Dependency audit for
+  every SHA pushed meanwhile once it runs; an issue whose acceptance needs CI
+  stays in review until then. SHAs pushed under this rule so far:
+  speechrelay-control `3989a3e` and `37d8d4e`;
+  dicon_serve `7869f1c`;
+  plus the workspace session commit. Billing stays with the owner.
+  (DECISIONS: "2026-09-23 — While GitHub Actions is blocked, reviewed commits
+  may be pushed on full local checks")
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
   project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not

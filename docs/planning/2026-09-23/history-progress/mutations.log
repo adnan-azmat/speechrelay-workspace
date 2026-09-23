@@ -1,0 +1,26 @@
+== api owner lock skips membership recheck
+     × 6. never lists another account and inserts nothing after access or content is withdrawn mid-read 1262ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 17 passed (18)
+== completion ignores deferred directories
+     × 2. twenty-five invalid directories cannot starve a valid later one 1468ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 17 passed (18)
+== every promoted page treated as end of listing
+     × 1. reaches directory 501 behind 500 known ones without reading them 1904ms
+     × 1. thirty unknown directories: partial at 25, then complete 1494ms
+     × 2. never moves the stored index past undecided work, whatever the entry 1754ms
+     × 2. twenty-five invalid directories cannot starve a valid later one 1481ms
+     × 3. an empty page with a marker is not the end, and a wrap finds late content on both sides 1365ms
+     × 5. a marker error restarts only its scan and keeps deferred work 1600ms
+     × 9. the API keeps legacy sync honest and pages SQL independently 1645ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 11 passed (18)
+== retry refreshes last_seen_generation
+     × 5. a deferred directory that disappears is probed and cleared, and history completes 1754ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 21 passed (22)
+== retries skip the known/tombstone shortcut
+     × 6. a deferred session stored or deleted meanwhile is settled without a read 1307ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 21 passed (22)

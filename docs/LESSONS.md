@@ -23,10 +23,6 @@ lesson when it stops applying, and merge lessons that say the same thing.
 vitest `Timeout calling "fetch"` fails a file with zero failing tests (load ~50); control's `integration.test.ts` hits 5 s (load ~18).
 `pnpm lint` in www exceeded 120 s; the core doctor's 10 s cap records `unknown`. Rerun alone, with a longer budget; CI is authoritative.
 
-**Pushing `main` in a front end publishes it.**
-www, docs, play and control (`speechrelay-app`) auto-deploy on push; status is not deployed.
-Legal wording in www is owner-gated (2026-09-16).
-
 **Test a producer and its consumer together when they share a format.**
 2026-09-15 `1685d10`: the reaper passed its own layout tests for weeks while deleting nothing the shipper uploaded.
 #102: pin a stored format with a fixture written by the real producer, never a hand-written line.
@@ -45,11 +41,13 @@ A `sed` that does not match proves nothing (docs' multi-line `<SiteHeader>` need
 A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see `docs/DELEGATION.md`, *Reviewing*).
 2026-09-17 (#134): a mutation inserted a duplicate `description` key above the real one; the later key won and the test "passed". Change the existing value instead.
 
-**A stub must match the real tool's exit status, or you will "fix" correct code.**
+**A stub must behave like the real thing, or you will "fix" correct code — or pass broken code.**
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
+2026-09-23 (#215): the ported #212 symptom test passed against the old code because the shared blob fake ignored `limit`; the real adapter stops at it. Run a regression port against the old code and see it fail.
 
-**A green CI badge can mean the gate never ran.**
-`pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
+**A CI conclusion does not say whether the gate ran.**
+Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
+Red: 2026-09-23 (#215) every job "failed" with zero steps because Actions refused to start them for account billing; only the check-run annotations say so, and `--log-failed` prints nothing. The doctor's `ci=` probe reports the conclusion only.
 
 **Credentials are not product availability.**
 2026-09-19 (#191): the control deployment already had content credentials while

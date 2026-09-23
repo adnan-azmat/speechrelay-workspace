@@ -1,0 +1,209 @@
+[
+  {
+    "width": 375,
+    "state": "loading",
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "state": "partial-rows",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "partial-empty",
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "state": "retry",
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "state": "complete-empty",
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "state": "legacy-empty",
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "state": "failure",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "expired-auth",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 375,
+    "state": "storage-off",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "loading",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "partial-rows",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "partial-empty",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "retry",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "complete-empty",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "legacy-empty",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "state": "failure",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "expired-auth",
+    "overflow": false,
+    "tabsToCheck": 4,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 768,
+    "state": "storage-off",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "loading",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "partial-rows",
+    "overflow": false,
+    "tabsToCheck": 8,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "partial-empty",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "retry",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "complete-empty",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "legacy-empty",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "state": "failure",
+    "overflow": false,
+    "tabsToCheck": 8,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "expired-auth",
+    "overflow": false,
+    "tabsToCheck": 8,
+    "focusRing": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "requestsWhileInFlightAfterRepeatedKeys": 1,
+    "requestsTotal": 1,
+    "overflowAfter": false
+  },
+  {
+    "width": 1440,
+    "state": "storage-off",
+    "overflow": false
+  }
+]

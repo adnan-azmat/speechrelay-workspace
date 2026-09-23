@@ -1,0 +1,4 @@
+
+> speechrelay-control@0.0.0 lint /home3/adnan/repos/SpeechRelay/speechrelay-control
+> eslint src tests eslint.config.mjs
+
