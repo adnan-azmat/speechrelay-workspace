@@ -1,0 +1,110 @@
+[
+  {
+    "state": "spent",
+    "width": 375,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Turn sound on",
+      "Pause example",
+      "Replay example",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Privacy Policy",
+      "Terms of Service"
+    ]
+  },
+  {
+    "state": "spent",
+    "width": 768,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Turn sound on",
+      "Pause example",
+      "Replay example",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Privacy Policy",
+      "Terms of Service"
+    ]
+  },
+  {
+    "state": "spent",
+    "width": 1440,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Sign out",
+      "Turn sound on",
+      "Pause example",
+      "Replay example",
+      "Product"
+    ]
+  },
+  {
+    "state": "near-empty",
+    "width": 375,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Start microphone",
+      "Turn sound on",
+      "Pause example",
+      "Replay example",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Privacy Policy"
+    ]
+  },
+  {
+    "state": "near-empty",
+    "width": 768,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Start microphone",
+      "Turn sound on",
+      "Pause example",
+      "Replay example",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Privacy Policy"
+    ]
+  },
+  {
+    "state": "near-empty",
+    "width": 1440,
+    "focus": [
+      "Skip to main content",
+      "SpeechRelay",
+      "Product",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Sign out",
+      "Start microphone",
+      "Turn sound on",
+      "Pause example",
+      "Replay example"
+    ]
+  }
+]

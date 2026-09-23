@@ -20,14 +20,16 @@ When a fact here stops being true, change it or delete it.
   2026-09-23).** Actions refuses every job ("recent account payments have
   failed or your spending limit needs to be increased"). Until it runs again, a
   reviewed commit may be pushed with the repository's full local suite recorded
-  as its evidence instead of CI. Re-trigger CI and the Dependency audit for
-  every SHA pushed meanwhile once it runs; an issue whose acceptance needs CI
-  stays in review until then. SHAs pushed under this rule so far:
-  speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1` and `9d460a8`;
-  dicon_serve `7869f1c`;
-  plus the workspace session commits. Billing stays with the owner.
-  (DECISIONS: "2026-09-23 — While GitHub Actions is blocked, reviewed commits
-  may be pushed on full local checks")
+  as its evidence instead of CI, and an issue whose acceptance is otherwise
+  verified may close on that receipt. Re-trigger CI and the Dependency audit
+  for every SHA pushed meanwhile once it runs, as one batch; a failure reopens
+  or files an issue. SHAs pushed under this rule so far:
+  speechrelay-control `3989a3e`, `37d8d4e`, `ba783d1`, `9d460a8`, `92e801a`;
+  speechrelay-play `ff63272`;
+  dicon_serve `7869f1c`, `1950ced`;
+  plus the workspace session commits. Billing stays with the owner. (DECISIONS: "2026-09-23 — While
+  GitHub Actions is blocked, reviewed commits may be pushed on full local
+  checks" and "… review issues may close on local check receipts")
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
   project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not
