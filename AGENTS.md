@@ -197,6 +197,13 @@ live integration proof. The skill grants no deployment or exposure permission.
 The doctor runs on Python 3.9 or newer; the tests need Python 3.10 or newer
 with pytest 9. On the cluster: `/home3/adnan/conda-envs/dicon-cpu/bin/python`.
 
+## Skills
+
+Workspace skills live in `.agents/skills/`, indexed in
+`.agents/skills/README.md`. When unsure which applies, read that index (the
+`skill-finder` skill) and load only the skill you need. Skills add workflow;
+this file and each repository's `AGENTS.md` take precedence.
+
 ## Tool-specific files
 
 Other agents can ignore these; nothing required lives only here.
@@ -207,7 +214,8 @@ Other agents can ignore these; nothing required lives only here.
   `vercel`, production migrations and force pushes. Each repository keeps its
   own settings for sessions started inside it.
 - `.claude/agents/docs-handoff.md` maintains the handoff records;
-  `.claude/skills/delegating-lanes/` points at `docs/DELEGATION.md`.
+  `.claude/skills/delegating-lanes/` points at `docs/DELEGATION.md`; the other
+  entries in `.claude/skills/` are symlinks to `.agents/skills/`.
 
 ## Writing
 

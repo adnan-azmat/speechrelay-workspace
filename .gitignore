@@ -11,10 +11,18 @@
 
 # Fetched agent tooling is ignored, not tracked (#95 in dicon_serve/docs/DECISIONS.md).
 /.agents/*
-# Track only the reviewed repository UI skill; other skills and fetched tools stay ignored.
+# Track only reviewed workspace skills (listed in .agents/skills/README.md); fetched tools stay ignored.
 !/.agents/skills/
 /.agents/skills/*
 !/.agents/skills/speechrelay-ui/
+!/.agents/skills/README.md
+!/.agents/skills/SOURCES.md
+!/.agents/skills/licenses/
+!/.agents/skills/skill-finder/
+!/.agents/skills/skill-observer/
+!/.agents/skills/systematic-debugging/
+!/.agents/skills/verification-before-completion/
+!/.agents/skills/webapp-testing/
 .claude/skills/neon*/
 skills-lock.json
 .claude/settings.local.json
