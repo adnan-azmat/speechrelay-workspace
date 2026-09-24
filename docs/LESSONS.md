@@ -6,9 +6,6 @@ lesson when it stops applying, and merge lessons that say the same thing.
 
 ## Traps
 
-**Worker logs die with the scale-set instance: read them before scaling down.**
-2026-09-23 (#233): the fleet hit its cap while an owner-reported bad session was being investigated; scale-in destroyed the instance with only `session.created` read. Pull `docker logs` via `az vmss run-command` first.
-
 **Measure each acceptance criterion; a green build does not.**
 2026-09-23 (#185): "footer stays at the bottom of a short page" sat in review with every check green; measuring `footer.getBoundingClientRect().bottom` on a 404 showed it 300 px up on every site.
 
@@ -115,9 +112,6 @@ Made exact in play, it immediately showed `session.state` had never been covered
 
 **The Write tool can turn a `\u0000` escape into a real NUL byte.**
 Do not use sentinel control characters in source.
-
-**`pkill -f <pattern>` matches the shell running it when the pattern is in the same command line.**
-2026-09-17: it killed the command (exit 144) before the issue comments after it ran. Stop a background task by its id, or run `pkill` alone.
 
 **A server-rendered "local" time is the server's time zone.**
 2026-09-21 (#172): a server component that formats a timestamp with
@@ -296,3 +290,9 @@ record. These are the lessons not already stated there.
 
 **Run the security reviewer on credential or ownership changes even when nothing is expected.**
 2026-09-07: it cleared every fence on the ingestion seam and found unbounded manifest re-reads per page load.
+
+**The playground limit is a rolling 24 hours, so back-to-back live passes starve each other.**
+2026-09-24: #234's first three sessions were refused because the previous day's pass, 10 hours earlier, still filled the window (`speechrelay-control/src/app/api/playground/token/route.ts`). Plan how many sessions a pass needs against what is left, or ask the owner before the pass whether to reset their window.
+
+**Claude Code's auto-mode classifier blocks production actions that DECISIONS already approves.**
+2026-09-24: the CI publish dispatch and a production database read were refused as "Production Deploy" and "Modify Shared Resources" even though approved. Ask the owner to approve the command in session; do not route around the block. Production secrets are not on this machine: control's `DATABASE_URL` comes from `vercel env pull` into a private scratch file, deleted after use.

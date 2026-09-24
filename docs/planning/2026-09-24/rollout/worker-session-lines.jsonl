@@ -1,0 +1,12 @@
+{"timestamp":"2026-09-24T01:52:54Z","level":"info","event":"session.created","session_id":"c6ea63b027c6447d911b569341a6e3f4","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T01:53:53Z","level":"info","event":"session.completed","session_id":"c6ea63b027c6447d911b569341a6e3f4","reason":"end_of_stream","audio_seconds":57.4808125,"finalization_seconds":1.259,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T02:14:07Z","level":"info","event":"session.created","session_id":"dbd6b20e072742ae84465e76d40ce75f","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T02:14:42Z","level":"info","event":"session.completed","session_id":"dbd6b20e072742ae84465e76d40ce75f","reason":"end_of_stream","audio_seconds":33.481375,"finalization_seconds":1.376,"partials_coalesced":0,"slow_consumer":false}
+      2 "event":"session.completed"
+      2 "event":"session.created"
+{"timestamp":"2026-09-24T01:53:56Z","level":"info","event":"session.created","session_id":"2304e9f4b1044800a09b40262f7cb0c9","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T01:55:20Z","level":"info","event":"session.completed","session_id":"2304e9f4b1044800a09b40262f7cb0c9","reason":"end_of_stream","audio_seconds":81.6818125,"finalization_seconds":1.376,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T01:55:23Z","level":"info","event":"session.created","session_id":"5de1722ad22e4b88bd19da63e981a4d5","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T01:55:59Z","level":"info","event":"session.completed","session_id":"5de1722ad22e4b88bd19da63e981a4d5","reason":"end_of_stream","audio_seconds":34.1103125,"finalization_seconds":1.522,"partials_coalesced":0,"slow_consumer":false}
+      2 "event":"session.completed"
+      2 "event":"session.created"

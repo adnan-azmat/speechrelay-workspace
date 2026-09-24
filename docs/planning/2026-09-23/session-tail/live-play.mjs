@@ -84,10 +84,14 @@ for (const wav of rest) {
       throw error;
     }
     const finished = await page.evaluate(() => performance.now());
-    const outcome = await Promise.race([
-      page.getByRole("heading", { name: "Session complete" }).waitFor({ timeout: 90_000 }).then(() => "complete"),
-      page.getByRole("heading", { level: 2 }).filter({ hasNotText: "Session complete" }).last().waitFor({ timeout: 90_000 }).then(() => "other"),
-    ]).catch(() => "timeout");
+    // Wait for completion only: any other h2 (such as "How it works") is
+    // already on the page, so racing it captured the page before the final
+    // transcript arrived (#234).
+    const outcome = await page
+      .getByRole("heading", { name: "Session complete" })
+      .waitFor({ timeout: 90_000 })
+      .then(() => "complete")
+      .catch(() => "timeout");
     await page.waitForTimeout(1500);
     const trace = await page.evaluate(() => window.__trace);
     const shown = await page.evaluate(() => ({

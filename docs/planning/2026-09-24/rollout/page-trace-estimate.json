@@ -1,0 +1,89 @@
+{
+ "ami_TS3003b_1045-0": {
+  "cut_s": 59.36,
+  "audio_sent_s": 57.48,
+  "word_at_cut": "mentioned 58.88-59.44",
+  "tail_words_before_cut": 20,
+  "lost_before_cut": [
+   "internet@58.56",
+   "is@58.72",
+   "also@58.8"
+  ],
+  "live_last_words": {
+   "speaker_0": "we do not need in our remote control"
+  },
+  "finish_to_complete_s": 1.428,
+  "completed_reason": "end_of_stream",
+  "page_complete": true,
+  "console_errors": []
+ },
+ "mlc_american_1165-0": {
+  "cut_s": 82.96,
+  "audio_sent_s": 81.68,
+  "word_at_cut": "nowadays 82.32-83.12",
+  "tail_words_before_cut": 26,
+  "lost_before_cut": [
+   "think@82.0"
+  ],
+  "live_last_words": {
+   "speaker_0": "universal language where everyone was speaking but i"
+  },
+  "finish_to_complete_s": 1.473,
+  "completed_reason": "end_of_stream",
+  "page_complete": true,
+  "console_errors": []
+ },
+ "mlc_british_460-0": {
+  "cut_s": 35.26,
+  "audio_sent_s": 34.11,
+  "word_at_cut": "milestones 34.72-35.28",
+  "tail_words_before_cut": 40,
+  "lost_before_cut": [
+   "us@25.28",
+   "post@25.84",
+   "a@26.08",
+   "continuous@26.16",
+   "pursuit@26.48",
+   "of@26.96",
+   "excellence@27.04",
+   "the@28.08",
+   "pursuit@28.32",
+   "of@28.4",
+   "a@28.56",
+   "workplace@28.96",
+   "where@29.28",
+   "everybody@29.44",
+   "feels@29.68",
+   "heard@30.32",
+   "valued@30.8",
+   "and@31.44",
+   "empowered@31.52",
+   "to@31.84",
+   "contribute@32.56",
+   "their@32.64",
+   "best@32.88",
+   "here@30.4",
+   "so@30.72",
+   "the@30.96",
+   "countless@31.12",
+   "projects@31.44",
+   "waiting@31.92",
+   "to@32.08",
+   "be@32.08",
+   "tackled@32.24",
+   "the@32.64",
+   "goals@32.88",
+   "waiting@33.6",
+   "to@33.76",
+   "be@33.76",
+   "achieved@33.92",
+   "and@34.24",
+   "the@34.4"
+  ],
+  "live_last_words": {},
+  "finish_to_complete_s": null,
+  "completed_reason": null,
+  "page_complete": false,
+  "console_errors": []
+ }
+}
