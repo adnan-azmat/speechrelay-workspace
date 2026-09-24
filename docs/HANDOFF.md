@@ -21,8 +21,9 @@ Production changes this session: template deployed as `sr107-tmpfs` (only the
 Fleet up 08:58:34–09:38:46Z (40 min 12 s, about $0.46), back at capacity 0
 with 0 instances confirmed. No migration, no legal change. `CRON_SECRET` is
 set in `speechrelay-app` production (random, never printed) and production was
-redeployed (`/api/health` level). A manual sweep trigger was blocked by the
-classifier; the daily cron (03:00 UTC) runs it.
+redeployed (`/api/health` level). One sweep ran through
+`vercel crons run` (owner-approved) at 10:28:40Z: HTTP 200. Its log line is
+level `error` only for pg's `sslmode` deprecation warning.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
@@ -50,9 +51,9 @@ all exit 0 on it.
    `PLAYGROUND_UNLIMITED_ACCOUNTS` (owner-approved; ask the owner to approve
    or run the env write, then redeploy). Then: a transcript read (JSONL
    events) on a completed session, the four #87 refusals showing `forbidden`
-   and `4400`, and the cross-principal attach check (two tokens). Read the
-   2026-09-25 03:00 UTC cron result in the Vercel logs (the first sweep with
-   `CRON_SECRET`); a manual `vercel crons run` needs the owner's approval.
+   and `4400`, and the cross-principal attach check (two tokens). The sweep ran
+   once (200). Proving that it deletes an expired item still needs a synthetic
+   expired session, if the owner wants it before launch.
 3. **#46/#47: draft the legal rewrite now** (owner, 2026-09-24): short and
    plain, with the consent language, for the owner's review. Do not publish.
 4. **#189: "View in session history"** on a finished session in play (the
