@@ -22,7 +22,7 @@ The fleet is at capacity 0.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | skills, this handoff, evidence folders |
-| dicon_serve | `56f9143` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
+| dicon_serve | `5ba4fa3` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
 | speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
 | speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
 | speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
@@ -74,16 +74,21 @@ The owner lifted #107's hold after this session (DECISIONS 2026-09-24,
    and publish only after the owner approves every word. Update play's
    `HOW_IT_WORKS_AUDIO` in the same release. Large: this may take the whole
    session.
-2. **#237: centre control's pages like the other sites.**
-3. **#236: add the session bounds and the key format to API.md.**
+2. **#238: write the test-only login design** (owner decision 2026-09-24).
+   Write the design only: secret handling, test-user isolation, and the
+   refusal and cross-site behaviour. Ask the owner to approve it at the end of
+   the session. Do not implement or deploy it before approval and the security
+   review.
+3. **#237: centre control's pages like the other sites.**
 
-Then #228 (build-time script hashes), #232, and #52/#53 after the release.
+Then #236, #228 (build-time script hashes), #232, and #52/#53 after the release.
 
 ## Pending owner questions
 
-No owner input needed for the next session. The owner is running the
-signed-in live checklist for #129, #130, #164, #170, #189 and #201 (given in
-chat on 2026-09-24). Record the report on those issues when it arrives.
+No owner input needed to start. The owner ran the live checklist on
+2026-09-24: #164 was closed on the owner's instruction and #170 passed.
+#129 and #130 are partly verified and need the fleet up; the owner deferred
+#201 and #189. Once #238 exists, agents re-run these checks themselves.
 Payments wait for the owner's Stripe or merchant-of-record choice after launch.
 
 ## Live holds and prior-session evidence
