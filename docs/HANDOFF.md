@@ -48,8 +48,10 @@ the checks in LESSONS ("A scripted live playground session wastes grants…").
    `sr240-image-cug` procedure and the AGENTS.md trap on whole-template
    redeploys), then a ≤30 min pass: `retention_seconds: 12345` is refused as
    `validation`, and a normal recorded session completes and appears in
-   history. Close #239 if both pass. Run #130's OAuth return in the same pass
-   if the owner is present.
+   history. Close #239 if both pass. **The owner will join this pass for
+   #130** (owner, 2026-09-24): once `/ready` is 200, ask them to sign in with
+   Google or GitHub on play.speechrelay.online and report whether they land
+   back with Start microphone offered; close #130 if so.
 2. **#52/#53 capacity run** (approved, ≤4 h, ≤$3): follow PLAN.md on the new
    image. Throwaway resource group, three sequential `F16als_v6` VMs plus a
    `B2ts_v2` driver, deleted the same day; production stays at 0. Invoke the
@@ -71,8 +73,8 @@ governing law and any liability cap.
 
 - **#239:** control half live; the worker half is committed (`0380c7b`) but
   runs only after task 1's rollout.
-- **#130:** only the OAuth return with the fleet up remains (owner; not
-  available in session 6).
+- **#130:** only the OAuth return with the fleet up remains; the owner will
+  do it during next session's #239 pass.
 - **#241:** found live in session 6: a `forbidden` refusal ends in a bounded
   state but with the wrong copy ("Code 0", Try again).
 - **Storage is released** (#107 closed). Unobserved: a deletion by the sweep,
