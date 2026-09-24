@@ -285,8 +285,7 @@ record. These are the lessons not already stated there.
 **Run the security reviewer on credential or ownership changes even when nothing is expected.**
 2026-09-07: it cleared every fence on the ingestion seam and found unbounded manifest re-reads per page load.
 
-**The playground limit is a rolling 24 hours, so back-to-back live passes starve each other.**
-2026-09-24: #234's first three sessions were refused because the previous day's pass, 10 hours earlier, still filled the window (`speechrelay-control/src/app/api/playground/token/route.ts`). Plan how many sessions a pass needs against what is left, or ask the owner before the pass whether to reset their window.
+**The playground limit is a rolling 24 hours, so back-to-back live passes starve each other.** 2026-09-24: #234's first sessions and #107's attach check were refused by the window. The test account is now exempt (DECISIONS 2026-09-24); count grants for any other account.
 
 **Claude Code's auto-mode classifier blocks production actions that DECISIONS already approves.**
 2026-09-24: the CI publish dispatch and a production database read were refused as "Production Deploy" and "Modify Shared Resources" even though approved. Ask the owner to approve the command in session; do not route around the block. Production secrets are not on this machine: control's `DATABASE_URL` comes from `vercel env pull` into a private scratch file, deleted after use.
@@ -296,3 +295,5 @@ record. These are the lessons not already stated there.
 
 **A path that never ran on a host is not done, however many offline checks pass.**
 2026-09-24 (#107): the content shipper had unit tests, 61 deploy-asset checks and a contract fixture, and it had never shipped a byte: its read-only container could not import torch without `/tmp`. The first live session found it in ten minutes. Budget a live pass early for any spool, timer or one-shot container, and read its journal before concluding anything from an empty dashboard.
+
+**The public stream path can drop a frame the worker sent just before closing.** 2026-09-24 (#240): nginx logged `101`, 98 bytes for each #87 refusal; the client saw `1006`, no frame, and a refused playground page hung. Test refusals on the public URL and read the ingress byte count before blaming the worker.

@@ -69,7 +69,12 @@ if (step === "record") {
   });
   await page.goto(`${PLAY}/`);
   await page.getByRole("button", { name: "Start microphone" }).click();
-  await page.waitForFunction(() => window.__got.some((e) => e.includes('"session.accepted"')), null, { timeout: 120000 });
+  await page.waitForFunction(() => window.__got.some((e) => e.includes('"session.accepted"')), null, { timeout: 120000 })
+    .catch(async (e) => {
+      await page.screenshot({ path: `${outDir}/play-stuck-${Date.now()}.png`, fullPage: true });
+      log("stuck", { sent: await page.evaluate(() => window.__sent), text: (await page.locator("main").innerText()).slice(0, 600) });
+      throw e;
+    });
   await page.waitForTimeout(25000);
   await page.getByRole("button", { name: /Finish session/ }).click();
   await page.waitForFunction(() => window.__got.some((e) => e.includes('"session.completed"') || e.includes('"type":"error"')), null, { timeout: 120000 });
@@ -100,8 +105,10 @@ if (step === "history") {
   log("row", row ? Object.fromEntries(Object.entries(row).filter(([k]) => !/url|sas/i.test(k))) : null);
   if (!row || process.argv[5] !== "full") process.exit(0);
   const t = await ctx.get(`${APP}/api/sessions/${want}/download?format=json`);
-  const tj = await t.json().catch(() => null);
-  log("transcript", { status: t.status(), bytes: JSON.stringify(tj).length, lines: Array.isArray(tj?.lines) ? tj.lines.length : undefined, keys: tj && Object.keys(tj) });
+  // The stored transcript is JSONL (the worker's wire events), not one JSON document.
+  const lines = (await t.text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const txt = await ctx.get(`${APP}/api/sessions/${want}/download`);
+  log("transcript", { status: t.status(), type: t.headers()["content-type"], events: lines.length, finals: lines.filter((e) => e.type === "transcript.final").length, text: [txt.status(), (await txt.text()).length] });
   const a = await ctx.get(`${APP}/api/sessions/${want}/download?format=audio`, { maxRedirects: 0 });
   const loc = a.headers()["location"];
   log("audio-redirect", { status: a.status(), host: loc && new URL(loc).host, se: loc && new URL(loc).searchParams.get("se") });
