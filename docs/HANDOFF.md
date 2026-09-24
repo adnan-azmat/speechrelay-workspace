@@ -22,7 +22,7 @@ The fleet is at capacity 0.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | skills, this handoff, evidence folders |
-| dicon_serve | `e94e829` | DECISIONS only (skills tracked; centred layout; Product link) |
+| dicon_serve | `56f9143` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
 | speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
 | speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
 | speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
@@ -62,24 +62,34 @@ deployed as `sr234-image-cuf` on the template as last deployed (`ef80747^`).
 
 ## Next session
 
-1. **#237: centre control's pages like the other sites** (owner decision
-   2026-09-24, "Every site follows the centred layout"). Signed-out pages at
-   the card's measure, as play does with `--layout-page`. Dashboard pages
-   centred at the width their tables need. UI skill; screenshots signed out
-   and on a signed-in fixture at 375/768/1440.
-2. **#236: add the session bounds and the `srk_` key format to
-   `dicon_serve/docs/API.md`** from their code sources, then pin them in the
-   docs parity test.
-3. **#232: branded 404 for speechrelay-status.** UI skill; status is not deployed.
+The owner lifted #107's hold after this session (DECISIONS 2026-09-24,
+"Unblocking round"), so the storage release comes first.
+
+1. **#107 with #87: the full storage release.** Read #99, #107, #87 and their
+   DECISIONS entries first. Order: production migrations `0007`–`0012` (report
+   each), storage enabled and verified end to end on the owner's account, the
+   #87 issuer scopes rolled and checked in a live session (needs a fresh
+   session file; fleet cap about 4 h / $3), then live for all playground users.
+   The legal rewrite (#46/#47) is the last commit: draft it short and plain,
+   and publish only after the owner approves every word. Update play's
+   `HOW_IT_WORKS_AUDIO` in the same release. Large: this may take the whole
+   session.
+2. **#237: centre control's pages like the other sites.**
+3. **#236: add the session bounds and the key format to API.md.**
+
+Then #228 (build-time script hashes), #232, and #52/#53 after the release.
 
 ## Pending owner questions
 
-No owner input needed for the next session.
+No owner input needed for the next session. The owner is running the
+signed-in live checklist for #129, #130, #164, #170, #189 and #201 (given in
+chat on 2026-09-24). Record the report on those issues when it arrives.
+Payments wait for the owner's Stripe or merchant-of-record choice after launch.
 
 ## Live holds and prior-session evidence
 
-- **#107 stays held.** Storage is not enabled and `store_content` refuses it.
-  #172, #108, #132 and the dashboard half of #143 stay under the same gate.
+- **#107 is released from hold** (owner, 2026-09-24) but not yet started: storage is
+  still off and `store_content` refuses it. #172, #108, #132 and the dashboard half of #143 wait for it.
   - `GET /api/sessions` does not check `CONTENT_STORAGE_LIVE`. A direct
     production call runs the scan against the configured container. The
     dashboard does not call it while storage is off.
