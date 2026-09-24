@@ -1,0 +1,6 @@
+/signout 375 {"url":"/signout","h1":"Sign out of SpeechRelay?","header":[12,185],"main":[16,359],"footer":[16,359],"overflow":false} stops=5 withoutRing=[] errors=[]
+/signout 768 {"url":"/signout","h1":"Sign out of SpeechRelay?","header":[12,185],"main":[16,752],"footer":[16,752],"overflow":false} stops=5 withoutRing=[] errors=[]
+/signout 1440 {"url":"/signout","h1":"Sign out of SpeechRelay?","header":[12,185],"main":[340,1100],"footer":[340,1100],"overflow":false} stops=7 withoutRing=[] errors=[]
+/dashboard 375 {"url":"/dashboard","h1":"Dashboard","header":[12,185],"main":[16,359],"footer":[16,359],"overflow":false} stops=13 withoutRing=[] errors=[]
+/dashboard 768 {"url":"/dashboard","h1":"Dashboard","header":[12,185],"main":[16,752],"footer":[16,752],"overflow":false} stops=13 withoutRing=[] errors=[]
+/dashboard 1440 {"url":"/dashboard","h1":"Dashboard","header":[12,185],"main":[80,1360],"footer":[80,1360],"overflow":false} stops=15 withoutRing=[] errors=[]

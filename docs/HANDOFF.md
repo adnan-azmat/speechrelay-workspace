@@ -1,7 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-24** (fifth session: #240 fixed live, #189 built, the
-legal rewrite approved and published; #46, #47, #49 and #107 closed)
+Last updated: **2026-09-24** (sixth session: #240, #189 and #237 verified live
+and closed; #239 fixed in both repositories, worker half not yet rolled; the
+#52/#53 plan approved)
 
 ## Maintenance contract
 
@@ -12,77 +13,71 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: #240, #107, #46/#47 and #189 comments dated 2026-09-24
-session 5. Scripts: [storage-107/](planning/2026-09-24/storage-107/)
-(`proof.mjs`, `negative.mjs`, `attach-status.mjs`, `pages.mjs`). Legal draft:
-[legal-draft/DRAFT.md](planning/2026-09-24/legal-draft/DRAFT.md).
+Latest session: #240, #189, #237 and #239 comments dated 2026-09-24 session 6.
+Evidence: [fleet-pass-6/](planning/2026-09-24/fleet-pass-6/) (`pass.mjs`,
+screenshots, worker logs) and [centre-237/](planning/2026-09-24/centre-237/).
+Capacity plan: [capacity-52-53/PLAN.md](planning/2026-09-24/capacity-52-53/PLAN.md).
 
-Production changes this session: worker image `cug` (sha256:3963afc2…, from
-dicon_serve `e65dac2`) rolled by deployment `sr240-image-cug` (only the image
-changed; what-if showed the known platform noise). Fleet up
-11:35:39–11:45:47Z (10 min 8 s, about $0.11), back at capacity 0 with 0
-instances confirmed. `PLAYGROUND_UNLIMITED_ACCOUNTS` in `speechrelay-app`
-production now holds the owner's GitHub account and
-`test-login:test-login-user`; production redeployed (`/api/health` level).
-Play `bcc9bd0` deployed by push. After the owner's approval: storage
-lifecycle now deletes previous blob versions (deployment `sr107-versions`,
-dicon_serve `4eba944`), then
-the legal rewrite was published (speechrelay-www `e2fda34`)
-with the #49 consent lines (control `8469af8`, play `9d1901d`), each checked
-live. No migration.
+Production changes this session: fleet (both tiers) up 14:22:18–14:37:16Z
+(14 min 58 s, about $0.17), back at capacity 0 with 0 instances confirmed.
+Control `b2232fc` deployed by push (`/api/health` level, 16 of 16). No
+migration, no image change: **the fleet still runs `cug`**.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, legal draft, attach script |
-| dicon_serve | `2a090b7` | #240 fix, `cug` pin, version-delete rule `4eba944`, DECISIONS |
-| speechrelay-www | `e2fda34` | legal rewrite published |
+| workspace | session record commit | handoff, evidence, capacity plan, lesson |
+| dicon_serve | `5f63d40` | #239 worker check `0380c7b`, DECISIONS, log filter |
+| speechrelay-www | `e2fda34` | unchanged |
 | speechrelay-docs | `5ee7b16` | unchanged |
-| speechrelay-play | `9d1901d` | #189 history link, #49 consent sentence |
-| speechrelay-control | `8469af8` | #49 sign-in agreement |
+| speechrelay-play | `9d1901d` | unchanged |
+| speechrelay-control | `b2232fc` | #239 effective retention |
 | speechrelay-status | `ccf2c00` | unchanged |
 
-dicon_serve also has a local, unpushed branch `research/heat4-serving-20260924`
-(HEAT serving prototype, three commits dated 2026-09-24) that this session did
-not create; it was left untouched. Its receipt records `governance_tests`
-`unknown` from the doctor's 10 s cap; run directly, 17 passed.
+dicon_serve's local branch `research/heat4-serving-20260924` (HEAT serving
+prototype, checked out in another worktree) was not created by these sessions
+and was left untouched.
 
-Production Neon is level (16 of 16). Builds here need `next build --webpack`.
-**The fleet runs `cug`**, which completes the WebSocket closing handshake
-before closing TCP; refusals now reach clients on the public URL.
+Builds here need `next build --webpack`. A scripted live playground run needs
+the checks in LESSONS ("A scripted live playground session wastes grants…").
 
 ## Next session
 
-1. **The approved short fleet pass** (≤1 h, about $0.70, then 0): #240's
-   refused-playground page live (make a refusal happen from play, e.g. a
-   request the token forbids), #189's link after a recorded session, and #130's
-   OAuth return if the owner is present. Close #240 and #189 if they pass.
-2. **#237's review gaps:** render /signout and the dashboard at 1440 on a
-   fixture.
-3. **#239:** worker accepts any `retention_seconds` up to 90 days; control
-   stores the manifest's value.
-4. **#52/#53 plan:** the owner wants the soak and capacity measurements run
-   after the storage release, which is now done. Write the Slurm and fleet
-   plan with its cost for the owner's approval.
+1. **#239 rollout** (approved, DECISIONS "Roll #239's worker fix…"): CI
+   `workflow_dispatch` with `publish` on dicon_serve `main`, pin the digest,
+   redeploy with only the image changed after a what-if (the
+   `sr240-image-cug` procedure and the AGENTS.md trap on whole-template
+   redeploys), then a ≤30 min pass: `retention_seconds: 12345` is refused as
+   `validation`, and a normal recorded session completes and appears in
+   history. Close #239 if both pass. Run #130's OAuth return in the same pass
+   if the owner is present.
+2. **#52/#53 capacity run** (approved, ≤4 h, ≤$3): follow PLAN.md on the new
+   image. Throwaway resource group, three sequential `F16als_v6` VMs plus a
+   `B2ts_v2` driver, deleted the same day; production stays at 0. Invoke the
+   `azure-proof-deploy` skill first. Record per-machine results; no SLA
+   claim.
+3. **#241:** play's copy for `forbidden`/`validation`/`internal` refusals
+   (UI skill). Do it first if task 1 or 2 is blocked.
 
-Then #228, #236, #232, the 14 s mid-stream stall from #240 if it recurs, and
-a sweep deletion on a synthetic expired session if the owner wants it.
+Then #236, #232, #228, and the 14 s mid-stream stall from #240 if it recurs
+(three sessions this pass ended normally).
 
 ## Pending owner questions
 
-No owner input needed for the next session; the fleet pass is approved.
+No owner input needed for the next session; both fleet tasks are approved.
 Payments wait for the owner's merchant-of-record choice, which also settles
 governing law and any liability cap.
 
 ## Live holds and prior-session evidence
 
-- **Storage is released** (#107 closed): proven live, and the published
-  policy matches it. Unobserved: a deletion by the sweep, and the removal of
-  old blob versions (the agent cannot list them).
-- **#87** refusals and ownership are verified live (4400 frames; attach by
-  another principal is the same bare 403 as an unknown session). API access
-  stays closed.
-- **#240** and **#189** are in review, waiting only on the live checks in task 2.
-- **#130:** only the OAuth return with the fleet up remains (owner).
+- **#239:** control half live; the worker half is committed (`0380c7b`) but
+  runs only after task 1's rollout.
+- **#130:** only the OAuth return with the fleet up remains (owner; not
+  available in session 6).
+- **#241:** found live in session 6: a `forbidden` refusal ends in a bounded
+  state but with the wrong copy ("Code 0", Try again).
+- **Storage is released** (#107 closed). Unobserved: a deletion by the sweep,
+  and the removal of old blob versions (the agent cannot list them).
+- **#87** refusals and ownership are verified live. API access stays closed.
 - **#201:** normal ending verified live; the stalled path was not reproduced.
 - **#142, #151, #173, #180, #193, #219:** as recorded in their issues.
 - **#155:** its throwaway waitlist row is still there for the owner. **#118**

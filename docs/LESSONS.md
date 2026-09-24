@@ -285,8 +285,6 @@ record. These are the lessons not already stated there.
 **Run the security reviewer on credential or ownership changes even when nothing is expected.**
 2026-09-07: it cleared every fence on the ingestion seam and found unbounded manifest re-reads per page load.
 
-**The playground limit is a rolling 24 hours, so back-to-back live passes starve each other.** 2026-09-24: #234's first sessions and #107's attach check were refused by the window. The test account is now exempt (DECISIONS 2026-09-24); count grants for any other account.
-
 **Claude Code's auto-mode classifier blocks production actions that DECISIONS already approves.**
 2026-09-24: the CI publish dispatch and a production database read were refused as "Production Deploy" and "Modify Shared Resources" even though approved. Ask the owner to approve the command in session; do not route around the block. Production secrets are not on this machine: control's `DATABASE_URL` comes from `vercel env pull` into a private scratch file, deleted after use.
 
@@ -297,3 +295,5 @@ record. These are the lessons not already stated there.
 
 **Vercel: a variable reaches only later deployments, a sensitive one cannot be read back, and a POST to an unknown control address answers 200.**
 2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method. `vercel env pull` returns `[SENSITIVE]` for a sensitive value, so adding an entry means rewriting the whole value from known parts.
+
+**A scripted live playground session wastes grants unless the page and the clip are ready.** 2026-09-24 (session 6, #189): three runs were lost. Clicking Start before the page's account request returns shows the sign-in prompt, so load with `waitUntil: "networkidle"`. The test-login cookie lasts about an hour, so sign in again before each pass. Chromium's fake microphone starts at browser launch and the page drops audio sent before its socket opens, so a 5.8 s clip was used up before the session began ("No speech was transcribed"): give the clip about 5 s of leading silence and about 20 s of speech. Also check that the clip-building step succeeded, because a failed build still launches with no audio. Any account but the exempt test account has a rolling 24-hour limit, so back-to-back passes starve each other (#234, #107). Working script: workspace `docs/planning/2026-09-24/fleet-pass-6/pass.mjs`.

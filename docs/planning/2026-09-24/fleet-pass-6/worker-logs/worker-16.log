@@ -1,0 +1,23 @@
+Enable succeeded: 
+[stdout]
+== dicon-serve-1
+{"timestamp":"2026-09-24T14:24:49Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"SE-DiCoN-en","diarizer":"diar_streaming_sortformer_4spk-v2.1","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":2.4000000000000004,"max_asr_batch_rows":2,"enrollment_cache_
+-- dicon-serve-1 totals
+      1 "event":"worker.ready"
+      1 "level":"info"
+== dicon-serve-0
+{"timestamp":"2026-09-24T14:24:49Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"SE-DiCoN-en","diarizer":"diar_streaming_sortformer_4spk-v2.1","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":2.4000000000000004,"max_asr_batch_rows":2,"enrollment_cache_
+{"timestamp":"2026-09-24T14:29:29Z","level":"info","event":"session.created","session_id":"cc5e355dd1ab437b95f4861e69049d67","request_id":"3cf22f2a6ae544698567eb28be2ec48b","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T14:29:55Z","level":"info","event":"session.completed","session_id":"cc5e355dd1ab437b95f4861e69049d67","reason":"end_of_stream","audio_seconds":25.032,"finalization_seconds":0.725,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T14:31:34Z","level":"info","event":"session.created","session_id":"8803d0e79b884707a0320cb24c927b02","request_id":"de0ca86bc74d4a498be7a7af14b93684","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T14:32:00Z","level":"info","event":"session.completed","session_id":"8803d0e79b884707a0320cb24c927b02","reason":"end_of_stream","audio_seconds":25.1000625,"finalization_seconds":0.732,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T14:34:05Z","level":"info","event":"session.created","session_id":"37d0fdcd772f49169657556815c6ef33","request_id":"49d6fa0cda084f8a821046d0bb05cade","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T14:34:32Z","level":"info","event":"session.completed","session_id":"37d0fdcd772f49169657556815c6ef33","reason":"end_of_stream","audio_seconds":25.0711875,"finalization_seconds":1.193,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-0 totals
+      3 "event":"session.completed"
+      3 "event":"session.created"
+      1 "event":"worker.ready"
+      7 "level":"info"
+
+[stderr]
+
