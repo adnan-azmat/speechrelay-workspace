@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-24** (fifth session: #240 fixed and verified live,
-#107's live list complete, legal draft ready, #189 built)
+Last updated: **2026-09-24** (fifth session: #240 fixed live, #189 built, the
+legal rewrite approved and published; #46, #47, #49 and #107 closed)
 
 ## Maintenance contract
 
@@ -24,16 +24,20 @@ changed; what-if showed the known platform noise). Fleet up
 instances confirmed. `PLAYGROUND_UNLIMITED_ACCOUNTS` in `speechrelay-app`
 production now holds the owner's GitHub account and
 `test-login:test-login-user`; production redeployed (`/api/health` level).
-Play `bcc9bd0` deployed by push. No migration, no legal change.
+Play `bcc9bd0` deployed by push. After the owner's approval: storage
+lifecycle now deletes previous blob versions (deployment `sr107-versions`,
+dicon_serve `4eba944`), then the legal rewrite was published (www `e2fda34`)
+with the #49 consent lines (control `8469af8`, play `9d1901d`), each checked
+live. No migration.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, legal draft, attach script |
-| dicon_serve | `2ccee9e` | #240 fix `e65dac2`, `cug` pin `0c2688c`, DECISIONS |
-| speechrelay-www | `58437d7` | unchanged |
+| dicon_serve | `2a090b7` | #240 fix, `cug` pin, version-delete rule `4eba944`, DECISIONS |
+| speechrelay-www | `e2fda34` | legal rewrite published |
 | speechrelay-docs | `5ee7b16` | unchanged |
-| speechrelay-play | `bcc9bd0` | #189 "View in session history" |
-| speechrelay-control | `672d1c6` | unchanged (its receipt is stale) |
+| speechrelay-play | `9d1901d` | #189 history link, #49 consent sentence |
+| speechrelay-control | `8469af8` | #49 sign-in agreement |
 | speechrelay-status | `ccf2c00` | unchanged |
 
 dicon_serve also has a local, unpushed branch `research/heat4-serving-20260924`
@@ -47,41 +51,32 @@ before closing TCP; refusals now reach clients on the public URL.
 
 ## Next session
 
-1. **#46/#47: land the legal rewrite**, once the owner has edited and approved
-   `DRAFT.md`. It becomes `speechrelay-www/src/lib/legal.ts` (drop
-   `STORAGE_NOT_YET_AVAILABLE`), plus the #49 sign-in agreement line in
-   control and the extra playground sentence if approved. It ships without a
-   governing-law clause or liability cap (owner: both wait for the merchant of
-   record). If approval has not arrived, ask for it first and do task 2.
-2. **The approved short fleet pass** (≤1 h, about $0.70, then 0): #240's
+1. **The approved short fleet pass** (≤1 h, about $0.70, then 0): #240's
    refused-playground page live (make a refusal happen from play, e.g. a
    request the token forbids), #189's link after a recorded session, and #130's
-   OAuth return if the owner is present. Then close #240 and #189 if they pass.
-3. **#237's review gaps:** render /signout and the dashboard at 1440 on a
+   OAuth return if the owner is present. Close #240 and #189 if they pass.
+2. **#237's review gaps:** render /signout and the dashboard at 1440 on a
    fixture.
-4. **#239:** worker accepts any `retention_seconds` up to 90 days; control
+3. **#239:** worker accepts any `retention_seconds` up to 90 days; control
    stores the manifest's value.
+4. **#52/#53 plan:** the owner wants the soak and capacity measurements run
+   after the storage release, which is now done. Write the Slurm and fleet
+   plan with its cost for the owner's approval.
 
-Then #228, #236, #232, the 14 s mid-stream stall from #240's second symptom
-if it recurs, a sweep deletion on a synthetic expired session if the owner
-wants it, and #52/#53 after the release.
+Then #228, #236, #232, the 14 s mid-stream stall from #240 if it recurs, and
+a sweep deletion on a synthetic expired session if the owner wants it.
 
 ## Pending owner questions
 
-- **#46/#47:** review and approve the legal draft's words. Its remaining
-  **[CHECK]** items: effective date, a backup-deletion window, the Neon and
-  Vercel regions, and whether to keep the "API opens later" sentence.
-  Recommended: publication date; state no backup window unless one is
-  measured; name the regions once read from Neon and Vercel.
-
+No owner input needed for the next session; the fleet pass is approved.
 Payments wait for the owner's merchant-of-record choice, which also settles
 governing law and any liability cap.
 
 ## Live holds and prior-session evidence
 
-- **Storage is on and proven live** for upload, history, transcript download,
-  audio (60 s SAS), delete and Off. The privacy page still says nothing is
-  stored until the legal rewrite lands (owner's choice).
+- **Storage is released** (#107 closed): proven live, and the published
+  policy matches it. Unobserved: a deletion by the sweep, and the removal of
+  old blob versions (the agent cannot list them).
 - **#87** refusals and ownership are verified live (4400 frames; attach by
   another principal is the same bare 403 as an unknown session). API access
   stays closed.

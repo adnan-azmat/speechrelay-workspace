@@ -1,6 +1,6 @@
 # Legal rewrite — draft for the owner (#46, #47)
 
-Status: **draft, not published.** The owner edits and approves every word; it
+Status: **approved and published 2026-09-24** as speechrelay-www `e2fda34`; the live text in `legal.ts` is authoritative. Before approval the owner edited and approved every word; it
 then lands in `speechrelay-www/src/lib/legal.ts` as the storage release's last
 commit (DECISIONS 2026-09-24). Replaces the three documents on `/privacy`,
 `/terms` and `/dpa`.

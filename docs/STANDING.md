@@ -407,6 +407,15 @@ When a fact here stops being true, change it or delete it.
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
 
+- **The playground launch bar is met (2026-09-24):** storage is proven live
+  and the owner-approved legal rewrite is published (www `e2fda34`, with
+  control `8469af8` and play `9d1901d` for the consent lines). Its
+  "erased within 10 days" rests on the lifecycle rule that deletes previous
+  blob versions (dicon_serve `4eba944`); keep that rule whenever the
+  lifecycle module changes. Governing law and a liability cap wait for the
+  merchant of record. (DECISIONS: "2026-09-24 — The legal rewrite is
+  approved and published…")
+
 ## Corrections that prevent repeated work
 
 - `service/server.py` already calls `content_config_from_env`; #83 is closed.
@@ -477,16 +486,11 @@ When a fact here stops being true, change it or delete it.
 
 ## Handled by the owner — do not wait on it or do it
 
-- The owner edits and approves the legal draft before it ships.
-- The owner sets `CRON_SECRET` in the `speechrelay-app` Vercel project; its
-  value is never asked for or printed.
 - Stripe keys (#28), cost reconciliation (#91) and the subscription move (#9)
   stay as they are.
 
 ## What the owner must eventually supply
 
-- Edits and approval of the existing legal draft.
-- `CRON_SECRET` in `speechrelay-app` before the #106 cron activates.
 - Confirmation that the published privacy and contact mailboxes are monitored.
 - An independently signed-in OAuth account, driven by the owner, for #107's
   final verification.
