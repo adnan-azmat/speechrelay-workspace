@@ -119,11 +119,8 @@ Do not use sentinel control characters in source.
 not the reader's zone, and hydrating a client-formatted value over it warns.
 Render the ISO string (or the `<time dateTime>` value) first, then let a small
 client island replace it after mount; both sides then agree on the first paint.
-`history-panel.tsx` has the same latent issue and only avoids showing it while
-storage is off.
-
-**A whole queue can be genuinely blocked.**
-2026-09-17: with no `status:ready` issue, re-verify queue and CI, prepare the owner's unblock and ask; never relabel an issue to make work.
+`history-panel.tsx` has the same issue, which can show now that storage is on
+(#107).
 
 **To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
 2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.
@@ -296,3 +293,6 @@ record. These are the lessons not already stated there.
 
 **Vercel: an environment variable reaches only later deployments, and a POST to an unknown control address answers 200.**
 2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method.
+
+**A path that never ran on a host is not done, however many offline checks pass.**
+2026-09-24 (#107): the content shipper had unit tests, 61 deploy-asset checks and a contract fixture, and it had never shipped a byte: its read-only container could not import torch without `/tmp`. The first live session found it in ten minutes. Budget a live pass early for any spool, timer or one-shot container, and read its journal before concluding anything from an empty dashboard.

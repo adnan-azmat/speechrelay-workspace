@@ -1,7 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-24** (second session: #238 test-only login built,
-reviewed, deployed and verified live; the storage release is next)
+Last updated: **2026-09-24** (third session: #107 storage release started;
+storage is on in production, but uploads fail on the fleet until `384c3b8` is
+deployed)
 
 ## Maintenance contract
 
@@ -12,103 +13,88 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: #238's design, review findings and live probes are on the
-issue. Earlier evidence: [#235 sign-out](planning/2026-09-24/signout-235/README.md),
-[#231 playground](planning/2026-09-24/playground-231/README.md),
-[chrome feedback and docs review](planning/2026-09-24/chrome-feedback/README.md).
-#230's word counts and cold read are on the issue.
-No migration, storage/API activation, legal change or cloud action happened.
-The only production change: control `02210e1` deployed, and the
-`TEST_LOGIN_SECRET` variable set in `speechrelay-app`. The fleet is at capacity 0.
+Latest session: #107's steps and live result are on the issue (2026-09-24
+session-3 comment). The proof script is
+[storage-107/proof.mjs](planning/2026-09-24/storage-107/proof.mjs). Earlier
+evidence: [#234 rollout](planning/2026-09-24/rollout/README.md),
+[#235](planning/2026-09-24/signout-235/README.md),
+[#231](planning/2026-09-24/playground-231/README.md).
+
+Production changes this session: control `2ebedec` deployed; the
+`CONTENT_STORAGE_LIVE=true` variable is set in `speechrelay-app` (owner: leave
+it on); play `896e488` and docs `5ee7b16` deployed; the storage lifecycle
+policy is deployed (`sr107-lifecycle`: content expires after 7, 30 or 90 days).
+The fleet was up for 19 min 15 s (about $0.22) and is back at capacity 0.
+No migration and no legal change.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | skills, this handoff, evidence folders |
-| dicon_serve | `d802aef` | DECISIONS only (test login live; permission requests) |
-| speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
-| speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
-| speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
-| speechrelay-control | `02210e1` | #238 test-only login and proxy; two traps; deployed, CI green. Local receipt records `test: fail` twice at load ~28 (the integration-timeout trap); a direct `pnpm test` passed 483/483. Re-write the receipt when the node is quieter |
-| speechrelay-status | `ccf2c00` | re-pin; undeployed |
+| workspace | session record commit | handoff, proof script, `vercel` allowed |
+| dicon_serve | `d92308c` | contract `5c0a762`; upload `/tmp` fix `384c3b8` (**not deployed to VMs**); DECISIONS; trap |
+| speechrelay-www | `58437d7` | unchanged |
+| speechrelay-docs | `5ee7b16` | retention page matches storage; deployed |
+| speechrelay-play | `896e488` | sends `store_content` from the grant; storage copy; deployed |
+| speechrelay-control | `2ebedec` | #87 scopes + `store_content` issuance; deployed |
+| speechrelay-status | `ccf2c00` | unchanged |
 
-All four consumers pin www producer `58437d7`. CI passed on every pushed HEAD.
-Production Neon has 16 applied migrations (`0000`–`0015`). Builds here need
-`next build --webpack`. Push each repository once per finished task and the
-workspace once per session.
+Production Neon is level: `/api/health` reports 16 of 16 migrations
+(`0000`–`0015`). Builds here need `next build --webpack`.
 
-**The fleet runs `cuf`** (`dicon-serve@sha256:63ab7c43…`, from `bc9846e`),
-deployed as `sr234-image-cuf` on the template as last deployed (`ef80747^`).
-`main.bicep` also carries the storage lifecycle policy from `ef80747`, which has
-**never been deployed**; applying it is its own change.
-
-## This session
-
-- **#238 is live, now `status:review`.** `POST /api/test-login` with the bearer
-  secret signs in the isolated test user for one hour. How to use it, the design
-  and the probes are on the issue. The secret is in
-  `~/.config/speechrelay/test-login-secret` (mode 600); never print it. Its last
-  acceptance item is the live playground checklist below.
-- The security review found a 30-day session slide (fixed, with a test), a
-  missing refusal log (fixed) and a 404 on the rate limit (now 429).
-- The storage release (#107/#87) was not started this session.
+**The fleet runs `cuf`** (`dicon-serve@sha256:63ab7c43…`). The last deployment
+is `sr107-lifecycle` (template at `d802aef` + contract, image `cuf`). Its
+cloud-init still runs the upload containers read-only with no `/tmp`, so
+**content and usage uploads fail on any VM booted from it**. Fix: redeploy
+at or after `384c3b8`.
 
 ## Next session
 
-1. **#107 with #87: the full storage release.** Read #99, #107 and #87 and
-   their DECISIONS entries first. **Check the migration table first:** this
-   handoff has recorded production Neon at `0000`–`0015`, which would mean
-   `0007`–`0012` are already applied. Verify with a read-only query, and put
-   the result on #107 before assuming a migration step. Then: storage enabled
-   and verified end to end with the #238 test user (plus a second account
-   where #107 asks for two), #87's issuer scopes rolled out and checked in a
-   live session (fleet cap about 4 h / $3), then live for all playground users.
-   Update play's `HOW_IT_WORKS_AUDIO` in the same release. The legal rewrite
-   (#46/#47) is the last commit: short and plain, published only after the
-   owner approves every word. Large; it may take more than one session.
-2. **With the fleet up, run the deferred live checks as the test user:**
-   #129, #130, #189, #201. Log in with Playwright's request context (the
-   `Origin` header must be the control origin), and count the playground
-   sessions against the test user's allowance first. This closes #238.
-3. **#237: centre control's pages.** The owner saw on 2026-09-24 that the
-   dashboard and sign-in pages are still wide. It follows the centred-layout
-   decision and uses the speechrelay-ui skill. Do it when the release leaves
-   time, or first if the release is blocked. The test login now makes a signed-in
-   dashboard screenshot possible.
+1. **#107: redeploy, then prove storage end to end.** What-if against
+   `sr107-lifecycle`'s parameters (the `sshPublicKey` is
+   `~/.ssh/id_ed25519.pub`). Only the VMSS cloud-init may change; if anything
+   else changes, stop and report it. Deploy at capacity 0. Then set
+   `CRON_SECRET` (random, never printed). Then run one live pass with both
+   tiers up (owner-approved, cap ~4 h / $3), using `proof.mjs` steps `login`,
+   `record`, `history` with a fifth argument `full`, then `off`, `record` and `on`.
+   Prove: blob upload, history row, transcript JSON, audio 303 then 200, 403
+   after the 60 s expiry, delete returns 204 then 404, and Off records nothing.
+   Also run #87's negative checks live (TS mode, 3 speakers, another account's
+   session id) and one sweep run. Worker logs:
+   `az vmss run-command` (owner approved read-only use).
+2. **In the same pass: #129, #130, #189 and #201 as the test user.** Count
+   the pass's sessions against the rolling 24 h window first (5 grants a
+   day). This closes #238.
+3. **#107 last step: draft the legal rewrite (#46/#47)** once storage is
+   proven. Keep it short and plain. The owner approves every word before it
+   is published.
+4. **#237: centre control's pages** if the release leaves time, or first if
+   the redeploy is blocked.
 
-Then #236, #228, #232, and #52/#53 after the release.
+Then #239, #236, #228, #232, and #52/#53 after the release.
 
 ## Pending owner questions
 
-No owner input needed to start. The owner asked for `vercel` and the #238 edits to
-run without asking; agents may not change their own permissions, so the rule
-lines were given to the owner to add. Until then `vercel` asks. The owner ran the live checklist on
-2026-09-24: #164 was closed on the owner's instruction and #170 passed.
-#129 and #130 are partly verified and need the fleet up; the owner deferred
-#201 and #189. Once #238 exists, agents re-run these checks themselves.
-Payments wait for the owner's Stripe or merchant-of-record choice after launch.
+No owner input needed for the next session. Approved on 2026-09-24: the
+redeploy plus one live pass, and `CRON_SECRET`. A second OAuth account for
+#107's cross-account check still needs the owner to drive a sign-in. Ask for
+it when the pass is scheduled, or cover cross-account access with the test
+user against the owner's session id. Payments wait for the owner's Stripe or
+merchant-of-record choice after launch.
 
 ## Live holds and prior-session evidence
 
-- **#107 is released from hold** (owner, 2026-09-24) but not yet started: storage is
-  still off and `store_content` refuses it. #172, #108, #132 and the dashboard half of #143 wait for it.
-  - `GET /api/sessions` does not check `CONTENT_STORAGE_LIVE`. A direct
-    production call runs the scan against the configured container. The
-    dashboard does not call it while storage is off.
-  - Legal edits, CRON_SECRET, monitored-mailbox confirmation, owner-driven
-    OAuth and the release receipt keep their rules.
-- **#87** stays P0 and blocked on deployed worker verification. API access stays
-  closed. The #93 release bar is not silently changed.
-- **#201 finishing timeout, #142 long-session client cost, #189 finished-session
-  handoff:** ~120 s evidence is on #201 and #142; longer sessions still need
-  the running-fleet evidence already specified.
-- **#173** (speechrelay-control `3b1ba2e`): its signed-in keyboard pass waits
-  on #107.
-- A live pass signs in through #238's test login; the test user's rolling
-  24-hour playground window must have room: count the sessions the pass needs
-  first (LESSONS).
+- **Storage is on in production, but not yet working.** The privacy page still
+  says nothing is stored until the legal rewrite lands (owner's choice). The
+  fleet is at 0, so no user can record today. A VM booted before `384c3b8` is
+  deployed would keep recordings in its spool and lose them at scale-in.
+- `GET /api/sessions` now scans the content container for real.
+- **#87** stays P0: the positive path was seen live; the negative checks are
+  pending. API access stays closed.
+- **#201, #142, #189:** longer-session evidence needs the running fleet as
+  already specified.
+- **#173:** its signed-in keyboard pass can use the test login now.
 - **#151, #180, #193, #219:** as recorded in their issues.
-- **#155:** its earlier throwaway waitlist row is still there for the owner.
-  **#118** stays the prerequisite for the playground waitlist destination.
+- **#155:** its throwaway waitlist row is still there for the owner. **#118**
+  remains the prerequisite for the playground waitlist destination.
 
 ## Durable audit and verification
 
