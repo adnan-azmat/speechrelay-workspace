@@ -429,8 +429,9 @@ When a fact here stops being true, change it or delete it.
 - "The sandbox blocks identity creation" was false on 2026-09-17: the host's
   `az` login worked. Check capability (`az account show`) before trusting a
   recorded blocker.
-- Deletion, SAS audio and the retention sweep are offline-tested only; none is
-  proven against real storage until #107.
+- Upload, history, transcript download, SAS audio, delete and Off are proven
+  live (#107, 2026-09-24). The retention sweep has run once (200); a deletion
+  by the sweep is not yet observed.
 - #78 has two curves that disagree: Libri2Mix (§9f) is gate-sensitive, meetings
   (§9g) are not. Do not quote the Libri2Mix curve for meetings.
   `result-11247.json` still carries a superseded cumulative-13 summary.

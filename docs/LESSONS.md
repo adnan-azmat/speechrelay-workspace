@@ -290,10 +290,10 @@ record. These are the lessons not already stated there.
 **Claude Code's auto-mode classifier blocks production actions that DECISIONS already approves.**
 2026-09-24: the CI publish dispatch and a production database read were refused as "Production Deploy" and "Modify Shared Resources" even though approved. Ask the owner to approve the command in session; do not route around the block. Production secrets are not on this machine: control's `DATABASE_URL` comes from `vercel env pull` into a private scratch file, deleted after use.
 
-**Vercel: an environment variable reaches only later deployments, and a POST to an unknown control address answers 200.**
-2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method.
-
 **A path that never ran on a host is not done, however many offline checks pass.**
 2026-09-24 (#107): the content shipper had unit tests, 61 deploy-asset checks and a contract fixture, and it had never shipped a byte: its read-only container could not import torch without `/tmp`. The first live session found it in ten minutes. Budget a live pass early for any spool, timer or one-shot container, and read its journal before concluding anything from an empty dashboard.
 
-**The public stream path can drop a frame the worker sent just before closing.** 2026-09-24 (#240): nginx logged `101`, 98 bytes for each #87 refusal; the client saw `1006`, no frame, and a refused playground page hung. Test refusals on the public URL and read the ingress byte count before blaming the worker.
+**uvicorn's default WebSocket implementation closes TCP with the close frame, and the tunnel then lost the frames.** 2026-09-24 (#240): with sansio the worker sent error frame, close and FIN at once. nginx logged `101`, 98 bytes, and the public client saw `1006` with no frame. Running with `ws="websockets"`, which waits for the client's close, delivered `forbidden` + `4400` on the public URL. A raw-socket probe of a local app shows the FIN timing in seconds; read the ingress byte count before blaming the worker.
+
+**Vercel: a variable reaches only later deployments, a sensitive one cannot be read back, and a POST to an unknown control address answers 200.**
+2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method. `vercel env pull` returns `[SENSITIVE]` for a sensitive value, so adding an entry means rewriting the whole value from known parts.
