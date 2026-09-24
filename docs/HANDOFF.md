@@ -22,7 +22,7 @@ The fleet is at capacity 0.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | skills, this handoff, evidence folders |
-| dicon_serve | `5ba4fa3` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
+| dicon_serve | `130a75a` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
 | speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
 | speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
 | speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
@@ -62,26 +62,29 @@ deployed as `sr234-image-cuf` on the template as last deployed (`ef80747^`).
 
 ## Next session
 
-The owner lifted #107's hold after this session (DECISIONS 2026-09-24,
-"Unblocking round"), so the storage release comes first.
+The owner lifted #107's hold and wants agents to run signed-in checks
+themselves (DECISIONS 2026-09-24, "Unblocking round" and "A test-only login
+route"). Build the login first so the storage release needs no owner session
+file.
 
-1. **#107 with #87: the full storage release.** Read #99, #107, #87 and their
-   DECISIONS entries first. Order: production migrations `0007`–`0012` (report
-   each), storage enabled and verified end to end on the owner's account, the
-   #87 issuer scopes rolled and checked in a live session (needs a fresh
-   session file; fleet cap about 4 h / $3), then live for all playground users.
-   The legal rewrite (#46/#47) is the last commit: draft it short and plain,
-   and publish only after the owner approves every word. Update play's
-   `HOW_IT_WORKS_AUDIO` in the same release. Large: this may take the whole
-   session.
-2. **#238: write the test-only login design** (owner decision 2026-09-24).
-   Write the design only: secret handling, test-user isolation, and the
-   refusal and cross-site behaviour. Ask the owner to approve it at the end of
-   the session. Do not implement or deploy it before approval and the security
-   review.
-3. **#237: centre control's pages like the other sites.**
+1. **#238: the test-only login route in control.** The agent decides the
+   design; no owner approval is needed, but the security-reviewer pass is.
+   Constraints are on the issue: secret-gated, one isolated test user,
+   refuses cross-site requests, looks like 404 without the secret. Deploy it
+   after review. The secret goes in Vercel's environment and in a local file
+   outside git; never print it.
+2. **#107 with #87: the full storage release.** Read #99, #107 and #87 and
+   their DECISIONS entries first. Order: production migrations `0007`–`0012`
+   (report each), storage enabled and verified end to end with the #238 test
+   user, #87's issuer scopes rolled and checked in a live session (fleet cap
+   about 4 h / $3), then live for all playground users. Update play's
+   `HOW_IT_WORKS_AUDIO` in the same release. The legal rewrite (#46/#47) is
+   the last commit: short and plain, published only after the owner approves
+   every word. Large; it may take more than one session.
+3. **Re-run the deferred live checks with the test user** while the fleet is
+   up: #129, #130, #189, #201.
 
-Then #236, #228 (build-time script hashes), #232, and #52/#53 after the release.
+Then #237, #236, #228, #232, and #52/#53 after the release.
 
 ## Pending owner questions
 
