@@ -1,0 +1,194 @@
+{
+ "started_at_utc": "2026-09-24T18:48:04.898296Z",
+ "wav_duration_s": 3600.0,
+ "admitted": 4,
+ "sessions": [
+  {
+   "session": 0,
+   "completed": true,
+   "gaps": {
+    "speaker_0": 56
+   },
+   "samples": 2610,
+   "audio_s": 3590.5,
+   "p50_s": 1.907,
+   "p99_s": 2.424,
+   "drift_s": -0.052,
+   "pass_A": true,
+   "speakers_first_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.902,
+     "words": 347
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.974,
+     "words": 909
+    }
+   },
+   "speakers_last_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.869,
+     "words": 122
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.75,
+     "words": 8
+    },
+    "speaker_2": {
+     "ref": 1,
+     "purity": 0.973,
+     "words": 845
+    }
+   },
+   "pass_C_identity": false
+  },
+  {
+   "session": 1,
+   "completed": true,
+   "gaps": {
+    "speaker_0": 56
+   },
+   "samples": 2610,
+   "audio_s": 3590.5,
+   "p50_s": 1.899,
+   "p99_s": 2.362,
+   "drift_s": -0.04,
+   "pass_A": true,
+   "speakers_first_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.902,
+     "words": 347
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.974,
+     "words": 909
+    }
+   },
+   "speakers_last_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.869,
+     "words": 122
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.75,
+     "words": 8
+    },
+    "speaker_2": {
+     "ref": 1,
+     "purity": 0.973,
+     "words": 845
+    }
+   },
+   "pass_C_identity": false
+  },
+  {
+   "session": 2,
+   "completed": true,
+   "gaps": {
+    "speaker_0": 56
+   },
+   "samples": 2610,
+   "audio_s": 3590.5,
+   "p50_s": 1.899,
+   "p99_s": 2.362,
+   "drift_s": -0.04,
+   "pass_A": true,
+   "speakers_first_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.902,
+     "words": 347
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.974,
+     "words": 909
+    }
+   },
+   "speakers_last_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.869,
+     "words": 122
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.75,
+     "words": 8
+    },
+    "speaker_2": {
+     "ref": 1,
+     "purity": 0.973,
+     "words": 845
+    }
+   },
+   "pass_C_identity": false
+  },
+  {
+   "session": 3,
+   "completed": true,
+   "gaps": {
+    "speaker_0": 56
+   },
+   "samples": 2610,
+   "audio_s": 3590.5,
+   "p50_s": 1.907,
+   "p99_s": 2.423,
+   "drift_s": -0.052,
+   "pass_A": true,
+   "speakers_first_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.902,
+     "words": 347
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.974,
+     "words": 909
+    }
+   },
+   "speakers_last_10min": {
+    "speaker_0": {
+     "ref": 0,
+     "purity": 0.869,
+     "words": 122
+    },
+    "speaker_1": {
+     "ref": 1,
+     "purity": 0.75,
+     "words": 8
+    },
+    "speaker_2": {
+     "ref": 1,
+     "purity": 0.973,
+     "words": 845
+    }
+   },
+   "pass_C_identity": false
+  }
+ ],
+ "refused": [
+  {
+   "session_index": 4,
+   "refusal_code": "overload",
+   "refusal_retryable": true,
+   "close_code": 1013,
+   "failure": "session was not accepted: session creation failed"
+  }
+ ],
+ "pass_A": true,
+ "pass_B_refusal": true,
+ "after": {
+  "admitted": true,
+  "refusal_code": null
+ }
+}

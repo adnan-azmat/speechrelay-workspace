@@ -1,0 +1,4 @@
+arm_start 2026-09-24T18:47:31.864Z
+soak/arm.sh: line 10:  9778 Killed                  /opt/soak/bin/python soak_concurrent.py "$clip" --url ws://127.0.0.1:8080 --sessions 5 --min-seconds "$secs" --connect-stagger-seconds 1 --json "$label.json" "$@" > "$label.out" 2>&1
+arm_end 2026-09-24T18:47:33.157Z exit=0
+after_end 2026-09-24T18:47:55.133Z exit=0

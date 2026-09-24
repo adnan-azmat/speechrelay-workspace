@@ -1,0 +1,645 @@
+== 2026-09-24T18:31:43Z cpu_idle=99.44
+dicon-serve-1 cpu=0.43% mem=1.631GiB / 6GiB
+dicon-serve-0 cpu=6.12% mem=1.633GiB / 6GiB
+== 2026-09-24T18:32:15Z cpu_idle=34.50
+dicon-serve-1 cpu=469.77% mem=1.841GiB / 6GiB
+dicon-serve-0 cpu=538.90% mem=1.815GiB / 6GiB
+== 2026-09-24T18:32:47Z cpu_idle=35.12
+dicon-serve-1 cpu=537.59% mem=1.883GiB / 6GiB
+dicon-serve-0 cpu=538.33% mem=1.909GiB / 6GiB
+== 2026-09-24T18:33:19Z cpu_idle=35.33
+dicon-serve-1 cpu=541.99% mem=1.887GiB / 6GiB
+dicon-serve-0 cpu=537.37% mem=1.914GiB / 6GiB
+== 2026-09-24T18:33:51Z cpu_idle=54.41
+dicon-serve-1 cpu=459.55% mem=1.887GiB / 6GiB
+dicon-serve-0 cpu=493.31% mem=1.914GiB / 6GiB
+== 2026-09-24T18:34:23Z cpu_idle=27.97
+dicon-serve-1 cpu=386.54% mem=1.915GiB / 6GiB
+dicon-serve-0 cpu=484.07% mem=1.914GiB / 6GiB
+== 2026-09-24T18:34:55Z cpu_idle=27.98
+dicon-serve-1 cpu=577.69% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=587.04% mem=1.914GiB / 6GiB
+== 2026-09-24T18:35:26Z cpu_idle=37.84
+dicon-serve-1 cpu=575.50% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=512.98% mem=1.915GiB / 6GiB
+== 2026-09-24T18:35:58Z cpu_idle=51.84
+dicon-serve-1 cpu=525.22% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=415.21% mem=1.914GiB / 6GiB
+== 2026-09-24T18:36:30Z cpu_idle=23.61
+dicon-serve-1 cpu=368.48% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=576.82% mem=1.915GiB / 6GiB
+== 2026-09-24T18:37:03Z cpu_idle=29.82
+dicon-serve-1 cpu=555.02% mem=1.854GiB / 6GiB
+dicon-serve-0 cpu=579.37% mem=1.914GiB / 6GiB
+== 2026-09-24T18:37:35Z cpu_idle=31.48
+dicon-serve-1 cpu=585.07% mem=1.894GiB / 6GiB
+dicon-serve-0 cpu=594.76% mem=1.916GiB / 6GiB
+== 2026-09-24T18:38:07Z cpu_idle=50.41
+dicon-serve-1 cpu=527.05% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=463.68% mem=1.916GiB / 6GiB
+== 2026-09-24T18:38:39Z cpu_idle=44.39
+dicon-serve-1 cpu=380.99% mem=1.876GiB / 6GiB
+dicon-serve-0 cpu=346.75% mem=1.916GiB / 6GiB
+== 2026-09-24T18:39:11Z cpu_idle=24.53
+dicon-serve-1 cpu=647.65% mem=1.889GiB / 6GiB
+dicon-serve-0 cpu=623.36% mem=1.916GiB / 6GiB
+== 2026-09-24T18:39:43Z cpu_idle=30.65
+dicon-serve-1 cpu=579.05% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=583.31% mem=1.916GiB / 6GiB
+== 2026-09-24T18:40:14Z cpu_idle=50.81
+dicon-serve-1 cpu=568.39% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=438.47% mem=1.916GiB / 6GiB
+== 2026-09-24T18:40:46Z cpu_idle=40.00
+dicon-serve-1 cpu=401.06% mem=1.901GiB / 6GiB
+dicon-serve-0 cpu=526.28% mem=1.916GiB / 6GiB
+== 2026-09-24T18:41:18Z cpu_idle=15.73
+dicon-serve-1 cpu=657.83% mem=1.924GiB / 6GiB
+dicon-serve-0 cpu=449.14% mem=1.916GiB / 6GiB
+== 2026-09-24T18:41:50Z cpu_idle=25.44
+dicon-serve-1 cpu=648.64% mem=1.887GiB / 6GiB
+dicon-serve-0 cpu=591.71% mem=1.916GiB / 6GiB
+== 2026-09-24T18:42:22Z cpu_idle=45.60
+dicon-serve-1 cpu=552.44% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=455.90% mem=1.916GiB / 6GiB
+== 2026-09-24T18:42:54Z cpu_idle=40.89
+dicon-serve-1 cpu=404.74% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=372.33% mem=1.916GiB / 6GiB
+== 2026-09-24T18:43:26Z cpu_idle=15.36
+dicon-serve-1 cpu=494.72% mem=1.906GiB / 6GiB
+dicon-serve-0 cpu=489.80% mem=1.916GiB / 6GiB
+== 2026-09-24T18:43:58Z cpu_idle=25.83
+dicon-serve-1 cpu=657.26% mem=1.925GiB / 6GiB
+dicon-serve-0 cpu=620.09% mem=1.916GiB / 6GiB
+== 2026-09-24T18:44:30Z cpu_idle=44.19
+dicon-serve-1 cpu=584.69% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=584.68% mem=1.916GiB / 6GiB
+== 2026-09-24T18:45:02Z cpu_idle=36.22
+dicon-serve-1 cpu=431.04% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=451.13% mem=1.916GiB / 6GiB
+== 2026-09-24T18:45:34Z cpu_idle=42.76
+dicon-serve-1 cpu=390.50% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=474.74% mem=1.916GiB / 6GiB
+== 2026-09-24T18:46:06Z cpu_idle=22.86
+dicon-serve-1 cpu=478.94% mem=1.9GiB / 6GiB
+dicon-serve-0 cpu=630.13% mem=1.917GiB / 6GiB
+== 2026-09-24T18:46:38Z cpu_idle=39.69
+dicon-serve-1 cpu=601.87% mem=1.885GiB / 6GiB
+dicon-serve-0 cpu=590.87% mem=1.916GiB / 6GiB
+== 2026-09-24T18:47:10Z cpu_idle=85.98
+dicon-serve-1 cpu=229.54% mem=1.882GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.917GiB / 6GiB
+== 2026-09-24T18:47:42Z cpu_idle=87.48
+dicon-serve-1 cpu=0.45% mem=1.882GiB / 6GiB
+dicon-serve-0 cpu=200.47% mem=1.918GiB / 6GiB
+== 2026-09-24T18:48:14Z cpu_idle=73.73
+dicon-serve-1 cpu=114.86% mem=1.882GiB / 6GiB
+dicon-serve-0 cpu=415.53% mem=1.919GiB / 6GiB
+== 2026-09-24T18:48:46Z cpu_idle=27.01
+dicon-serve-1 cpu=331.93% mem=1.889GiB / 6GiB
+dicon-serve-0 cpu=584.97% mem=1.955GiB / 6GiB
+== 2026-09-24T18:49:18Z cpu_idle=28.27
+dicon-serve-1 cpu=601.16% mem=1.924GiB / 6GiB
+dicon-serve-0 cpu=589.00% mem=1.955GiB / 6GiB
+== 2026-09-24T18:49:51Z cpu_idle=44.42
+dicon-serve-1 cpu=631.53% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=550.70% mem=1.955GiB / 6GiB
+== 2026-09-24T18:50:23Z cpu_idle=47.25
+dicon-serve-1 cpu=520.76% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=393.15% mem=1.955GiB / 6GiB
+== 2026-09-24T18:50:55Z cpu_idle=20.68
+dicon-serve-1 cpu=380.09% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=509.16% mem=1.955GiB / 6GiB
+== 2026-09-24T18:51:27Z cpu_idle=25.66
+dicon-serve-1 cpu=629.20% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=580.84% mem=1.955GiB / 6GiB
+== 2026-09-24T18:51:59Z cpu_idle=30.96
+dicon-serve-1 cpu=627.28% mem=1.924GiB / 6GiB
+dicon-serve-0 cpu=590.33% mem=1.955GiB / 6GiB
+== 2026-09-24T18:52:31Z cpu_idle=48.22
+dicon-serve-1 cpu=560.29% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=446.49% mem=1.955GiB / 6GiB
+== 2026-09-24T18:53:03Z cpu_idle=43.40
+dicon-serve-1 cpu=365.25% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=375.15% mem=1.955GiB / 6GiB
+== 2026-09-24T18:53:35Z cpu_idle=17.05
+dicon-serve-1 cpu=467.77% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=636.78% mem=1.955GiB / 6GiB
+== 2026-09-24T18:54:07Z cpu_idle=27.18
+dicon-serve-1 cpu=688.28% mem=1.917GiB / 6GiB
+dicon-serve-0 cpu=605.87% mem=1.955GiB / 6GiB
+== 2026-09-24T18:54:39Z cpu_idle=47.84
+dicon-serve-1 cpu=574.27% mem=1.903GiB / 6GiB
+dicon-serve-0 cpu=608.51% mem=1.955GiB / 6GiB
+== 2026-09-24T18:55:11Z cpu_idle=32.38
+dicon-serve-1 cpu=434.24% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=414.41% mem=1.955GiB / 6GiB
+== 2026-09-24T18:55:43Z cpu_idle=28.42
+dicon-serve-1 cpu=356.41% mem=1.903GiB / 6GiB
+dicon-serve-0 cpu=464.05% mem=1.955GiB / 6GiB
+== 2026-09-24T18:56:15Z cpu_idle=24.78
+dicon-serve-1 cpu=661.11% mem=1.875GiB / 6GiB
+dicon-serve-0 cpu=625.58% mem=1.955GiB / 6GiB
+== 2026-09-24T18:56:47Z cpu_idle=42.13
+dicon-serve-1 cpu=594.12% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=578.03% mem=1.955GiB / 6GiB
+== 2026-09-24T18:57:19Z cpu_idle=51.78
+dicon-serve-1 cpu=414.63% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=527.31% mem=1.955GiB / 6GiB
+== 2026-09-24T18:57:51Z cpu_idle=36.42
+dicon-serve-1 cpu=410.25% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=515.92% mem=1.955GiB / 6GiB
+== 2026-09-24T18:58:23Z cpu_idle=23.03
+dicon-serve-1 cpu=470.42% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=572.18% mem=1.955GiB / 6GiB
+== 2026-09-24T18:58:55Z cpu_idle=30.46
+dicon-serve-1 cpu=629.21% mem=1.881GiB / 6GiB
+dicon-serve-0 cpu=592.64% mem=1.955GiB / 6GiB
+== 2026-09-24T18:59:27Z cpu_idle=42.73
+dicon-serve-1 cpu=571.77% mem=1.886GiB / 6GiB
+dicon-serve-0 cpu=516.73% mem=1.955GiB / 6GiB
+== 2026-09-24T18:59:59Z cpu_idle=38.99
+dicon-serve-1 cpu=418.62% mem=1.9GiB / 6GiB
+dicon-serve-0 cpu=384.00% mem=1.955GiB / 6GiB
+== 2026-09-24T19:00:31Z cpu_idle=38.30
+dicon-serve-1 cpu=507.99% mem=1.9GiB / 6GiB
+dicon-serve-0 cpu=492.40% mem=1.955GiB / 6GiB
+== 2026-09-24T19:01:03Z cpu_idle=20.31
+dicon-serve-1 cpu=622.09% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=641.71% mem=1.955GiB / 6GiB
+== 2026-09-24T19:01:35Z cpu_idle=46.09
+dicon-serve-1 cpu=577.35% mem=1.924GiB / 6GiB
+dicon-serve-0 cpu=554.26% mem=1.97GiB / 6GiB
+== 2026-09-24T19:02:07Z cpu_idle=33.31
+dicon-serve-1 cpu=467.47% mem=1.912GiB / 6GiB
+dicon-serve-0 cpu=439.34% mem=1.97GiB / 6GiB
+== 2026-09-24T19:02:40Z cpu_idle=37.70
+dicon-serve-1 cpu=386.71% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=495.39% mem=1.97GiB / 6GiB
+== 2026-09-24T19:03:12Z cpu_idle=23.42
+dicon-serve-1 cpu=483.19% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=481.89% mem=1.97GiB / 6GiB
+== 2026-09-24T19:03:44Z cpu_idle=37.64
+dicon-serve-1 cpu=629.45% mem=1.926GiB / 6GiB
+dicon-serve-0 cpu=620.60% mem=1.97GiB / 6GiB
+== 2026-09-24T19:04:16Z cpu_idle=42.43
+dicon-serve-1 cpu=446.23% mem=1.881GiB / 6GiB
+dicon-serve-0 cpu=556.97% mem=1.97GiB / 6GiB
+== 2026-09-24T19:04:48Z cpu_idle=35.50
+dicon-serve-1 cpu=534.75% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=430.85% mem=1.973GiB / 6GiB
+== 2026-09-24T19:05:20Z cpu_idle=39.61
+dicon-serve-1 cpu=499.36% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=514.07% mem=1.973GiB / 6GiB
+== 2026-09-24T19:05:52Z cpu_idle=23.71
+dicon-serve-1 cpu=618.58% mem=1.919GiB / 6GiB
+dicon-serve-0 cpu=454.05% mem=1.973GiB / 6GiB
+== 2026-09-24T19:06:24Z cpu_idle=42.28
+dicon-serve-1 cpu=660.83% mem=1.926GiB / 6GiB
+dicon-serve-0 cpu=493.38% mem=1.973GiB / 6GiB
+== 2026-09-24T19:06:56Z cpu_idle=33.46
+dicon-serve-1 cpu=499.89% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=443.67% mem=1.973GiB / 6GiB
+== 2026-09-24T19:07:28Z cpu_idle=39.34
+dicon-serve-1 cpu=543.45% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=517.87% mem=1.973GiB / 6GiB
+== 2026-09-24T19:08:00Z cpu_idle=19.08
+dicon-serve-1 cpu=512.99% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=503.27% mem=1.973GiB / 6GiB
+== 2026-09-24T19:08:31Z cpu_idle=37.84
+dicon-serve-1 cpu=587.28% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=471.95% mem=1.973GiB / 6GiB
+== 2026-09-24T19:09:03Z cpu_idle=31.54
+dicon-serve-1 cpu=499.28% mem=1.895GiB / 6GiB
+dicon-serve-0 cpu=630.22% mem=1.973GiB / 6GiB
+== 2026-09-24T19:09:35Z cpu_idle=30.59
+dicon-serve-1 cpu=521.93% mem=1.925GiB / 6GiB
+dicon-serve-0 cpu=535.18% mem=1.973GiB / 6GiB
+== 2026-09-24T19:10:07Z cpu_idle=42.19
+dicon-serve-1 cpu=472.57% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=467.86% mem=1.973GiB / 6GiB
+== 2026-09-24T19:10:39Z cpu_idle=35.75
+dicon-serve-1 cpu=625.16% mem=1.928GiB / 6GiB
+dicon-serve-0 cpu=531.09% mem=1.973GiB / 6GiB
+== 2026-09-24T19:11:10Z cpu_idle=29.54
+dicon-serve-1 cpu=566.91% mem=1.912GiB / 6GiB
+dicon-serve-0 cpu=572.27% mem=1.973GiB / 6GiB
+== 2026-09-24T19:11:41Z cpu_idle=39.73
+dicon-serve-1 cpu=481.80% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=512.15% mem=1.973GiB / 6GiB
+== 2026-09-24T19:12:13Z cpu_idle=32.25
+dicon-serve-1 cpu=506.18% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=390.93% mem=1.973GiB / 6GiB
+== 2026-09-24T19:12:45Z cpu_idle=23.95
+dicon-serve-1 cpu=541.00% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=534.53% mem=1.973GiB / 6GiB
+== 2026-09-24T19:13:17Z cpu_idle=30.08
+dicon-serve-1 cpu=640.76% mem=1.916GiB / 6GiB
+dicon-serve-0 cpu=585.40% mem=1.973GiB / 6GiB
+== 2026-09-24T19:13:49Z cpu_idle=35.66
+dicon-serve-1 cpu=536.15% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=539.53% mem=1.973GiB / 6GiB
+== 2026-09-24T19:14:21Z cpu_idle=55.53
+dicon-serve-1 cpu=495.22% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=498.11% mem=1.973GiB / 6GiB
+== 2026-09-24T19:14:54Z cpu_idle=19.89
+dicon-serve-1 cpu=372.90% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=525.45% mem=1.973GiB / 6GiB
+== 2026-09-24T19:15:26Z cpu_idle=27.74
+dicon-serve-1 cpu=668.98% mem=1.917GiB / 6GiB
+dicon-serve-0 cpu=605.36% mem=1.973GiB / 6GiB
+== 2026-09-24T19:15:58Z cpu_idle=36.88
+dicon-serve-1 cpu=540.82% mem=1.911GiB / 6GiB
+dicon-serve-0 cpu=521.62% mem=1.973GiB / 6GiB
+== 2026-09-24T19:16:30Z cpu_idle=49.72
+dicon-serve-1 cpu=517.58% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=528.48% mem=1.973GiB / 6GiB
+== 2026-09-24T19:17:02Z cpu_idle=39.69
+dicon-serve-1 cpu=356.78% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=471.49% mem=1.973GiB / 6GiB
+== 2026-09-24T19:17:34Z cpu_idle=19.59
+dicon-serve-1 cpu=696.80% mem=1.928GiB / 6GiB
+dicon-serve-0 cpu=539.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:18:06Z cpu_idle=30.56
+dicon-serve-1 cpu=571.95% mem=1.891GiB / 6GiB
+dicon-serve-0 cpu=585.66% mem=1.973GiB / 6GiB
+== 2026-09-24T19:18:38Z cpu_idle=36.60
+dicon-serve-1 cpu=595.42% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=521.18% mem=1.973GiB / 6GiB
+== 2026-09-24T19:19:10Z cpu_idle=50.75
+dicon-serve-1 cpu=513.76% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=410.97% mem=1.973GiB / 6GiB
+== 2026-09-24T19:19:42Z cpu_idle=24.14
+dicon-serve-1 cpu=365.25% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=474.19% mem=1.973GiB / 6GiB
+== 2026-09-24T19:20:14Z cpu_idle=30.34
+dicon-serve-1 cpu=605.43% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=564.00% mem=1.973GiB / 6GiB
+== 2026-09-24T19:20:46Z cpu_idle=32.44
+dicon-serve-1 cpu=579.63% mem=1.922GiB / 6GiB
+dicon-serve-0 cpu=558.99% mem=1.973GiB / 6GiB
+== 2026-09-24T19:21:18Z cpu_idle=51.46
+dicon-serve-1 cpu=522.23% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=505.41% mem=1.973GiB / 6GiB
+== 2026-09-24T19:21:50Z cpu_idle=40.81
+dicon-serve-1 cpu=401.62% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=396.62% mem=1.973GiB / 6GiB
+== 2026-09-24T19:22:22Z cpu_idle=22.19
+dicon-serve-1 cpu=538.65% mem=1.888GiB / 6GiB
+dicon-serve-0 cpu=605.93% mem=1.973GiB / 6GiB
+== 2026-09-24T19:22:54Z cpu_idle=32.92
+dicon-serve-1 cpu=548.85% mem=1.912GiB / 6GiB
+dicon-serve-0 cpu=556.93% mem=1.973GiB / 6GiB
+== 2026-09-24T19:23:26Z cpu_idle=45.88
+dicon-serve-1 cpu=622.05% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=544.24% mem=1.981GiB / 6GiB
+== 2026-09-24T19:23:58Z cpu_idle=50.03
+dicon-serve-1 cpu=503.70% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=380.04% mem=1.973GiB / 6GiB
+== 2026-09-24T19:24:30Z cpu_idle=24.89
+dicon-serve-1 cpu=386.99% mem=1.889GiB / 6GiB
+dicon-serve-0 cpu=446.25% mem=1.973GiB / 6GiB
+== 2026-09-24T19:25:02Z cpu_idle=24.67
+dicon-serve-1 cpu=611.95% mem=1.932GiB / 6GiB
+dicon-serve-0 cpu=625.01% mem=1.973GiB / 6GiB
+== 2026-09-24T19:25:34Z cpu_idle=33.69
+dicon-serve-1 cpu=563.57% mem=1.912GiB / 6GiB
+dicon-serve-0 cpu=536.82% mem=1.973GiB / 6GiB
+== 2026-09-24T19:26:06Z cpu_idle=48.56
+dicon-serve-1 cpu=543.66% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=429.26% mem=1.973GiB / 6GiB
+== 2026-09-24T19:26:38Z cpu_idle=41.09
+dicon-serve-1 cpu=377.99% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=456.04% mem=1.973GiB / 6GiB
+== 2026-09-24T19:27:10Z cpu_idle=26.50
+dicon-serve-1 cpu=446.23% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=585.59% mem=1.973GiB / 6GiB
+== 2026-09-24T19:27:42Z cpu_idle=25.05
+dicon-serve-1 cpu=685.94% mem=1.926GiB / 6GiB
+dicon-serve-0 cpu=586.37% mem=1.973GiB / 6GiB
+== 2026-09-24T19:28:15Z cpu_idle=49.28
+dicon-serve-1 cpu=619.79% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=494.35% mem=1.973GiB / 6GiB
+== 2026-09-24T19:28:47Z cpu_idle=42.12
+dicon-serve-1 cpu=430.70% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=381.57% mem=1.973GiB / 6GiB
+== 2026-09-24T19:29:19Z cpu_idle=14.60
+dicon-serve-1 cpu=485.53% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=483.82% mem=1.973GiB / 6GiB
+== 2026-09-24T19:29:51Z cpu_idle=23.09
+dicon-serve-1 cpu=656.00% mem=1.881GiB / 6GiB
+dicon-serve-0 cpu=590.68% mem=1.973GiB / 6GiB
+== 2026-09-24T19:30:23Z cpu_idle=43.21
+dicon-serve-1 cpu=586.13% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=576.75% mem=1.973GiB / 6GiB
+== 2026-09-24T19:30:55Z cpu_idle=33.94
+dicon-serve-1 cpu=458.59% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=420.04% mem=1.973GiB / 6GiB
+== 2026-09-24T19:31:27Z cpu_idle=43.56
+dicon-serve-1 cpu=373.81% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=463.18% mem=1.973GiB / 6GiB
+== 2026-09-24T19:31:59Z cpu_idle=22.75
+dicon-serve-1 cpu=472.65% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=634.52% mem=1.973GiB / 6GiB
+== 2026-09-24T19:32:31Z cpu_idle=41.22
+dicon-serve-1 cpu=592.12% mem=1.924GiB / 6GiB
+dicon-serve-0 cpu=614.09% mem=1.973GiB / 6GiB
+== 2026-09-24T19:33:03Z cpu_idle=49.44
+dicon-serve-1 cpu=511.41% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=576.98% mem=1.973GiB / 6GiB
+== 2026-09-24T19:33:35Z cpu_idle=33.25
+dicon-serve-1 cpu=450.07% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=540.70% mem=1.973GiB / 6GiB
+== 2026-09-24T19:34:07Z cpu_idle=33.79
+dicon-serve-1 cpu=452.72% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=466.25% mem=1.973GiB / 6GiB
+== 2026-09-24T19:34:39Z cpu_idle=22.80
+dicon-serve-1 cpu=663.22% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=633.67% mem=1.973GiB / 6GiB
+== 2026-09-24T19:35:11Z cpu_idle=42.62
+dicon-serve-1 cpu=593.80% mem=1.925GiB / 6GiB
+dicon-serve-0 cpu=476.89% mem=1.973GiB / 6GiB
+== 2026-09-24T19:35:43Z cpu_idle=38.76
+dicon-serve-1 cpu=426.47% mem=1.876GiB / 6GiB
+dicon-serve-0 cpu=401.73% mem=1.973GiB / 6GiB
+== 2026-09-24T19:36:15Z cpu_idle=38.29
+dicon-serve-1 cpu=510.27% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=504.58% mem=1.973GiB / 6GiB
+== 2026-09-24T19:36:47Z cpu_idle=21.90
+dicon-serve-1 cpu=585.10% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=566.76% mem=1.973GiB / 6GiB
+== 2026-09-24T19:37:18Z cpu_idle=43.65
+dicon-serve-1 cpu=482.53% mem=1.912GiB / 6GiB
+dicon-serve-0 cpu=622.38% mem=1.973GiB / 6GiB
+== 2026-09-24T19:37:50Z cpu_idle=33.29
+dicon-serve-1 cpu=445.96% mem=1.92GiB / 6GiB
+dicon-serve-0 cpu=554.32% mem=1.973GiB / 6GiB
+== 2026-09-24T19:38:22Z cpu_idle=40.78
+dicon-serve-1 cpu=479.93% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=489.94% mem=1.973GiB / 6GiB
+== 2026-09-24T19:38:54Z cpu_idle=21.31
+dicon-serve-1 cpu=507.76% mem=1.887GiB / 6GiB
+dicon-serve-0 cpu=488.00% mem=1.973GiB / 6GiB
+== 2026-09-24T19:39:26Z cpu_idle=50.72
+dicon-serve-1 cpu=614.06% mem=1.927GiB / 6GiB
+dicon-serve-0 cpu=614.20% mem=1.973GiB / 6GiB
+== 2026-09-24T19:39:59Z cpu_idle=33.35
+dicon-serve-1 cpu=543.12% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=329.27% mem=1.973GiB / 6GiB
+== 2026-09-24T19:40:31Z cpu_idle=36.10
+dicon-serve-1 cpu=523.38% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=516.51% mem=1.973GiB / 6GiB
+== 2026-09-24T19:41:02Z cpu_idle=17.07
+dicon-serve-1 cpu=456.81% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=490.77% mem=1.973GiB / 6GiB
+== 2026-09-24T19:41:34Z cpu_idle=55.18
+dicon-serve-1 cpu=617.39% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=624.72% mem=1.973GiB / 6GiB
+== 2026-09-24T19:42:06Z cpu_idle=29.90
+dicon-serve-1 cpu=373.51% mem=1.881GiB / 6GiB
+dicon-serve-0 cpu=566.88% mem=1.973GiB / 6GiB
+== 2026-09-24T19:42:38Z cpu_idle=36.97
+dicon-serve-1 cpu=515.74% mem=1.909GiB / 6GiB
+dicon-serve-0 cpu=526.42% mem=1.973GiB / 6GiB
+== 2026-09-24T19:43:10Z cpu_idle=29.46
+dicon-serve-1 cpu=527.58% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=502.58% mem=1.973GiB / 6GiB
+== 2026-09-24T19:43:42Z cpu_idle=49.59
+dicon-serve-1 cpu=488.46% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=639.64% mem=1.973GiB / 6GiB
+== 2026-09-24T19:44:14Z cpu_idle=25.69
+dicon-serve-1 cpu=583.14% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=356.54% mem=1.973GiB / 6GiB
+== 2026-09-24T19:44:46Z cpu_idle=31.43
+dicon-serve-1 cpu=559.16% mem=1.908GiB / 6GiB
+dicon-serve-0 cpu=574.59% mem=1.973GiB / 6GiB
+== 2026-09-24T19:45:17Z cpu_idle=37.41
+dicon-serve-1 cpu=498.84% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=510.58% mem=1.973GiB / 6GiB
+== 2026-09-24T19:45:48Z cpu_idle=25.23
+dicon-serve-1 cpu=445.08% mem=1.928GiB / 6GiB
+dicon-serve-0 cpu=495.38% mem=1.973GiB / 6GiB
+== 2026-09-24T19:46:20Z cpu_idle=29.33
+dicon-serve-1 cpu=602.15% mem=1.88GiB / 6GiB
+dicon-serve-0 cpu=591.30% mem=1.973GiB / 6GiB
+== 2026-09-24T19:46:52Z cpu_idle=37.55
+dicon-serve-1 cpu=576.37% mem=1.905GiB / 6GiB
+dicon-serve-0 cpu=541.34% mem=1.973GiB / 6GiB
+== 2026-09-24T19:47:24Z cpu_idle=39.66
+dicon-serve-1 cpu=530.64% mem=1.91GiB / 6GiB
+dicon-serve-0 cpu=449.42% mem=1.973GiB / 6GiB
+== 2026-09-24T19:47:56Z cpu_idle=21.19
+dicon-serve-1 cpu=500.98% mem=1.904GiB / 6GiB
+dicon-serve-0 cpu=402.97% mem=1.973GiB / 6GiB
+== 2026-09-24T19:48:28Z cpu_idle=84.09
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=263.89% mem=1.973GiB / 6GiB
+== 2026-09-24T19:49:00Z cpu_idle=99.88
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:49:32Z cpu_idle=99.87
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.42% mem=1.973GiB / 6GiB
+== 2026-09-24T19:50:04Z cpu_idle=99.81
+dicon-serve-1 cpu=0.39% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:50:36Z cpu_idle=100.00
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:51:08Z cpu_idle=100.00
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T19:51:40Z cpu_idle=99.94
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:52:12Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=6.89% mem=1.973GiB / 6GiB
+== 2026-09-24T19:52:44Z cpu_idle=98.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:53:16Z cpu_idle=100.00
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:53:48Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:54:21Z cpu_idle=100.00
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:54:53Z cpu_idle=100.00
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:55:25Z cpu_idle=99.81
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:55:57Z cpu_idle=100.00
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T19:56:29Z cpu_idle=99.94
+dicon-serve-1 cpu=6.66% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:57:01Z cpu_idle=98.87
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:57:33Z cpu_idle=100.00
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:58:05Z cpu_idle=99.88
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T19:58:37Z cpu_idle=99.94
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:59:09Z cpu_idle=99.87
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T19:59:41Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T20:00:13Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:00:45Z cpu_idle=99.94
+dicon-serve-1 cpu=6.74% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:01:17Z cpu_idle=99.06
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:01:49Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:02:21Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:02:53Z cpu_idle=100.00
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:03:25Z cpu_idle=99.94
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T20:03:57Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:04:29Z cpu_idle=99.81
+dicon-serve-1 cpu=0.39% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:05:01Z cpu_idle=99.81
+dicon-serve-1 cpu=6.72% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:05:33Z cpu_idle=99.06
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:06:05Z cpu_idle=99.94
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:06:37Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:07:09Z cpu_idle=99.87
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T20:07:41Z cpu_idle=100.00
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:08:13Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:08:45Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:09:17Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=6.87% mem=1.973GiB / 6GiB
+== 2026-09-24T20:09:49Z cpu_idle=99.69
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=5.81% mem=1.973GiB / 6GiB
+== 2026-09-24T20:10:21Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:10:53Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:11:26Z cpu_idle=99.81
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T20:11:58Z cpu_idle=99.75
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:12:30Z cpu_idle=99.94
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:13:02Z cpu_idle=99.75
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:13:34Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:14:06Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=6.90% mem=1.973GiB / 6GiB
+== 2026-09-24T20:14:38Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:15:10Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:15:42Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:16:14Z cpu_idle=100.00
+dicon-serve-1 cpu=0.43% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:16:46Z cpu_idle=99.81
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:17:18Z cpu_idle=99.81
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:17:50Z cpu_idle=99.88
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.44% mem=1.973GiB / 6GiB
+== 2026-09-24T20:18:22Z cpu_idle=99.81
+dicon-serve-1 cpu=0.44% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=6.89% mem=1.973GiB / 6GiB
+== 2026-09-24T20:18:54Z cpu_idle=99.94
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.43% mem=1.973GiB / 6GiB
+== 2026-09-24T20:19:26Z cpu_idle=99.94
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.48% mem=1.973GiB / 6GiB
+== 2026-09-24T20:19:58Z cpu_idle=99.94
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.40% mem=1.973GiB / 6GiB
+== 2026-09-24T20:20:30Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:21:02Z cpu_idle=100.00
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:21:34Z cpu_idle=100.00
+dicon-serve-1 cpu=0.45% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:22:06Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:22:38Z cpu_idle=99.88
+dicon-serve-1 cpu=0.44% mem=1.868GiB / 6GiB
+dicon-serve-0 cpu=6.90% mem=1.973GiB / 6GiB
+== 2026-09-24T20:23:10Z cpu_idle=99.94
+dicon-serve-1 cpu=0.44% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB
+== 2026-09-24T20:23:42Z cpu_idle=100.00
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:24:14Z cpu_idle=100.00
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:24:46Z cpu_idle=100.00
+dicon-serve-1 cpu=0.42% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.47% mem=1.973GiB / 6GiB
+== 2026-09-24T20:25:18Z cpu_idle=99.94
+dicon-serve-1 cpu=0.46% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.973GiB / 6GiB
+== 2026-09-24T20:25:50Z cpu_idle=99.88
+dicon-serve-1 cpu=0.47% mem=1.867GiB / 6GiB
+dicon-serve-0 cpu=0.46% mem=1.973GiB / 6GiB

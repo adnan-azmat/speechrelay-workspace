@@ -1,0 +1,10 @@
+2026-09-24T16:56:57.871Z token {"status":201,"store_content":true}
+2026-09-24T16:56:58.379Z ts-mode {"events":[{"type":"error","code":"forbidden","message":"session creation failed"}],"close":{"code":4400,"reason":""}}
+2026-09-24T16:56:58.728Z three-speakers {"events":[{"type":"error","code":"forbidden","message":"session creation failed"}],"close":{"code":4400,"reason":""}}
+2026-09-24T16:56:59.124Z auto-speakers {"events":[{"type":"error","code":"forbidden","message":"session creation failed"}],"close":{"code":4400,"reason":""}}
+2026-09-24T16:57:29.578Z store-without-scope {"events":[{"type":"session.accepted","session_id":"b10b9ffc1131466e98862192a20e2801"},{"type":"session.completed","session_id":"b10b9ffc1131466e98862192a20e2801"}],"close":{"code":1000,"reason":"session completed"}}
+2026-09-24T16:57:29.939Z held {"accepted":true}
+2026-09-24T16:57:30.246Z token {"status":201,"store_content":true}
+2026-09-24T16:57:30.706Z attach-other-principal {"events":[],"close":{"code":1002,"reason":"Received network error or non-101 status code."}}
+2026-09-24T16:57:30.707Z attach-unknown {"events":[],"close":{"code":1002,"reason":"Received network error or non-101 status code."}}
+2026-09-24T16:57:30.707Z byte-identical true

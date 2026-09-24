@@ -9,7 +9,7 @@ lesson when it stops applying, and merge lessons that say the same thing.
 **Measure each acceptance criterion; a green build does not.**
 2026-09-23 (#185): "footer stays at the bottom of a short page" sat in review with every check green; measuring `footer.getBoundingClientRect().bottom` on a 404 showed it 300 px up on every site.
 
-**Local test-harness traps (2026-09-23).** Playwright role locators skip hidden elements, so read a collapsed-menu element with a CSS locator. `pkill -f <text>` can kill your own shell; kill the PID `ss -ltnp` reports. A 5 s vitest timeout at login-node load average 63 is load, not a regression: check `uptime`, rerun alone, let CI judge.
+**Local test-harness traps (2026-09-23).** Playwright role locators skip hidden elements, so read a collapsed-menu element with a CSS locator. `pkill -f <text>` can kill your own shell; kill the PID `ss -ltnp` reports. On the loaded login node a timeout is not a failure: a 5 s vitest timeout (load 63), `Timeout calling "fetch"` in a file with zero failing tests, www `pnpm lint` over 120 s, the core doctor's 10 s cap recording `unknown`. Check `uptime`, rerun alone with a longer budget, let CI judge.
 
 **A recorded claim is a hypothesis until checked against the code — including the handoff.**
 2026-09-07: the prompt called #78 "Not started" after `ae431c0` landed, and #99 said "nothing exists" over 29 passing tests.
@@ -23,10 +23,6 @@ lesson when it stops applying, and merge lessons that say the same thing.
 
 **Chromium's accessibility tree does not carry `aria-current`.**
 2026-09-22 (#135): Playwright's `ariaSnapshot()` and the full AX tree over CDP print a nav's links with no `aria-current`/`current` property, on both an index and a sub-page. Verify the attribute in the served HTML and say the tree tooling does not carry it; do not record a tree dump as the announcement check or call an AT pass done when it was not run.
-
-**On the loaded login node, a timeout is not a failure.**
-vitest `Timeout calling "fetch"` fails a file with zero failing tests (load ~50); control's `integration.test.ts` hits 5 s (load ~18).
-`pnpm lint` in www exceeded 120 s; the core doctor's 10 s cap records `unknown`. Rerun alone, with a longer budget; CI is authoritative.
 
 **Test a producer and its consumer together when they share a format.**
 2026-09-15 `1685d10`: the reaper passed its own layout tests for weeks while deleting nothing the shipper uploaded.
@@ -264,14 +260,12 @@ record. These are the lessons not already stated there.
 **Put the measured failure into the re-spec.**
 2026-09-07 (sixth session): quoting `assert 403 == 400` and `assert 503 == 200` got a first-time fix; "fix it" gets another guess.
 
-**A Codex audit lane gets no network, and its sub-agents are capped.**
-2026-09-18: launching `codex exec` with `sandbox_workspace_write.network_access=true` was refused by the Claude Code permission classifier; without it the lane could not resolve the live sites. Codex's `multi_agent` stopped at three sub-agents ("agent thread limit reached"). Fetch live pages into the lane's directory before launch, and expect a few sub-agents, not seven.
+**A Codex audit lane gets no network, only web search, and few sub-agents.**
+2026-09-18: `sandbox_workspace_write.network_access=true` was refused by the Claude Code permission classifier, so fetch live pages into the lane's directory before launch. `codex --search exec ...` (the flag before `exec`) still gave four lanes web search to cite. `multi_agent` stopped at three sub-agents ("agent thread limit reached").
 
 **Check an audit lane's findings against the code and a clean checkout before filing.**
 2026-09-18: a luna audit described the playground from issue text written before #164/#165 landed, and another reported "production differs from the repository" because it read uncommitted #163 files. Reading the cited lines took minutes.
 
-**Codex `--search` gives a lane web search without sandbox network.**
-2026-09-18: `codex --search exec ...` let four luna lanes cite competitor pages (17 to 168 search entries each); the sandbox still had no network. The flag goes before `exec`.
 
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.
@@ -296,4 +290,8 @@ record. These are the lessons not already stated there.
 **Vercel: a variable reaches only later deployments, a sensitive one cannot be read back, and a POST to an unknown control address answers 200.**
 2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method. `vercel env pull` returns `[SENSITIVE]` for a sensitive value, so adding an entry means rewriting the whole value from known parts.
 
-**A scripted live playground session wastes grants unless the page and the clip are ready.** 2026-09-24 (session 6, #189): three runs were lost. Clicking Start before the page's account request returns shows the sign-in prompt, so load with `waitUntil: "networkidle"`. The test-login cookie lasts about an hour, so sign in again before each pass. Chromium's fake microphone starts at browser launch and the page drops audio sent before its socket opens, so a 5.8 s clip was used up before the session began ("No speech was transcribed"): give the clip about 5 s of leading silence and about 20 s of speech. Also check that the clip-building step succeeded, because a failed build still launches with no audio. Any account but the exempt test account has a rolling 24-hour limit, so back-to-back passes starve each other (#234, #107). Working script: workspace `docs/planning/2026-09-24/fleet-pass-6/pass.mjs`.
+**A scripted live playground session wastes grants unless the page and the clip are ready.** 2026-09-24 (session 6, #189): three runs were lost. Clicking Start before the page's account request returns shows the sign-in prompt, so load with `waitUntil: "networkidle"`. The test-login cookie lasts about an hour, so sign in again before each pass. Chromium's fake microphone starts at browser launch and the page drops audio sent before its socket opens, so a 5.8 s clip was used up before the session began ("No speech was transcribed"): give the clip about 5 s of leading silence and about 20 s of speech. Also check that the clip-building step succeeded, because a failed build still launches with no audio. 2026-09-24 (session 7): a relative clip path that resolved to nothing did the same (0 finals); pass absolute paths and `test -s` the clip first. A new recording reaches history 1.5–2.5 min after the session ends (the upload timer), and `sync: complete` before then only means nothing newer was found: poll for the session id, not for `complete`. Any account but the exempt test account has a rolling 24-hour limit, so back-to-back passes starve each other (#234, #107). Working script: workspace `docs/planning/2026-09-24/fleet-pass-6/pass.mjs`.
+
+**`vercel rollback` stops production from following new pushes; `vercel promote` of the current deployment is a free permission check.** 2026-09-24 (#93): promoting docs' current deployment returned 409 "already the current production deployment" and changed nothing, which proves the CLI, team and project access a rollback needs. An actual rollback leaves later pushes unassigned until `vercel promote <good deployment>`; put that step in the same breath as the rollback.
+
+**Every account an agent can drive is exempt from playground limits, so allowance checks need a deliberate non-exempt account.** 2026-09-24 (#93, #244): the test login and the owner's account are both on `PLAYGROUND_UNLIMITED_ACCOUNTS`, whose tokens carry `quota_audio_seconds: null`; a token-replay probe with them proves nothing about exhaustion. Check the account's quota in the token response before calling an allowance test done.

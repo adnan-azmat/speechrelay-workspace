@@ -1,0 +1,2 @@
+2026-09-24T16:48:15.152Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:48:16.170Z retention-12345 {"events":[{"type":"error","code":"validation","retryable":false,"message":"session creation failed"}],"close":{"code":4400,"reason":""},"ws":{}}

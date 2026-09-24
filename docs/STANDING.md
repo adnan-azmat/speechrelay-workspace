@@ -328,6 +328,10 @@ When a fact here stops being true, change it or delete it.
 - Real-domain TS measurement uses one harness on AMI-SDM and NOTSOFAR ≤4
   speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
   measurement uses both corpora (#78, owner, 2026-09-15)")
+- **No long-session claim:** in a 3600 s soak the second speaker's words
+  went mostly missing from minute 25 to 50 (#245, 2026-09-24). Four
+  two-speaker sessions per `F16als_v6` held flat on three machines (#52),
+  which is evidence, not a published figure.
 - #112 is closed as measured/no-build: the whole-meeting voice check separates,
   the causal one at lock time does not, and reject-on-ambiguity and cache
   profile are refuted. (DECISIONS: "2026-09-16 — #112: the causal voice check
@@ -403,6 +407,12 @@ When a fact here stops being true, change it or delete it.
   advice rather than a failure or a final-transcript claim; exports say "so
   far" while the text can still grow; a close code is a footnote behind plain
   recovery copy. (#174, #176, #188, play `fba9188`.)
+- A worker refusal that is not about capacity (`forbidden`, `validation`,
+  `internal`) says the session did not start and nothing was recorded, and
+  offers Try again only when the frame is `retryable` (#241, play `b1c86a2`).
+  History reports each stored session's effective retention, the shorter of
+  its stored period and the current setting, as the sweep does (#242,
+  control `965b86f`).
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
@@ -415,6 +425,14 @@ When a fact here stops being true, change it or delete it.
   lifecycle module changes. Governing law and a liability cap wait for the
   merchant of record. (DECISIONS: "2026-09-24 — The legal rewrite is
   approved and published…")
+- **#93 readiness is built and stops at go/no-go (2026-09-24, session 7).**
+  Engineering is ready for a windowed launch; the owner's steps remain
+  (#130 OAuth return, #244, mailboxes, operating model, exposure and launch).
+  Report: <https://claude.ai/artifact/N1Tzkb5yNbojowNoTfD4s6> and workspace
+  `docs/planning/2026-09-25/launch-93/`. Windows, checks, cost and rollback
+  follow dicon_serve `docs/OPERATING_WINDOW.md`; `scripts/readiness_probe.py`
+  is the credential-free check. (DECISIONS: "The overnight session builds #93
+  launch readiness…")
 
 ## Corrections that prevent repeated work
 

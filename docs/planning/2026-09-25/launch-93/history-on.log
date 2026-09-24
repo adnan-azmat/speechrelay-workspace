@@ -1,0 +1,9 @@
+2026-09-24T16:51:27.564Z sessions {"status":200,"keys":["sessions","next_cursor","sync","sync_progress"],"count":5,"sync":"complete"}
+2026-09-24T16:51:27.564Z row {"session_id":"31e5701ac0c1457a8421557daf43a59d","surface":"playground","project_id":null,"mode":"mt_asr","started_at":"2026-09-24T16:49:05.715Z","ended_at":"2026-09-24T16:49:32.198Z","audio_seconds":25.1198125,"retention_seconds":2592000,"expires_at":"2026-10-24T16:49:05.715Z"}
+2026-09-24T16:51:27.798Z transcript {"status":200,"type":"application/x-ndjson","events":1,"finals":1,"text":[200,199]}
+2026-09-24T16:51:28.535Z audio-redirect {"status":303,"host":"speechrelayartifacts.blob.core.windows.net","se":"2026-09-24T16:52:27Z"}
+2026-09-24T16:51:29.307Z audio-fetch {"status":200,"bytes":803878,"riff":"RIFF"}
+2026-09-24T16:52:34.368Z audio-after-65s 403
+2026-09-24T16:52:35.149Z delete 204
+2026-09-24T16:52:35.250Z get-after-delete 404
+2026-09-24T16:52:35.354Z audio-after-delete 404

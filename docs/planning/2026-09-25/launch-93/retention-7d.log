@@ -1,0 +1,15 @@
+2026-09-24T16:54:35.817Z set-retention [200,{"surface":"playground","retention_seconds":604800}]
+2026-09-24T16:54:37.001Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[{"id":"f7eec80f8c4e49ca86cde50759032b46","created":"2026-09-24T16:48:28.913Z","exp":"2026-10-24T16:48:28.913Z","ret":2592000},{"id":"8803d0e79b884707a0320cb24c927b02","created":"2026-09-24T14:31:34.174Z","exp":"2026-10-24T14:31:34.174Z","ret":2592000},{"id":"cc5e355dd1ab437b95f4861e69049d67","created":"2026-09-24T14:29:29.297Z","exp":"2026-10-24T14:29:29.297Z","ret":2592000},{"id":"5ed6992412ec4f14b6eda72c92cd0f0f","created":"2026-09-24T11:39:08.008Z","exp":"2026-10-24T11:39:08.008Z","ret":2592000}]}
+2026-09-24T16:54:38.898Z token-response {"status":201,"store_content":true,"retention_seconds":604800}
+2026-09-24T16:55:05.624Z session.create {"type":"session.create","protocol_version":"1.0","mode":"mt_asr","expected_num_speakers":2,"store_content":true,"retention_seconds":604800}
+2026-09-24T16:55:05.624Z result {"session_id":"26f6b48fd8ef46d2975272ac24f2c62b","done":{"type":"session.completed","reason":"end_of_stream","audio_seconds":25.10025}}
+2026-09-24T16:55:05.624Z finals 1
+2026-09-24T16:55:05.798Z notice {"kept":true,"notSaved":false}
+2026-09-24T16:56:06.416Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[{"id":"f7eec80f8c4e49ca86cde50759032b46","created":"2026-09-24T16:48:28.913Z","exp":"2026-10-24T16:48:28.913Z","ret":2592000},{"id":"8803d0e79b884707a0320cb24c927b02","created":"2026-09-24T14:31:34.174Z","exp":"2026-10-24T14:31:34.174Z","ret":2592000},{"id":"cc5e355dd1ab437b95f4861e69049d67","created":"2026-09-24T14:29:29.297Z","exp":"2026-10-24T14:29:29.297Z","ret":2592000},{"id":"5ed6992412ec4f14b6eda72c92cd0f0f","created":"2026-09-24T11:39:08.008Z","exp":"2026-10-24T11:39:08.008Z","ret":2592000}]}
+2026-09-24T16:56:39.661Z  complete {'status': 'complete', 'inserted': 1}
+{'id': '26f6b48fd8ef46d2975272ac24f2c62b', 'created': '2026-09-24T16:54:39.195Z', 'exp': '2026-10-01T16:54:39.195Z', 'ret': 604800}
+{'id': 'f7eec80f8c4e49ca86cde50759032b46', 'created': '2026-09-24T16:48:28.913Z', 'exp': '2026-10-24T16:48:28.913Z', 'ret': 2592000}
+{'id': '8803d0e79b884707a0320cb24c927b02', 'created': '2026-09-24T14:31:34.174Z', 'exp': '2026-10-24T14:31:34.174Z', 'ret': 2592000}
+{'id': 'cc5e355dd1ab437b95f4861e69049d67', 'created': '2026-09-24T14:29:29.297Z', 'exp': '2026-10-24T14:29:29.297Z', 'ret': 2592000}
+{'id': '5ed6992412ec4f14b6eda72c92cd0f0f', 'created': '2026-09-24T11:39:08.008Z', 'exp': '2026-10-24T11:39:08.008Z', 'ret': 2592000}
+2026-09-24T16:56:50.716Z set-retention [200,{"surface":"playground","retention_seconds":2592000}]

@@ -1,0 +1,9 @@
+2026-09-24T16:52:45.429Z set-retention [200,{"surface":"playground","retention_seconds":0}]
+2026-09-24T16:52:47.861Z token-response {"status":201,"store_content":false}
+2026-09-24T16:53:14.628Z session.create {"type":"session.create","protocol_version":"1.0","mode":"mt_asr","expected_num_speakers":2}
+2026-09-24T16:53:14.628Z result {"session_id":"9d90650ea29440f9bd31c3c88156da6a","done":{"type":"session.completed","reason":"end_of_stream","audio_seconds":25.0911875}}
+2026-09-24T16:53:14.628Z finals 1
+2026-09-24T16:53:14.784Z notice {"kept":false,"notSaved":true}
+2026-09-24T16:54:13.347Z sessions {"status":200,"keys":["sessions","next_cursor","sync","sync_progress"],"count":0,"sync":"complete"}
+2026-09-24T16:54:13.348Z row null
+2026-09-24T16:54:13.932Z set-retention [200,{"surface":"playground","retention_seconds":2592000}]

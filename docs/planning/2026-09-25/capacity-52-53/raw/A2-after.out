@@ -1,0 +1,8 @@
+session 0: close=1000 samples=20 p50=1.4643353040000875 p90=1.9293955798002116 p99=2.237119103650138 max=2.308041993000188 gaps={} errors=0 completed=True sender_drift_s=0.0010216509999736445
+audio: wav_duration=900.000s looped=False loop_count=1
+buckets (combined sessions; by audio_end_s): start_s samples p50_s p90_s max_s
+0.000 15 1.478235 1.909660 1.934764
+15.000 5 1.329153 1.976528 2.308042
+flatness: excludes buckets before 30s as warm-up; threshold is a harness heuristic, not a measured system invariant.
+flatness verdict: RISING; slope_s_per_audio_s=None; max_slope=0.02
+FAIL: rising or insufficient flatness trend

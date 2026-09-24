@@ -1,0 +1,15 @@
+== dicon-serve-0
+{"timestamp":"2026-09-24T17:48:49Z","level":"info","event":"session.created","session_id":"aa8df1193a3a45aeac3ba46edeb59cb3","request_id":"c3f1ba6b1ae64e10a334f0dc392ba0ad","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T17:48:52Z","level":"info","event":"session.created","session_id":"4c816ab75946450dbb95af1a018b33e9","request_id":"ac284e2ea2894a0bb1862d095c140924","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T17:48:53Z","level":"info","event":"websocket.refused","stage":"create","code":"overload","retryable":true}
+{"timestamp":"2026-09-24T18:03:56Z","level":"info","event":"session.completed","session_id":"aa8df1193a3a45aeac3ba46edeb59cb3","reason":"end_of_stream","audio_seconds":900.0,"finalization_seconds":2.68,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T18:03:56Z","level":"info","event":"session.completed","session_id":"4c816ab75946450dbb95af1a018b33e9","reason":"end_of_stream","audio_seconds":900.0,"finalization_seconds":2.681,"partials_coalesced":0,"slow_consumer":false}
+== dicon-serve-1
+{"timestamp":"2026-09-24T17:48:50Z","level":"info","event":"session.created","session_id":"e209b7cb8a284a318efc0390e2ccc5d3","request_id":"ef0c931fe29a44f0aa32f7d3d8902db1","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T17:48:51Z","level":"info","event":"session.created","session_id":"8ac3c784fc8f49149c00d33a859617bf","request_id":"2f652c88af3f4b4b9be013d4c443c6ad","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T18:03:56Z","level":"info","event":"session.completed","session_id":"e209b7cb8a284a318efc0390e2ccc5d3","reason":"end_of_stream","audio_seconds":900.0,"finalization_seconds":2.567,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T18:03:56Z","level":"info","event":"session.completed","session_id":"8ac3c784fc8f49149c00d33a859617bf","reason":"end_of_stream","audio_seconds":900.0,"finalization_seconds":2.567,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-24T18:03:57Z","level":"info","event":"session.created","session_id":"1929ed7dce8f47b39b04ad737f8b2642","request_id":"336b76b8576a48ee9e30b56b0e3e139c","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-24T18:04:18Z","level":"info","event":"session.completed","session_id":"1929ed7dce8f47b39b04ad737f8b2642","reason":"end_of_stream","audio_seconds":20.0,"finalization_seconds":1.239,"partials_coalesced":0,"slow_consumer":false}
+dicon-serve-1 Up 17 minutes (healthy)
+dicon-serve-0 Up 17 minutes (healthy)

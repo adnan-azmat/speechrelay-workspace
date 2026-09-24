@@ -1,0 +1,3 @@
+2026-09-24T16:44:23.482Z test-login 200
+2026-09-24T16:44:23.676Z account {"signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}
+2026-09-24T16:44:23.791Z retention {"playground_retention_seconds":2592000,"projects":[{"project_id":"b5c77c86-de0b-4f6a-8b08-ccd4f3739256","retention_seconds":0},{"project_id":"7e70fd43-7a94-492b-ac50-c240dadab8c7","retention_seconds":0}]}

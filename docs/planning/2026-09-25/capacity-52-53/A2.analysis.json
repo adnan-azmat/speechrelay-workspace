@@ -1,0 +1,66 @@
+{
+ "started_at_utc": "2026-09-24T18:10:05.538307Z",
+ "wav_duration_s": 900.0,
+ "admitted": 4,
+ "sessions": [
+  {
+   "session": 0,
+   "completed": true,
+   "gaps": {},
+   "samples": 947,
+   "audio_s": 900.6,
+   "p50_s": 1.904,
+   "p99_s": 2.313,
+   "drift_s": -0.013,
+   "pass_A": true
+  },
+  {
+   "session": 1,
+   "completed": true,
+   "gaps": {},
+   "samples": 947,
+   "audio_s": 900.6,
+   "p50_s": 1.941,
+   "p99_s": 2.451,
+   "drift_s": -0.019,
+   "pass_A": true
+  },
+  {
+   "session": 2,
+   "completed": true,
+   "gaps": {},
+   "samples": 947,
+   "audio_s": 900.6,
+   "p50_s": 1.941,
+   "p99_s": 2.451,
+   "drift_s": -0.019,
+   "pass_A": true
+  },
+  {
+   "session": 3,
+   "completed": true,
+   "gaps": {},
+   "samples": 947,
+   "audio_s": 900.6,
+   "p50_s": 1.904,
+   "p99_s": 2.313,
+   "drift_s": -0.013,
+   "pass_A": true
+  }
+ ],
+ "refused": [
+  {
+   "session_index": 4,
+   "refusal_code": "overload",
+   "refusal_retryable": true,
+   "close_code": 1013,
+   "failure": "session was not accepted: session creation failed"
+  }
+ ],
+ "pass_A": true,
+ "pass_B_refusal": true,
+ "after": {
+  "admitted": true,
+  "refusal_code": null
+ }
+}

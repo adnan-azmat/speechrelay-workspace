@@ -1,0 +1,96 @@
+== 2026-09-24T17:48:31Z cpu_idle=100.00
+dicon-serve-1 cpu=0.40% mem=1.636GiB / 6GiB
+dicon-serve-0 cpu=0.41% mem=1.637GiB / 6GiB
+== 2026-09-24T17:49:03Z cpu_idle=54.65
+dicon-serve-1 cpu=276.22% mem=1.721GiB / 6GiB
+dicon-serve-0 cpu=356.30% mem=1.718GiB / 6GiB
+== 2026-09-24T17:49:35Z cpu_idle=39.60
+dicon-serve-1 cpu=516.06% mem=1.968GiB / 6GiB
+dicon-serve-0 cpu=496.56% mem=1.852GiB / 6GiB
+== 2026-09-24T17:50:07Z cpu_idle=51.44
+dicon-serve-1 cpu=513.38% mem=1.975GiB / 6GiB
+dicon-serve-0 cpu=509.98% mem=1.853GiB / 6GiB
+== 2026-09-24T17:50:40Z cpu_idle=24.41
+dicon-serve-1 cpu=435.28% mem=2.011GiB / 6GiB
+dicon-serve-0 cpu=516.71% mem=1.862GiB / 6GiB
+== 2026-09-24T17:51:12Z cpu_idle=34.29
+dicon-serve-1 cpu=486.06% mem=2.019GiB / 6GiB
+dicon-serve-0 cpu=611.30% mem=1.869GiB / 6GiB
+== 2026-09-24T17:51:44Z cpu_idle=33.46
+dicon-serve-1 cpu=540.98% mem=2.028GiB / 6GiB
+dicon-serve-0 cpu=555.74% mem=1.853GiB / 6GiB
+== 2026-09-24T17:52:16Z cpu_idle=39.79
+dicon-serve-1 cpu=488.44% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=538.54% mem=1.853GiB / 6GiB
+== 2026-09-24T17:52:48Z cpu_idle=30.29
+dicon-serve-1 cpu=482.47% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=404.46% mem=1.853GiB / 6GiB
+== 2026-09-24T17:53:20Z cpu_idle=26.89
+dicon-serve-1 cpu=531.07% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=609.98% mem=1.841GiB / 6GiB
+== 2026-09-24T17:53:52Z cpu_idle=34.33
+dicon-serve-1 cpu=553.48% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=540.44% mem=1.867GiB / 6GiB
+== 2026-09-24T17:54:24Z cpu_idle=34.31
+dicon-serve-1 cpu=536.46% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=548.96% mem=1.853GiB / 6GiB
+== 2026-09-24T17:54:56Z cpu_idle=53.22
+dicon-serve-1 cpu=477.54% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=506.99% mem=1.853GiB / 6GiB
+== 2026-09-24T17:55:28Z cpu_idle=22.33
+dicon-serve-1 cpu=386.57% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=541.57% mem=1.889GiB / 6GiB
+== 2026-09-24T17:56:00Z cpu_idle=26.84
+dicon-serve-1 cpu=602.14% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=617.73% mem=1.884GiB / 6GiB
+== 2026-09-24T17:56:32Z cpu_idle=34.18
+dicon-serve-1 cpu=605.90% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=543.99% mem=1.875GiB / 6GiB
+== 2026-09-24T17:57:04Z cpu_idle=49.66
+dicon-serve-1 cpu=543.79% mem=2.023GiB / 6GiB
+dicon-serve-0 cpu=590.74% mem=1.853GiB / 6GiB
+== 2026-09-24T17:57:36Z cpu_idle=25.77
+dicon-serve-1 cpu=460.48% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=362.75% mem=1.875GiB / 6GiB
+== 2026-09-24T17:58:08Z cpu_idle=26.42
+dicon-serve-1 cpu=495.85% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=589.12% mem=1.871GiB / 6GiB
+== 2026-09-24T17:58:40Z cpu_idle=27.65
+dicon-serve-1 cpu=583.48% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=589.85% mem=1.877GiB / 6GiB
+== 2026-09-24T17:59:11Z cpu_idle=51.00
+dicon-serve-1 cpu=502.64% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=537.33% mem=1.853GiB / 6GiB
+== 2026-09-24T17:59:43Z cpu_idle=44.59
+dicon-serve-1 cpu=354.47% mem=2.03GiB / 6GiB
+dicon-serve-0 cpu=428.55% mem=1.853GiB / 6GiB
+== 2026-09-24T18:00:15Z cpu_idle=24.78
+dicon-serve-1 cpu=624.08% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=632.09% mem=1.841GiB / 6GiB
+== 2026-09-24T18:00:47Z cpu_idle=31.35
+dicon-serve-1 cpu=561.20% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=572.35% mem=1.84GiB / 6GiB
+== 2026-09-24T18:01:19Z cpu_idle=45.03
+dicon-serve-1 cpu=567.81% mem=2.03GiB / 6GiB
+dicon-serve-0 cpu=572.70% mem=1.853GiB / 6GiB
+== 2026-09-24T18:01:50Z cpu_idle=40.21
+dicon-serve-1 cpu=388.89% mem=2.03GiB / 6GiB
+dicon-serve-0 cpu=471.53% mem=1.853GiB / 6GiB
+== 2026-09-24T18:02:22Z cpu_idle=22.80
+dicon-serve-1 cpu=635.13% mem=2.03GiB / 6GiB
+dicon-serve-0 cpu=457.25% mem=1.853GiB / 6GiB
+== 2026-09-24T18:02:54Z cpu_idle=27.12
+dicon-serve-1 cpu=604.55% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=603.83% mem=1.872GiB / 6GiB
+== 2026-09-24T18:03:27Z cpu_idle=47.81
+dicon-serve-1 cpu=549.76% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=491.96% mem=1.875GiB / 6GiB
+== 2026-09-24T18:03:59Z cpu_idle=90.07
+dicon-serve-1 cpu=157.42% mem=2.031GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.856GiB / 6GiB
+== 2026-09-24T18:04:31Z cpu_idle=99.94
+dicon-serve-1 cpu=0.42% mem=2.033GiB / 6GiB
+dicon-serve-0 cpu=0.45% mem=1.856GiB / 6GiB
+== 2026-09-24T18:05:03Z cpu_idle=99.94
+dicon-serve-1 cpu=0.41% mem=2.033GiB / 6GiB
+dicon-serve-0 cpu=0.42% mem=1.856GiB / 6GiB

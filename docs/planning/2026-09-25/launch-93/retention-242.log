@@ -1,0 +1,19 @@
+2026-09-24T17:24:28.377Z token-response {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T17:24:55.218Z session.create {"type":"session.create","protocol_version":"1.0","mode":"mt_asr","expected_num_speakers":2,"store_content":true,"retention_seconds":2592000}
+2026-09-24T17:24:55.218Z result {"session_id":"b81608f1089b47b5add34920de317184","done":{"type":"session.completed","reason":"end_of_stream","audio_seconds":25.0995}}
+2026-09-24T17:24:55.219Z finals 1
+2026-09-24T17:24:55.387Z notice {"kept":true,"notSaved":false}
+at 30 days:
+2026-09-24T17:26:21.330Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[]}
+2026-09-24T17:26:24.922Z set-retention [200,{"surface":"playground","retention_seconds":604800}]
+after lowering to 7 days:
+2026-09-24T17:26:27.137Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[]}
+2026-09-24T17:26:27.710Z set-retention [200,{"surface":"playground","retention_seconds":2592000}]
+retry, once the upload arrived:
+2026-09-24T17:27:29.629Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":1},"rows":[{"id":"b81608f1089b47b5add34920de317184","created":"2026-09-24T17:24:28.769Z","exp":"2026-10-24T17:24:28.769Z","ret":2592000}]}
+2026-09-24T17:27:37.543Z set-retention [200,{"surface":"playground","retention_seconds":604800}]
+after lowering to 7 days:
+2026-09-24T17:27:38.694Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[{"id":"b81608f1089b47b5add34920de317184","created":"2026-09-24T17:24:28.769Z","exp":"2026-10-01T17:24:28.769Z","ret":604800}]}
+2026-09-24T17:27:39.264Z set-retention [200,{"surface":"playground","retention_seconds":2592000}]
+2026-09-24T17:27:40.478Z 200 {"sync":"complete","sync_progress":{"status":"complete","inserted":0},"rows":[{"id":"b81608f1089b47b5add34920de317184","created":"2026-09-24T17:24:28.769Z","exp":"2026-10-24T17:24:28.769Z","ret":2592000}]}
+2026-09-24T17:27:55.128Z delete 204

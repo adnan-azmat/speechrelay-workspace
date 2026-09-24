@@ -1,0 +1,9 @@
+Enable succeeded: 
+[stdout]
+dicon-serve-1 9517c8220fcc
+dicon-serve-0 9517c8220fcc
+/dicon-serve-1 sha256:9517c8220fcc778dde92ebe102194bf446f913f6a6723f2a04a0adfa9018a0a4
+/dicon-serve-0 sha256:9517c8220fcc778dde92ebe102194bf446f913f6a6723f2a04a0adfa9018a0a4
+
+[stderr]
+

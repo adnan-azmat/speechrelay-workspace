@@ -1,0 +1,5 @@
+2026-09-24T16:48:28.621Z token-response {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:48:54.819Z session.create {"type":"session.create","protocol_version":"1.0","mode":"mt_asr","expected_num_speakers":2,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:48:54.819Z result {"session_id":"f7eec80f8c4e49ca86cde50759032b46","done":{"type":"session.completed","reason":"end_of_stream","audio_seconds":25.062125}}
+2026-09-24T16:48:54.819Z finals 0
+2026-09-24T16:48:55.209Z notice {"kept":false,"notSaved":false}

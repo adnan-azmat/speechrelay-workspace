@@ -1,0 +1,5 @@
+2026-09-24T16:56:54.875Z token-response {"status":201,"store_content":true}
+2026-09-24T16:56:56.850Z frames [{"type":"error","code":"forbidden","retryable":false}]
+2026-09-24T16:56:56.852Z close {"code":4400,"reason":"","afterMs":2677}
+2026-09-24T16:56:56.857Z page "Hear the conversation take shape. Follow who said what as the transcript appears. Words settle a moment behind the speaker while the session separates voices. Sign in with Google or GitHub to start. This playground handles two speakers per session. Your audio is sent to SpeechRelay to transcribe it. The audio and transcript are kept in your account for 30 days unless you choose a different period or turn storage off in your dashboard, where you can also delete them at any time. Tell anyone else "
+2026-09-24T16:56:56.859Z try-again 0

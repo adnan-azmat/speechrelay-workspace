@@ -1,0 +1,14 @@
+2026-09-24T16:57:53.064Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:53.435Z hold-0 {"events":[{"type":"session.accepted"}],"close":null}
+2026-09-24T16:57:53.764Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:54.053Z hold-1 {"events":[{"type":"session.accepted"}],"close":null}
+2026-09-24T16:57:54.369Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:54.696Z hold-2 {"events":[{"type":"session.accepted"}],"close":null}
+2026-09-24T16:57:55.028Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:55.297Z hold-3 {"events":[{"type":"session.accepted"}],"close":null}
+2026-09-24T16:57:55.735Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:56.094Z fifth {"events":[{"type":"error","code":"overload","retryable":true,"message":"session creation failed"}],"close":{"code":1013,"reason":""}}
+2026-09-24T16:57:58.449Z busy-heading "All sessions are busy"
+2026-09-24T16:57:58.455Z busy-actions ["Try again","","","","Join the API waitlist"]
+2026-09-24T16:57:58.950Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-24T16:57:59.336Z after-release {"attempt":0,"afterMs":718,"events":[{"type":"session.accepted"}],"close":null}

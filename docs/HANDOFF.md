@@ -1,8 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-24** (sixth session: #240, #189 and #237 verified live
-and closed; #239 fixed in both repositories, worker half not yet rolled; the
-#52/#53 plan approved)
+Last updated: **2026-09-25** (seventh session: #239 rolled and closed; #93
+launch readiness built and stopped at go/no-go; #241 and #242 fixed live;
+the #52/#53 capacity run found #245)
 
 ## Maintenance contract
 
@@ -13,110 +13,101 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: #240, #189, #237 and #239 comments dated 2026-09-24 session 6.
-Evidence: [fleet-pass-6/](planning/2026-09-24/fleet-pass-6/) (`pass.mjs`,
-screenshots, worker logs) and [centre-237/](planning/2026-09-24/centre-237/).
-Capacity plan: [capacity-52-53/PLAN.md](planning/2026-09-24/capacity-52-53/PLAN.md).
+Latest session: comments dated 2026-09-24 session 7 on #239, #241, #242, #93,
+#92, #41, #52 and #53. Evidence:
+[launch-93/](planning/2026-09-25/launch-93/) (`REPORT.md`, `RECEIPT.md`,
+`accept.mjs`, logs, screenshots), [refusal-241/](planning/2026-09-25/refusal-241/),
+[capacity-52-53/](planning/2026-09-25/capacity-52-53/). Owner report:
+<https://claude.ai/artifact/N1Tzkb5yNbojowNoTfD4s6>.
 
-Production changes this session: fleet (both tiers) up 14:22:18–14:37:16Z
-(14 min 58 s, about $0.17), back at capacity 0 with 0 instances confirmed.
-Control `b2232fc` deployed by push (`/api/health` level, 16 of 16). No
-migration, no image change: **the fleet still runs `cug`**.
+Production changes this session:
+
+- Worker image **`cuh`** (`sha256:9517c822…`, from dicon_serve `b10a2cf`),
+  deployment `sr239-image-cuh`; both scale sets at capacity 0.
+- Fleet windows 16:45:18–17:01:23Z and 17:21:36–17:30:15Z (24 min 44 s,
+  about $0.28), 0 instances after each.
+- play `b1c86a2` (#241) and control `965b86f` (#242) deployed by push; Neon
+  level 16/16; no migration.
+- The #238 test user's playground history was erased (acceptance check).
+
+Capacity run (#52/#53, approved): throwaway group `sr-capacity-5253`
+17:43–20:29Z, deleted the same day, about $1.7 of worker time; production
+stayed at 0. Four two-speaker sessions held flat on three separate
+`F16als_v6` machines (p99 2.31–2.45 s); the one-hour soak kept lag and
+memory flat but lost most of the second speaker's words from minute 25 to
+50 (**#245**).
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, evidence, capacity plan, lesson |
-| dicon_serve | `5f63d40` | #239 worker check `0380c7b`, DECISIONS, log filter |
+| workspace | session record commit | handoff, evidence, lessons |
+| dicon_serve | `ba59a17` | image pin `41200ab`, runbook and probe, soak `--record-partials`, records |
 | speechrelay-www | `e2fda34` | unchanged |
 | speechrelay-docs | `5ee7b16` | unchanged |
-| speechrelay-play | `9d1901d` | unchanged |
-| speechrelay-control | `b2232fc` | #239 effective retention |
+| speechrelay-play | `b1c86a2` | #241 refusal copy |
+| speechrelay-control | `965b86f` | #242 effective retention |
 | speechrelay-status | `ccf2c00` | unchanged |
 
-dicon_serve's local branch `research/heat4-serving-20260924` (HEAT serving
-prototype, checked out in another worktree) was not created by these sessions
-and was left untouched.
+dicon_serve's local branch `research/heat4-serving-20260924` (another
+worktree) was not created by these sessions and was left untouched.
 
-Builds here need `next build --webpack`. A scripted live playground run needs
-the checks in LESSONS ("A scripted live playground session wastes grants…").
+Builds here need `next build --webpack`. Scripted live playground runs: read
+LESSONS ("A scripted live playground session wastes grants…") first.
 
 ## Next session
 
-**Runs unattended** (owner asleep; DECISIONS "The overnight session builds #93
-launch readiness…"): take the recommended option on every choice, do not
-wait for answers, and leave any question needing new authority in "Pending
-owner questions". Never launch publicly.
+**Runs unattended** (owner, 2026-09-25): take the recommended option on
+routine choices; anything needing new authority goes to "Pending owner
+questions". Never launch or change exposure.
 
-1. **#239 rollout** (approved, DECISIONS "Roll #239's worker fix…"): CI
-   `workflow_dispatch` with `publish` on dicon_serve `main`, pin the digest,
-   redeploy with only the image changed after a what-if (the
-   `sr240-image-cug` procedure and the AGENTS.md trap on whole-template
-   redeploys), then a ≤30 min pass: `retention_seconds: 12345` is refused as
-   `validation`, and a normal recorded session completes and appears in
-   history. Close #239 if both pass. Do this first: #93's receipt should
-   name the image that will launch.
-2. **#93 launch readiness, the big task** (owner-chosen; stop at go/no-go,
-   never launch). Claim #93 and write its checklist before starting.
-   - **Release receipt:** a matrix of every repository's deployed SHA, the
-     worker image digest, deployment name and parameters (no IDs), the
-     contract fixture versions, Neon migration level and Vercel env *names*.
-     Each row gets how it was read and when.
-   - **Live acceptance on production** with the test login (#238) in fleet
-     windows (standing fleet rule; capacity 0 after each, hours reported),
-     each item with dated evidence: record on and record off; own history;
-     non-empty transcript and audio downloads; foreign-account denial (a
-     second principal: use the #87 method if test-login has one user);
-     erasure; shortened retention; exhausted allowance not renewed by a new
-     tab or token replay (with an account that is not exempt, or say why it
-     could not be run); busy, offline and refused states truthful (includes
-     **#241**, fix it); stopping releases capacity. Reuse
-     `docs/planning/2026-09-24/fleet-pass-6/pass.mjs` and
-     `storage-107/proof.mjs`; read LESSONS on scripted playground runs first.
-   - **Fix every defect found** in its owning repository, with tests, UI
-     skill evidence where UI changes, and push per task.
-   - **Rollback instructions** for each layer (Vercel promote-previous per
-     site, previous image digest redeploy, fleet to 0), tested where it is
-     free to test (for example a Vercel rollback of a site to its current
-     deployment).
-   - **#92 runbook:** opening and closing an operating window, checks, cost,
-     what to do on the known failure modes. **#41 minimum:** a
-     credential-free readiness probe script and a documented alert design
-     with no new spending; ask for any paid channel in the handoff.
-   - **Go/no-go report** in `docs/planning/<date>/launch-93/`: each #93
-     acceptance item pass, fail or not run, the owner's remaining steps
-     (the OAuth return #130, mailboxes, the launch decision and exposure
-     approval), cost of an always-on fleet. Publish it as an artifact for the
-     owner to read in the morning.
-3. **#52/#53 capacity run** (approved, ≤4 h, ≤$3): follow PLAN.md on the new
-   image. Its wall-clock waits can overlap #93 work. Throwaway resource
-   group, three sequential `F16als_v6` VMs plus a `B2ts_v2` driver, deleted
-   the same day; production stays at 0. Invoke the `azure-proof-deploy`
-   skill first. Record per-machine results; no SLA claim.
+1. **#244: a second, non-exempt test login** (approved, DECISIONS
+   2026-09-25). In speechrelay-control, extend the secret-gated #238 route
+   with a second isolated user that is **not** on
+   `PLAYGROUND_UNLIMITED_ACCOUNTS`; run the repository's security review
+   before pushing (pushing deploys). Then, in one fleet window under the
+   standing rule, run #93's allowance item live: after the daily limit a new
+   tab gets the limit state, not a grant; a token whose quota is used is
+   refused by the worker; a replayed token adds no audio beyond its grant.
+   Check the token response's quota first (LESSONS). Update #93 and the
+   report doc with the result.
+2. **#243: history catches up in one check.** Same repository and area:
+   measure it live in the #244 window (poll for the new session id), fix so
+   one history load shows a new session, with a test seeding several new
+   key directories.
+3. **#245: find where the second speaker's words go after minute 25.**
+   Reproduce offline on Slurm (never the login node) with the byte-identical
+   3600 s clip (`make_multitalker_clip.py --speakers 2 --seconds 3600`,
+   seed 20260830, `bfcc333d…`), compare diarizer slot activity, ASR rows and
+   speaker admission around minute 25, and fix or propose a session cap
+   below the failure point. No long-session claim until it is resolved.
 
-Then #236, #232, #228, and the 14 s mid-stream stall from #240 if it recurs
-(three sessions this pass ended normally). **#130** waits for a session the
-owner attends.
+Then #236, #232, #228. #130 waits for a session the owner attends.
 
 ## Pending owner questions
 
-No owner input needed for the next session: #239's rollout, #93 readiness
-and the #52/#53 run are approved, and it stops before launch.
-Payments wait for the owner's merchant-of-record choice, which also settles
-governing law and any liability cap.
+No owner input needed for the next session. Held for a session the owner
+attends: #130's OAuth return, the live cross-account check at control, and
+confirming the privacy and contact mailboxes. Decided later by the owner:
+the operating model at launch (windows or always on), public exposure and
+the launch itself (#93), and an alert channel (#41). Payments still wait for
+the merchant-of-record choice.
 
 ## Live holds and prior-session evidence
 
-- **#239:** control half live; the worker half is committed (`0380c7b`) but
-  runs only after task 1's rollout.
-- **#130:** only the owner's OAuth return with the fleet up remains; it waits
-  for a session the owner attends.
-- **#241:** found live in session 6: a `forbidden` refusal ends in a bounded
-  state but with the wrong copy ("Code 0", Try again).
-- **Storage is released** (#107 closed). Unobserved: a deletion by the sweep,
-  and the removal of old blob versions (the agent cannot list them).
-- **#87** refusals and ownership are verified live. API access stays closed.
+- **#93:** `status:blocked` on #244's live allowance check (next session)
+  and the owner's steps (#130, mailboxes, operating model, exposure and
+  launch). Engineering is ready for a windowed launch; nothing was exposed.
+- **#130:** only the owner's OAuth return with the fleet up remains.
+- **#92** is in review (runbook written and exercised; the drain hook before
+  scale-in is unverified). **#41** needs an alert channel.
+- **#243:** history needs several checks to catch up after new sessions (P3).
+- **Storage** (#107 closed): a deletion by the retention sweep is still
+  unobserved; the test user's whole-history erasure was requested
+  2026-09-24 16:58Z and reads `pending` (it waits out a 24-hour late-upload
+  grace, then the daily 03:00Z cron) — check that it reads `complete` after
+  the 2026-09-26 03:00Z run.
+- **#87** refusals and ownership are verified live at the worker. API access
+  stays closed.
 - **#201:** normal ending verified live; the stalled path was not reproduced.
-- **#142, #151, #173, #180, #193, #219:** as recorded in their issues.
 - **#155:** its throwaway waitlist row is still there for the owner. **#118**
   remains the prerequisite for the playground waitlist destination.
 
