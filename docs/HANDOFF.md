@@ -26,7 +26,8 @@ production now holds the owner's GitHub account and
 `test-login:test-login-user`; production redeployed (`/api/health` level).
 Play `bcc9bd0` deployed by push. After the owner's approval: storage
 lifecycle now deletes previous blob versions (deployment `sr107-versions`,
-dicon_serve `4eba944`), then the legal rewrite was published (www `e2fda34`)
+dicon_serve `4eba944`), then
+the legal rewrite was published (speechrelay-www `e2fda34`)
 with the #49 consent lines (control `8469af8`, play `9d1901d`), each checked
 live. No migration.
 
