@@ -210,9 +210,11 @@ Other agents can ignore these; nothing required lives only here.
 
 - `CLAUDE.md` imports this file for Claude Code.
 - `.claude/settings.json` blocks reading `.env` files and destructive git
-  commands for a Claude Code session started here, and asks before `az`,
-  `vercel`, production migrations and force pushes. Each repository keeps its
-  own settings for sessions started inside it.
+  commands for a Claude Code session started here, and asks before `vercel`,
+  production migrations and force pushes. `az` runs without asking (owner,
+  2026-09-24); Codex allows it through `~/.codex/rules/default.rules`. The
+  fleet cost cap and the cloud-authorization rules still apply. Each
+  repository keeps its own settings for sessions started inside it.
 - `.claude/agents/docs-handoff.md` maintains the handoff records;
   `.claude/skills/delegating-lanes/` points at `docs/DELEGATION.md`; the other
   entries in `.claude/skills/` are symlinks to `.agents/skills/`.

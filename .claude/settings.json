@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash(az:*)",
       "Bash(git status)",
       "Bash(git status:*)",
       "Bash(git diff)",
@@ -23,7 +24,6 @@
       "Bash(python -m pytest tests -q)"
     ],
     "ask": [
-      "Bash(az:*)",
       "Bash(vercel:*)",
       "Bash(pnpm db:migrate:*)",
       "Bash(git push --force:*)",
