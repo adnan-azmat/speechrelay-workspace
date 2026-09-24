@@ -20,7 +20,9 @@ Production changes this session: template deployed as `sr107-tmpfs` (only the
 `384c3b8` cloud-init change; image `cuf`); control `672d1c6` deployed (#237).
 Fleet up 08:58:34–09:38:46Z (40 min 12 s, about $0.46), back at capacity 0
 with 0 instances confirmed. No migration, no legal change. `CRON_SECRET` is
-**not** set (classifier blocked the agent; the owner runs it).
+set in `speechrelay-app` production (random, never printed) and production was
+redeployed (`/api/health` level). A manual sweep trigger was blocked by the
+classifier; the daily cron (03:00 UTC) runs it.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
@@ -48,8 +50,9 @@ all exit 0 on it.
    `PLAYGROUND_UNLIMITED_ACCOUNTS` (owner-approved; ask the owner to approve
    or run the env write, then redeploy). Then: a transcript read (JSONL
    events) on a completed session, the four #87 refusals showing `forbidden`
-   and `4400`, and the cross-principal attach check (two tokens), plus one
-   sweep run if `CRON_SECRET` is set by then.
+   and `4400`, and the cross-principal attach check (two tokens). Read the
+   2026-09-25 03:00 UTC cron result in the Vercel logs (the first sweep with
+   `CRON_SECRET`); a manual `vercel crons run` needs the owner's approval.
 3. **#46/#47: draft the legal rewrite now** (owner, 2026-09-24): short and
    plain, with the consent language, for the owner's review. Do not publish.
 4. **#189: "View in session history"** on a finished session in play (the
@@ -61,11 +64,8 @@ fixture), #130's owner OAuth return with the fleet up, #239, #236, #228,
 
 ## Pending owner questions
 
-No owner input needed for the next session. Owner actions outstanding:
-set `CRON_SECRET` (the command was given in session:
-`openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET production`
-in `speechrelay-control`), and approve the test-account env write when
-asked. Payments wait for the owner's Stripe or merchant-of-record choice.
+No owner input needed for the next session. The owner approves the
+test-account env write when asked. Payments wait for the owner's Stripe or merchant-of-record choice.
 
 ## Live holds and prior-session evidence
 
