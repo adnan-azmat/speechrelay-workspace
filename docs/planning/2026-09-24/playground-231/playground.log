@@ -1,0 +1,40 @@
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-play/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+[WebServer] ⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+Running 6 tests using 1 worker
+[1/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 375
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 375
+signed-out 375 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":16,"rightGap":16,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | button:Menu:solid | a:Sign in with Google or G:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Sign in:solid | a:Privacy Policy:solid | a:Terms of Service:solid
+[2/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 768
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 768
+signed-out 768 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":16,"rightGap":16,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | button:Menu:solid | a:Sign in with Google or G:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Sign in:solid | a:Privacy Policy:solid | a:Terms of Service:solid
+[3/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 1440
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-out 1440
+signed-out 1440 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":340,"rightGap":340,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Sign in:solid | a:Sign in with Google or G:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid
+[4/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 375
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 375
+signed-in 375 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":16,"rightGap":16,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | button:Menu:solid | button:Start microphone:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Dashboard:solid | a:Privacy Policy:solid | a:Terms of Service:solid
+[5/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 768
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 768
+signed-in 768 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":16,"rightGap":16,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | button:Menu:solid | button:Start microphone:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Dashboard:solid | a:Privacy Policy:solid | a:Terms of Service:solid
+[6/6] [chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 1440
+[chromium] › e2e/zz-231.spec.ts:8:9 › signed-in 1440
+signed-in 1440 {"h1":"rgb(244, 242, 236)","howItWorks":"rgb(244, 242, 236)","speakerLimit":"rgb(244, 242, 236)","bodyCopy":"rgb(168, 164, 154)","leftGap":340,"rightGap":340,"overflow":0} 
+  tab: a:Skip to main content:solid | a:SpeechRelay:solid | a:Product:solid | a:Pricing:solid | a:Playground:solid | a:Docs:solid | a:Dashboard:solid | a:Sign out:solid | button:Start microphone:solid | button:Turn sound on:solid | button:Pause example:solid | button:Replay example:solid | a:Product:solid | a:Pricing:solid
+  6 passed (1.2m)

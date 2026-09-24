@@ -1,0 +1,94 @@
+
+> speechrelay-docs@0.0.0 build /home3/adnan/repos/SpeechRelay/speechrelay-docs
+> next build --webpack
+
+▲ Next.js 16.3.5 (webpack)
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+✓ Running next.config.ts took 474ms
+  Skipping creating a lockfile at /home3/adnan/repos/SpeechRelay/speechrelay-docs/.next/lock because we're using WASM bindings
+
+  Creating an optimized production build ...
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+✓ Compiled successfully in 4.6s
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 21 workers ...
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+  Generating static pages using 21 workers (0/20) ...
+⚠ Attempted to load @next/swc-linux-x64-gnu, but an error occurred: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /home3/adnan/repos/SpeechRelay/speechrelay-docs/node_modules/.pnpm/@next+swc-linux-x64-gnu@16.3.5/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node)
+⚠ Attempted to load @next/swc-linux-x64-musl, but an error occurred: /lib64/libc.so: invalid ELF header
+  Generating static pages using 21 workers (5/20) 
+  Generating static pages using 21 workers (10/20) 
+  Generating static pages using 21 workers (15/20) 
+✓ Generating static pages using 21 workers (20/20) in 1141ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /apple-icon.png
+├ ○ /authentication
+├ ○ /batch
+├ ○ /endpoints
+├ ○ /errors
+├ ○ /icon.svg
+├ ○ /limits
+├ ○ /opengraph-image.png
+├ ○ /pricing
+├ ○ /quickstart
+├ ○ /resume
+├ ○ /retention
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /streaming
+└ ○ /twitter-image.png
+
+
+○  (Static)  prerendered as static content
+

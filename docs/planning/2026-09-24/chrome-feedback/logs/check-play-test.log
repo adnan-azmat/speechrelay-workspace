@@ -1,0 +1,45 @@
+
+> speechrelay-play@0.0.0 test /home3/adnan/repos/SpeechRelay/speechrelay-play
+> vitest run
+
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-play
+
+Switched to a new branch 'not-main'
+ ❯ tests/nav.test.tsx (4 tests | 1 failed) 21ms
+     × renders the product destinations in the header and the footer, and no dead link 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/nav.test.tsx > site navigation > renders the product destinations in the header and the footer, and no dead link
+AssertionError: expected [ …(6) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  [
+-   "https://www.speechrelay.online",
+    "https://www.speechrelay.online/pricing",
+    "https://play.speechrelay.online",
+    "https://docs.speechrelay.online",
+    "https://www.speechrelay.online/pricing",
+    "https://play.speechrelay.online",
+
+ ❯ tests/nav.test.tsx:27:65
+     25|     // #185 the footer lists them too, so a reader who reaches the bot…
+     26|     // the page has a way on other than the back button.
+     27|     expect(hrefs.filter((href) => destinations.includes(href))).toEqua…
+       |                                                                 ^
+     28|       "https://www.speechrelay.online",
+     29|       ...destinations,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 22 passed (23)
+      Tests  1 failed | 264 passed (265)
+   Start at  11:50:50
+   Duration  27.10s (transform 3.19s, setup 0ms, import 4.07s, tests 19.93s, environment 3ms)
+
+ ELIFECYCLE  Test failed. See above for more details.

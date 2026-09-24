@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-24** (#234 rolled and checked live, #229 and #167
-closed; #230 is next with the owner's answer recorded)
+Last updated: **2026-09-24** (#230, #235 and #231 closed; chrome and docs
+follow-up from owner feedback; workspace skills added; #237 is next)
 
 ## Maintenance contract
 
@@ -12,62 +12,65 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: [#234 rollout](planning/2026-09-24/rollout/README.md),
-[#229 docs sidebar](planning/2026-09-24/docs-sidebar-229/README.md),
-[#167 live dashboard](planning/2026-09-24/dashboard-167/README.md).
-Prior: [#233 long-session tail](planning/2026-09-23/session-tail/README.md).
-No migration, storage/API activation or legal change happened. One
-owner-approved production data edit reset the owner's playground window
-(DECISIONS 2026-09-24). The fleet is back at capacity 0.
+Latest session evidence: [#235 sign-out](planning/2026-09-24/signout-235/README.md),
+[#231 playground](planning/2026-09-24/playground-231/README.md),
+[chrome feedback and docs review](planning/2026-09-24/chrome-feedback/README.md).
+#230's word counts and cold read are on the issue.
+No migration, storage/API activation, legal change or cloud action happened.
+The fleet is at capacity 0.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | This handoff, lessons, evidence folders |
-| dicon_serve | `99389fe` | #234 test guard, digest pin, AZURE_VALIDATION §30, DECISIONS, traps |
-| speechrelay-www | `7c1a5a9` | unchanged; deployed |
-| speechrelay-docs | `9c157ce` | #229 sidebar; deployed |
-| speechrelay-play | `6164356` | unchanged; deployed |
-| speechrelay-control | `564594d` | unchanged; deployed |
-| speechrelay-status | `7aab6a8` | unchanged; undeployed |
+| workspace | session record commit | skills, this handoff, evidence folders |
+| dicon_serve | `e94e829` | DECISIONS only (skills tracked; centred layout; Product link) |
+| speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
+| speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
+| speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
+| speechrelay-control | `7208fb5` | #235 `signOutAction`; re-pin; deployed |
+| speechrelay-status | `ccf2c00` | re-pin; undeployed |
 
-All four consumers pin www producer `7c1a5a9`. Production Neon has 16 applied
-migrations (`0000`–`0015`). Builds here need `next build --webpack`. Runs are
-rationed: push each repository once per finished task and the workspace once
-per session.
+All four consumers pin www producer `58437d7`. CI passed on every pushed HEAD.
+Production Neon has 16 applied migrations (`0000`–`0015`). Builds here need
+`next build --webpack`. Push each repository once per finished task and the
+workspace once per session.
 
-**The fleet runs `cuf`** (`dicon-serve@sha256:63ab7c43…`, from `bc9846e`, with
-the #233 fix), deployed as `sr234-image-cuf` on the template as last deployed
-(`ef80747^`). `main.bicep` also carries the storage lifecycle policy from
-`ef80747`, which has **never been deployed**; applying it is its own change.
+**The fleet runs `cuf`** (`dicon-serve@sha256:63ab7c43…`, from `bc9846e`),
+deployed as `sr234-image-cuf` on the template as last deployed (`ef80747^`).
+`main.bicep` also carries the storage lifecycle policy from `ef80747`, which has
+**never been deployed**; applying it is its own change.
 
 ## This session
 
-- **#234 closed.** Image published (the first attempt failed on a test
-  reading `docs/` inside the image; fixed in `bc9846e`), fleet rolled at
-  capacity 0, live pass 01:33:11Z–02:18:18Z (45 min 7 s, about $0.51). Three
-  website sessions ending in continuous speech; each live tail matches the
-  fixed engine's decode of the same audio (Slurm 14073), and every worker
-  logged `session.completed`. The session file was deleted.
-- **#229 closed.** Docs topics are a sticky sidebar at ≥64rem and one closed
-  disclosure below it; the topic "Pricing" is now "Pricing and quotas".
-- **#167 closed.** Live, signed in, Slow 3G: `loading.tsx` at ~220 ms, the page
-  at ~2.2 s, no shift, keyboard order checked at 375/768/1440.
-- **Filed:** #235, the dashboard header's unstyled Sign out button.
-- **Not started:** #230.
+- **#230 closed.** Docs rewritten for callers: main text 4500 → 3259 words
+  (the `13635fb` message says 3289; the issue has the measured figure). A tested
+  Node.js WAV script opens the Quickstart. A cold read by a separate agent found
+  five problems; four were fixed. The stream URL stays "ends in `/v1/stream`"
+  because no public host is documented.
+- **#235 closed.** The chrome renders control's sign-out POST with the account
+  link look (fixture evidence).
+- **#231 closed.** The playground card is centred and its headings use the text colour.
+- **Owner feedback, done the same session:** the header's Product link is gone,
+  the footer is a compact two-row layout, the playground chrome shares the
+  card's edges, and the docs ledes are plain sentences. The browser-key route
+  was corrected to `/v1/stream` only.
+- **Skills (owner request):** `.agents/skills/` now has skill-finder,
+  skill-observer, systematic-debugging, verification-before-completion and
+  webapp-testing, with pinned sources and licences, and tracked by owner
+  decision.
+- **Filed:** #236 (API.md lacks the session bounds and key format the docs
+  publish), #237 (centre control's pages).
 
 ## Next session
 
-1. **#230: rewrite the docs for callers, not implementers.** The owner decided
-   that operator-only material leaves the public docs (DECISIONS 2026-09-24,
-   "Operator material leaves the public docs"). Record before/after word
-   counts per page. Get a cold read of the Quickstart from a separate agent
-   that has not seen the code. `/retention` wording stays owner-gated.
-2. **#235: style the dashboard's Sign out button like the other account
-   actions.** It stays a form POST; a shared chrome change goes through www
-   first. Signed-in screenshots use the e2e fixture; a live check is not
-   required.
-3. **#231: playground desktop layout and muted section headings.** UI skill,
-   375/768/1440 screenshots signed out and on the signed-in fixture.
+1. **#237: centre control's pages like the other sites** (owner decision
+   2026-09-24, "Every site follows the centred layout"). Signed-out pages at
+   the card's measure, as play does with `--layout-page`. Dashboard pages
+   centred at the width their tables need. UI skill; screenshots signed out
+   and on a signed-in fixture at 375/768/1440.
+2. **#236: add the session bounds and the `srk_` key format to
+   `dicon_serve/docs/API.md`** from their code sources, then pin them in the
+   docs parity test.
+3. **#232: branded 404 for speechrelay-status.** UI skill; status is not deployed.
 
 ## Pending owner questions
 
