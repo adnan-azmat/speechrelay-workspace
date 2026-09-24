@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-24** (#230, #235 and #231 closed; chrome and docs
-follow-up from owner feedback; workspace skills added; #237 is next)
+Last updated: **2026-09-24** (second session: #238 test-only login built,
+reviewed, deployed and verified live; the storage release is next)
 
 ## Maintenance contract
 
@@ -12,21 +12,23 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session evidence: [#235 sign-out](planning/2026-09-24/signout-235/README.md),
+Latest session: #238's design, review findings and live probes are on the
+issue. Earlier evidence: [#235 sign-out](planning/2026-09-24/signout-235/README.md),
 [#231 playground](planning/2026-09-24/playground-231/README.md),
 [chrome feedback and docs review](planning/2026-09-24/chrome-feedback/README.md).
 #230's word counts and cold read are on the issue.
 No migration, storage/API activation, legal change or cloud action happened.
-The fleet is at capacity 0.
+The only production change: control `02210e1` deployed, and the
+`TEST_LOGIN_SECRET` variable set in `speechrelay-app`. The fleet is at capacity 0.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | skills, this handoff, evidence folders |
-| dicon_serve | `130a75a` | DECISIONS only (skills tracked; centred layout; Product link; unblocking round) |
+| dicon_serve | `d802aef` | DECISIONS only (test login live; permission requests) |
 | speechrelay-www | `58437d7` | #235 sign-out form; Product link removed; two-row footer; deployed |
 | speechrelay-docs | `0f492d1` | #230 rewrite, plain ledes, re-pin; deployed |
 | speechrelay-play | `c9355ce` | #231 centred card; chrome at card width; re-pin; a trap in AGENTS.md; deployed |
-| speechrelay-control | `7208fb5` | #235 `signOutAction`; re-pin; deployed |
+| speechrelay-control | `02210e1` | #238 test-only login and proxy; two traps; deployed, CI green. Local receipt records `test: fail` twice at load ~28 (the integration-timeout trap); a direct `pnpm test` passed 483/483. Re-write the receipt when the node is quieter |
 | speechrelay-status | `ccf2c00` | re-pin; undeployed |
 
 All four consumers pin www producer `58437d7`. CI passed on every pushed HEAD.
@@ -41,54 +43,45 @@ deployed as `sr234-image-cuf` on the template as last deployed (`ef80747^`).
 
 ## This session
 
-- **#230 closed.** Docs rewritten for callers: main text 4500 → 3259 words
-  (the `13635fb` message says 3289; the issue has the measured figure). A tested
-  Node.js WAV script opens the Quickstart. A cold read by a separate agent found
-  five problems; four were fixed. The stream URL stays "ends in `/v1/stream`"
-  because no public host is documented.
-- **#235 closed.** The chrome renders control's sign-out POST with the account
-  link look (fixture evidence).
-- **#231 closed.** The playground card is centred and its headings use the text colour.
-- **Owner feedback, done the same session:** the header's Product link is gone,
-  the footer is a compact two-row layout, the playground chrome shares the
-  card's edges, and the docs ledes are plain sentences. The browser-key route
-  was corrected to `/v1/stream` only.
-- **Skills (owner request):** `.agents/skills/` now has skill-finder,
-  skill-observer, systematic-debugging, verification-before-completion and
-  webapp-testing, with pinned sources and licences, and tracked by owner
-  decision.
-- **Filed:** #236 (API.md lacks the session bounds and key format the docs
-  publish), #237 (centre control's pages).
+- **#238 is live, now `status:review`.** `POST /api/test-login` with the bearer
+  secret signs in the isolated test user for one hour. How to use it, the design
+  and the probes are on the issue. The secret is in
+  `~/.config/speechrelay/test-login-secret` (mode 600); never print it. Its last
+  acceptance item is the live playground checklist below.
+- The security review found a 30-day session slide (fixed, with a test), a
+  missing refusal log (fixed) and a 404 on the rate limit (now 429).
+- The storage release (#107/#87) was not started this session.
 
 ## Next session
 
-The owner lifted #107's hold and wants agents to run signed-in checks
-themselves (DECISIONS 2026-09-24, "Unblocking round" and "A test-only login
-route"). Build the login first so the storage release needs no owner session
-file.
+1. **#107 with #87: the full storage release.** Read #99, #107 and #87 and
+   their DECISIONS entries first. **Check the migration table first:** this
+   handoff has recorded production Neon at `0000`–`0015`, which would mean
+   `0007`–`0012` are already applied. Verify with a read-only query, and put
+   the result on #107 before assuming a migration step. Then: storage enabled
+   and verified end to end with the #238 test user (plus a second account
+   where #107 asks for two), #87's issuer scopes rolled out and checked in a
+   live session (fleet cap about 4 h / $3), then live for all playground users.
+   Update play's `HOW_IT_WORKS_AUDIO` in the same release. The legal rewrite
+   (#46/#47) is the last commit: short and plain, published only after the
+   owner approves every word. Large; it may take more than one session.
+2. **With the fleet up, run the deferred live checks as the test user:**
+   #129, #130, #189, #201. Log in with Playwright's request context (the
+   `Origin` header must be the control origin), and count the playground
+   sessions against the test user's allowance first. This closes #238.
+3. **#237: centre control's pages.** The owner saw on 2026-09-24 that the
+   dashboard and sign-in pages are still wide. It follows the centred-layout
+   decision and uses the speechrelay-ui skill. Do it when the release leaves
+   time, or first if the release is blocked. The test login now makes a signed-in
+   dashboard screenshot possible.
 
-1. **#238: the test-only login route in control.** The agent decides the
-   design; no owner approval is needed, but the security-reviewer pass is.
-   Constraints are on the issue: secret-gated, one isolated test user,
-   refuses cross-site requests, looks like 404 without the secret. Deploy it
-   after review. The secret goes in Vercel's environment and in a local file
-   outside git; never print it.
-2. **#107 with #87: the full storage release.** Read #99, #107 and #87 and
-   their DECISIONS entries first. Order: production migrations `0007`–`0012`
-   (report each), storage enabled and verified end to end with the #238 test
-   user, #87's issuer scopes rolled and checked in a live session (fleet cap
-   about 4 h / $3), then live for all playground users. Update play's
-   `HOW_IT_WORKS_AUDIO` in the same release. The legal rewrite (#46/#47) is
-   the last commit: short and plain, published only after the owner approves
-   every word. Large; it may take more than one session.
-3. **Re-run the deferred live checks with the test user** while the fleet is
-   up: #129, #130, #189, #201.
-
-Then #237, #236, #228, #232, and #52/#53 after the release.
+Then #236, #228, #232, and #52/#53 after the release.
 
 ## Pending owner questions
 
-No owner input needed to start. The owner ran the live checklist on
+No owner input needed to start. The owner asked for `vercel` and the #238 edits to
+run without asking; agents may not change their own permissions, so the rule
+lines were given to the owner to add. Until then `vercel` asks. The owner ran the live checklist on
 2026-09-24: #164 was closed on the owner's instruction and #170 passed.
 #129 and #130 are partly verified and need the fleet up; the owner deferred
 #201 and #189. Once #238 exists, agents re-run these checks themselves.
@@ -110,9 +103,9 @@ Payments wait for the owner's Stripe or merchant-of-record choice after launch.
   the running-fleet evidence already specified.
 - **#173** (speechrelay-control `3b1ba2e`): its signed-in keyboard pass waits
   on #107.
-- A live pass needs a fresh session file from the owner (`signin.mjs`), and
-  the account's rolling 24-hour playground window must have room: count the
-  sessions the pass needs first (LESSONS).
+- A live pass signs in through #238's test login; the test user's rolling
+  24-hour playground window must have room: count the sessions the pass needs
+  first (LESSONS).
 - **#151, #180, #193, #219:** as recorded in their issues.
 - **#155:** its earlier throwaway waitlist row is still there for the owner.
   **#118** stays the prerequisite for the playground waitlist destination.

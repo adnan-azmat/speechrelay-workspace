@@ -282,11 +282,8 @@ record. These are the lessons not already stated there.
 **A lane's build or git failure is usually its sandbox.**
 2026-09-07: three lanes' "Could not parse output from TypeScript's --showConfig" builds exit 0 in the main checkout; OpenCode lanes hit `spawnSync git EPERM` (codex lanes could run `git diff`).
 
-**Run the suite on a cut-off lane's tree before touching it.**
-2026-09-07: the #101 lane changed 82 files without running pytest; testing first made it safe to finish rather than discard.
-
-**A lane told "touch nothing else" may skip the formatter.**
-#100 left `format:check` red in three repos. Running the repo's formatter is integration, done by the orchestrator.
+**Run the suite on a cut-off lane's tree before touching it, and run the formatter yourself after any lane.**
+2026-09-07: the #101 lane changed 82 files without running pytest, and #100 ("touch nothing else") left `format:check` red in three repositories.
 
 **Run the security reviewer on credential or ownership changes even when nothing is expected.**
 2026-09-07: it cleared every fence on the ingestion seam and found unbounded manifest re-reads per page load.
@@ -296,3 +293,6 @@ record. These are the lessons not already stated there.
 
 **Claude Code's auto-mode classifier blocks production actions that DECISIONS already approves.**
 2026-09-24: the CI publish dispatch and a production database read were refused as "Production Deploy" and "Modify Shared Resources" even though approved. Ask the owner to approve the command in session; do not route around the block. Production secrets are not on this machine: control's `DATABASE_URL` comes from `vercel env pull` into a private scratch file, deleted after use.
+
+**Vercel: an environment variable reaches only later deployments, and a POST to an unknown control address answers 200.**
+2026-09-24 (#238): set the variable before pushing, or `vercel redeploy <url> --target production`; compare a hidden route with an unknown address using the same method.
