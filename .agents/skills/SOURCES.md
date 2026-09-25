@@ -12,4 +12,5 @@ again, and update the commit here.
 | skill-finder | written here; pattern after https://github.com/vercel-labs/skills (find-skills) | — | workspace | local-index routing only; no network install |
 | skill-observer | written here; pattern after "task observer" continuous-improvement skills | — | workspace | proposals go to existing records and owner review |
 | speechrelay-ui | https://github.com/pbakaus/impeccable | 83c2c735777c68e30ea536ab9cc97f7843456945 | Apache-2.0 — `speechrelay-ui/LICENSE`, `speechrelay-ui/ATTRIBUTION.md` | condensed reference prose (see its ATTRIBUTION.md) |
+| live-checks | written here (2026-09-25, owner request) from session 8–9 scripts | — | workspace | — |
 | delegating-lanes | written here (`.claude/skills/delegating-lanes/`) | — | workspace | — |

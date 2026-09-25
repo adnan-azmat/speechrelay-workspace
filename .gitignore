@@ -23,6 +23,7 @@
 !/.agents/skills/systematic-debugging/
 !/.agents/skills/verification-before-completion/
 !/.agents/skills/webapp-testing/
+!/.agents/skills/live-checks/
 .claude/skills/neon*/
 skills-lock.json
 .claude/settings.local.json

@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-25** (eighth session: #244 and #243 closed live;
-#245 fixed offline; #246 found; rollout approved; the owner attends next)
+Last updated: **2026-09-25** (ninth session: #246, #245, #130 and #236
+closed live; #93 engineering-go, launch "not yet"; `live-checks` skill built)
 
 ## Maintenance contract
 
@@ -12,91 +12,90 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: comments dated 2026-09-25 session 8 on #244, #243, #245,
-#246, #93, #236 and #130. Evidence:
-[allowance-244/](planning/2026-09-25/allowance-244/) (live checks, script,
-worker logs, screenshot) and
-[long-session-245/](planning/2026-09-25/long-session-245/) (before/after
-decodes, selection replay).
+Latest session: comments dated 2026-09-25 session 9 on #246, #245, #130,
+#236 and #93. Evidence:
+[rollout-245-246/](planning/2026-09-25/rollout-245-246/) (pair, soak,
+cross-account, journey, worker logs, screenshots).
 
 Production changes this session:
 
-- speechrelay-control `fe7d1b7` (#243) and `0f8f001` (#244) deployed by
-  push; no migration.
-- Fleet window 01:45:57–02:06:42Z (20 min 45 s, about $0.24), both tiers
-  back at 0, closed-state probe passing. Worker image unchanged (`cuh`).
-- The limited test user took five grants 01:50–01:58Z (three never used,
-  which release after their tokens expire, #154) and has three sessions of
-  history; its lifetime allowance read 2475 s afterwards.
+- Worker image `cuj` (`sha256:3cb29e55…`, from dicon_serve `172af1a`, CI run
+  36089274812) rolled by deployment `sr246-image-3cb` at capacity 0; it is now
+  the template default.
+- Fleet window 03:22:36–04:31:07Z (68 min 31 s, about $0.78), both tiers back
+  at 0 instances, closed-state probe passing.
+- speechrelay-docs `73f9b89` deployed by push (Limits and Authentication text).
+- Test users: the limited user has 2100 s of lifetime allowance left and used
+  one grant today; the exempt user recorded two sessions
+  (`80608a00…`, `c9b3db10…`).
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, evidence, lessons, doctor's 3–5 task rule |
-| dicon_serve | `9a04445` | #245 harness and selector fix `dfc0dae`, decisions, a trap |
+| workspace | session record commit | handoff, evidence, `live-checks` skill, records |
+| dicon_serve | `c62c882` | #246 `172af1a`, #236 API.md `a2b933f`, `cuj` pin and decisions `d20e6fe`, #93 answer |
 | speechrelay-www | `e2fda34` | unchanged |
-| speechrelay-docs | `5ee7b16` | unchanged |
+| speechrelay-docs | `73f9b89` | #236 parity pins, #246 sentence |
 | speechrelay-play | `b1c86a2` | unchanged |
-| speechrelay-control | `0f8f001` | #243 history order, #244 limited test user |
+| speechrelay-control | `0f8f001` | unchanged |
 | speechrelay-status | `ccf2c00` | unchanged |
 
 dicon_serve's local branch `research/heat4-serving-20260924` (another
 worktree) was not created by these sessions and was left untouched.
 
-Builds here need `next build --webpack`. Scripted live runs: read LESSONS
-("A scripted live playground session wastes grants…", "Every account an
-agent can drive…") first; `allowance-244/allowance.mjs` is the working
-script for both test users.
+Builds here need `next build --webpack`. Live checks: the workspace
+`live-checks` skill (`.agents/skills/live-checks/`, `live.mjs` and
+`fleet.sh`). **Run every live check yourself; never ask the owner to click
+through one** (owner, 2026-09-25).
 
 ## Next session
 
-**The owner attends** (DECISIONS 2026-09-25, "Roll out the #245 and #246
-worker fixes…"). Size: big (one rollout and a long window), so four tasks.
+Runs unattended unless the owner joins; nothing below needs the owner.
+Size: big (signed-in review work in two repositories plus one fleet window),
+so four tasks. Each is in `status:review` only because a live check was
+missing; verify against the issue's acceptance with the `live-checks` skill,
+then close or file the defect found.
 
-1. **#246: one quota-bearing token, one live session.** In dicon_serve,
-   refuse a second concurrent session on the same quota-bearing key at
-   admission, across both containers on a host (the shared host slot
-   directory), with a test that opens two sockets on one key; exempt and
-   fleet principals are unaffected. Commit and push; CI green.
-2. **Roll out #245 + #246 and verify live (approved).** Publish the image
-   from dicon_serve `main` through CI, redeploy only the image after a
-   `what-if` (ingress 0, the `sr239-image-cuh` procedure; add the digest to
-   `check_deploy_assets.py`). One window of at most about 90 min: two sockets
-   on one limited-user token (the second refused before audio), then a 3600 s
-   two-speaker soak of the #245 clip through `api.speechrelay.online` as the
-   #238 test user (token lifetime is 10 min; admission is what it checks),
-   counting words per 5 min by `audio_end_s`. Close #245 and #246 on the
-   results; capacity 0 and hours reported.
-3. **#130 with the owner, in the same window:** the OAuth return, the live
-   cross-account check at control, and the owner's confirmation that the
-   privacy and contact mailboxes are monitored. Then update #93's go/no-go.
-4. **#236: API.md states the session bounds and key format** (owner: keep
-   them public). Add them with their code sources in dicon_serve
-   `docs/API.md`; check speechrelay-docs' parity test still pins them.
+1. **#108 and #172: history and session detail, live.** As the exempt test
+   user with stored sessions: history loading, empty, stale and failed-sync
+   states (fixtures where live cannot produce one), the detail view, delete,
+   and keyboard use on a long transcript; screenshots at 375/768/1440.
+2. **#132 and #154: the signed-in mutation journey, live.** Session delete,
+   retention save and a playground start from the app's own origin succeed;
+   missing and foreign `Origin` are refused before auth. For #154, as the
+   limited user: a session the fleet refuses before audio does not use up a
+   free session (the grant reads `released` after its token expires).
+3. **One fleet window: #201's stalled finish and #92's drain.** Retest the
+   stalled-finish path of #201 now that #240 is live; then scale in with one
+   session open and read whether `drain-dicon` ran before the instance went
+   (#92). Capacity 0 and hours reported.
+4. **#53 and #52: judge closure; #99's deletions.** #53's lag and memory
+   passed on 2026-09-24 and its identity failure is fixed and passed live
+   today on one session: close #53 or name what is missing; decide #52 the same
+   way. Read the exempt test user's whole-history erasure (requested
+   2026-09-24 16:58Z) after the 2026-09-26 03:00Z cron, and whether the sweep
+   has deleted anything yet.
 
 Then #232 and #228.
 
 ## Pending owner questions
 
-None open. Decided later by the owner: the operating model at launch
-(windows or always on), public exposure and the launch itself (#93), and an
-alert channel (#41). Payments still wait for the merchant-of-record choice.
+None open. #93's operating model and launch: the owner answered "not yet"
+(2026-09-25); ask again only when the owner raises it. Alerts (#41) and
+payments (merchant of record) stay decided-later.
 
 ## Live holds and prior-session evidence
 
-- **#93:** `status:blocked`. The allowance item ran: the daily limit and
-  sequential replay hold; concurrent replay is #246. Remaining owner steps:
-  #130, mailboxes, operating model, exposure and launch. Nothing exposed.
-- **#245:** fixed in code (`dfc0dae`), verified offline; production still
-  runs `cuh`. No long-session claim until task 2's soak passes. The second
-  speaker keeps words but changes label when Sortformer moves slots.
+- **#93:** `status:blocked`, engineering go; only the owner's launch decision
+  remains. Nothing exposed.
+- **#246 residual:** two sockets routed to different worker VMs each get a
+  session; windows run one VM.
 - **#92** is in review (the drain hook before scale-in is unverified).
   **#41** has no alert channel; whoever runs a window watches the probe.
 - **Storage** (#107 closed): a deletion by the retention sweep is still
-  unobserved; the #238 test user's whole-history erasure (requested
-  2026-09-24 16:58Z) should read `complete` after the 2026-09-26 03:00Z cron
-  — check it.
-- **#87** refusals and ownership are verified live at the worker. API access
-  stays closed. **#201:** the stalled path was not reproduced.
+  unobserved (task 4).
+- **#87** refusals and ownership are verified live at the worker and now at
+  control. API access stays closed. **#201:** the stalled path was not
+  reproduced (task 3).
 - **#155:** its throwaway waitlist row is still there for the owner. **#118**
   remains the prerequisite for the playground waitlist destination.
 

@@ -1,0 +1,2 @@
+exempt-state.json __Secure-authjs.session-token domain=app.speechrelay.online httpOnly=True secure=True sameSite=Lax
+limited-state.json __Secure-authjs.session-token domain=app.speechrelay.online httpOnly=True secure=True sameSite=Lax

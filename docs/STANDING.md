@@ -102,6 +102,12 @@ When a fact here stops being true, change it or delete it.
   handoff, each with a recommended option. Silence is not approval.
   (DECISIONS: "2026-09-25 — Each handoff names three to five tasks, by size";
   "Session size and question timing (owner, 2026-09-15, during #103)")
+- **Agents run every live check a test account can drive (owner,
+  2026-09-25)**, with the `live-checks` skill (`live.mjs`, `fleet.sh`) and the
+  two test-login users, and never ask the owner to click through one. Only a
+  third-party screen no test account passes (Google's or GitHub's own page) is
+  out of reach; drive everything up to it and from its stored callback on.
+  (DECISIONS: "2026-09-25 — Agents run live checks themselves…")
 - Tests cover real behaviour and failure modes, not every line; concise code and
   tests, no bloat. (DECISIONS: "Tests and code style (owner, 2026-09-15, during
   #103)")
@@ -163,9 +169,9 @@ When a fact here stops being true, change it or delete it.
   expired; play stops offering "Try again" after three refused presses (#154,
   control `cf6d629`, play `44531a4`). (DECISIONS: "2026-09-17 — A refused
   playground session is free; the owner checks signed-in flows live")
-- Signed-in playground flows (#129, #130, #170) are checked by the owner from a
-  short script the orchestrator provides; signed-out states are verified live
-  and signed-in states with e2e fixtures first. (Same DECISIONS entry.)
+- Signed-in playground flows are checked live by the agent as the test-login
+  users (superseding "the owner checks signed-in flows live" of 2026-09-17;
+  DECISIONS 2026-09-25); e2e fixtures still come first.
 - Playground copy sets no timeframe for capacity and promises no wait: the
   at-capacity state says the session was not started and capacity is limited;
   the www note says a session may be refused. (DECISIONS: "2026-09-17 — The
@@ -330,14 +336,13 @@ When a fact here stops being true, change it or delete it.
 - Real-domain TS measurement uses one harness on AMI-SDM and NOTSOFAR ≤4
   speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
   measurement uses both corpora (#78, owner, 2026-09-15)")
-- **No long-session claim:** in a 3600 s soak the second speaker's words
-  went mostly missing from minute 25 to 50 (#245, 2026-09-24). The cause is
-  the slot selector (a speaker Sortformer moves to a new slot waited for the
-  old slot's lifetime total); dicon_serve `dfc0dae` fixes it offline on the
-  same clip, and the speaker continues under a new label. The claim stays
-  blocked until the approved rollout's production soak passes. Four
-  two-speaker sessions per `F16als_v6` held flat on three machines (#52),
-  which is evidence, not a published figure.
+- **Long sessions: one production soak passes (2026-09-25, #245 closed).**
+  With image `cuj` a 3600 s two-speaker soak through `api.speechrelay.online`
+  kept the second speaker at 396–521 words per 5 minutes from minute 25, under
+  a new label `speaker_2` when Sortformer moves it; lag flat. One clip, one
+  run: evidence, not a published long-session figure. Four two-speaker
+  sessions per `F16als_v6` held flat on three machines (#52), also evidence
+  only.
 - #112 is closed as measured/no-build: the whole-meeting voice check separates,
   the causal one at lock time does not, and reject-on-ambiguity and cache
   profile are refuted. (DECISIONS: "2026-09-16 — #112: the causal voice check
@@ -425,8 +430,14 @@ When a fact here stops being true, change it or delete it.
   parameter signs in `test-login-user` (exempt, on
   `PLAYGROUND_UNLIMITED_ACCOUNTS`); `?user=limited` signs in
   `test-login-limited`, which must never be added to that list. Each is
-  isolated, one live session each, fixed one-hour expiry. (DECISIONS:
+  isolated, one live session each, fixed one-hour expiry. The limited user's
+  lifetime allowance read 2100 s after session 9. (DECISIONS:
   "2026-09-25 — A non-exempt test login for allowance checks…")
+- **A quota-bearing key has one live session per host (#246, dicon_serve
+  `172af1a`, image `cuj`).** A second create is refused `overload` before
+  audio, within a worker and across both containers (a per-key `flock` under
+  `DICON_HOST_SLOT_DIR/keys/`). Keys without a quota and the fleet credential
+  are unaffected; sockets on different VMs are not covered.
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
@@ -439,16 +450,15 @@ When a fact here stops being true, change it or delete it.
   lifecycle module changes. Governing law and a liability cap wait for the
   merchant of record. (DECISIONS: "2026-09-24 — The legal rewrite is
   approved and published…")
-- **#93 readiness is built and stops at go/no-go (2026-09-24, session 7).**
-  Engineering is ready for a windowed launch; the owner's steps remain
-  (#130 OAuth return, #244, mailboxes, operating model, exposure and launch).
-  Report: <https://claude.ai/artifact/N1Tzkb5yNbojowNoTfD4s6> and workspace
-  `docs/planning/2026-09-25/launch-93/`. Windows, checks, cost and rollback
-  follow dicon_serve `docs/OPERATING_WINDOW.md`; `scripts/readiness_probe.py`
-  is the credential-free check. (DECISIONS: "The overnight session builds #93
-  launch readiness…") Session 8 ran the allowance item live: the daily limit
-  and sequential token replay hold; two sockets opened at once on one token
-  each get the full grant (#246).
+- **#93: engineering go, launch not yet (2026-09-25, session 9).** Every
+  acceptance item passed live on production (new account journey, record
+  on/off, erasure, retention, cross-account at worker and control, allowance
+  and concurrent replay, busy, offline, refused states, 3600 s soak). The
+  owner answered "not yet" to the operating model and launch; both stay the
+  owner's. Report: <https://claude.ai/artifact/N1Tzkb5yNbojowNoTfD4s6>,
+  workspace `docs/planning/2026-09-25/launch-93/` and `rollout-245-246/`.
+  Windows follow dicon_serve `docs/OPERATING_WINDOW.md`. (DECISIONS:
+  "2026-09-25 — Agents run live checks themselves…")
 
 ## Corrections that prevent repeated work
 
@@ -525,10 +535,9 @@ When a fact here stops being true, change it or delete it.
 
 ## What the owner must eventually supply
 
-- Confirmation that the published privacy and contact mailboxes are monitored.
-- An independently signed-in OAuth account, driven by the owner, for #107's
-  final verification.
-- Approval of the concrete release receipt and of any public exposure.
+- The operating model at launch (windows or always on), approval of the
+  release receipt and of public exposure (#93). The mailboxes are confirmed
+  monitored (2026-09-25).
 
 Ask only when the relevant task has a reviewable result.
 
@@ -570,8 +579,9 @@ Ask only when the relevant task has a reviewable result.
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).
 
-- **Signed-in website runs are scripted from an owner-saved session (#233,
-  2026-09-23).** The owner runs
+- **Signed-in website runs use the test login now** (`live-checks` skill);
+  the owner-saved-session route below is historical. **Signed-in website runs
+  were scripted from an owner-saved session (#233, 2026-09-23).** The owner runs
   `docs/planning/2026-09-23/session-tail/signin.mjs` on their own machine and
   copies the session file to a `chmod 700` cluster folder; it is never pasted
   and is deleted after the pass. Headless Chromium plays a WAV as the

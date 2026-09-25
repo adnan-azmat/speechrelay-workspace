@@ -1,0 +1,2 @@
+2026-09-25T03:22:46.656Z test-login {"kind":"limited","status":200}
+2026-09-25T03:22:47.363Z account {"signed_in":true,"name":"Limited test user","provider":"test-login","remaining_seconds":2475}

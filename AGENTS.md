@@ -172,8 +172,11 @@ Use other available design skills when the task benefits from them, such as
 `dataviz` for charts or `svg-design` for icons, within the same authorities.
 Routine UI acceptance requires inspected screenshots at 375, 768 and 1440px
 and keyboard/focus evidence (owner, 2026-09-22). Agents may accept that evidence;
-brand changes, legal wording, storage/access activation and explicitly required
-live-account checks retain their existing owner gates. Fixture evidence is not
+brand changes, legal wording and storage/access activation retain their
+existing owner gates. Live-account checks are the agent's own job, run with the
+test-login users and the [live-checks skill](.agents/skills/live-checks/SKILL.md);
+never ask the owner to click through a check a test account can drive (owner,
+2026-09-25). Fixture evidence is not
 live integration proof. The skill grants no deployment or exposure permission.
 
 ## Rules that apply everywhere

@@ -1,0 +1,7 @@
+2026-09-25T04:10:14.349Z signed-out-playground {"at":"https://play.speechrelay.online/","startButtons":0}
+2026-09-25T04:10:19.109Z sign-in-page {"at":"https://app.speechrelay.online/signin?callbackUrl=https://app.speechrelay.online/playground","providers":["Continue with GitHub","Continue with Google"]}
+2026-09-25T04:10:20.014Z to-provider {"host":"accounts.google.com","redirect_uri":"https://app.speechrelay.online/api/auth/callback/google","storedCallback":"https://app.speechrelay.online/playground"}
+2026-09-25T04:10:24.091Z test-login 200
+2026-09-25T04:10:26.604Z returned {"at":"https://play.speechrelay.online/","startButtons":1,"header":"Skip to main content SpeechRelay Pricing Playground Docs Test user Dashboard Sign out"}
+2026-09-25T04:11:02.117Z session {"type":"session.completed","reason":"end_of_stream","audio_seconds":30.9215625,"finals":2,"session_id":"c9b3db10a6784540b66aeb1a94d807ac"}
+2026-09-25T04:11:04.024Z page "Hear the conversation take shape. Session complete Final transcript received. Session length: 00:30 Transcript ● Speaker 1 Has its own track ■ Speaker 2 Has its own track ●Speaker 1 saturday august fifteenth the sea unbroken all round no land in ■Speaker 2 the paris plant like that at the crystal palace was a temporary ●Speaker 1 sight the horizon seems ■Speaker 2 exhibit the london plant was less temporary ●Speaker 1 extremely ■Speaker 2 but not permanent supplying before it was torn out no fewer than three thousand lamps in hotels churches stores and dwellings in the vicinity of folbourne ●S"

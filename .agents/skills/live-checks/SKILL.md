@@ -1,0 +1,50 @@
+---
+name: live-checks
+description: Use for any live check on production SpeechRelay — a signed-in playground session, the sign-in return, history, cross-account refusal, quota and allowance, a worker rollout or a soak. The agent runs these itself with the two test-login users and a fleet window; it does not ask the owner to click through them.
+---
+
+# Live checks
+
+**The owner does not run checks an agent can run** (owner, 2026-09-25:
+"these kinda checks, do yourself, no need to concern me"). Before asking the
+owner for any live step, check whether the tools below can drive it. Only a
+third-party screen no test account can pass (Google's or GitHub's own sign-in
+page) is out of reach, and even there drive everything up to that page and
+from its stored callback onwards, as `journey` does.
+
+## Tools
+
+`scripts/live.mjs` (Node, uses play's Playwright) and `scripts/fleet.sh`.
+Run `node live.mjs` with no step, or read its header, for the step list.
+
+| need | command |
+| --- | --- |
+| open / close a window | `fleet.sh open`, then `fleet.sh timer 95` in the background; `fleet.sh logs <dir>` and `fleet.sh close` at the end |
+| which image is running | `fleet.sh images` |
+| sign in a test user | `live.mjs login --as exempt` (no limits, #238) or `--as limited` (300 s grants, 3600 s lifetime, five grants a day, #244) |
+| a recorded session | `live.mjs record <clip> [seconds] --as exempt --out <dir>` |
+| history / sync-on-view | `live.mjs history [session-id]`: a session's row exists only after its owner lists history |
+| another account cannot read it | `live.mjs cross <id> --as exempt` (positive control), then `--as limited`: every path must be `identical` to an unknown id |
+| one token, two sockets (#246) | `live.mjs pair <clip> --as limited` |
+| the signed-out journey to a session (#130) | `live.mjs journey <clip-with-5-s-lead-silence>` |
+| a long soak through production | `live.mjs token-file`, then `DICON_BEARER="$(cat ~/.cache/speechrelay-live/token)" python dicon_serve/scripts/soak_concurrent.py <wav> --sessions 1 --record-partials --json <out>` |
+
+Clips: `/home3/adnan/data/TS_ASR/long_session_245/clip/` (`mix_2spk_120s.wav`,
+`mix_2spk_3600s.wav`; hashes in their `.json` sidecars). Build short clips in
+the scratchpad and `test -s` them first.
+
+## Rules
+
+- The standing fleet rule applies: capacity back to 0, hours reported, and
+  the window's cost in the issue. Deploys, ingress changes and anything not in
+  `dicon_serve/docs/DECISIONS.md` keep their owner gates; this skill grants
+  none.
+- Session cookies and tokens stay in `~/.cache/speechrelay-live` (mode 700);
+  never commit or print them. Delete the folder after a pass if it held a
+  token.
+- The limited user's grants are scarce (five a day, lifetime 3600 s). Spend
+  them only on what needs a quota; use the exempt user otherwise.
+- Commit the logs and screenshots a check produced under the workspace's
+  `docs/planning/<date>/<task>/` as evidence, and inspect every screenshot.
+- Read LESSONS "A scripted live playground session wastes grants…" before a
+  browser run.

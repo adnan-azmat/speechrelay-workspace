@@ -1,0 +1,8 @@
+2026-09-25T04:33:34.246Z cross {"kind":"exempt","path":"/api/sessions/<id>","target":{"status":200,"redirect":null,"length":1154},"unknown":{"status":404,"length":60},"identical":false}
+2026-09-25T04:33:34.877Z cross {"kind":"exempt","path":"/api/sessions/<id>/download?format=json","target":{"status":200,"redirect":null,"length":835},"unknown":{"status":404,"length":60},"identical":false}
+2026-09-25T04:33:36.193Z cross {"kind":"exempt","path":"/api/sessions/<id>/download?format=audio","target":{"status":303,"redirect":"https://speechrelayartifacts.blob.core.windows.net","length":0},"unknown":{"status":404,"length":60},"identical":false}
+2026-09-25T04:33:37.043Z cross {"kind":"exempt","path":"/dashboard/sessions/<id>","target":{"status":200,"redirect":null,"length":24093},"unknown":{"status":200,"length":18757},"identical":false}
+2026-09-25T04:33:44.074Z cross {"kind":"limited","path":"/api/sessions/<id>","target":{"status":404,"redirect":null,"length":60},"unknown":{"status":404,"length":60},"identical":true}
+2026-09-25T04:33:44.277Z cross {"kind":"limited","path":"/api/sessions/<id>/download?format=json","target":{"status":404,"redirect":null,"length":60},"unknown":{"status":404,"length":60},"identical":true}
+2026-09-25T04:33:44.478Z cross {"kind":"limited","path":"/api/sessions/<id>/download?format=audio","target":{"status":404,"redirect":null,"length":60},"unknown":{"status":404,"length":60},"identical":true}
+2026-09-25T04:33:44.712Z cross {"kind":"limited","path":"/dashboard/sessions/<id>","target":{"status":200,"redirect":null,"length":18773},"unknown":{"status":200,"length":18773},"identical":true}
