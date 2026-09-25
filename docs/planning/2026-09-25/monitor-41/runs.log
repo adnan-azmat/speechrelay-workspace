@@ -1,0 +1,12 @@
+{"at":"2026-09-25T10:50:12.405Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T10:55:12.421Z","checks":{"control":"down 404","api":"ok 200"},"mail":{"at":"2026-09-25T10:55:12.421Z","subject":"SpeechRelay monitor: control down","ok":true}}
+{"at":"2026-09-25T11:00:12.591Z","checks":{"control":"ok 200","api":"ok 200"},"mail":{"at":"2026-09-25T11:00:12.591Z","subject":"SpeechRelay monitor: control recovered","ok":true}}
+{"at":"2026-09-25T11:05:12.405Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:10:12.394Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:15:12.400Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:20:12.402Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:25:12.394Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:30:12.502Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:35:12.596Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T11:40:12.386Z","checks":{"control":"ok 200","api":"ok 200"},"mail":null}
+{"at":"2026-09-25T12:10:12.387Z","checks":{"control":"ok 200","api":"closed 530"},"mail":{"at":"2026-09-25T12:10:12.387Z","subject":"SpeechRelay monitor: api recovered","ok":true}}

@@ -27,7 +27,8 @@ Run `node live.mjs` with no step, or read its header, for the step list.
 | another account cannot read it | `live.mjs cross <id> --as exempt` (positive control), then `--as limited`: every path must be `identical` to an unknown id |
 | one token, two sockets (#246) | `live.mjs pair <clip> --as limited` |
 | the signed-out journey to a session (#130) | `live.mjs journey <clip-with-5-s-lead-silence>` |
-| a long soak through production | `live.mjs token-file`, then `DICON_BEARER="$(cat ~/.cache/speechrelay-live/token)" python dicon_serve/scripts/soak_concurrent.py <wav> --sessions 1 --record-partials --json <out>` |
+| a long soak through production | `live.mjs token-file`, then `DICON_BEARER="$(cat ~/.cache/speechrelay-live/token)" python dicon_serve/scripts/soak_concurrent.py <wav> --sessions 1 --min-seconds 3600 --record-partials --json <out>`. **`--min-seconds` sets how much audio is streamed** (default 120, it truncates the clip): 3000 on a 3600 s clip streamed 3000 s (2026-09-25). One exempt token may open several sockets (no quota, so no #246 slot). Score with `docs/planning/2026-09-25/soak-53/words_per_5min.py` |
+| what the playground shows for a drain (#92, #247) | `node docs/planning/2026-09-25/drain-92/drain.mjs <clip-with-5-s-lead-silence> <out>` after `login`; when it writes `<out>/streaming`, `az vmss scale -g speechrelay-dev -n dicon-workers --new-capacity 0 -o none` with ingress up, then `fleet.sh close` |
 
 Clips: `/home3/adnan/data/TS_ASR/long_session_245/clip/` (`mix_2spk_120s.wav`,
 `mix_2spk_3600s.wav`; hashes in their `.json` sidecars). Build short clips in
@@ -57,6 +58,11 @@ the scratchpad and `test -s` them first.
   `--query` on every command whose output lands in a committed log (the
   first `fleet.sh close` wrote the scale-set JSON, subscription IDs included,
   into a log that had to be cut before commit).
+- **The #41 monitor watches every window.** Opening a window is silent (`api`
+  530 → 200 are both healthy). Scaling the workers in while ingress is up (a
+  drain check) makes `/ready` fail, so the owner gets "api down" and, after
+  the close, "api recovered"; say so in the issue. `fleet.sh close` takes
+  ingress first and sends nothing.
 - Session 10's checks beyond these steps (origin refusals, grant release,
   a stalled finish, a watched drain, the dashboard review) are in
   `docs/planning/2026-09-25/review-session-10/` (`checks.mjs`, `review.mjs`).

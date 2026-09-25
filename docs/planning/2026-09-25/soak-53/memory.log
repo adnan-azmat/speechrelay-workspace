@@ -1,0 +1,109 @@
+== 10:09:58Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=17.98% mem=1.639GiB / 6GiB
+dicon-serve-1 cpu=6.58% mem=1.643GiB / 6GiB
+Mem:           32088        3978       21677           4        6432       27634
+
+[stderr]
+
+== 10:19:41Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=489.11% mem=1.915GiB / 6GiB
+dicon-serve-1 cpu=637.35% mem=1.916GiB / 6GiB
+Mem:           32088        4505       21146           4        6436       27106
+
+[stderr]
+
+== 10:29:35Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=572.60% mem=1.915GiB / 6GiB
+dicon-serve-1 cpu=671.31% mem=1.925GiB / 6GiB
+Mem:           32088        4528       21121           4        6438       27084
+
+[stderr]
+
+== 10:39:23Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=571.14% mem=1.915GiB / 6GiB
+dicon-serve-1 cpu=721.19% mem=1.926GiB / 6GiB
+Mem:           32088        4528       21119           4        6440       27084
+
+[stderr]
+
+== 10:49:03Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=792.91% mem=1.915GiB / 6GiB
+dicon-serve-1 cpu=587.64% mem=1.925GiB / 6GiB
+Mem:           32088        4657       20988           4        6442       26954
+
+[stderr]
+
+== 10:58:46Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=595.52% mem=1.915GiB / 6GiB
+dicon-serve-1 cpu=603.66% mem=1.926GiB / 6GiB
+Mem:           32088        4515       21128           4        6443       27096
+
+[stderr]
+
+---- 3600 s rerun
+== 11:10:45Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=450.86% mem=1.934GiB / 6GiB
+dicon-serve-1 cpu=480.02% mem=1.969GiB / 6GiB
+Mem:           32088        4582       21060           4        6445       27029
+
+[stderr]
+
+== 11:20:30Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=698.46% mem=1.935GiB / 6GiB
+dicon-serve-1 cpu=640.57% mem=1.97GiB / 6GiB
+Mem:           32088        4586       21055           4        6446       27026
+
+[stderr]
+
+== 11:30:24Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=480.06% mem=1.935GiB / 6GiB
+dicon-serve-1 cpu=493.43% mem=1.969GiB / 6GiB
+Mem:           32088        4599       21040           4        6448       27012
+
+[stderr]
+
+== 11:40:17Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=562.90% mem=1.935GiB / 6GiB
+dicon-serve-1 cpu=573.24% mem=1.981GiB / 6GiB
+Mem:           32088        4606       21032           4        6449       27005
+
+[stderr]
+
+== 11:50:02Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=647.62% mem=1.935GiB / 6GiB
+dicon-serve-1 cpu=586.36% mem=1.981GiB / 6GiB
+Mem:           32088        4742       20894           4        6451       26869
+
+[stderr]
+
+== 11:59:59Z
+Enable succeeded: 
+[stdout]
+dicon-serve-0 cpu=629.89% mem=1.936GiB / 6GiB
+dicon-serve-1 cpu=438.68% mem=1.981GiB / 6GiB
+Mem:           32088        4599       21036           4        6452       27013
+
+[stderr]
+

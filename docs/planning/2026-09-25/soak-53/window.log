@@ -1,0 +1,9 @@
+scale requested 10:05:58Z
+ready 10:08:45Z
+timer reset 11:01:09Z for the 3600 s rerun
+closed 12:07:14Z
+dicon-ingress	0
+dicon-workers	0
+dicon-workers instances: 0
+dicon-ingress instances: 0
+probe closed: pass

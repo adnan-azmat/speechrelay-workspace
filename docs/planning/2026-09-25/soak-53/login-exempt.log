@@ -1,0 +1,4 @@
+2026-09-25T10:09:44.718Z test-login {"kind":"exempt","status":200}
+2026-09-25T10:09:44.937Z account {"kind":"exempt","signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}
+2026-09-25T11:01:20.006Z test-login {"kind":"exempt","status":200}
+2026-09-25T11:01:20.158Z account {"kind":"exempt","signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}

@@ -338,9 +338,12 @@ When a fact here stops being true, change it or delete it.
   speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
   measurement uses both corpora (#78, owner, 2026-09-15)")
 - **Publish no capacity or session-length figure (owner, 2026-09-25).** #52
-  closed as measured; #53 closes after four concurrent 3600 s two-speaker
-  sessions pass on `cuj` in one window. Public copy stays qualitative.
-  (DECISIONS: "2026-09-25 — #41 gets a free monitor…")
+  closed as measured; #53 closed 2026-09-25 (session 11) after four concurrent
+  3600 s two-speaker sessions passed on `cuj` in one window (lag and memory
+  flat, the #245 speaker rule passing in every session; workspace
+  `docs/planning/2026-09-25/soak-53/`). Public copy stays qualitative.
+  (DECISIONS: "2026-09-25 — #41 gets a free monitor…"; "2026-09-25 — #41's
+  monitor is live…")
 - **Long sessions: one production soak passes (2026-09-25, #245 closed).**
   With image `cuj` a 3600 s two-speaker soak through `api.speechrelay.online`
   kept the second speaker at 396–521 words per 5 minutes from minute 25, under
@@ -455,12 +458,19 @@ When a fact here stops being true, change it or delete it.
   lifecycle module changes. Governing law and a liability cap wait for the
   merchant of record. (DECISIONS: "2026-09-24 — The legal rewrite is
   approved and published…")
-- **Alerts (#41): a free Cloudflare Worker monitor (owner, 2026-09-25).** A
-  cron-triggered Worker checks control's `/api/health` (and `api` `/ready`
-  during a window) and emails the owner's forwarding address through Email
-  Routing, on the free tier, with the Cloudflare credentials already on this
-  machine and no Actions minutes. A paid tier or a new account in the owner's
-  name is still a question. (Same DECISIONS entry.)
+- **Alerts (#41): the free monitor is live (2026-09-25, session 11).** The
+  Cloudflare Worker `speechrelay-monitor` (dicon_serve `deploy/monitor/`,
+  `1ee85f7`) checks control's `/api/health` and `api` `/ready` every five
+  minutes and mails the owner's verified Email Routing address from
+  `monitor@speechrelay.online` only when a check turns down or recovers. `api`
+  530 (window closed) is healthy; `api` answering an error while ingress is
+  up but workers are gone is down, so scaling the workers in before ingress
+  (as a drain check does) sends a real "api down" and then "api recovered".
+  Free plan, no route, no `workers.dev` address; state in one SQLite Durable
+  Object; each run logs one summary line (`wrangler tail`). Proven by a forced
+  failure; the owner received both mails. A paid tier or a new account in the
+  owner's name is still a question. (DECISIONS: "2026-09-25 — #41's monitor
+  is live…")
 - **#93 is parked (owner, 2026-09-25):** every session's closing questions
   carry a one-line reminder of #93 until the owner decides how to serve live
   traffic. (Same DECISIONS entry.)
@@ -502,9 +512,11 @@ When a fact here stops being true, change it or delete it.
   retention is Off, so the 2026-09-26 03:00Z cron should hide its sessions;
   set it back to 30 days after reading.
 - **A scale-in drains first (#92, 2026-09-25).** `drain-dicon` runs before the
-  worker goes: an open session gets `drain.notice`, then 45 s later
-  `session.completed` `cancelled`, `not_ready` and close 1013. What the
-  playground page shows for that sequence is unchecked.
+  worker goes: an open session gets `drain.notice`, then about 45 s later
+  `session.completed` `cancelled` and a close (1013 after `not_ready` to an API
+  client in session 10; 1001 with no error frame to the browser in session
+  11). The playground page shows nothing at the notice and then "Session
+  complete · Final transcript received." over a cut transcript: #247.
 - History and session detail are verified live (#108, #172 closed
   2026-09-25); history rows render times through `LocalTime` and lengths
   through `durationLabel` (control `321a03c`, `a1f1afa`).
@@ -591,7 +603,17 @@ Ask only when the relevant task has a reviewable result.
   bumping it needs a browser download.
 - `dicon_serve/.env` is untracked and holds live credentials, including
   Cloudflare API tokens (not all of them valid for DNS). Never `git add -A`, and
-  never print a token.
+  never print a token. The workspace settings deny reading it, so its
+  Cloudflare tokens were copied (by the owner) to
+  `~/.config/speechrelay/cf/<name>` (mode 600): `cloudflare_token` (zone DNS
+  and Email Routing read), `cf_t2` (reads Workers scripts), `cf_t3` (account
+  token: reads Workers scripts and Email Routing), `cf_zonesettings`. None can
+  write a Worker. `~/.config/speechrelay/cf/workers` is the owner's Workers
+  token, kept at the owner's choice (2026-09-25) for redeploying the monitor:
+  `CLOUDFLARE_API_TOKEN=$(cat …/cf/workers)` with `CLOUDFLARE_ACCOUNT_ID` from
+  `GET /accounts`, never printed. A `!` command in Claude Code has no keyboard
+  input, so `read -s` there writes nothing; the owner types secrets in their
+  own terminal.
 - Email: Cloudflare Email Routing forwards `privacy@`, `contact@`, `support@`,
   `security@` and `dmarc@` to the owner's mailbox; it only receives. List the
   zone's records rather than guessing DKIM selector names, and test delivery
