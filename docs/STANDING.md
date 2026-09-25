@@ -555,6 +555,13 @@ When a fact here stops being true, change it or delete it.
   per-request nonce from `src/proxy.ts`. No report-only header, no report
   endpoint. A cross-origin `fetch` a page makes must be in its `connect-src`
   (www names the app for the waitlist post; play names the app and worker).
+- **The key store throws only `KeyStoreError`** (#217, control `6a19a1f`):
+  operation, `classifyFailure` class and status, no cause, through `guarded`
+  in `keystore/record.ts`. A new store method goes through `guarded`, and a new
+  catch around one logs `classifyFailure`, never `describeError`. The bounded,
+  read-only Table inventory is `scanKeyInventory` (#218, control `96396d5`); do
+  not extend `TableKeyStore.list` for recovery work. One read-only live scan is
+  authorized (DECISIONS 2026-09-25, thirteenth session).
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not

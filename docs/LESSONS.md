@@ -48,6 +48,7 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 **A stub must behave like the real thing, or you will "fix" correct code — or pass broken code.**
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
 2026-09-23 (#215): the ported #212 symptom test passed against the old code because the shared blob fake ignored `limit`; the real adapter stops at it. Run a regression port against the old code and see it fail.
+2026-09-25 (#218): an SDK over a fake transport that answers without real I/O never lets a `setTimeout` deadline fire, so a loop over empty pages spun until the test worker died. Check the wall clock in the loop too; a real network hides this.
 
 **A CI conclusion does not say whether the gate ran.**
 Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
