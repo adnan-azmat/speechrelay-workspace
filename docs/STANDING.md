@@ -446,6 +446,8 @@ When a fact here stops being true, change it or delete it.
   audio, within a worker and across both containers (a per-key `flock` under
   `DICON_HOST_SLOT_DIR/keys/`). Keys without a quota and the fleet credential
   are unaffected; sockets on different VMs are not covered.
+- The control sign-in panel keeps the full column width and centres its
+  contents (owner, 2026-09-25; control `ffd240b`).
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
@@ -515,8 +517,9 @@ When a fact here stops being true, change it or delete it.
   worker goes: an open session gets `drain.notice`, then about 45 s later
   `session.completed` `cancelled` and a close (1013 after `not_ready` to an API
   client in session 10; 1001 with no error frame to the browser in session
-  11). The playground page shows nothing at the notice and then "Session
-  complete · Final transcript received." over a cut transcript: #247.
+  11). Since play `91f645c` (#247, verified live) the page warns at the
+  notice and titles a completion whose `reason` is not `end_of_stream`
+  "Session ended early"; visitor copy never says "fleet".
 - History and session detail are verified live (#108, #172 closed
   2026-09-25); history rows render times through `LocalTime` and lengths
   through `durationLabel` (control `321a03c`, `a1f1afa`).
@@ -543,9 +546,15 @@ When a fact here stops being true, change it or delete it.
 - All four front ends set security response headers, serve prerendered
   documents with `public, max-age=300, stale-while-revalidate=86400`, and keep
   every `speechrelay-app` response `private, no-store`; `pnpm check-bundle`
-  guards first-load JavaScript against a committed per-route budget. The strict
-  CSP is `Content-Security-Policy-Report-Only`: a nonce would forfeit the static
-  caching (#125, #160, #162).
+  guards first-load JavaScript against a committed per-route budget (#125,
+  #160, #162). **The strict script CSP is enforced everywhere (#228, session
+  12).** www, docs and play: a per-page CSP `<meta>` with the page's inline
+  script hashes, written by the vendored `scripts/csp-hashes.mjs` acting as the
+  build's Next adapter (`adapterPath`), which then calls Vercel's adapter; the
+  directives are each repo's `csp-policy.mjs`. Control: the same policy with a
+  per-request nonce from `src/proxy.ts`. No report-only header, no report
+  endpoint. A cross-origin `fetch` a page makes must be in its `connect-src`
+  (www names the app for the waitlist post; play names the app and worker).
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not

@@ -1,0 +1,7 @@
+177 dashboard footer by Tab at 375 ["Privacy Policy -> https://www.speechrelay.online/privacy","Terms of Service -> https://www.speechrelay.online/terms"]
+177 overflow 0
+173 /dashboard {"overflow":0,"keysText":["API keys","Keys for the Default project in Personal. View usage and quota","Key issuance is not available yet. Join the waitlist to hear when API access opens.","Keys","No keys in this project yet."]}
+173 /dashboard/settings {"overflow":0,"keysText":["Removes every playground session stored for your account: transcripts and audio. Sessions recorded with API keys belong to your organization's projects and are not affected.","Deleted: sessions, transcripts, audio and keys issued to this account."]}
+143 docs [{"overflow":true,"tabindex":"0","role":"region","name":"json code sample"},{"overflow":true,"tabindex":"0","role":"region","name":"json code sample"},{"overflow":true,"tabindex":"0","role":"region","name":"text code sample"},{"overflow":true,"tabindex":"0","role":"region","name":"json code sample"},{"overflow":true,"tabindex":"0","role":"region","name":"json code sample"}]
+143 arrow scroll 80
+143 sessions 375 {"overflow":0,"offscreenFocus":[]}

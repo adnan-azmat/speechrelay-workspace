@@ -11,7 +11,7 @@ lesson when it stops applying, and merge lessons that say the same thing.
 
 **PGlite takes its clock from JavaScript's `Date`, so `vi.useFakeTimers` freezes `clock_timestamp()` too.** 2026-09-25 (#243): every `last_served_at` in a test was identical, ties fell to key-name order, and a regression test passed against the old code. Step the faked clock between simulated requests, then run the test against the old code and see it fail.
 
-**Local test-harness traps (2026-09-23).** Playwright role locators skip hidden elements, so read a collapsed-menu element with a CSS locator. `pkill -f <text>` can kill your own shell; kill the PID `ss -ltnp` reports. On the loaded login node a timeout is not a failure: a 5 s vitest timeout (load 63), `Timeout calling "fetch"` in a file with zero failing tests, www `pnpm lint` over 120 s, the core doctor's 10 s cap recording `unknown`. Check `uptime`, rerun alone with a longer budget, let CI judge.
+**Local test-harness traps (2026-09-23).** Playwright role locators skip hidden elements, so read a collapsed-menu element with a CSS locator. `pkill -f <text>` can kill your own shell; kill the PID `ss -ltnp` reports. On the loaded login node a timeout is not a failure: a 5 s vitest timeout (load 63), `Timeout calling "fetch"` in a file with zero failing tests, www `pnpm lint` over 120 s, the core doctor's 10 s cap recording `unknown`. Check `uptime`, rerun alone with a longer budget, let CI judge. Playwright's `context.newPage()` ignores a viewport argument (use `page.setViewportSize`), and piping a build into `head` kills it mid-build.
 
 **A recorded claim is a hypothesis until checked against the code — including the handoff.**
 2026-09-07: the prompt called #78 "Not started" after `ae431c0` landed, and #99 said "nothing exists" over 29 passing tests.
@@ -175,15 +175,11 @@ A palette with more than one surface needs the worst pair, not a representative 
 **A timing-based falsification must be large enough to separate the two complexities.**
 2026-09-21 (#142): 3,000 one-word partials left the old O(N²) append only a few times slower than the fixed one, and the mutation passed. Eight words per partial with a warm-up made the old behaviour fail by about five times. Run the test against the mutation before trusting its threshold; a test that only passes on the fixed code proves nothing.
 
-**A static Next page cannot enforce a strict `script-src` without giving up static caching.**
-2026-09-21 (#125, #160): Next injects an inline bootstrap script into every
-prerendered document. A nonce is the supported way to allow it, but a nonce
-requires dynamic rendering, which would undo the browser caching #160 added. The
-four front ends therefore enforce only the directives that cannot break a static
-page (`frame-ancestors`, `base-uri`, `object-src`, `form-action`) and ship the
-strict script policy as `Content-Security-Policy-Report-Only`, as the ticket
-allowed. A report-only strict policy logs a violation for that inline bootstrap
-by design, so console noise there is not a broken deployment.
+**On Vercel, a step after `next build` cannot change what is deployed; a Next adapter can.**
+2026-09-25 (#228): a post-build script rewrote `.next/server/app/*.html`, and production still served pages without the change, three pushes running. The build log shows why: "Running onBuildComplete from Vercel" happens inside `next build`, the platform adapter takes its copies then, and `/vercel/output` held 0 HTML files when the script ran. Rewriting as the build's own adapter (`adapterPath`), then calling `NEXT_ADAPTER_PATH`'s adapter, worked. Read the Vercel build log and the served bytes, not the local `.next`; a local `vercel build` runs no adapter and hides this.
+
+**A report-only policy reports only what ran.**
+2026-09-25 (#228): report-only `connect-src 'self'` logged nothing for days, and enforcing it blocked www's waitlist post to the app origin for about ten minutes, because nobody had submitted the form. Before enforcing, grep every `fetch`, WebSocket and form target and exercise each once.
 
 **A link renderer that accepts `/path` also accepts `//host`, and the origin test never sees it.**
 2026-09-21 (#153): the inline-link parser accepted any relative reference, so

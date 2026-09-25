@@ -49,7 +49,14 @@ await page.goto("https://play.speechrelay.online/", { waitUntil: "networkidle" }
 const start = page.getByRole("button", { name: "Start microphone" });
 log("loaded", { start: await start.count() });
 await start.click();
-await page.waitForFunction(() => window.__got.some((e) => e.includes('"session.accepted"')), null, { timeout: 120000 });
+try {
+  await page.waitForFunction(() => window.__got.some((e) => e.includes('"session.accepted"')), null, { timeout: 120000 });
+} catch (error) {
+  // Say what the page shows instead of only "timeout" (2026-09-25, #247).
+  log("not-accepted", { frames: await seen(), main: await main() });
+  await shoot("not-accepted");
+  throw error;
+}
 await page.waitForTimeout(20000);
 log("streaming", { frames: await seen(), finals: await page.evaluate(() => window.__got.filter((e) => e.includes('"transcript.final"')).length) });
 writeFileSync(`${out}/streaming`, new Date().toISOString());
