@@ -96,10 +96,12 @@ When a fact here stops being true, change it or delete it.
 
 **Session workflow**
 
-- Each handoff names 2 to 5 tasks; owner questions come after the session's
-  work and before the handoff, each with a recommended option. Silence is not
-  approval. (DECISIONS: "Session size and question timing (owner, 2026-09-15,
-  during #103)")
+- Each handoff names at least 3 tasks when the work is big, 4 when medium and
+  5 when small (owner, 2026-09-25, replacing "2 to 5"); the workspace doctor
+  enforces 3–5. Owner questions come after the session's work and before the
+  handoff, each with a recommended option. Silence is not approval.
+  (DECISIONS: "2026-09-25 — Each handoff names three to five tasks, by size";
+  "Session size and question timing (owner, 2026-09-15, during #103)")
 - Tests cover real behaviour and failure modes, not every line; concise code and
   tests, no bloat. (DECISIONS: "Tests and code style (owner, 2026-09-15, during
   #103)")
@@ -329,7 +331,11 @@ When a fact here stops being true, change it or delete it.
   speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
   measurement uses both corpora (#78, owner, 2026-09-15)")
 - **No long-session claim:** in a 3600 s soak the second speaker's words
-  went mostly missing from minute 25 to 50 (#245, 2026-09-24). Four
+  went mostly missing from minute 25 to 50 (#245, 2026-09-24). The cause is
+  the slot selector (a speaker Sortformer moves to a new slot waited for the
+  old slot's lifetime total); dicon_serve `dfc0dae` fixes it offline on the
+  same clip, and the speaker continues under a new label. The claim stays
+  blocked until the approved rollout's production soak passes. Four
   two-speaker sessions per `F16als_v6` held flat on three machines (#52),
   which is evidence, not a published figure.
 - #112 is closed as measured/no-build: the whole-meeting voice check separates,
@@ -412,7 +418,15 @@ When a fact here stops being true, change it or delete it.
   offers Try again only when the frame is `retryable` (#241, play `b1c86a2`).
   History reports each stored session's effective retention, the shorter of
   its stored period and the current setting, as the sweep does (#242,
-  control `965b86f`).
+  control `965b86f`). History serves first the keys that may have gained
+  content since they were last listed, newest grant first, so a new session
+  shows on the first load once uploaded (#243, control `fe7d1b7`).
+- **The test-only login has two users (#244, control `0f8f001`).** No
+  parameter signs in `test-login-user` (exempt, on
+  `PLAYGROUND_UNLIMITED_ACCOUNTS`); `?user=limited` signs in
+  `test-login-limited`, which must never be added to that list. Each is
+  isolated, one live session each, fixed one-hour expiry. (DECISIONS:
+  "2026-09-25 — A non-exempt test login for allowance checks…")
 - DMARC is `p=reject` (applied 2026-09-07); SPF and the `api` CNAME were left
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
@@ -432,7 +446,9 @@ When a fact here stops being true, change it or delete it.
   `docs/planning/2026-09-25/launch-93/`. Windows, checks, cost and rollback
   follow dicon_serve `docs/OPERATING_WINDOW.md`; `scripts/readiness_probe.py`
   is the credential-free check. (DECISIONS: "The overnight session builds #93
-  launch readiness…")
+  launch readiness…") Session 8 ran the allowance item live: the daily limit
+  and sequential token replay hold; two sockets opened at once on one token
+  each get the full grant (#246).
 
 ## Corrections that prevent repeated work
 

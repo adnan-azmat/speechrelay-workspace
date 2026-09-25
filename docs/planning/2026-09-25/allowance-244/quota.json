@@ -1,0 +1,128 @@
+{
+ "runs": [
+  {
+   "name": "A",
+   "events": [
+    {
+     "at": 0,
+     "type": "session.accepted",
+     "state": "ready"
+    },
+    {
+     "at": 0.1,
+     "type": "session.state",
+     "state": "streaming"
+    },
+    {
+     "at": 300.7,
+     "type": "quota.warning",
+     "quota_audio_seconds": 300,
+     "consumed_audio_seconds": 300,
+     "grace_audio_seconds": 375
+    },
+    {
+     "at": 375.6,
+     "type": "session.completed",
+     "reason": "cancelled",
+     "audio_seconds": 375
+    }
+   ],
+   "sentSeconds": 375.6,
+   "sessionId": "713febe59f3340b7b480b0adc5632890",
+   "close": {
+    "code": 1000,
+    "reason": "session completed"
+   }
+  },
+  {
+   "name": "B1",
+   "events": [
+    {
+     "at": 0,
+     "type": "session.accepted",
+     "state": "ready"
+    },
+    {
+     "at": 0.1,
+     "type": "session.state",
+     "state": "streaming"
+    },
+    {
+     "at": 300.3,
+     "type": "quota.warning",
+     "quota_audio_seconds": 300,
+     "consumed_audio_seconds": 300,
+     "grace_audio_seconds": 375
+    },
+    {
+     "at": 375.1,
+     "type": "session.completed",
+     "reason": "cancelled",
+     "audio_seconds": 375
+    }
+   ],
+   "sentSeconds": 375.1,
+   "sessionId": "c1ea8b7d489d41eabedc49f3a61cac50",
+   "close": {
+    "code": 1000,
+    "reason": "session completed"
+   }
+  },
+  {
+   "name": "B2",
+   "events": [
+    {
+     "at": 0,
+     "type": "session.accepted",
+     "state": "ready"
+    },
+    {
+     "at": 0.1,
+     "type": "session.state",
+     "state": "streaming"
+    },
+    {
+     "at": 300.6,
+     "type": "quota.warning",
+     "quota_audio_seconds": 300,
+     "consumed_audio_seconds": 300,
+     "grace_audio_seconds": 375
+    },
+    {
+     "at": 375.1,
+     "type": "session.completed",
+     "reason": "cancelled",
+     "audio_seconds": 375
+    }
+   ],
+   "sentSeconds": 375.1,
+   "sessionId": "7aa0bad89d4042deab9ff4b954c8647a",
+   "close": {
+    "code": 1000,
+    "reason": "session completed"
+   }
+  }
+ ],
+ "replays": [
+  {
+   "name": "A-replay",
+   "events": [],
+   "sentSeconds": 0,
+   "sessionId": null,
+   "close": {
+    "code": 1002,
+    "reason": "Received network error or non-101 status code."
+   }
+  },
+  {
+   "name": "B-replay",
+   "events": [],
+   "sentSeconds": 0,
+   "sessionId": null,
+   "close": {
+    "code": 1002,
+    "reason": "Received network error or non-101 status code."
+   }
+  }
+ ]
+}

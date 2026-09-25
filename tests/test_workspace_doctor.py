@@ -13,6 +13,7 @@ Every session must leave this file true. Decisions: dicon_serve/docs/DECISIONS.m
 
 1. #124 first task
 2. #136 second task
+3. #137 third task
 """
 
 

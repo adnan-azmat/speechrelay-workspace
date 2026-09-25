@@ -23,6 +23,7 @@ Every session must leave this file true. Decisions: dicon_serve/docs/DECISIONS.m
 
 1. #124 first
 2. #136 second
+3. #137 third
 
 ## Pending owner questions
 
@@ -61,9 +62,9 @@ def test_valid_handoff_has_no_problems():
         (VALID.replace("**2026-09-17**", "**2026-13-40**"), "Last updated"),
         (VALID.replace("Every session must leave this file true", "Update this"), "contract"),
         (VALID.replace("dicon_serve/docs/DECISIONS.md", "DECISIONS"), "DECISIONS.md"),
-        (VALID.replace("2. #136 second\n", ""), "lists 1 tasks"),
+        (VALID.replace("3. #137 third\n", ""), "lists 2 tasks"),
         (
-            VALID.replace("2. #136 second\n", "".join(f"{n}. #{n} t\n" for n in range(2, 7))),
+            VALID.replace("3. #137 third\n", "".join(f"{n}. #{n} t\n" for n in range(3, 7))),
             "lists 6 tasks",
         ),
         (VALID.replace("## Next session", "## Later"), "no '## Next session'"),
@@ -72,8 +73,3 @@ def test_valid_handoff_has_no_problems():
 )
 def test_each_guard_fails_on_broken_input(broken, expected):
     assert any(expected in problem for problem in doctor.handoff_problems(broken))
-
-
-def test_fewer_tasks_are_allowed_with_a_reason():
-    text = VALID.replace("2. #136 second\n", "Why fewer: only one ready task exists.\n")
-    assert doctor.handoff_problems(text) == []

@@ -1,0 +1,36 @@
+Enable succeeded: 
+[stdout]
+== dicon-serve-1
+{"timestamp":"2026-09-25T01:48:37Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"SE-DiCoN-en","diarizer":"diar_streaming_sortformer_4spk-v2.1","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":2.4000000000000004,"max_asr_batch_rows":2,"enrollment_cache_
+{"timestamp":"2026-09-25T01:50:16Z","level":"info","event":"session.created","session_id":"713febe59f3340b7b480b0adc5632890","request_id":"b1e7528e05454083ba9218e0cb46e73e","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T01:50:18Z","level":"info","event":"session.created","session_id":"7aa0bad89d4042deab9ff4b954c8647a","request_id":"1b5a8c105fb04a2a97eee36f9020f05b","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T01:56:32Z","level":"info","event":"session.cancelled","session_id":"713febe59f3340b7b480b0adc5632890","request_id":"b1e7528e05454083ba9218e0cb46e73e","reason":"client"}
+{"timestamp":"2026-09-25T01:56:32Z","level":"info","event":"session.completed","session_id":"713febe59f3340b7b480b0adc5632890","reason":"cancelled","audio_seconds":375.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T01:56:33Z","level":"info","event":"session.cancelled","session_id":"7aa0bad89d4042deab9ff4b954c8647a","request_id":"1b5a8c105fb04a2a97eee36f9020f05b","reason":"client"}
+{"timestamp":"2026-09-25T01:56:33Z","level":"info","event":"session.completed","session_id":"7aa0bad89d4042deab9ff4b954c8647a","reason":"cancelled","audio_seconds":375.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T01:56:49Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"quota_exhausted","retryable":false}
+{"timestamp":"2026-09-25T01:58:04Z","level":"info","event":"session.created","session_id":"4ddf9ca34d3e4b1eb818bc746d047680","request_id":"e4323326f6c14128afe07974784c4e19","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T01:58:36Z","level":"info","event":"session.completed","session_id":"4ddf9ca34d3e4b1eb818bc746d047680","reason":"end_of_stream","audio_seconds":30.0,"finalization_seconds":1.49,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-1 totals
+      2 "event":"session.cancelled"
+      3 "event":"session.completed"
+      3 "event":"session.created"
+      1 "event":"websocket.refused"
+      1 "event":"worker.ready"
+     10 "level":"info"
+== dicon-serve-0
+{"timestamp":"2026-09-25T01:48:36Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"SE-DiCoN-en","diarizer":"diar_streaming_sortformer_4spk-v2.1","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":2.4000000000000004,"max_asr_batch_rows":2,"enrollment_cache_
+{"timestamp":"2026-09-25T01:50:16Z","level":"info","event":"session.created","session_id":"c1ea8b7d489d41eabedc49f3a61cac50","request_id":"c9be53609e3c4c409b99440518541723","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T01:56:31Z","level":"info","event":"session.cancelled","session_id":"c1ea8b7d489d41eabedc49f3a61cac50","request_id":"c9be53609e3c4c409b99440518541723","reason":"client"}
+{"timestamp":"2026-09-25T01:56:31Z","level":"info","event":"session.completed","session_id":"c1ea8b7d489d41eabedc49f3a61cac50","reason":"cancelled","audio_seconds":375.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T01:56:49Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"quota_exhausted","retryable":false}
+-- dicon-serve-0 totals
+      1 "event":"session.cancelled"
+      1 "event":"session.completed"
+      1 "event":"session.created"
+      1 "event":"websocket.refused"
+      1 "event":"worker.ready"
+      5 "level":"info"
+
+[stderr]
+

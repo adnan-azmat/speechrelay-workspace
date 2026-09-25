@@ -70,7 +70,7 @@ Never in agent-private memory or a scratch path.
 
 ### Work
 
-5. Take the 2–5 tasks `docs/HANDOFF.md` names, in order. Claim each with
+5. Take the 3–5 tasks `docs/HANDOFF.md` names, in order. Claim each with
    `status:in-progress`. Before editing, write down its acceptance criteria,
    owned paths, invariants, tests and required evidence, and tell the owner the
    user-visible outcome.
@@ -98,9 +98,10 @@ Never in agent-private memory or a scratch path.
 
 ### Choose the next session's tasks
 
-9. Pick 2–5, fewer when large: unfinished work first, then the highest priority
-   ready issues, grouped so they are related — the same repository and files,
-   or one user-facing area. Work on shared files, such as
+9. Pick at least 3 when the work is big, 4 when medium, 5 when small (owner,
+   2026-09-25; the doctor enforces 3–5): unfinished work first, then the
+   highest priority ready issues, grouped so they are related — the same
+   repository and files, or one user-facing area. Work on shared files, such as
    `speechrelay-www/src/design/` and its vendored copies, runs in consecutive
    sessions with no unrelated change to those files in between, and consumers
    are re-pinned once at the end. Check each is ready, or what it needs from

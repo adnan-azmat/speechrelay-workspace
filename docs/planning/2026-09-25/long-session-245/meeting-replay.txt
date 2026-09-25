@@ -1,0 +1,46 @@
+DIFF ami_sdm_test sdm_IS1009c-7.npy 2 0.591 -> 0.882 changes 5 12 1821s
+DIFF ami_sdm_test sdm_IS1009c-7.npy 3 0.849 -> 0.942 changes 6 13 1821s
+DIFF ami_sdm_test sdm_TS3003b-5.npy 2 0.736 -> 0.892 changes 5 17 2210s
+DIFF ami_sdm_test sdm_TS3003b-5.npy 3 0.911 -> 0.972 changes 5 11 2210s
+DIFF librispeechmix_test_clean_3mix test-clean-3mix-1025.npy 2 0.561 -> 0.532 changes 4 3 27s
+DIFF nsf_eval_small_gt sdm_MTG_32006_sc_rockfall_2-9.npy 3 0.935 -> 0.918 changes 4 7 383s
+DIFF nsf_eval_small_gt sdm_MTG_32008_sc_rockfall_2-13.npy 2 0.596 -> 0.463 changes 4 3 437s
+DIFF nsf_eval_small_gt sdm_MTG_32008_sc_rockfall_2-13.npy 3 0.772 -> 0.802 changes 8 4 437s
+DIFF nsf_eval_small_gt sdm_MTG_32048_sc_rockfall_1-47.npy 3 0.839 -> 0.852 changes 5 9 358s
+DIFF nsf_eval_small_gt sdm_MTG_32109_sc_plaza_0-106.npy 3 0.907 -> 0.962 changes 5 5 479s
+ami_sdm_test                     exp=2 n=2 covered old 0.664 new 0.887  selection changes old 10 new 29
+ami_sdm_test                     exp=3 n=2 covered old 0.880 new 0.957  selection changes old 11 new 24
+ami_sdm_test                     exp=4 n=2 covered old 0.998 new 0.998  selection changes old 10 new 10
+libri2mix_max_both               exp=2 n=5 covered old 0.792 new 0.792  selection changes old 14 new 14
+libri2mix_max_both               exp=3 n=5 covered old 0.792 new 0.792  selection changes old 14 new 14
+libri2mix_max_both               exp=4 n=5 covered old 0.792 new 0.792  selection changes old 14 new 14
+libri2mix_max_clean              exp=2 n=5 covered old 0.792 new 0.792  selection changes old 13 new 13
+libri2mix_max_clean              exp=3 n=5 covered old 0.792 new 0.792  selection changes old 13 new 13
+libri2mix_max_clean              exp=4 n=5 covered old 0.792 new 0.792  selection changes old 13 new 13
+libri2mix_min_both               exp=2 n=5 covered old 0.731 new 0.731  selection changes old 14 new 14
+libri2mix_min_both               exp=3 n=5 covered old 0.731 new 0.731  selection changes old 14 new 14
+libri2mix_min_both               exp=4 n=5 covered old 0.731 new 0.731  selection changes old 14 new 14
+libri2mix_min_clean              exp=2 n=5 covered old 0.735 new 0.735  selection changes old 13 new 13
+libri2mix_min_clean              exp=3 n=5 covered old 0.735 new 0.735  selection changes old 13 new 13
+libri2mix_min_clean              exp=4 n=5 covered old 0.735 new 0.735  selection changes old 13 new 13
+libri3mix_min_both               exp=2 n=5 covered old 0.782 new 0.782  selection changes old 11 new 11
+libri3mix_min_both               exp=3 n=5 covered old 0.782 new 0.782  selection changes old 11 new 11
+libri3mix_min_both               exp=4 n=5 covered old 0.782 new 0.782  selection changes old 11 new 11
+libri3mix_min_clean              exp=2 n=5 covered old 0.609 new 0.609  selection changes old 12 new 12
+libri3mix_min_clean              exp=3 n=5 covered old 0.755 new 0.755  selection changes old 16 new 16
+libri3mix_min_clean              exp=4 n=5 covered old 0.759 new 0.759  selection changes old 17 new 17
+librispeechmix_test_clean_1mix   exp=2 n=5 covered old 0.726 new 0.726  selection changes old 10 new 10
+librispeechmix_test_clean_1mix   exp=3 n=5 covered old 0.726 new 0.726  selection changes old 10 new 10
+librispeechmix_test_clean_1mix   exp=4 n=5 covered old 0.726 new 0.726  selection changes old 10 new 10
+librispeechmix_test_clean_2mix   exp=2 n=5 covered old 0.844 new 0.844  selection changes old 15 new 15
+librispeechmix_test_clean_2mix   exp=3 n=5 covered old 0.844 new 0.844  selection changes old 15 new 15
+librispeechmix_test_clean_2mix   exp=4 n=5 covered old 0.844 new 0.844  selection changes old 15 new 15
+librispeechmix_test_clean_3mix   exp=2 n=5 covered old 0.631 new 0.625  selection changes old 16 new 15
+librispeechmix_test_clean_3mix   exp=3 n=5 covered old 0.845 new 0.845  selection changes old 19 new 19
+librispeechmix_test_clean_3mix   exp=4 n=5 covered old 0.845 new 0.845  selection changes old 19 new 19
+mlc_english_eval                 exp=2 n=2 covered old 0.999 new 0.999  selection changes old 6 new 6
+mlc_english_eval                 exp=3 n=2 covered old 0.999 new 0.999  selection changes old 6 new 6
+mlc_english_eval                 exp=4 n=2 covered old 0.999 new 0.999  selection changes old 6 new 6
+nsf_eval_small_gt                exp=2 n=4 covered old 0.698 new 0.663  selection changes old 16 new 18
+nsf_eval_small_gt                exp=3 n=4 covered old 0.863 new 0.883  selection changes old 22 new 25
+nsf_eval_small_gt                exp=4 n=4 covered old 0.993 new 0.993  selection changes old 20 new 20

@@ -30,7 +30,9 @@ HANDOFF_LINE_LIMIT = 300
 CONTRACT = "Every session must leave this file true"
 DECISIONS = "dicon_serve/docs/DECISIONS.md"
 NEXT_HEADING = "## Next session"
-FEWER_MARKER = "Why fewer:"
+# Owner, 2026-09-25: at least 3 tasks (big work), 4 (medium) or 5 (small).
+# Size is a judgement the doctor cannot make, so it enforces the floor and cap.
+MIN_TASKS, MAX_TASKS = 3, 5
 
 
 def _git(repo: Path, *args: str) -> tuple[int, str]:
@@ -149,9 +151,9 @@ def handoff_problems(text: str) -> list[str]:
         problems.append(f"no '{NEXT_HEADING}' section")
     else:
         count = len(next_session_items(section))
-        if count > 5 or (count < 2 and FEWER_MARKER not in section):
+        if not MIN_TASKS <= count <= MAX_TASKS:
             problems.append(
-                f"next session lists {count} tasks; expected 2-5, or fewer with '{FEWER_MARKER}'"
+                f"next session lists {count} tasks; expected {MIN_TASKS}-{MAX_TASKS}"
             )
     lines = len(text.splitlines())
     if lines >= HANDOFF_LINE_LIMIT:
