@@ -46,8 +46,8 @@ case "${1:-}" in
     ;;
   logs) "$DICON/scripts/capture_worker_logs.sh" "$RG" "${2:?out-dir}" ;;
   close)
-    az vmss scale -g "$RG" -n dicon-ingress --new-capacity 0
-    az vmss scale -g "$RG" -n dicon-workers --new-capacity 0
+    az vmss scale -g "$RG" -n dicon-ingress --new-capacity 0 -o none
+    az vmss scale -g "$RG" -n dicon-workers --new-capacity 0 -o none
     echo "closed $(now)"
     status
     for set in dicon-workers dicon-ingress; do

@@ -1,0 +1,4 @@
+2026-09-25T06:43:19.640Z test-login {"kind":"limited","status":200}
+2026-09-25T06:43:20.540Z account {"kind":"limited","signed_in":true,"name":"Limited test user","provider":"test-login","remaining_seconds":2100}
+2026-09-25T08:10:43.357Z test-login {"kind":"limited","status":200}
+2026-09-25T08:10:44.468Z account {"kind":"limited","signed_in":true,"name":"Limited test user","provider":"test-login","remaining_seconds":2100}

@@ -48,3 +48,15 @@ the scratchpad and `test -s` them first.
   `docs/planning/<date>/<task>/` as evidence, and inspect every screenshot.
 - Read LESSONS "A scripted live playground session wastes grants…" before a
   browser run.
+- **A test login replaces that user's previous session** (2026-09-25): after
+  `journey` or any browser step that signs in, the cookie saved for API steps
+  answers 401. Run `login` again, or load the saved state into the browser
+  (`storageState`) instead of signing in there. The cookie also expires one
+  hour after `login`.
+- Anything run under `az` prints IDs unless told not to: keep `-o none` or a
+  `--query` on every command whose output lands in a committed log (the
+  first `fleet.sh close` wrote the scale-set JSON, subscription IDs included,
+  into a log that had to be cut before commit).
+- Session 10's checks beyond these steps (origin refusals, grant release,
+  a stalled finish, a watched drain, the dashboard review) are in
+  `docs/planning/2026-09-25/review-session-10/` (`checks.mjs`, `review.mjs`).

@@ -1,0 +1,6 @@
+2026-09-25T07:27:11.243Z page {"path":"/dashboard","errors":[]}
+2026-09-25T07:27:13.983Z page {"path":"/dashboard/usage","errors":[]}
+2026-09-25T07:27:19.253Z page {"path":"/dashboard/sessions","errors":["Minified React error #418; visit https:/"]}
+2026-09-25T07:27:21.597Z page {"path":"/dashboard/sessions/<id>","errors":[]}
+2026-09-25T07:27:23.572Z page {"path":"/dashboard/settings","errors":[]}
+2026-09-25T07:27:26.953Z empty-fixture {"text":"Session history Session history checked. No sessions stored yet. Check again To erase all playground history at once, go to Settings."}

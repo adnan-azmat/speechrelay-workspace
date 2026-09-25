@@ -1,0 +1,39 @@
+Enable succeeded: 
+[stdout]
+9-25T07:12:27Z","level":"info","event":"session.completed","session_id":"1995aa4f36504408808f527412f8b3c8","reason":"end_of_stream","audio_seconds":120.0,"finalization_seconds":1.321,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T07:13:07Z","level":"info","event":"session.completed","session_id":"b099a019af1c4c838837e82672d87d4d","reason":"end_of_stream","audio_seconds":600.0,"finalization_seconds":1.493,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-1 totals
+      2 "event":"auth.failed"
+      1 "event":"session.cancelled"
+      3 "event":"session.completed"
+      3 "event":"session.created"
+      3 "event":"websocket.refused"
+      1 "event":"worker.ready"
+     11 "level":"info"
+      2 "level":"warning"
+== dicon-serve-0
+{"timestamp":"2026-09-25T06:46:55Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"SE-DiCoN-en","diarizer":"diar_streaming_sortformer_4spk-v2.1","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":2.4000000000000004,"max_asr_batch_rows":2,"enrollment_cache_
+{"timestamp":"2026-09-25T06:54:14Z","level":"info","event":"session.created","session_id":"16f7226fccff4e08aa7d2fd146d1616c","request_id":"b6f8da40f5f2484a8c9816288b0febbe","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T06:54:46Z","level":"info","event":"session.completed","session_id":"16f7226fccff4e08aa7d2fd146d1616c","reason":"end_of_stream","audio_seconds":30.179625,"finalization_seconds":1.186,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T06:56:43Z","level":"info","event":"session.created","session_id":"07b23ad4068845c0bd78f144268ad20e","request_id":"0f992f9a031e4d5a983440c57bcc3379","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T06:57:13Z","level":"info","event":"session.completed","session_id":"07b23ad4068845c0bd78f144268ad20e","reason":"end_of_stream","audio_seconds":28.211375,"finalization_seconds":1.033,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T06:59:07Z","level":"warning","event":"auth.failed","throttle_source":"155.69.170.60","throttle_exhausted":false,"budget_available":true}
+{"timestamp":"2026-09-25T06:59:07Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"unauthorized","retryable":false}
+{"timestamp":"2026-09-25T06:59:15Z","level":"warning","event":"auth.failed","throttle_source":"155.69.170.60","throttle_exhausted":false,"budget_available":true}
+{"timestamp":"2026-09-25T06:59:15Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"unauthorized","retryable":false}
+{"timestamp":"2026-09-25T07:10:16Z","level":"info","event":"session.created","session_id":"572be0b716d747109e426a8831c85d12","request_id":"198361873c694d8d8414450396d3c488","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T07:10:18Z","level":"info","event":"session.created","session_id":"1039a171f7734bc0a7095529abb53320","request_id":"36ef25a92215461091241f20bb32bafb","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-25T07:12:17Z","level":"info","event":"session.completed","session_id":"572be0b716d747109e426a8831c85d12","reason":"end_of_stream","audio_seconds":120.0,"finalization_seconds":1.339,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T07:12:20Z","level":"info","event":"session.completed","session_id":"1039a171f7734bc0a7095529abb53320","reason":"end_of_stream","audio_seconds":120.0,"finalization_seconds":1.331,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-25T07:16:40Z","level":"info","event":"session.created","session_id":"d307748a3a754780829a53ebd3e43199","request_id":"4f54c08b55c44c05b5bd4d8ec8972a31","mode":"mt_asr","expected_num_speakers":2}
+-- dicon-serve-0 totals
+      2 "event":"auth.failed"
+      4 "event":"session.completed"
+      5 "event":"session.created"
+      2 "event":"websocket.refused"
+      1 "event":"worker.ready"
+     12 "level":"info"
+      2 "level":"warning"
+
+[stderr]
+

@@ -1,0 +1,7 @@
+2026-09-25T07:10:32.382Z account {"remaining_seconds":2100}
+2026-09-25T07:10:32.754Z token {"n":1,"status":201}
+2026-09-25T07:10:33.102Z token {"n":2,"status":201}
+2026-09-25T07:10:33.357Z token {"n":3,"status":429,"error":"playground_grant_limit","retry_after":"86400"}
+2026-09-25T07:10:33.357Z issued {"count":2}
+2026-09-25T07:10:34.959Z refused-socket {"events":[{"type":"error","code":"overload","message":"session creation failed"}],"close":{"code":1013,"reason":""}}
+2026-09-25T07:10:35.192Z token-after-refusal {"status":429,"error":"playground_grant_limit"}

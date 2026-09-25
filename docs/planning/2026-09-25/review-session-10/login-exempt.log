@@ -1,0 +1,6 @@
+2026-09-25T06:43:17.560Z test-login {"kind":"exempt","status":200}
+2026-09-25T06:43:18.024Z account {"kind":"exempt","signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}
+2026-09-25T07:00:56.303Z test-login {"kind":"exempt","status":200}
+2026-09-25T07:00:56.905Z account {"kind":"exempt","signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}
+2026-09-25T08:02:15.163Z test-login {"kind":"exempt","status":200}
+2026-09-25T08:02:15.502Z account {"kind":"exempt","signed_in":true,"name":"Test user","provider":"test-login","remaining_seconds":null}

@@ -167,7 +167,8 @@ When a fact here stops being true, change it or delete it.
   that transcribes still costs one grant. Built as a `released` grant state,
   re-derived every pass, counted out of the daily limit once the token has
   expired; play stops offering "Try again" after three refused presses (#154,
-  control `cf6d629`, play `44531a4`). (DECISIONS: "2026-09-17 — A refused
+  control `cf6d629`, play `44531a4`; verified live 2026-09-25, including a
+  grant refused `overload` at capacity). (DECISIONS: "2026-09-17 — A refused
   playground session is free; the owner checks signed-in flows live")
 - Signed-in playground flows are checked live by the agent as the test-login
   users (superseding "the owner checks signed-in flows live" of 2026-09-17;
@@ -336,6 +337,10 @@ When a fact here stops being true, change it or delete it.
 - Real-domain TS measurement uses one harness on AMI-SDM and NOTSOFAR ≤4
   speakers, reported per corpus. (DECISIONS: "The real-domain TS admission
   measurement uses both corpora (#78, owner, 2026-09-15)")
+- **Publish no capacity or session-length figure (owner, 2026-09-25).** #52
+  closed as measured; #53 closes after four concurrent 3600 s two-speaker
+  sessions pass on `cuj` in one window. Public copy stays qualitative.
+  (DECISIONS: "2026-09-25 — #41 gets a free monitor…")
 - **Long sessions: one production soak passes (2026-09-25, #245 closed).**
   With image `cuj` a 3600 s two-speaker soak through `api.speechrelay.online`
   kept the second speaker at 396–521 words per 5 minutes from minute 25, under
@@ -450,6 +455,15 @@ When a fact here stops being true, change it or delete it.
   lifecycle module changes. Governing law and a liability cap wait for the
   merchant of record. (DECISIONS: "2026-09-24 — The legal rewrite is
   approved and published…")
+- **Alerts (#41): a free Cloudflare Worker monitor (owner, 2026-09-25).** A
+  cron-triggered Worker checks control's `/api/health` (and `api` `/ready`
+  during a window) and emails the owner's forwarding address through Email
+  Routing, on the free tier, with the Cloudflare credentials already on this
+  machine and no Actions minutes. A paid tier or a new account in the owner's
+  name is still a question. (Same DECISIONS entry.)
+- **#93 is parked (owner, 2026-09-25):** every session's closing questions
+  carry a one-line reminder of #93 until the owner decides how to serve live
+  traffic. (Same DECISIONS entry.)
 - **#93: engineering go, launch not yet (2026-09-25, session 9).** Every
   acceptance item passed live on production (new account journey, record
   on/off, erasure, retention, cross-account at worker and control, allowance
@@ -484,7 +498,16 @@ When a fact here stops being true, change it or delete it.
   recorded blocker.
 - Upload, history, transcript download, SAS audio, delete and Off are proven
   live (#107, 2026-09-24). The retention sweep has run once (200); a deletion
-  by the sweep is not yet observed.
+  by the sweep is not yet observed. Staged 2026-09-25: the limited test user's
+  retention is Off, so the 2026-09-26 03:00Z cron should hide its sessions;
+  set it back to 30 days after reading.
+- **A scale-in drains first (#92, 2026-09-25).** `drain-dicon` runs before the
+  worker goes: an open session gets `drain.notice`, then 45 s later
+  `session.completed` `cancelled`, `not_ready` and close 1013. What the
+  playground page shows for that sequence is unchecked.
+- History and session detail are verified live (#108, #172 closed
+  2026-09-25); history rows render times through `LocalTime` and lengths
+  through `durationLabel` (control `321a03c`, `a1f1afa`).
 - #78 has two curves that disagree: Libri2Mix (§9f) is gate-sensitive, meetings
   (§9g) are not. Do not quote the Libri2Mix curve for meetings.
   `result-11247.json` still carries a superseded cumulative-13 summary.

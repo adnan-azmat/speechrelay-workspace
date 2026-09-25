@@ -1,0 +1,6 @@
+2026-09-25T06:53:57.642Z signed-out {"at":"https://play.speechrelay.online/","start":0}
+2026-09-25T06:54:03.381Z sign-in-page {"at":"https://app.speechrelay.online/signin?callbackUrl=https://app.speechrelay.online/playground","providers":["Continue with GitHub","Continue with Google"]}
+2026-09-25T06:54:04.141Z to-provider {"host":"accounts.google.com","redirect_uri":"https://app.speechrelay.online/api/auth/callback/google","callback":"https://app.speechrelay.online/playground"}
+2026-09-25T06:54:07.923Z test-login {"kind":"exempt","status":200}
+2026-09-25T06:54:10.546Z returned {"at":"https://play.speechrelay.online/","start":1,"header":"Skip to main content SpeechRelay Pricing Playground Docs Test user Dashboard Sign out"}
+2026-09-25T06:54:46.445Z session {"type":"session.completed","reason":"end_of_stream","audio_seconds":30.179625,"finals":2,"session_id":"16f7226fccff4e08aa7d2fd146d1616c"}

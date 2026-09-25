@@ -1,0 +1,3 @@
+2026-09-25T06:56:35.467Z test-login {"status":200}
+2026-09-25T06:57:16.035Z finishing {"status":true}
+2026-09-25T06:57:42.601Z stalled-ending {"shown_after_finish_s":30.391,"dropped":["transcript.partial","transcript.partial","transcript.final","transcript.final","session.completed"],"finals_before_stall":0,"buttons":["Copy transcript","Download transcript","Clear transcript and start over","","",""],"links":["View in session history","Open dashboard","Join the API waitlist"]}

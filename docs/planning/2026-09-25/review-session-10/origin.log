@@ -1,0 +1,14 @@
+2026-09-25T07:01:11.710Z retention-before {"playground_retention_seconds":2592000}
+2026-09-25T07:01:12.023Z refused {"method":"DELETE","path":"/api/sessions/<id>","origin":"missing","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:12.098Z refused {"method":"DELETE","path":"/api/sessions/<id>","origin":"https://evil.example","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:12.172Z refused {"method":"PUT","path":"/api/settings/retention","origin":"missing","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:12.248Z refused {"method":"PUT","path":"/api/settings/retention","origin":"https://evil.example","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:12.389Z refused {"method":"POST","path":"/api/playground/token","origin":"missing","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:12.664Z refused {"method":"POST","path":"/api/playground/token","origin":"https://evil.example","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:13.114Z refused {"method":"POST","path":"/api/keys/aaaaaaaaaaaaaaaa/revoke","origin":"missing","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:13.616Z refused {"method":"POST","path":"/api/keys/aaaaaaaaaaaaaaaa/revoke","origin":"https://evil.example","status":403,"body":"{\"error\":{\"code\":\"origin_not_allowed\",\"message\":\"Origin is not allowed\"}}","identical_to_signed_out":true}
+2026-09-25T07:01:13.999Z session-after-refusals {"status":200}
+2026-09-25T07:01:14.301Z retention-save-same-origin {"status":200,"body":"{\"surface\":\"playground\",\"retention_seconds\":604800}"}
+2026-09-25T07:01:14.620Z retention-read {"playground_retention_seconds":604800}
+2026-09-25T07:01:15.093Z retention-restored {"status":200,"body":"{\"surface\":\"playground\",\"retention_seconds\":2592000}"}
+2026-09-25T07:01:15.862Z token-playground-origin {"status":201}

@@ -1,0 +1,6 @@
+2026-09-25T07:16:40.201Z frame {"type":"session.accepted","state":"ready","sent_s":0}
+2026-09-25T07:16:40.288Z frame {"type":"session.state","state":"streaming","sent_s":0.1}
+2026-09-25T07:18:09.911Z frame {"type":"drain.notice","sent_s":89.7}
+2026-09-25T07:18:55.371Z frame {"type":"session.completed","reason":"cancelled","sent_s":135.2}
+2026-09-25T07:18:55.373Z frame {"type":"error","code":"not_ready","message":"inference worker is stopping","sent_s":135.2}
+2026-09-25T07:18:55.445Z close {"code":1013,"reason":"","sent_s":135.2}
