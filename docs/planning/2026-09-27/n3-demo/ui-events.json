@@ -1,0 +1,1148 @@
+[
+  {
+    "at": 3528,
+    "event": {
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "protocol_version": "1.0",
+      "state": "ready",
+      "websocket_url": "/v1/sessions/74d2e8d71b26472c84bcf45f65c10850/stream",
+      "enrollment_required": false,
+      "type": "session.accepted"
+    }
+  },
+  {
+    "at": 3606.7999997138977,
+    "event": {
+      "type": "session.state",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 0,
+      "state": "streaming"
+    }
+  },
+  {
+    "at": 9986.099999904633,
+    "event": {
+      "type": "speaker.update",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 1,
+      "slot": 0,
+      "speaker": "speaker_0",
+      "status": "admitted"
+    }
+  },
+  {
+    "at": 9987.799999713898,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 2,
+      "speaker": "speaker_0",
+      "revision": 1,
+      "stable_prefix_words": 0,
+      "appended": [],
+      "open_word": "saturday",
+      "audio_end_s": 5.36
+    }
+  },
+  {
+    "at": 10515.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 3,
+      "speaker": "speaker_0",
+      "revision": 2,
+      "stable_prefix_words": 0,
+      "appended": [
+        "saturday",
+        "august"
+      ],
+      "open_word": "fifteenth",
+      "audio_end_s": 6.16
+    }
+  },
+  {
+    "at": 12439.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 4,
+      "speaker": "speaker_0",
+      "revision": 3,
+      "stable_prefix_words": 2,
+      "appended": [
+        "fifteenth"
+      ],
+      "open_word": "the",
+      "audio_end_s": 7.76
+    }
+  },
+  {
+    "at": 13091.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 5,
+      "speaker": "speaker_0",
+      "revision": 4,
+      "stable_prefix_words": 3,
+      "appended": [
+        "the",
+        "sea"
+      ],
+      "open_word": "unbroken",
+      "audio_end_s": 8.56
+    }
+  },
+  {
+    "at": 13730.400000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 6,
+      "speaker": "speaker_0",
+      "revision": 5,
+      "stable_prefix_words": 5,
+      "appended": [
+        "unbroken",
+        "all"
+      ],
+      "open_word": "round",
+      "audio_end_s": 9.36
+    }
+  },
+  {
+    "at": 15020.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 7,
+      "speaker": "speaker_0",
+      "revision": 6,
+      "stable_prefix_words": 7,
+      "appended": [
+        "round",
+        "no"
+      ],
+      "open_word": "land",
+      "audio_end_s": 10.16
+    }
+  },
+  {
+    "at": 15904.699999809265,
+    "event": {
+      "type": "speaker.update",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 8,
+      "slot": 1,
+      "speaker": "speaker_1",
+      "status": "admitted"
+    }
+  },
+  {
+    "at": 15905.299999713898,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 9,
+      "speaker": "speaker_0",
+      "revision": 7,
+      "stable_prefix_words": 9,
+      "appended": [
+        "land",
+        "in"
+      ],
+      "open_word": "par",
+      "audio_end_s": 10.96
+    }
+  },
+  {
+    "at": 15905.599999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 10,
+      "speaker": "speaker_1",
+      "revision": 1,
+      "stable_prefix_words": 0,
+      "appended": [
+        "the"
+      ],
+      "open_word": "paris",
+      "audio_end_s": 11.12
+    }
+  },
+  {
+    "at": 16306.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 11,
+      "speaker": "speaker_0",
+      "revision": 8,
+      "stable_prefix_words": 11,
+      "appended": [],
+      "open_word": "paris",
+      "audio_end_s": 11.76
+    }
+  },
+  {
+    "at": 16307.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 12,
+      "speaker": "speaker_1",
+      "revision": 2,
+      "stable_prefix_words": 1,
+      "appended": [
+        "paris",
+        "plant",
+        "like"
+      ],
+      "open_word": "that",
+      "audio_end_s": 11.92
+    }
+  },
+  {
+    "at": 17595.599999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 13,
+      "speaker": "speaker_1",
+      "revision": 3,
+      "stable_prefix_words": 4,
+      "appended": [
+        "that",
+        "at",
+        "the"
+      ],
+      "open_word": "crystal",
+      "audio_end_s": 12.72
+    }
+  },
+  {
+    "at": 18226.900000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 14,
+      "speaker": "speaker_1",
+      "revision": 4,
+      "stable_prefix_words": 7,
+      "appended": [
+        "crystal",
+        "palace"
+      ],
+      "open_word": "was",
+      "audio_end_s": 13.52
+    }
+  },
+  {
+    "at": 18873.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 15,
+      "speaker": "speaker_1",
+      "revision": 5,
+      "stable_prefix_words": 9,
+      "appended": [
+        "was",
+        "a"
+      ],
+      "open_word": "temporary",
+      "audio_end_s": 14.32
+    }
+  },
+  {
+    "at": 19514.900000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 16,
+      "speaker": "speaker_1",
+      "revision": 6,
+      "stable_prefix_words": 11,
+      "appended": [
+        "temporary"
+      ],
+      "open_word": "exhibit",
+      "audio_end_s": 15.12
+    }
+  },
+  {
+    "at": 20171.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 17,
+      "speaker": "speaker_0",
+      "revision": 9,
+      "stable_prefix_words": 11,
+      "appended": [
+        "paris",
+        "the"
+      ],
+      "open_word": "horizon",
+      "audio_end_s": 15.76
+    }
+  },
+  {
+    "at": 20812.799999713898,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 18,
+      "speaker": "speaker_1",
+      "revision": 7,
+      "stable_prefix_words": 12,
+      "appended": [
+        "exhibit",
+        "the"
+      ],
+      "open_word": "london",
+      "audio_end_s": 15.92
+    }
+  },
+  {
+    "at": 21457.799999713898,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 19,
+      "speaker": "speaker_0",
+      "revision": 10,
+      "stable_prefix_words": 13,
+      "appended": [
+        "horizon",
+        "seems"
+      ],
+      "open_word": "extremely",
+      "audio_end_s": 16.56
+    }
+  },
+  {
+    "at": 21458.400000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 20,
+      "speaker": "speaker_1",
+      "revision": 8,
+      "stable_prefix_words": 14,
+      "appended": [
+        "london",
+        "plant",
+        "was"
+      ],
+      "open_word": "less",
+      "audio_end_s": 16.72
+    }
+  },
+  {
+    "at": 22092.599999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 21,
+      "speaker": "speaker_0",
+      "revision": 11,
+      "stable_prefix_words": 15,
+      "appended": [
+        "extremely"
+      ],
+      "open_word": "distant",
+      "audio_end_s": 17.36
+    }
+  },
+  {
+    "at": 22093.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 22,
+      "speaker": "speaker_1",
+      "revision": 9,
+      "stable_prefix_words": 17,
+      "appended": [
+        "less"
+      ],
+      "open_word": "temporary",
+      "audio_end_s": 17.52
+    }
+  },
+  {
+    "at": 22727.400000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 23,
+      "speaker": "speaker_1",
+      "revision": 10,
+      "stable_prefix_words": 18,
+      "appended": [
+        "temporary",
+        "but",
+        "not"
+      ],
+      "open_word": "perman",
+      "audio_end_s": 18.32
+    }
+  },
+  {
+    "at": 24027.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 24,
+      "speaker": "speaker_1",
+      "revision": 11,
+      "stable_prefix_words": 21,
+      "appended": [],
+      "open_word": "permanent",
+      "audio_end_s": 19.12
+    }
+  },
+  {
+    "at": 24663.099999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 25,
+      "speaker": "speaker_1",
+      "revision": 12,
+      "stable_prefix_words": 21,
+      "appended": [
+        "permanent",
+        "supplying"
+      ],
+      "open_word": "before",
+      "audio_end_s": 19.92
+    }
+  },
+  {
+    "at": 25305.900000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 26,
+      "speaker": "speaker_1",
+      "revision": 13,
+      "stable_prefix_words": 23,
+      "appended": [
+        "before",
+        "it",
+        "was",
+        "torn"
+      ],
+      "open_word": "out",
+      "audio_end_s": 20.72
+    }
+  },
+  {
+    "at": 25944.099999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 27,
+      "speaker": "speaker_1",
+      "revision": 14,
+      "stable_prefix_words": 27,
+      "appended": [
+        "out"
+      ],
+      "open_word": "no",
+      "audio_end_s": 21.52
+    }
+  },
+  {
+    "at": 27252.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 28,
+      "speaker": "speaker_1",
+      "revision": 15,
+      "stable_prefix_words": 28,
+      "appended": [
+        "no",
+        "fewer"
+      ],
+      "open_word": "than",
+      "audio_end_s": 22.32
+    }
+  },
+  {
+    "at": 27888.400000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 29,
+      "speaker": "speaker_1",
+      "revision": 16,
+      "stable_prefix_words": 30,
+      "appended": [
+        "than",
+        "three"
+      ],
+      "open_word": "thousand",
+      "audio_end_s": 23.12
+    }
+  },
+  {
+    "at": 28526.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 30,
+      "speaker": "speaker_1",
+      "revision": 17,
+      "stable_prefix_words": 32,
+      "appended": [
+        "thousand"
+      ],
+      "open_word": "lamps",
+      "audio_end_s": 23.92
+    }
+  },
+  {
+    "at": 29173.099999904633,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 31,
+      "speaker": "speaker_1",
+      "revision": 18,
+      "stable_prefix_words": 33,
+      "appended": [
+        "lamps",
+        "in"
+      ],
+      "open_word": "hotels",
+      "audio_end_s": 24.72
+    }
+  },
+  {
+    "at": 30483,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 32,
+      "speaker": "speaker_1",
+      "revision": 19,
+      "stable_prefix_words": 35,
+      "appended": [
+        "hotels",
+        "churches"
+      ],
+      "open_word": "st",
+      "audio_end_s": 25.52
+    }
+  },
+  {
+    "at": 31123.900000095367,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 33,
+      "speaker": "speaker_1",
+      "revision": 20,
+      "stable_prefix_words": 37,
+      "appended": [
+        "stores",
+        "and"
+      ],
+      "open_word": "dwellings",
+      "audio_end_s": 26.32
+    }
+  },
+  {
+    "at": 31756,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 34,
+      "speaker": "speaker_1",
+      "revision": 21,
+      "stable_prefix_words": 39,
+      "appended": [
+        "dwellings",
+        "in"
+      ],
+      "open_word": "the",
+      "audio_end_s": 27.12
+    }
+  },
+  {
+    "at": 32408.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 35,
+      "speaker": "speaker_1",
+      "revision": 22,
+      "stable_prefix_words": 41,
+      "appended": [
+        "the",
+        "vicinity",
+        "of"
+      ],
+      "open_word": "folk",
+      "audio_end_s": 27.92
+    }
+  },
+  {
+    "at": 33055.90000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 36,
+      "speaker": "speaker_0",
+      "revision": 12,
+      "stable_prefix_words": 16,
+      "appended": [
+        "distant"
+      ],
+      "open_word": "all",
+      "audio_end_s": 28.56
+    }
+  },
+  {
+    "at": 33701.90000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 37,
+      "speaker": "speaker_1",
+      "revision": 23,
+      "stable_prefix_words": 44,
+      "appended": [
+        "folkorn"
+      ],
+      "open_word": "diagonal",
+      "audio_end_s": 28.72
+    }
+  },
+  {
+    "at": 34349.09999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 38,
+      "speaker": "speaker_0",
+      "revision": 13,
+      "stable_prefix_words": 17,
+      "appended": [
+        "all",
+        "my"
+      ],
+      "open_word": "danger",
+      "audio_end_s": 29.36
+    }
+  },
+  {
+    "at": 34983.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 39,
+      "speaker": "speaker_0",
+      "revision": 14,
+      "stable_prefix_words": 19,
+      "appended": [
+        "danger",
+        "and",
+        "sufferings"
+      ],
+      "open_word": "were",
+      "audio_end_s": 30.16
+    }
+  },
+  {
+    "at": 35623.199999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 40,
+      "speaker": "speaker_0",
+      "revision": 15,
+      "stable_prefix_words": 22,
+      "appended": [
+        "were",
+        "needed"
+      ],
+      "open_word": "to",
+      "audio_end_s": 30.96
+    }
+  },
+  {
+    "at": 36283.09999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 41,
+      "speaker": "speaker_0",
+      "revision": 16,
+      "stable_prefix_words": 24,
+      "appended": [
+        "to",
+        "strike",
+        "a",
+        "spark",
+        "of"
+      ],
+      "open_word": "hum",
+      "audio_end_s": 31.76
+    }
+  },
+  {
+    "at": 37562,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 42,
+      "speaker": "speaker_0",
+      "revision": 17,
+      "stable_prefix_words": 29,
+      "appended": [
+        "human",
+        "feeling",
+        "out"
+      ],
+      "open_word": "of",
+      "audio_end_s": 32.56
+    }
+  },
+  {
+    "at": 38202.7999997139,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 43,
+      "speaker": "speaker_0",
+      "revision": 18,
+      "stable_prefix_words": 32,
+      "appended": [
+        "of"
+      ],
+      "open_word": "him",
+      "audio_end_s": 33.36
+    }
+  },
+  {
+    "at": 38853.09999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 44,
+      "speaker": "speaker_0",
+      "revision": 19,
+      "stable_prefix_words": 33,
+      "appended": [
+        "him",
+        "but",
+        "now"
+      ],
+      "open_word": "that",
+      "audio_end_s": 34.16
+    }
+  },
+  {
+    "at": 39509.90000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 45,
+      "speaker": "speaker_0",
+      "revision": 20,
+      "stable_prefix_words": 36,
+      "appended": [
+        "that",
+        "i",
+        "am"
+      ],
+      "open_word": "well",
+      "audio_end_s": 34.96
+    }
+  },
+  {
+    "at": 40793.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 46,
+      "speaker": "speaker_0",
+      "revision": 21,
+      "stable_prefix_words": 39,
+      "appended": [
+        "well",
+        "his",
+        "nature"
+      ],
+      "open_word": "has",
+      "audio_end_s": 35.76
+    }
+  },
+  {
+    "at": 40793.90000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 47,
+      "speaker": "speaker_1",
+      "revision": 24,
+      "stable_prefix_words": 45,
+      "appended": [
+        "diagonal"
+      ],
+      "open_word": "there",
+      "audio_end_s": 35.92
+    }
+  },
+  {
+    "at": 41441.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 48,
+      "speaker": "speaker_0",
+      "revision": 22,
+      "stable_prefix_words": 42,
+      "appended": [
+        "has",
+        "received"
+      ],
+      "open_word": "a",
+      "audio_end_s": 36.56
+    }
+  },
+  {
+    "at": 41442.2999997139,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 49,
+      "speaker": "speaker_1",
+      "revision": 25,
+      "stable_prefix_words": 46,
+      "appended": [
+        "there",
+        "messrs"
+      ],
+      "open_word": "j",
+      "audio_end_s": 36.72
+    }
+  },
+  {
+    "at": 42092,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 50,
+      "speaker": "speaker_0",
+      "revision": 23,
+      "stable_prefix_words": 44,
+      "appended": [
+        "a"
+      ],
+      "open_word": "sway",
+      "audio_end_s": 37.36
+    }
+  },
+  {
+    "at": 42092.59999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 51,
+      "speaker": "speaker_1",
+      "revision": 26,
+      "stable_prefix_words": 48,
+      "appended": [
+        "johnson",
+        "and"
+      ],
+      "open_word": "hammer",
+      "audio_end_s": 37.52
+    }
+  },
+  {
+    "at": 43390.40000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 52,
+      "speaker": "speaker_1",
+      "revision": 27,
+      "stable_prefix_words": 50,
+      "appended": [
+        "hammer",
+        "put",
+        "into"
+      ],
+      "open_word": "practice",
+      "audio_end_s": 38.32
+    }
+  },
+  {
+    "at": 43901,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 53,
+      "speaker": "speaker_1",
+      "revision": 28,
+      "stable_prefix_words": 53,
+      "appended": [
+        "practice",
+        "many",
+        "of"
+      ],
+      "open_word": "the",
+      "audio_end_s": 39.12
+    }
+  },
+  {
+    "at": 44624,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 54,
+      "speaker": "speaker_1",
+      "revision": 29,
+      "stable_prefix_words": 56,
+      "appended": [
+        "the",
+        "ideas"
+      ],
+      "open_word": "now",
+      "audio_end_s": 39.92
+    }
+  },
+  {
+    "at": 45192.699999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 55,
+      "speaker": "speaker_1",
+      "revision": 30,
+      "stable_prefix_words": 58,
+      "appended": [
+        "now",
+        "standard",
+        "in"
+      ],
+      "open_word": "the",
+      "audio_end_s": 40.72
+    }
+  },
+  {
+    "at": 46486.7999997139,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 56,
+      "speaker": "speaker_1",
+      "revision": 31,
+      "stable_prefix_words": 61,
+      "appended": [
+        "the"
+      ],
+      "open_word": "art",
+      "audio_end_s": 41.52
+    }
+  },
+  {
+    "at": 47126.40000009537,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 57,
+      "speaker": "speaker_1",
+      "revision": 32,
+      "stable_prefix_words": 62,
+      "appended": [
+        "art",
+        "and"
+      ],
+      "open_word": "secured",
+      "audio_end_s": 42.32
+    }
+  },
+  {
+    "at": 47768.199999809265,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 58,
+      "speaker": "speaker_1",
+      "revision": 33,
+      "stable_prefix_words": 64,
+      "appended": [
+        "secured",
+        "much"
+      ],
+      "open_word": "useful",
+      "audio_end_s": 43.12
+    }
+  },
+  {
+    "at": 48413.09999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 59,
+      "speaker": "speaker_1",
+      "revision": 34,
+      "stable_prefix_words": 66,
+      "appended": [
+        "useful",
+        "data",
+        "for"
+      ],
+      "open_word": "the",
+      "audio_end_s": 43.92
+    }
+  },
+  {
+    "at": 50914.5,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 60,
+      "speaker": "speaker_1",
+      "revision": 35,
+      "stable_prefix_words": 69,
+      "appended": [
+        "the",
+        "work",
+        "in",
+        "new"
+      ],
+      "open_word": "york",
+      "audio_end_s": 44.72
+    }
+  },
+  {
+    "at": 50915.09999990463,
+    "event": {
+      "type": "transcript.partial",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 61,
+      "speaker": "speaker_1",
+      "revision": 36,
+      "stable_prefix_words": 73,
+      "appended": [
+        "york",
+        "of"
+      ],
+      "open_word": "which",
+      "audio_end_s": 45.52
+    }
+  },
+  {
+    "at": 50915.40000009537,
+    "event": {
+      "type": "transcript.final",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 62,
+      "speaker": "speaker_1",
+      "text": "the paris plant like that at the crystal palace was a temporary exhibit the london plant was less temporary but not permanent supplying before it was torn out no fewer than three thousand lamps in hotels churches stores and dwellings in the vicinity of folkorn diagonal there messrs johnson and hammer put into practice many of the ideas now standard in the art and secured much useful data for the work in new york of which",
+      "start_s": 0,
+      "end_s": 45.351875,
+      "target_confidence": null
+    }
+  },
+  {
+    "at": 50916.09999990463,
+    "event": {
+      "type": "transcript.final",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 63,
+      "speaker": "speaker_0",
+      "text": "saturday august fifteenth the sea unbroken all round no land in paris the horizon seems extremely distant all my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has received a sway",
+      "start_s": 0,
+      "end_s": 45.351875,
+      "target_confidence": null
+    }
+  },
+  {
+    "at": 50916.59999990463,
+    "event": {
+      "type": "session.completed",
+      "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+      "request_id": "798d10b041794f4cab59751dd5893a17",
+      "seq": 64,
+      "audio_seconds": 45.351875,
+      "reason": "end_of_stream"
+    }
+  }
+]

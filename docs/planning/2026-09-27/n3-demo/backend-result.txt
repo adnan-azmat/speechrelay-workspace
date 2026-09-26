@@ -1,0 +1,3 @@
+mt_asr passed finals 2 speakers ['speaker_0', 'speaker_1'] input 120.01 elapsed 122.899 errors []
+ts_asr passed finals 1 speakers ['target'] input 30.0 elapsed 31.898 errors []
+unauth metadata 401

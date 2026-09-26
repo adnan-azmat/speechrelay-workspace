@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "keyboardFocus": true,
+  "pageErrors": [],
+  "completed": {
+    "type": "session.completed",
+    "session_id": "74d2e8d71b26472c84bcf45f65c10850",
+    "request_id": "798d10b041794f4cab59751dd5893a17",
+    "seq": 64,
+    "audio_seconds": 45.351875,
+    "reason": "end_of_stream"
+  },
+  "errors": [],
+  "finals": 2,
+  "speakers": [
+    "speaker_1",
+    "speaker_0"
+  ],
+  "close": {
+    "code": 1000,
+    "reason": "session completed"
+  }
+}

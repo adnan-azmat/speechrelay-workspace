@@ -103,20 +103,25 @@ four tasks with a safe alternate. Read #217's session 17 comment, #251, and
    authorized). Record D, the drain, step 3a's evidence, dicon_serve
    `64ef09e` and the counts in `dicon_serve/docs/DECISIONS.md` and on #217;
    close #217 and #218 if their acceptance holds.
-3. **#251: measure N3 int8 against fp32 on Slurm.** Commit first (a dirty
-   tree cannot be cited), smoke with `--limit 8`, then the #249 evaluation
-   set: diarizer time per chunk, end-to-end RTF, cpWER and DER, fp32 against
-   `quantize_diar`. Post the numbers on #251 with a recommendation and **ask
-   the owner for the precision as soon as they are in**.
+3. **#251 on the cluster (Slurm only, never Azure; DECISIONS `42b742d`).**
+   (a) N3 fp32 against our PyTorch per-channel int8 (`quantize_diar`), then
+   the ONNX streaming-step int8 build against its own fp32 step after
+   checking its hash, licence and cache semantics: diarizer time per chunk,
+   RTF, peak RSS, DER and cpWER. (b) HEAT4 (DiCoN_NTU job 14673; prototype
+   dicon_serve `research/heat4-serving-20260924`) with N3 fp32: does one
+   session of up to 8 speakers, at most 4 overlapping, keep real time with
+   the HEAT4 ASR in fp32, and if not, in int8? Commit before submitting;
+   post the numbers on #251 with a recommendation and **ask the owner for
+   the precision as soon as they are in**.
 4. **#251: the N3 rollout, once the owner has picked the precision.**
-   CI-publish the image (`workflow_dispatch`, `publish=true`) and the model
-   bundle, deploy the worker tier (ingress 0, standing; diff the template
-   against the last deployment first), then one window: a ≥120 s
-   multi-session check with flat lag and one playground session as the
-   exempt user. Capacity back to 0, hours and cost on #251; no published
-   figure. **Safe alternate if the owner has not answered:** fix #217's
-   deletion path so a failed store revocation still records the content
-   intents (control), with a fault test that fails against today's code.
+   CI-publish the image and the model bundle (N3 checkpoint pinned), deploy
+   the worker tier (ingress 0, standing; diff the template against the last
+   deployment first), then one window: a ≥120 s multi-session check with
+   flat lag and one playground session as the exempt user. Capacity back to
+   0, hours and cost on #251; no published figure. **Safe alternate if the
+   owner has not answered:** fix #217's deletion path so a failed store
+   revocation still records the content intents (control), with a fault
+   test that fails against today's code.
 
 ## Pending owner questions
 
@@ -128,8 +133,13 @@ Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
 
+- **Demo window (owner, 2026-09-26 22:59Z):** the fleet is up with N3 fp32
+  staged on worker instance 26 (not the VMSS model), closing at 03:02Z by
+  the session's safety timer. If this session ended first, check
+  `fleet.sh status` and close it, reporting the hours
+  (`docs/planning/2026-09-27/n3-demo/`).
 - **#93:** `status:blocked`, engineering go, parked by the owner. Nothing
-  exposed.
+  exposed beyond the demo window.
 - **#217/#218:** the fence is deployed and every known `put` writer is
   closed except the older production deployments behind Vercel SSO; the
   deletion race stays formally open until the cutover is recorded (task 2).
