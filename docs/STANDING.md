@@ -66,9 +66,9 @@ When a fact here stops being true, change it or delete it.
   2026-09-22 (#155); and `0015` (the #215 continuation tables
   `content_scan_progress` and `content_scan_retry`) was applied on 2026-09-23
   before the code that expects it was pushed. Direct inspection then reported
-  sixteen applied entries. `0016_key_projections` (#217's fence table) is
-  **authorized, not yet applied** (owner, 2026-09-26): apply it first, confirm
-  `/api/health` 200 `ahead`, then push the code that uses it. Apply a migration before pushing the code that
+  sixteen applied entries. `0016_key_projections` (#217's fence table) was
+  applied on 2026-09-26 (seventeen entries, 88 rows backfilled) before its
+  schema commit was pushed. Apply a migration before pushing the code that
   expects it: `/api/health` returns 503 whenever the database is behind the
   journal. None of these enabled storage, which is still held by the
   `store_content` scope; #107 is unchanged. Each migration was authorized
@@ -78,6 +78,15 @@ When a fact here stops being true, change it or delete it.
   email, and migration 0014 is live"; "2026-09-23 — Migration 0015 is
   authorized ahead of the #215 checkpoint"; "2026-09-26 — Migration 0016
   (`key_projections`) is authorized (#217)")
+- **#217 cutover (owner, 2026-09-26):** step 3a is authorized (scope
+  `DATABASE_URL` and `KEYSTORE_*` on `speechrelay-app` to Production only and
+  delete the preview deployments carrying them), and one bounded read-only
+  scan of the production key table whose findings may be revoked (Merge of
+  `revoked_at` only). Nothing else in Vercel or the store. **Never roll
+  control production back to a deployment older than the fence deployment
+  `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`).** (DECISIONS: "2026-09-26 —
+  #217's cutover: variable scopes narrowed, one scan with revocation; #93
+  stays parked")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
