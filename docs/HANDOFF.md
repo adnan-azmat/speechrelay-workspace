@@ -14,8 +14,8 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 17 on #217, #218, #99, #249; #251 filed. No fleet
-window this session. Production control `dpl_BzBFiVWpqGasgb3i2rPrchbH2oiY`
+Latest comments: session 17 on #217, #218, #99, #249; #251 filed. A demo
+fleet window opened 22:59:51Z (see Live holds). Production control `dpl_BzBFiVWpqGasgb3i2rPrchbH2oiY`
 (`d8a153a`), `/api/health` 200 level 17/17.
 
 - **#217 cutover.** Step 1 D = `dpl_3HhindANFQeUCRv3sYwobXkPBsQd`
@@ -103,7 +103,17 @@ four tasks with a safe alternate. Read #217's session 17 comment, #251, and
    authorized). Record D, the drain, step 3a's evidence, dicon_serve
    `64ef09e` and the counts in `dicon_serve/docs/DECISIONS.md` and on #217;
    close #217 and #218 if their acceptance holds.
-3. **#251 on the cluster (Slurm only, never Azure; DECISIONS `42b742d`).**
+3. **Read `docs/planning/2026-09-27/astra-review/REPORT.md` first** (an
+   independent Codex review the owner asked for). Its blocking findings: play
+   drops N3 speaker labels 4–7 without an error (`transcript.ts:152`,
+   `playground.tsx:993`; the worker can select slot 7 for a two-speaker
+   session), and nobody has measured N3 + `[70,9]` against the old SF +
+   `[70,13]`; its four-arm Slurm ablation (A–D, same audio and artifact) is
+   the quality gate before any rollout. HEAT4 scores 32.54% tcpWER against
+   31.23% for ordinary DiCoN on the same windows (not "better than
+   baseline"), and the HEAT timing runs used the old int8 ASR, not HEAT4.
+   The file store still lets an issuance collide with a fence (report §8).
+   **#251 on the cluster (Slurm only, never Azure; DECISIONS `42b742d`).**
    (a) N3 fp32 against our PyTorch per-channel int8 (`quantize_diar`), then
    the ONNX streaming-step int8 build against its own fp32 step after
    checking its hash, licence and cache semantics: diarizer time per chunk,

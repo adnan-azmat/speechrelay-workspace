@@ -1,0 +1,8 @@
+{"speaker":"speaker_0","retained":["speaker_0"]}
+{"speaker":"speaker_4","retained":[]}
+{"speaker":"speaker_7","retained":[]}
+{"name":"n3-249","counts":{"session.accepted":1,"session.state":1,"speaker.update":2,"transcript.partial":56,"transcript.final":2,"session.completed":1},"turns":15,"oneWordTurns":5,"words":[45,76]}
+{"name":"n3-demo","counts":{"session.accepted":1,"session.state":1,"speaker.update":2,"transcript.partial":59,"transcript.final":2,"session.completed":1},"turns":17,"oneWordTurns":6,"words":[46,76]}
+two-speaker session selected slots: (7,)
+file store accepts token at fenced id: True
+file rows at same id: 2

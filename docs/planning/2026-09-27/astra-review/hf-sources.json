@@ -1,0 +1,26 @@
+[
+  {
+    "model": "s0undy/nemotron-3-diarization-onnx-int8",
+    "revision": "6199f749a73764104e49ed7a7f7e83110b7dabd7",
+    "card_sha256": "d0817063170592f505c98ab60182461308e78a048bae1e94f42ef4dd620f0c4e",
+    "card_file": "s0undy--nemotron-3-diarization-onnx-int8.md"
+  },
+  {
+    "model": "beshkenadze/nemotron-3-diarization-onnx",
+    "revision": "1e1e5e2993f9e9558c10a8a72337c769f0ec0516",
+    "card_sha256": "33eb2b08c772f4aed0a4be19208e9778b636691c78b3b8eb8217d4350de6c37f",
+    "card_file": "beshkenadze--nemotron-3-diarization-onnx.md"
+  },
+  {
+    "model": "audio-cpp/Nemotron-3-Diarization-GGUF",
+    "revision": "647d39feaa0e91dca5ce355a95403837b76dff56",
+    "card_sha256": "896f657cfeac14f7ee9516358bb3cd6e6ba83467e25204d286f38772bb75e984",
+    "card_file": "audio-cpp--Nemotron-3-Diarization-GGUF.md"
+  },
+  {
+    "model": "litert-community/Nemotron-3-Diarization-LiteRT",
+    "revision": "4a6b8c830a7384169f54668d474865b3b4745c32",
+    "card_sha256": "0a04dc1196cadd20efa94016feae3fce24078e762f8967d58d60ee38a4e640a4",
+    "card_file": "litert-community--Nemotron-3-Diarization-LiteRT.md"
+  }
+]
