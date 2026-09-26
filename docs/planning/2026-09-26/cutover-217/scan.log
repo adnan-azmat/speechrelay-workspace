@@ -1,0 +1,14 @@
+2026-09-26T17:07:35.644Z inventory.call {"call":1,"resumed":false,"entries":40,"pages":2,"bytes":24606,"stopped":"entries","coverage":"partial"}
+2026-09-26T17:07:35.644Z inventory.call {"call":2,"resumed":true,"entries":0,"pages":0,"bytes":0,"stopped":"invalid_continuation","coverage":"partial"}
+(node:2322993) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-09-26T17:07:35.764Z inventory.summary {"coverage":"partial","records":40,"credential":40,"partial_tombstone":0,"malformed":0,"revoked":0,"expired":40,"playground":38,"live":0,"attribution":{"known_api":0,"known_playground":40,"project_orphan":0,"unmanaged":0}}
+2026-09-26T17:07:35.764Z finding.live_orphans {"count":0,"keys":[]}
+2026-09-26T17:07:35.968Z check_database_keys {"coverage":"complete","inFlight":0,"missing":[["us2yhzyngmk3fjub","playground","absent"],["pkabyczgdmkgrv3h","playground","absent"],["3njltzzi2dwcj4wz","playground","absent"],["hsmevapsknuzeies","playground","absent"],["7bk4oaohdyxuroxr","playground","absent"],["px3grmohiwn4llmm","playground","absent"],["rkf4nga6tpmpp226","playground","absent"],["h7v5wdyg5s7joolb","playground","absent"],["hnqobidvtlraabwg","playground","absent"]],"drift":[]}

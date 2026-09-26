@@ -49,6 +49,7 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
 2026-09-23 (#215): the ported #212 symptom test passed against the old code because the shared blob fake ignored `limit`; the real adapter stops at it. Run a regression port against the old code and see it fail.
 2026-09-25 (#218): an SDK over a fake transport that answers without real I/O never lets a `setTimeout` deadline fire, so a loop over empty pages spun until the test worker died. Check the wall clock in the loop too; a real network hides this.
+2026-09-26 (#218, #217): a fake that sent the literal partition key as Azure's continuation header let a check pass that refused the real, opaque marker, and the one live scan could not resume. The worker's in-memory Table fakes accepted `list_entities(query_filter=...)`, which the real SDK rejects. Drive the real SDK over a transport-level fake (control `tests/helpers/table-transport.ts`, core `tests/test_table_keystore_sdk.py`), with header and body shapes copied from the service's documentation.
 
 **A CI conclusion does not say whether the gate ran.**
 Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.

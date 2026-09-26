@@ -1,9 +1,9 @@
 # Handoff
 
-Last updated: **2026-09-27** (scoped #249: N3/800 ms defaults reviewed and
-merged in core `2b88060`, live UI/backend checked, test fleet closed).
-The previous workspace-wide cycle was session 16 on 2026-09-26; its other
-tasks below remain outside this scoped change.
+Last updated: **2026-09-26** (UTC; seventeenth session, 16:44Z to about 23:00Z:
+#217 cutover steps 3a and 4 done, the one scan ran and found a resume
+defect, now fixed; a second scan and the N3 rollout path authorized). A
+scoped session merged #249 in parallel (core `2b88060`).
 
 ## Maintenance contract
 
@@ -14,148 +14,134 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-- **#249 complete:** [PR #250](https://github.com/adnan-azmat/speechrelay/pull/250)
-  merged as core `2b88060`. Released N3 at 800 ms and existing ASR at 800 ms;
-  weights/decoder/quantization/pins preserved. Separate self-review authorized
-  by owner; 801 fast tests, clean Slurm parity/smoke and live production-runtime
-  UI/backend checks passed. [Evidence and hosting options](planning/2026-09-27/n3-249/README.md).
-- **Fleet remains closed:** both tiers zero after a 21.37-minute test window;
-  conservative compute estimate below $0.45. Desired fleet image/model bundle
-  still precedes #249; source merge is not an enduring N3 rollout.
-- **Always-on hosting is planning only:** owner asked for options. Benchmark
-  smaller regular CPU workers first. Cross-VM quota-key admission (#246 residual),
-  session-aware scale-in and worker repair need work before autoscaling. No
-  recurring spend approved here.
+Latest comments: session 17 on #217, #218, #99, #249; #251 filed. No fleet
+window this session. Production control `dpl_BzBFiVWpqGasgb3i2rPrchbH2oiY`
+(`d8a153a`), `/api/health` 200 level 17/17.
 
-Previous workspace-wide session: comments dated 2026-09-26 session 16 on #217, #218, #99 and
-#93. No fleet window. One playground token issued live as the exempt test
-user; its key stayed active (no store revocation, no other store write).
-
-- **#217 fence, live.** `0016_key_projections` was applied to production
-  Neon (17 applied, 88 rows backfilled, `/api/health` 200 `ahead`, then
-  `level` 17/17). The table is in control `b0cc699`, `createOnce` in
-  `c2fd826`, the writers in `108c99f`: playground and API issuance are
-  `prepared` → `createOnce` → `active` in a second transaction that checks
-  the deletion marker; member revocation and account deletion go through
-  `revoke_pending` with a fixed stamp; deletion keeps `revoked` rows with the
-  owner link cleared; the retention cron runs a bounded revoke-only repair
-  pass (adopt, abandon after 15 min, retry) and logs its counts in
-  `retention_sweep.done`. `checkDatabaseKeys` reads `key_projections`.
-- **Fence deployment D:** `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`),
-  Ready 2026-09-26 09:25:53Z. The live token at 09:35Z was 201 with its
-  projection `playground`/`active`; 89 projection rows, no `api_keys` row
-  without one. **Never roll control production back before D** (control
-  `docs/TRAPS.md`, `b7e2d96`).
-- **The fence is not relied on yet**: the quiescence cutover
-  (`docs/planning/2026-09-26/cleanup-intent-217/quiescence.md`) is not
-  recorded. Its step 2 drain has passed.
-- **Found, not changed (#217 comment):** a deletion whose store revocation
-  fails returns before recording content intents, so it finishes only after
-  the member asks again; a failed API issuance now leaves an `api_keys` row
-  that shows revoked once revoked (API issuance is refused, #190). The
-  activation's marker and `prepared` checks each cover the other, so neither
-  alone is caught by a mutation.
-- **#99:** at 08:42Z the exempt user's whole-history erasure was still
-  `pending`, as expected before the 2026-09-27 03:00Z run; the four staged
-  sessions answer 404 at 30-day retention
-  (`docs/planning/2026-09-26/sweep-99/read-0926-s16.log`).
-- Production: control `/api/health` 200 level 17/17. CI green on
-  speechrelay-control: 36231064104 (`b0cc699`), 36232702966 (`108c99f`, every
-  step run). dicon_serve `6c746da` is DECISIONS only.
+- **#217 cutover.** Step 1 D = `dpl_3HhindANFQeUCRv3sYwobXkPBsQd`
+  (`108c99f`, Ready 2026-09-26 09:25:53Z); step 2 drain passed. **Step 3a
+  done** (17:04–17:05Z): `DATABASE_URL` and the three `KEYSTORE_*` variables
+  are Production only; the only two preview deployments were deleted and now
+  answer 404 (`docs/planning/2026-09-26/cutover-217/step3a.log`). The 114
+  older production deployments keep the old `put` writer behind Vercel SSO;
+  never roll back before D. **Step 4 done:** the worker's Table issue inserts
+  and a revocation-only row reads as no key (dicon_serve `64ef09e`,
+  re-vendored in control `f30c159`). **Step 5 incomplete:** the scan at
+  17:07:35Z (`scan.mts`, `scan.log`) gave `checkDatabaseKeys` coverage
+  complete, drift 0, inFlight 0, missing 9; the inventory read 40 rows
+  (all expired, all known playground) and then refused Azure's opaque
+  continuation marker. Fixed in control `3a628b9`, offline only. **Step 6
+  not recorded**; no store write was made.
+- **The nine missing keys** (`missing-9.log`): `active` playground
+  projections issued 2026-08-31 16:13Z–18:03Z, grants `released`, no store
+  row, so they cannot authenticate. The owner authorized revoking them through
+  the fence.
+- **Found, not changed (#217, session 16):** a deletion whose store
+  revocation fails returns before recording content intents; the activation's
+  marker and `prepared` checks each cover the other in tests.
+- **#249 merged by a parallel session:** N3 + 800 ms defaults in core
+  `2b88060` (PR #250), temporary live check in workspace
+  `docs/planning/2026-09-27/n3-249/`, fleet returned to 0 (0.36 h). The
+  fleet's pinned image still serves Sortformer v2.1. **#251** holds the
+  rollout: N3 int8 against fp32 first, then the owner picks precision.
+- **#99:** at 16:55Z the exempt user's erasure was still `pending` (expected
+  before the 2026-09-27 03:00Z run); staged sessions 404
+  (`docs/planning/2026-09-26/sweep-99/read-0926-s17.log`).
+- CI: dicon_serve 36257667158 (`64ef09e`) green, and the SDK tests ran
+  there. Control CI failed twice on a history test's 5 s timeout (4.84 s on
+  green runs, 5.08 s today) and passed on `d8a153a` (36259134207, every step)
+  after that test got a 60 s budget.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records |
-| dicon_serve | `6c746da` | DECISIONS: cutover step 3a and one scan authorized |
+| workspace | session record commit | handoff, records, cutover evidence |
+| dicon_serve | `9ebdea7` | #217 `64ef09e`; #249 merge `2b88060` (parallel session); DECISIONS `9ebdea7` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
 | speechrelay-play | `5bb56eb` | unchanged |
-| speechrelay-control | `b7e2d96` | #217 `b0cc699`, `c2fd826`, `108c99f`; TRAPS `b7e2d96` |
+| speechrelay-control | `d8a153a` | re-vendor `f30c159`, #218 `3a628b9`, test budget `d8a153a` |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local control suite: 58 files / 528 tests (`--testTimeout=60000`), plus
-format, lint, typecheck and build. Receipt for dicon_serve: `6c746da`,
-`governance_tests: pass`, `text_hygiene: pass`. Receipt for
-speechrelay-control at `b7e2d96` records `test` failing: twice at load 16–19
-one unrelated test, "shares one page allowance between discovery and
-deletion", passed vitest's 5 s default by 57 ms (527 of 528 passed); CI
-36233306397 on `b7e2d96` is green, and the same suite passed locally with
-`--testTimeout=60000`. Rewrite the receipt on a quieter node. www, docs, play
-and status are unchanged and `ok`.
+Receipts on the clean checkouts: dicon_serve `9ebdea7` `governance_tests`
+pass, `text_hygiene` pass; speechrelay-control `d8a153a` all 5 checks pass.
+www, docs, play and status are unchanged and `ok`. Local control suite 58 files / 529 tests with
+`--testTimeout=60000`, plus format, lint, typecheck, build; core fast tier 798
+passed / 16 skipped.
 
-The local dicon_serve branch `research/heat4-serving-20260924` (in another
-worktree) and the detached `SpeechRelay-lanes/issue-208-core` worktree were
-not created by these sessions and were left untouched.
-
-Builds here need `next build --webpack`. Live checks: the workspace
-`live-checks` skill. **Run every live check yourself; never ask the owner to
-click through one** (owner, 2026-09-25).
+Builds here need `next build --webpack`. A `.ts` script run with `tsx` inside
+control is CommonJS and rejects top-level `await`; name it `.mts`. Live
+checks: the workspace `live-checks` skill. **Run every live check yourself;
+never ask the owner to click through one** (owner, 2026-09-25).
 
 ## Next session
 
-Size: medium, so four tasks. The first is time-gated; the other three finish
-#217's cutover in order. Read #217's session 16 comment and `quiescence.md`
-first.
+Size: big (a Slurm measurement, a live scan and possibly a fleet rollout), so
+four tasks with a safe alternate. Read #217's session 17 comment, #251, and
+`docs/planning/2026-09-26/cutover-217/` first.
 
 1. **#99: the sweep read, if the session starts before a 03:00Z run.** Wait
    in the background until about 03:08Z, run `vercel logs --environment
    production --since <03:00Z> --json` in `speechrelay-control` and record the
-   `retention_sweep.done` counts (now including `keysAdopted`,
-   `keysAbandoned`, `keysRevoked`, `keyRevokesFailed`). Then `live.mjs login
-   --as exempt` and `--as limited`, and
-   `docs/planning/2026-09-26/sweep-99/sweep.mjs read` for the erasure status
-   (`complete` expected). If the session starts after 03:00Z has passed that
-   day, read only the erasure status and carry the log read. **Do not wait
-   more than about an hour for it** (owner, 2026-09-26). If the erasure is
-   still `pending` after the 2026-09-27 run, debug from the code before
-   changing anything.
-2. **#217 cutover step 4, in dicon_serve: close the worker's Table writer.**
-   In `dicon_serve/service/keystore.py`, the Table backend's `_put` for
-   issuing inserts (`create_entity`, failing on an existing row) instead of
-   `upsert_entity(..., mode="replace")`; the file backend keeps its
-   behaviour. `_decode` of a revocation-only row (no `key_id`, `salt`,
-   `digest`) reads as no usable key instead of raising, on both the verify
-   and the consumption paths. Tests over the Table SDK's offline transport,
-   each failing against a mutation. Re-vendor into control with
-   `scripts/revendor-keystore.sh` in the same change and update dicon_serve's
-   pinned body hash; control's interop test must pass. No worker deployment.
-3. **#217 cutover step 3a (authorized, DECISIONS `6c746da`).** On
-   `speechrelay-app`, scope `DATABASE_URL` and every `KEYSTORE_*` variable to
-   Production only (a sensitive value cannot be read back: change only the
-   target scopes, and check `vercel env ls` after), then delete the preview
-   deployments that carry them. Record which were deleted, then show that an
-   old deployment URL no longer reaches the production database or key table.
-   Production must stay healthy: `/api/health` 200 before and after.
-4. **#217 cutover step 5 and 6; #218's live check (authorized).** Run one
-   bounded read-only scan with `checkDatabaseKeys` and the inventory, with
-   bounds below the row count so the resume path runs (LESSONS: the #218 scan
-   used 100 on 79 rows). Revoke any finding (a `revoked` projection the store
-   still accepts, or an unexpired, unrevoked `project_orphan`/`unmanaged`
-   credential) through the fence's revoke path only. Then record D, the drain
-   time, step 3a's evidence, the dicon_serve commit and the scan counts in
-   `dicon_serve/docs/DECISIONS.md` and on #217; close #217 and #218 if their
-   acceptance holds. If time runs short, land task 2 and carry 3–4.
+   `retention_sweep.done` counts (including `keysAdopted`, `keysAbandoned`,
+   `keysRevoked`, `keyRevokesFailed`). Then `live.mjs login --as exempt` and
+   `--as limited`, and `docs/planning/2026-09-26/sweep-99/sweep.mjs read` for
+   the erasure status (`complete` expected after the 2026-09-27 run). If
+   03:00Z has passed that day, read only the erasure status and the log since
+   the last run. **Do not wait more than about an hour** (owner, 2026-09-26).
+   If the erasure is still `pending` after 2026-09-27 03:00Z, debug from the
+   code before changing anything.
+2. **#217/#218: the second scan, the nine revocations, the cutover record
+   (authorized, DECISIONS `9ebdea7`).** Production must run control ≥
+   `3a628b9`. Run `docs/planning/2026-09-26/cutover-217/scan.mts` once more
+   (pull the production env to a mode-600 scratch file, delete it after),
+   with the inventory bound below the row count; log the continuation's
+   decoded shape (marker lengths only) so the resume is visible. Revoke
+   findings through the fence only. Then revoke the nine stale keys
+   (`missing-9.log`) with `requestRevocation` + `completeRevocations` for
+   exactly those ids, and re-run `checkDatabaseKeys` within the same scan
+   script's single run if possible (a separate run is a third scan, not
+   authorized). Record D, the drain, step 3a's evidence, dicon_serve
+   `64ef09e` and the counts in `dicon_serve/docs/DECISIONS.md` and on #217;
+   close #217 and #218 if their acceptance holds.
+3. **#251: measure N3 int8 against fp32 on Slurm.** Commit first (a dirty
+   tree cannot be cited), smoke with `--limit 8`, then the #249 evaluation
+   set: diarizer time per chunk, end-to-end RTF, cpWER and DER, fp32 against
+   `quantize_diar`. Post the numbers on #251 with a recommendation and **ask
+   the owner for the precision as soon as they are in**.
+4. **#251: the N3 rollout, once the owner has picked the precision.**
+   CI-publish the image (`workflow_dispatch`, `publish=true`) and the model
+   bundle, deploy the worker tier (ingress 0, standing; diff the template
+   against the last deployment first), then one window: a ≥120 s
+   multi-session check with flat lag and one playground session as the
+   exempt user. Capacity back to 0, hours and cost on #251; no published
+   figure. **Safe alternate if the owner has not answered:** fix #217's
+   deletion path so a failed store revocation still records the content
+   intents (control), with a fault test that fails against today's code.
 
 ## Pending owner questions
 
-None open. **Reminder every session (owner, 2026-09-25): #93 is parked** until
-the owner decides how to serve live traffic; carry a one-line reminder in the
-closing questions (answered "Still parked" on 2026-09-26, session 16).
+None open; all four this session were answered (DECISIONS `9ebdea7`).
+**Reminder every session (owner, 2026-09-25): #93 is parked** until the owner
+decides how to serve live traffic; carry a one-line reminder in the closing
+questions. #251's precision choice is asked when task 3's numbers are in.
 Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
 
 - **#93:** `status:blocked`, engineering go, parked by the owner. Nothing
   exposed.
-- **#217/#218:** the fence is deployed; the deletion race stays formally open
-  until the cutover is recorded (old `put` writers: preview and older
-  deployments, and the worker's operator key command).
+- **#217/#218:** the fence is deployed and every known `put` writer is
+  closed except the older production deployments behind Vercel SSO; the
+  deletion race stays formally open until the cutover is recorded (task 2).
 - **#246 residual:** two sockets routed to different worker VMs each get a
   session; windows run one VM.
 - **#41 monitor** watches every window: opening one is silent; scaling workers
   in before ingress mails "api down". Redeploy with the token in
   `~/.config/speechrelay/cf/workers` (`dicon_serve/deploy/monitor/README.md`).
   #248 holds the rest of SR-050, parked on cost.
+- **Always-on hosting** is planning only
+  (`docs/planning/2026-09-27/n3-249/HOSTING_OPTIONS.md`); no recurring spend
+  is approved.
 - **Storage:** the limited test user is on 30 days and has no stored sessions.
   The exempt user's whole-history erasure is `pending` (task 1).
 - **CSP:** a static-site route that stops being prerendered, or a control page

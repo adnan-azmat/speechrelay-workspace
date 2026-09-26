@@ -86,7 +86,17 @@ When a fact here stops being true, change it or delete it.
   control production back to a deployment older than the fence deployment
   `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`).** (DECISIONS: "2026-09-26 —
   #217's cutover: variable scopes narrowed, one scan with revocation; #93
-  stays parked")
+  stays parked") Step 3a and the first scan are done (2026-09-26, session 17).
+  **A second scan on the same terms is authorized, and the nine stale
+  `active` projections with no store row are revoked through the fence**
+  (nine Merges of `revoked_at`). (DECISIONS: "2026-09-27 — #217's second
+  scan, the nine stale keys, and N3 precision before rollout")
+- **N3 + 800 ms goes to the fleet after an int8 measurement (owner,
+  2026-09-27, #251).** The defaults are merged (core `2b88060`, #249) but the
+  fleet's pinned image still serves Sortformer v2.1. Measure N3 int8 against
+  fp32 on Slurm first; the owner picks the diarizer precision, then publish,
+  roll out the worker tier and check capacity. The ASR stays per-channel int8
+  with fp32 decoder and joint. (Same DECISIONS entry.)
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -578,7 +588,10 @@ When a fact here stops being true, change it or delete it.
   (control `dfad728`) labels entries known / project-only orphan / unmanaged
   from `api_keys` and `playground_grants` only. The one authorized live scan is
   spent (2026-09-25: 79 records, all expired playground or API credentials,
-  none revoked, coverage complete); another needs a new grant. The
+  none revoked, coverage complete). The second (2026-09-26, session 17)
+  showed `checkDatabaseKeys` complete with drift 0, but the inventory could
+  not resume across calls (Azure's continuation markers are opaque; fixed in
+  control `3a628b9`, offline only). A third is authorized (see above). The
   connection-string check throws fixed text only (control `40615e6`).
   `checkDatabaseKeys` (control `b016526`) is the reverse check: live database
   keys with no stored credential, and `api_keys` revocations the store missed,
@@ -661,12 +674,15 @@ Ask only when the relevant task has a reviewable result.
   from a different address (Gmail hides self-sent mail it already has in Sent).
   (DECISIONS: "Cloudflare Email Routing is fully configured — verified
   2026-09-07")
-- On `speechrelay-app`, `DATABASE_URL` and the `KEYSTORE_*` variables are set
-  for Production, Preview and Development (measured 2026-09-26, names and
-  targets only), so a preview deployment reads and writes production data.
-  Old production and preview URLs answer 302 to Vercel's sign-in (deployment
-  protection), so only team members reach them. Narrowing the scopes is a
-  configuration change that needs the owner (#217 quiescence step 3a).
+- On `speechrelay-app`, `DATABASE_URL`, `KEYSTORE_BACKEND`,
+  `KEYSTORE_TABLE_ENDPOINT` (the Table connection string) and
+  `KEYSTORE_TABLE_NAME` are **Production only** since 2026-09-26 (#217 step
+  3a); the two preview deployments were deleted, so a preview build now gets
+  no database or key store. The 114 older production deployments keep the
+  variables they were built with and answer 302 to Vercel's sign-in; never
+  promote one older than the fence deployment. A variable's targets can be
+  changed without reading its value: `vercel api
+  /v9/projects/<id>/env/<envId> -X PATCH` with `{"target":[...]}`.
 - The control plane's Vercel project is `speechrelay-app`, not
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).

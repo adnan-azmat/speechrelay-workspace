@@ -1,0 +1,16 @@
+# #217 cutover step 3a, 2026-09-26T17:05:03Z
+env targets after PATCH (names and targets only): DATABASE_URL, KEYSTORE_BACKEND, KEYSTORE_TABLE_ENDPOINT, KEYSTORE_TABLE_NAME -> [production]
+deployments on speechrelay-app: 117 (production READY 114, CANCELED 1, preview READY 2)
+before-delete preview speechrelay-qv9utyx7c-speech-relay.vercel.app/api/health 302 -> https://vercel.com/sso-api
+before-delete preview speechrelay-qv9utyx7c-speech-relay.vercel.app/api/playground/token 302 -> https://vercel.com/sso-api
+before-delete preview speechrelay-36ku6jnr0-speech-relay.vercel.app/api/health 302 -> https://vercel.com/sso-api
+before-delete preview speechrelay-36ku6jnr0-speech-relay.vercel.app/api/playground/token 302 -> https://vercel.com/sso-api
+oldest production deployment (2026-08-31T14:27:00.075Z) speechrelay-dcd3aiz5x-speech-relay.vercel.app/api/health 302 -> https://vercel.com/sso-api
+deleted: dpl_BVt2dMXKZPMiznhNfn4LqpUXcuCd (speechrelay-qv9utyx7c, phase1/foundation-integration c7298d1, 2026-09-05T20:20:50Z), dpl_GuXUCojNGvWBt95dc9hqM3Q1Z3tA (speechrelay-36ku6jnr0, same branch 2dc9b78, 2026-09-05T20:14:12Z) at 2026-09-26T17:05:26Z
+after-delete speechrelay-qv9utyx7c-speech-relay.vercel.app/api/health 404 The deployment could not be found on Vercel.  DEPLOYMENT_NOT_FOUND  sin1::dq4mt-
+after-delete speechrelay-qv9utyx7c-speech-relay.vercel.app/api/playground/token 404 The deployment could not be found on Vercel.  DEPLOYMENT_NOT_FOUND  sin1::t4pn4-
+after-delete speechrelay-36ku6jnr0-speech-relay.vercel.app/api/health 404 The deployment could not be found on Vercel.  DEPLOYMENT_NOT_FOUND  sin1::vt8ff-
+after-delete speechrelay-36ku6jnr0-speech-relay.vercel.app/api/playground/token 404 The deployment could not be found on Vercel.  DEPLOYMENT_NOT_FOUND  sin1::kzthl-
+vercel ls --environment preview: 0
+production /api/health after: {"status":"ok","schema":{"state":"level","expected":17,"applied":17}} 200
+not changed (outside the authorization): 114 older production deployments keep the variables they were built with and the put writer; each answers 302 to vercel.com/sso-api (oldest probed above), and control docs/TRAPS.md forbids rolling back before dpl_3HhindANFQeUCRv3sYwobXkPBsQd. A new preview build now gets no DATABASE_URL or KEYSTORE_* at all.
