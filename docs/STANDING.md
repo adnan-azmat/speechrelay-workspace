@@ -560,8 +560,12 @@ When a fact here stops being true, change it or delete it.
   in `keystore/record.ts`. A new store method goes through `guarded`, and a new
   catch around one logs `classifyFailure`, never `describeError`. The bounded,
   read-only Table inventory is `scanKeyInventory` (#218, control `96396d5`); do
-  not extend `TableKeyStore.list` for recovery work. One read-only live scan is
-  authorized (DECISIONS 2026-09-25, thirteenth session).
+  not extend `TableKeyStore.list` for recovery work. `attributeInventory`
+  (control `dfad728`) labels entries known / project-only orphan / unmanaged
+  from `api_keys` and `playground_grants` only. The one authorized live scan is
+  spent (2026-09-25: 79 records, all expired playground or API credentials,
+  none revoked, coverage complete); another needs a new grant. The
+  connection-string check throws fixed text only (control `40615e6`).
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not
