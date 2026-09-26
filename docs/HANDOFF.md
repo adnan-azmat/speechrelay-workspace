@@ -1,9 +1,9 @@
 # Handoff
 
-Last updated: **2026-09-25** (fourteenth session: the one authorized read-only
-scan of the production key Table ran; #218's attribution step and #217's
-fixed-reason fix landed and are deployed; #99's sweep read was waited for in
-session, see task 1)
+Last updated: **2026-09-26** (fourteenth session, 2026-09-25 17:59Z to
+2026-09-26 03:30Z: the one authorized read-only scan of the production key
+Table ran; #218's attribution and #217's fixed reason landed; #99's staged
+sessions are deleted, and the sweep now logs each run's counts)
 
 ## Maintenance contract
 
@@ -14,8 +14,17 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: comments dated 2026-09-25 session 14 on #218, #217 and #99.
-No fleet window, no store write, no migration.
+Latest session: comments dated 2026-09-25/26 session 14 on #218, #217 and
+#99. No fleet window, no store write, no migration.
+
+- **#99 sweep read (2026-09-26 03:15Z):** the cron answered 200 at 03:04:19Z.
+  The limited user's four staged sessions are gone and 404, and they stayed
+  gone after that user was set back to **30 days** (03:17Z), so their rows are
+  deleted, not hidden. Whether the cron or this session's own history listing
+  (sync-on-view also deletes at retention 0) recorded the deletion is not
+  established, and neither is blob removal. The exempt user's erasure is
+  `pending`, as expected before its 24 h settle time. Control `42f8ff0` now
+  logs `retention_sweep.done` with the run's counts.
 
 - **#218 live scan (spent grant):** one pass at about 18:02Z, pageSize 50:
   79 records, 2 pages, coverage `complete`, all `credential` shape, all
@@ -31,7 +40,8 @@ No fleet window, no store write, no migration.
 - Both issues are back to `status:blocked` on the durable replacement-cleanup
   intent (a migration) and a worker-wide quiescence protocol.
 - Production: control deployed (Vercel Ready), `/api/health` 200, schema
-  level 16/16. CI run 36173263616 is green with every step run.
+  level 16/16. CI runs 36173263616 and 36214949342 are green with every
+  step run.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
@@ -40,17 +50,19 @@ No fleet window, no store write, no migration.
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
 | speechrelay-play | `5bb56eb` | unchanged |
-| speechrelay-control | `40615e6` | #218 `dfad728`, #217 `40615e6` |
+| speechrelay-control | `42f8ff0` | #218 `dfad728`, #217 `40615e6`, #99 `42f8ff0` |
 | speechrelay-status | `904dfff` | unchanged |
 
 CI is green on every HEAD above (read dicon_serve `05296eb`, a
 DECISIONS-only commit, with the doctor's probe). Receipts: dicon_serve
 `05296eb` `governance_tests: pass`, `text_hygiene: pass`. The
-speechrelay-control receipt at `40615e6` stays `stale`: format, lint,
-typecheck and build pass; test fails at the 5 s vitest default under load 25,
-as in sessions 12 and 13, and CI's `pnpm test` on that SHA is green. The full
-control suite passed locally (56 files / 513 tests with
-`--testTimeout=60000`). www, docs, play and status are unchanged and `ok`.
+speechrelay-control receipt at `42f8ff0`: every check passes (second run).
+The first run at that SHA recorded `test: fail` at load about 5, and its
+output was not kept. Plain `pnpm test`, the same with the placeholder
+`DATABASE_URL`, and the rerun all passed, so an intermittent test is possible:
+if a receipt fails again, keep the output (`pnpm test 2>&1 | tee`) before
+rerunning. The full control suite passed locally
+(56 files / 514 tests with `--testTimeout=60000`). www, docs, play and status are unchanged and `ok`.
 
 dicon_serve's local branch `research/heat4-serving-20260924` (another
 worktree) and the detached `SpeechRelay-lanes/issue-208-core` worktree were not
@@ -65,16 +77,18 @@ click through one** (owner, 2026-09-25).
 Runs unattended; nothing below needs the owner. Size: medium, so four tasks,
 all on retention and the key store in `speechrelay-control`.
 
-1. **#99: the first sweep deletion and the erasure, if still open.** Read #99's
-   last comment first: session 14 waited in session for the 2026-09-26 03:00Z
-   cron and may have done this. If not, and it is after a 03:00Z cron: as the
-   limited user (retention Off since 2026-09-25 08:10:55Z), list history; its
-   sessions (`7aa0bad8…`, `c1ea8b7d…`, `713febe5…`, and `297549f7…` if
-   listed) should be gone, and a GET of each should 404. Read the exempt
-   user's whole-history erasure (`GET /api/account/content-erasure`) for
-   `complete`. Then set the limited user back to 30 days. If the session
-   starts before 03:00Z, wait for the cron in the background (LESSONS). If the
-   sweep deleted nothing, debug from the cron's logs before changing code.
+1. **#99: the 2026-09-27 03:00Z sweep, read within the hour.** Start the
+   session before 03:00Z and wait in the background (LESSONS). Runtime logs
+   are kept only briefly on this plan, so at about 03:10Z run
+   `vercel logs --environment production --since <03:00Z> --json` in
+   `speechrelay-control` and record the `retention_sweep.done` counts. Then, as
+   the exempt user, read `GET /api/account/content-erasure` for `complete`
+   (`docs/planning/2026-09-26/sweep-99/sweep.mjs read`, after `live.mjs login`
+   for both users). If it is still `pending` with `deletionsAttempted` 0,
+   debug from the code before changing anything. Record on #99 which parts are
+   observed; blob removal needs a data-plane read this session does not have.
+   If the session starts after the log is gone, read the erasure status only
+   and carry the log read to the next 03:00Z run.
 2. **#218: the reverse direction, offline.** Database keys that are unexpired
    and unrevoked but have no store record, and revocation drift (revoked in
    `api_keys`, not in the store). Claimable only from a `complete` scan: a
@@ -116,8 +130,9 @@ closing questions (answered "Still parked" on 2026-09-25, session 14). Payments 
   before ingress mails "api down". Redeploy with the token in
   `~/.config/speechrelay/cf/workers` (`dicon_serve/deploy/monitor/README.md`).
   #248 holds the rest of SR-050 (metrics, logs, tracing), parked on cost.
-- **Storage:** see task 1 for whether a deletion by the retention sweep has
-  been observed and whether the limited test user is back on 30 days.
+- **Storage:** the limited test user is back on 30 days and has no stored
+  sessions. The exempt user's whole-history erasure is `pending` until the
+  first cron after its settle time (task 1).
 - **CSP:** a static-site route that stops being prerendered, or a control page
   that becomes static, loses the strict policy (written in each repo's
   AGENTS.md or `docs/TRAPS.md`).

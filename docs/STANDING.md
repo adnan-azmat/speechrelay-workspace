@@ -509,10 +509,12 @@ When a fact here stops being true, change it or delete it.
   `az` login worked. Check capability (`az account show`) before trusting a
   recorded blocker.
 - Upload, history, transcript download, SAS audio, delete and Off are proven
-  live (#107, 2026-09-24). The retention sweep has run once (200); a deletion
-  by the sweep is not yet observed. Staged 2026-09-25: the limited test user's
-  retention is Off, so the 2026-09-26 03:00Z cron should hide its sessions;
-  set it back to 30 days after reading.
+  live (#107, 2026-09-24). Retention deletion is observed at the product level
+  (2026-09-26, #99): sessions of a user set to Off stayed gone after the user
+  went back to 30 days. Whether the cron or sync-on-view recorded it is not
+  established; since control `42f8ff0` the cron logs `retention_sweep.done`
+  counts. History hides a session the moment its effective retention is 0, so
+  an empty list alone never proves a deletion.
 - **A scale-in drains first (#92, 2026-09-25).** `drain-dicon` runs before the
   worker goes: an open session gets `drain.notice`, then about 45 s later
   `session.completed` `cancelled` and a close (1013 after `not_ready` to an API
