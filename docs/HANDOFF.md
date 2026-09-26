@@ -55,14 +55,14 @@ window this session. Production control `dpl_BzBFiVWpqGasgb3i2rPrchbH2oiY`
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, cutover evidence |
-| dicon_serve | `9ebdea7` | #217 `64ef09e`; #249 merge `2b88060` (parallel session); DECISIONS `9ebdea7` |
+| dicon_serve | `42b742d` | #217 `64ef09e`; #249 merge `2b88060` (parallel session); DECISIONS `9ebdea7`, `42b742d` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
 | speechrelay-play | `5bb56eb` | unchanged |
 | speechrelay-control | `d8a153a` | re-vendor `f30c159`, #218 `3a628b9`, test budget `d8a153a` |
 | speechrelay-status | `904dfff` | unchanged |
 
-Receipts on the clean checkouts: dicon_serve `9ebdea7` `governance_tests`
+Receipts on the clean checkouts: dicon_serve `42b742d` `governance_tests`
 pass, `text_hygiene` pass; speechrelay-control `d8a153a` all 5 checks pass.
 www, docs, play and status are unchanged and `ok`. Local control suite 58 files / 529 tests with
 `--testTimeout=60000`, plus format, lint, typecheck, build; core fast tier 798
