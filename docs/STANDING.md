@@ -66,7 +66,9 @@ When a fact here stops being true, change it or delete it.
   2026-09-22 (#155); and `0015` (the #215 continuation tables
   `content_scan_progress` and `content_scan_retry`) was applied on 2026-09-23
   before the code that expects it was pushed. Direct inspection then reported
-  sixteen applied entries. Apply a migration before pushing the code that
+  sixteen applied entries. `0016_key_projections` (#217's fence table) is
+  **authorized, not yet applied** (owner, 2026-09-26): apply it first, confirm
+  `/api/health` 200 `ahead`, then push the code that uses it. Apply a migration before pushing the code that
   expects it: `/api/health` returns 503 whenever the database is behind the
   journal. None of these enabled storage, which is still held by the
   `store_content` scope; #107 is unchanged. Each migration was authorized
@@ -74,7 +76,8 @@ When a fact here stops being true, change it or delete it.
   migrations"; "2026-09-19 — The account-deletion migration is approved, and the
   home hero is Direction A"; "2026-09-22 — The waitlist collects name and
   email, and migration 0014 is live"; "2026-09-23 — Migration 0015 is
-  authorized ahead of the #215 checkpoint")
+  authorized ahead of the #215 checkpoint"; "2026-09-26 — Migration 0016
+  (`key_projections`) is authorized (#217)")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -568,6 +571,13 @@ When a fact here stops being true, change it or delete it.
   spent (2026-09-25: 79 records, all expired playground or API credentials,
   none revoked, coverage complete); another needs a new grant. The
   connection-string check throws fixed text only (control `40615e6`).
+  `checkDatabaseKeys` (control `b016526`) is the reverse check: live database
+  keys with no stored credential, and `api_keys` revocations the store missed,
+  claimed only from a complete scan it runs itself after reading the database.
+  A playground key has an `api_keys` row too; the grant decides its surface
+  (control `e223fd7`, `docs/TRAPS.md`). #217's fence design (`key_projections`,
+  `createOnce`, revoke-only repair) and its quiescence protocol are proposed
+  on #217 and in workspace `docs/planning/2026-09-26/cleanup-intent-217/`.
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not
@@ -642,6 +652,12 @@ Ask only when the relevant task has a reviewable result.
   from a different address (Gmail hides self-sent mail it already has in Sent).
   (DECISIONS: "Cloudflare Email Routing is fully configured — verified
   2026-09-07")
+- On `speechrelay-app`, `DATABASE_URL` and the `KEYSTORE_*` variables are set
+  for Production, Preview and Development (measured 2026-09-26, names and
+  targets only), so a preview deployment reads and writes production data.
+  Old production and preview URLs answer 302 to Vercel's sign-in (deployment
+  protection), so only team members reach them. Narrowing the scopes is a
+  configuration change that needs the owner (#217 quiescence step 3a).
 - The control plane's Vercel project is `speechrelay-app`, not
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).
