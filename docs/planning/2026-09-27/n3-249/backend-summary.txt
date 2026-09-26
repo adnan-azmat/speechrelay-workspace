@@ -1,0 +1,12 @@
+Enable succeeded: 
+[stdout]
+{"port": 8000, "path": "/ready", "body": {"ready": true, "reason": null, "ApplicationHealthState": "Healthy"}}
+{"port": 8000, "path": "/v1/metadata", "body": {"ready": true, "asr": "SE-DiCoN-en", "diarizer": "Nemotron-3-Diarization", "latency_s": 1.6, "att_context": [70, 9], "diar_chunk": [8, 2], "blank_bias": 0.5, "asr_manifest_torch": "2.6.0+cpu", "asr_sha256": "32e7ef5975fa877c6be2e946816fd359ed41b9fe17a16c9a693a72141b2bb198"}}
+{"port": 8001, "path": "/ready", "body": {"ready": true, "reason": null, "ApplicationHealthState": "Healthy"}}
+{"port": 8001, "path": "/v1/metadata", "body": {"ready": true, "asr": "SE-DiCoN-en", "diarizer": "Nemotron-3-Diarization", "latency_s": 1.6, "att_context": [70, 9], "diar_chunk": [8, 2], "blank_bias": 0.5, "asr_manifest_torch": "2.6.0+cpu", "asr_sha256": "32e7ef5975fa877c6be2e946816fd359ed41b9fe17a16c9a693a72141b2bb198"}}
+dicon-serve-1 Up 3 minutes (healthy)
+dicon-serve-0 Up 3 minutes (healthy)
+
+
+[stderr]
+

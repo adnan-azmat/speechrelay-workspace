@@ -1,0 +1,101 @@
+[
+  {
+    "armSkuName": "Standard_F4als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F4als v6 Spot",
+    "retailPrice": 0.028829,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2026-02-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_B2ts_v2",
+    "productName": "Virtual Machines Bsv2 Series",
+    "skuName": "B2ts v2 Low Priority",
+    "retailPrice": 0.00224,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2023-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_F16als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F16als v6",
+    "retailPrice": 0.626,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2024-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_B2ts_v2",
+    "productName": "Virtual Machines Bsv2 Series",
+    "skuName": "B2ts v2 Spot",
+    "retailPrice": 0.01008,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2025-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_F8als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F8als v6",
+    "retailPrice": 0.313,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2024-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_F8als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F8als v6 Spot",
+    "retailPrice": 0.057842,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2026-02-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_B2ts_v2",
+    "productName": "Bsv2 Series Cloud Services",
+    "skuName": "B2ts v2 Low Priority",
+    "retailPrice": 0.00816,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2023-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_B2ts_v2",
+    "productName": "Bsv2 Series Cloud Services",
+    "skuName": "B2ts v2",
+    "retailPrice": 0.0204,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2023-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_B2ts_v2",
+    "productName": "Virtual Machines Bsv2 Series",
+    "skuName": "B2ts v2",
+    "retailPrice": 0.0112,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2023-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_F16als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F16als v6 Spot",
+    "retailPrice": 0.115685,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2026-02-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  },
+  {
+    "armSkuName": "Standard_F4als_v6",
+    "productName": "Virtual Machines Falsv6 Series",
+    "skuName": "F4als v6",
+    "retailPrice": 0.156,
+    "unitOfMeasure": "1 Hour",
+    "effectiveStartDate": "2024-09-01T00:00:00Z",
+    "armRegionName": "centralindia"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "closed_utc": "2026-09-26T17:46:16Z",
+  "total_window_seconds": 1282.22,
+  "window_hours": 0.3562,
+  "worker_instances": 0,
+  "ingress_instances": 0,
+  "closed_readiness_probe": "passed",
+  "temporary_group_deleted": true,
+  "temporary_review_blobs_deleted": true,
+  "compute_cost_upper_estimate_usd": 0.44,
+  "cost_scope": "Conservative estimate treating both the original fleet and mistakenly provisioned temporary VM as up for the whole window; actual compute should be lower. Excludes storage/network and tax."
+}

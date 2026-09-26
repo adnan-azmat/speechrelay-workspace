@@ -1,0 +1,6 @@
+Enable succeeded: 
+[stdout]
+BACKEND_E2E {"results": [{"mode": "mt_asr", "port": 8000, "completed": {"type": "session.completed", "session_id": "14536b77a73f40b795acb242c8d57c42", "request_id": "a6767a0b37d24ab4844942b8f46d416f", "seq": 167, "audio_seconds": 120.0108125, "reason": "end_of_stream"}, "finals": 2, "speakers": ["speaker_0", "speaker_1"], "errors": [], "sender_errors": [], "input_seconds": 120.0108125, "elapsed_seconds": 122.93, "ts_enrollment_seconds": null, "passed": true}, {"mode": "ts_asr", "port": 8001, "completed": {"type": "session.completed", "session_id": "1e22f5f7824f4efdb38761f21b503c47", "request_id": "f548714b49bf412b91edda14d07b05d8", "seq": 22, "audio_seconds": 30.0049375, "reason": "end_of_stream"}, "finals": 1, "speakers": ["target"], "errors": [], "sender_errors": [], "input_seconds": 30.0049375, "elapsed_seconds": 32.052, "ts_enrollment_seconds": 12, "passed": true}], "unauthorized_metadata_status": 401, "scope": "WebSocket lifecycle and transcript smoke; TS enrollment repeats six clean seconds, not an accuracy or capacity benchmark."}
+
+[stderr]
+

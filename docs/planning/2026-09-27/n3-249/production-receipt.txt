@@ -1,0 +1,7 @@
+Enable succeeded: 
+[stdout]
+{"asr_files_unchanged": true, "asr_files": [{"file": "manifest.json", "sha256": "d04d98bccac0c505824353d6530a7e3f0c39c088dc2ae3dc328d6b95384df6b9"}, {"file": "model_config.yaml", "sha256": "ab9bda6af86f420d30abe769da3bdfc2f7db4123dd12f4c17b772ca12057efe7"}, {"file": "model_int8.pt", "sha256": "32e7ef5975fa877c6be2e946816fd359ed41b9fe17a16c9a693a72141b2bb198"}, {"file": "tokenizer/26b131bdef564f2cbe451e9219efcbab_tokenizer.vocab", "sha256": "4d03b9547566cfa752f0300e8a5bdf5cbbede0f27048038ef88cefde14774a3a"}, {"file": "tokenizer/5f463a58a6f9401796aae466cbf12f7d_vocab.txt", "sha256": "ae61c9b743cb47c04ce6fb130444210646ed0f40c953c77ee1855185960af94f"}, {"file": "tokenizer/e8dc9587bf16427491071501d9080e4e_tokenizer.model", "sha256": "07d4e5a63840a53ab2d4d106d2874768143fb3fbdd47938b3910d2da05bfb0a9"}], "containers": [{"name": "/dicon-serve-0", "image": "sha256:aa876acb2e2e787dd68265d3aa1fe9ce688ecc2e2bd696827123cc49aaddfa90", "running": true, "oom_killed": false, "cpuset": "0,1,2,3,4,5,6,7", "memory_limit_bytes": 6442450944}, {"name": "/dicon-serve-1", "image": "sha256:aa876acb2e2e787dd68265d3aa1fe9ce688ecc2e2bd696827123cc49aaddfa90", "running": true, "oom_killed": false, "cpuset": "8,9,10,11,12,13,14,15", "memory_limit_bytes": 6442450944}], "error_logs": {"/dicon-serve-0": [], "/dicon-serve-1": []}}
+RUNTIME 2.6.0+cpu LICENSE True PROVENANCE True
+
+[stderr]
+

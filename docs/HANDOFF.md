@@ -1,8 +1,9 @@
 # Handoff
 
-Last updated: **2026-09-26** (sixteenth session, 08:41Z to about 10:00Z:
-migration `0016` applied; #217's fence built, deployed and checked live;
-the owner authorized the cutover's step 3a and one scan with revocation)
+Last updated: **2026-09-27** (scoped #249: N3/800 ms defaults reviewed and
+merged in core `2b88060`, live UI/backend checked, test fleet closed).
+The previous workspace-wide cycle was session 16 on 2026-09-26; its other
+tasks below remain outside this scoped change.
 
 ## Maintenance contract
 
@@ -13,7 +14,20 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest session: comments dated 2026-09-26 session 16 on #217, #218, #99 and
+- **#249 complete:** [PR #250](https://github.com/adnan-azmat/speechrelay/pull/250)
+  merged as core `2b88060`. Released N3 at 800 ms and existing ASR at 800 ms;
+  weights/decoder/quantization/pins preserved. Separate self-review authorized
+  by owner; 801 fast tests, clean Slurm parity/smoke and live production-runtime
+  UI/backend checks passed. [Evidence and hosting options](planning/2026-09-27/n3-249/README.md).
+- **Fleet remains closed:** both tiers zero after a 21.37-minute test window;
+  conservative compute estimate below $0.45. Desired fleet image/model bundle
+  still precedes #249; source merge is not an enduring N3 rollout.
+- **Always-on hosting is planning only:** owner asked for options. Benchmark
+  smaller regular CPU workers first. Cross-VM quota-key admission (#246 residual),
+  session-aware scale-in and worker repair need work before autoscaling. No
+  recurring spend approved here.
+
+Previous workspace-wide session: comments dated 2026-09-26 session 16 on #217, #218, #99 and
 #93. No fleet window. One playground token issued live as the exempt test
 user; its key stayed active (no store revocation, no other store write).
 
