@@ -1,0 +1,188 @@
+{
+  "gpu": "NVIDIA A40",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "git": "87ded7f",
+  "quality": {
+    "gpu_fp32_cpWER_percent": 29.879,
+    "gpu_fp32_tcpWER_percent": 31.108,
+    "cpu_int8_cpWER_percent": 29.838,
+    "cpu_int8_tcpWER_percent": 30.862,
+    "windows_same_words_and_speakers_as_cpu_int8": "0/24",
+    "first_window_step_max_s": 19.14,
+    "lag_p99_worst_window_after_first_s": 0.167
+  },
+  "concurrent_bf16": {
+    "job": "15957",
+    "status": "failed",
+    "node": "node06",
+    "stopped_by": "ASR preroll exceeded the retained audio lookback",
+    "runs": [
+      {
+        "sessions": 1,
+        "peak_gpu_gb": 4.18,
+        "queue_p50": 0.003,
+        "queue_p99": 0.152,
+        "queue_max": 0.612,
+        "queue_last": 0.612,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.459,
+        "partial_lag_p99": 0.478,
+        "step_p50": 0.003,
+        "step_max": 0.612,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          357
+        ]
+      },
+      {
+        "sessions": 2,
+        "peak_gpu_gb": 4.22,
+        "queue_p50": 0.061,
+        "queue_p99": 0.291,
+        "queue_max": 1.091,
+        "queue_last": 1.091,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.588,
+        "partial_lag_p99": 0.618,
+        "step_p50": 0.061,
+        "step_max": 1.091,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          394,
+          403
+        ]
+      },
+      {
+        "sessions": 4,
+        "peak_gpu_gb": 4.3,
+        "queue_p50": 0.282,
+        "queue_p99": 0.364,
+        "queue_max": 2.365,
+        "queue_last": 2.365,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.662,
+        "partial_lag_p99": 0.922,
+        "step_p50": 0.253,
+        "step_max": 2.365,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          387,
+          394,
+          403
+        ]
+      },
+      {
+        "sessions": 8,
+        "peak_gpu_gb": 4.4,
+        "queue_p50": 1.993,
+        "queue_p99": 3.374,
+        "queue_max": 54.789,
+        "queue_last": 54.789,
+        "queue_slope_s_per_s": 0.034,
+        "partial_lag_p50": 2.831,
+        "partial_lag_p99": 53.189,
+        "step_p50": 0.321,
+        "step_max": 51.739,
+        "speakers_per_session": [
+          8
+        ],
+        "words_per_session": [
+          389,
+          402,
+          417
+        ]
+      }
+    ]
+  },
+  "concurrent_fp32": {
+    "job": "15956",
+    "status": "failed",
+    "node": "node05",
+    "stopped_by": "ASR preroll exceeded the retained audio lookback",
+    "runs": [
+      {
+        "sessions": 1,
+        "peak_gpu_gb": 2.85,
+        "queue_p50": 0.003,
+        "queue_p99": 0.131,
+        "queue_max": 0.543,
+        "queue_last": 0.543,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.436,
+        "partial_lag_p99": 0.502,
+        "step_p50": 0.003,
+        "step_max": 0.543,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          401
+        ]
+      },
+      {
+        "sessions": 2,
+        "peak_gpu_gb": 2.9,
+        "queue_p50": 0.051,
+        "queue_p99": 0.247,
+        "queue_max": 0.985,
+        "queue_last": 0.985,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.545,
+        "partial_lag_p99": 1.305,
+        "step_p50": 0.051,
+        "step_max": 0.985,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          401
+        ]
+      },
+      {
+        "sessions": 4,
+        "peak_gpu_gb": 2.96,
+        "queue_p50": 0.208,
+        "queue_p99": 0.312,
+        "queue_max": 2.004,
+        "queue_last": 2.004,
+        "queue_slope_s_per_s": 0.0,
+        "partial_lag_p50": 0.612,
+        "partial_lag_p99": 2.324,
+        "step_p50": 0.208,
+        "step_max": 2.004,
+        "speakers_per_session": [
+          7
+        ],
+        "words_per_session": [
+          401
+        ]
+      },
+      {
+        "sessions": 8,
+        "peak_gpu_gb": 3.06,
+        "queue_p50": 0.27,
+        "queue_p99": 0.312,
+        "queue_max": 41.104,
+        "queue_last": 41.104,
+        "queue_slope_s_per_s": 0.006,
+        "partial_lag_p50": 0.924,
+        "partial_lag_p99": 39.504,
+        "step_p50": 0.27,
+        "step_max": 41.104,
+        "speakers_per_session": [
+          8
+        ],
+        "words_per_session": [
+          399
+        ]
+      }
+    ]
+  }
+}
