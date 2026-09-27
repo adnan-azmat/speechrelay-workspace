@@ -86,7 +86,9 @@ try:
             # its check builds CPU tensors, so the GPU runs the unfused form.
             fuse_fddt_layers=False,
         )
-        cfg.device = "cuda"  # research only; see the module docstring
+        # research only (module docstring); "cuda:0", because the batch
+        # scheduler compares torch.device values and "cuda" has no index
+        cfg.device = "cuda:0"
         began = time.perf_counter()
         pipeline = HeatPipeline(cfg)
         engine = HeatStreamingEngine(
