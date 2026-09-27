@@ -4,7 +4,7 @@ Research code. dicon_serve is a CPU serving build and PipelineConfig refuses
 any other device; this harness constructs the config for the CPU and then
 points it at CUDA, so the service code path and its defaults stay unchanged.
 The GPU runs the fp32 HEAT4 export (the x86 FBGEMM int8 artifact cannot run
-on a GPU) and N3 fp32, optionally under bf16 autocast.
+on a GPU) and N3 fp32, optionally under bf16 autocast, with FDDT unfused.
 
 Modes:
   quality     one session per held-out window, scored like session 18's
@@ -82,6 +82,9 @@ try:
             att_context=[70, 9], diar_mask_mode="hard", min_active_s=1.0, diar_threshold=0.5,
             diar_chunk_len=8, diar_right_context=2, diar_left_context=0, diar_fifo_len=264,
             diar_spkcache_len=264, diar_spkcache_update_period=222,
+            # FDDT fusion is a CPU speed-up proven equal to the unfused layers;
+            # its check builds CPU tensors, so the GPU runs the unfused form.
+            fuse_fddt_layers=False,
         )
         cfg.device = "cuda"  # research only; see the module docstring
         began = time.perf_counter()
