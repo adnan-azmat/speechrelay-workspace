@@ -22,6 +22,7 @@ import dataclasses
 import hashlib
 import json
 import os
+import resource
 import subprocess
 import sys
 import time
@@ -35,12 +36,16 @@ p.add_argument("--sessions", type=int, nargs="+", default=[1])
 p.add_argument("--start", type=int, default=0)
 p.add_argument("--limit", type=int, default=24)
 p.add_argument("--seconds", type=float, default=120.0)
+# The CPU comparison runs the served CPU build (pre-quantized int8 ASR, FDDT
+# fused, N3 batched) on this many physical cores, with the same lockstep method.
+p.add_argument("--cpu-cores", type=int, default=0)
 a = p.parse_args()
 
 ROOT = Path("/home3/adnan/exp/gpu-heat4-20260927")
 NEMO = "/home3/adnan/exp/DiCoN_refine20260925/artifacts/heat4/heat4.nemo"
+PREQUANT = "/home3/adnan/exp/heat4-int8-artifact-20260927/heat4_int8"
 EIGHT = "/home3/adnan/exp/heat4-integration-20260927/eight-120s.wav"
-tag = f"{a.mode}-{a.dtype}-{os.environ['SLURM_JOB_ID']}"
+tag = f"{a.mode}-{f'cpu{a.cpu_cores}' if a.cpu_cores else a.dtype}-{os.environ['SLURM_JOB_ID']}"
 output = ROOT / f"gpu-{tag}.json"
 report = {
     "status": "failed",
@@ -69,11 +74,21 @@ try:
     from dicon_serve.service.real_engine import RealEngineConfig
     from dicon_serve.service.session import Session
 
-    assert torch.cuda.is_available()
-    report.update(torch_version=torch.__version__, cuda=torch.version.cuda,
-                  gpu=torch.cuda.get_device_name(0),
-                  gpu_memory_gb=torch.cuda.get_device_properties(0).total_memory / 2**30,
-                  cpu_threads=len(os.sched_getaffinity(0)))
+    gpu = not a.cpu_cores
+    if gpu:
+        assert torch.cuda.is_available()
+        report.update(gpu=torch.cuda.get_device_name(0),
+                      gpu_memory_gb=torch.cuda.get_device_properties(0).total_memory / 2**30)
+    else:
+        cores = {}
+        for cpu in sorted(os.sched_getaffinity(0)):
+            d = Path(f"/sys/devices/system/cpu/cpu{cpu}/topology")
+            cores.setdefault(((d / "physical_package_id").read_text(), (d / "core_id").read_text()), cpu)
+        chosen = list(cores.values())[: a.cpu_cores]
+        assert len(chosen) == a.cpu_cores
+        os.sched_setaffinity(0, chosen)
+        report["cpu_model"] = next(line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name"))
+    report.update(torch_version=torch.__version__, cuda=torch.version.cuda, cpu_threads=len(os.sched_getaffinity(0)))
     norm = get_text_norm("whisper_nsf")
     cast = (lambda: torch.autocast("cuda", dtype=torch.bfloat16)) if a.dtype == "bf16" else contextlib.nullcontext
 
@@ -88,6 +103,19 @@ try:
             return dataclasses.replace(work, stno=work.stno.to(self.pipeline.cfg.device))
 
     def build(sessions):
+        if not gpu:
+            cfg = PipelineConfig(
+                prequant_artifact=PREQUANT, require_artifact_hashes=True, threads=a.cpu_cores,
+                blank_bias=0.5, att_context=[70, 9], diar_mask_mode="hard", min_active_s=1.0,
+                diar_threshold=0.5, diar_chunk_len=8, diar_right_context=2, diar_left_context=0,
+                diar_fifo_len=264, diar_spkcache_len=264, diar_spkcache_update_period=222,
+            )
+            began = time.perf_counter()
+            engine = HeatStreamingEngine(
+                RealEngineConfig(cfg, max_sortformer_sessions=max(4, sessions), max_asr_rows=max(16, 4 * sessions)),
+                pipeline=HeatPipeline(cfg),
+            )
+            return engine, time.perf_counter() - began
         cfg = PipelineConfig(
             nemo_path=NEMO, threads=len(os.sched_getaffinity(0)), blank_bias=0.5,
             att_context=[70, 9], diar_mask_mode="hard", min_active_s=1.0, diar_threshold=0.5,
@@ -117,14 +145,16 @@ try:
             engine.open(Session(sid, sid, Mode.MT, 8))
         longest = max(len(s) for s in streams)
         virtual, timeline, events, published = 0.0, [], {sid: [] for sid in ids}, {}
-        torch.cuda.reset_peak_memory_stats()
+        if gpu:
+            torch.cuda.reset_peak_memory_stats()
         for start in range(0, longest, 5120):
             end = min(start + 5120, longest)
             work = [AudioWork(sid, s[start:end], final=end >= len(s)) for sid, s in zip(ids, streams) if start < len(s)]
             t = time.perf_counter()
             with torch.inference_mode(), cast():
                 result = engine.process(work)
-            torch.cuda.synchronize()
+            if gpu:
+                torch.cuda.synchronize()
             step = time.perf_counter() - t
             virtual = max(virtual, end / 16000) + step
             timeline.append({"audio_s": end / 16000, "step_s": step, "queue_lag_s": virtual - end / 16000})
@@ -138,7 +168,9 @@ try:
                     events[sid].append({"kind": e.kind, "payload": payload})
         for sid in ids:
             assert sum(e["kind"] == "completed" for e in events[sid]) == 1, sid
-        return events, timeline, torch.cuda.max_memory_allocated() / 2**30
+        # Reported as peak_gpu_gb; on the CPU it is the process's peak RSS.
+        peak = torch.cuda.max_memory_allocated() / 2**30 if gpu else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
+        return events, timeline, peak
 
     def lag_summary(timeline, events):
         q = np.array([x["queue_lag_s"] for x in timeline])
@@ -189,7 +221,8 @@ try:
             output.write_text(json.dumps(report, indent=2) + "\n")
             engine.close()
             del engine
-            torch.cuda.empty_cache()
+            if gpu:
+                torch.cuda.empty_cache()
     report["status"] = "passed"
 except Exception as exc:
     report.update(error_type=type(exc).__name__, error=str(exc))
