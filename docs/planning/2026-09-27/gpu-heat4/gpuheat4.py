@@ -103,7 +103,10 @@ try:
         began = time.perf_counter()
         pipeline = HeatPipeline(cfg)
         engine = GpuHeatEngine(
-            RealEngineConfig(cfg, max_sortformer_sessions=max(4, sessions), max_asr_rows=max(16, 4 * sessions)),
+            # N3 runs one session per call: with two or more sessions in one
+            # batch, torch 2.6's inductor fails to lower N3's compiled
+            # flex_attention on CUDA (jobs 15953, 15954). ASR still batches.
+            RealEngineConfig(cfg, max_sortformer_sessions=1, max_asr_rows=max(16, 4 * sessions)),
             pipeline=pipeline,
         )
         return engine, time.perf_counter() - began
