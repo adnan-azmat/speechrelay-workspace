@@ -55,7 +55,7 @@ pass). Production control `/api/health` 200, level 17/17.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, evidence |
-| dicon_serve | `627dba7` | `64ef09e`; #249 `2b88060` (parallel); HEAT4 `24fe04c`, `929bb2c`; DECISIONS `9ebdea7`, `42b742d`, `75b63b6` |
+| dicon_serve | `3073ad9` | `64ef09e`; #249 `2b88060` (parallel); HEAT4 `24fe04c`, `929bb2c`; DECISIONS `9ebdea7`, `42b742d`, `75b63b6`, `3073ad9` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
 | speechrelay-play | `231890f` | eight-speaker playground `37bc687`; e2e fix |
@@ -85,7 +85,12 @@ now depend on it. Read #251's session 17 comment and `REVIEW-2.md` first.
    (DECISIONS `75b63b6`). (b) REVIEW-2 fixes: enforce one HEAT4 session per VM
    at host level; render `unknown` words in play's view and exports (not as an
    eighth speaker); singular copy for one speaker; a positive-index copy test;
-   stale prose. Each fix with a test that fails first.
+   stale prose. Each fix with a test that fails first. (c) **The consent line
+   (owner-approved, DECISIONS `3073ad9`):** in play, change only "This playground
+   handles two speakers per session." to "This playground handles up to eight
+   speakers per session, four at a time."; keep the rest of the paragraph
+   word for word, and assert the new sentence with a positive index before
+   Start.
 2. **#251 part 2, the atomic rollout.** One change to the deploy template:
    one 16-core container on port 8000, the ingress upstream on 8000 only, the
    HEAT4 artifact in the model bundle, the engine variables, 24 GiB, and a
@@ -103,10 +108,6 @@ now depend on it. Read #251's session 17 comment and `REVIEW-2.md` first.
 
 ## Pending owner questions
 
-- **The play consent line** (owner-approved legal wording) still says "This
-  playground handles two speakers per session" while the page says eight.
-  Recommended: "This playground handles up to eight speakers per session,
-  four at a time." Not changed without the owner.
 - **Reminder every session (owner, 2026-09-25): #93 is parked** until the
   owner decides how to serve live traffic.
 - Payments (merchant of record, #71) stay decided-later.
