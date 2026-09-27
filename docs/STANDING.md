@@ -107,8 +107,14 @@ When a fact here stops being true, change it or delete it.
   `dicon-serve/2026-09-27-heat4-amd64` with `heat4_int8/`, one 16-core worker
   per VM, the template's defaults; `asrEngine=dicon` with 2×8 and a 2-speaker
   cap is the rollback (`OPERATING_WINDOW.md`), after setting control and play
-  to two speakers. Overlapping speech is to show as side-by-side lanes (owner,
-  #252).
+  to two speakers. Overlapping speech shows as side-by-side lanes (owner, #252;
+  play `6ed35e8`, not yet seen in a live session). **SpeechRelay stays on CPU
+  (owner, 2026-09-27, #256):** one A40 on the cluster carried four sessions
+  flat, but at Azure list prices a GPU costs more per session than the CPU VM;
+  no Azure GPU use without a new decision. N3 stays fp32 while the owner weighs
+  the int8 trade-offs (#255). The `centralindia` regional quota is 20 vCPUs,
+  which fits one 16-core worker beside ingress: one playground session at a
+  time. (DECISIONS: "2026-09-27 — SpeechRelay stays on CPU…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -284,8 +290,8 @@ When a fact here stops being true, change it or delete it.
 - **The shared illustration is a compact authored demo** (owner, 2026-09-22,
   #222): a short question and simultaneous replies, named speaker waveforms,
   streaming words and playback control. This replaces the long six-turn #214/#220
-  treatment at the owner's request. Keep complete static fallback, Transcript
-  identity and the two-speaker playground limit. Marketing may illustrate three
+  treatment at the owner's request. Keep complete static fallback and Transcript
+  identity. Marketing may illustrate three
   speakers. The 2026-09-23 #223 direction removes the visible “Speech to text Demo”
   and “Free playground: two speakers” labels, and adds self-hosted synthetic
   voices with timed words, preloading, initial mute, sound and replay controls.
@@ -392,6 +398,11 @@ When a fact here stops being true, change it or delete it.
 
 **Front ends and mail**
 
+- **www and docs say the playground handles up to eight speakers per session,
+  four at a time, and the planned API price covers every speaker count up to
+  eight** (#253, owner 2026-09-27; www `e96e125`/`bf8541a`, docs
+  `5dabc14`/`2f74f03`). No paid playground upgrade is promised. The docs
+  protocol pages still describe the `dicon` engine's limits (#257).
 - The waitlist collects a name (required), an email (required) and an
   organization (optional) into `api_access_waitlist`; the page promises no
   date, no position and no reply, and the owner reviews or exports the rows

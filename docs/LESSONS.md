@@ -8,6 +8,7 @@ lesson when it stops applying, and merge lessons that say the same thing.
 
 **Measure each acceptance criterion; a green build does not.**
 2026-09-23 (#185): "footer stays at the bottom of a short page" sat in review with every check green; measuring `footer.getBoundingClientRect().bottom` on a 404 showed it 300 px up on every site.
+2026-09-27 (#252): a commit message quoted "13 blocks" from an earlier tuning run; the shipped thresholds give 8. Take figures for a message or an issue from the final run, not the tuning notes.
 
 **PGlite takes its clock from JavaScript's `Date`, so `vi.useFakeTimers` freezes `clock_timestamp()` too.** 2026-09-25 (#243): every `last_served_at` in a test was identical, ties fell to key-name order, and a regression test passed against the old code. Step the faked clock between simulated requests, then run the test against the old code and see it fail.
 
@@ -30,10 +31,8 @@ lesson when it stops applying, and merge lessons that say the same thing.
 2026-09-15 `1685d10`: the reaper passed its own layout tests for weeks while deleting nothing the shipper uploaded.
 #102: pin a stored format with a fixture written by the real producer, never a hand-written line.
 
-**A negative assertion about an id nobody created is vacuous.**
+**A negative assertion about an id nobody created is vacuous, and a status code does not say which branch produced it.**
 2026-09-07: an ownership-fence test never seeded the other account; seeded for real it caught the mutation (9 prefixes, not 6).
-
-**A status-code assertion does not say which branch produced it.**
 #87 shipped a `store_content` test passing for the speaker reason. Pin other inputs out of the way and assert the refusal message.
 
 **Write containment checks as an allowlist, never a denylist of guessed names.**
@@ -50,6 +49,7 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 2026-09-23 (#215): the ported #212 symptom test passed against the old code because the shared blob fake ignored `limit`; the real adapter stops at it. Run a regression port against the old code and see it fail.
 2026-09-25 (#218): an SDK over a fake transport that answers without real I/O never lets a `setTimeout` deadline fire, so a loop over empty pages spun until the test worker died. Check the wall clock in the loop too; a real network hides this.
 2026-09-26 (#218, #217): a fake that sent the literal partition key as Azure's continuation header let a check pass that refused the real, opaque marker, and the one live scan could not resume. The worker's in-memory Table fakes accepted `list_entities(query_filter=...)`, which the real SDK rejects. Drive the real SDK over a transport-level fake (control `tests/helpers/table-transport.ts`, core `tests/test_table_keystore_sdk.py`), with header and body shapes copied from the service's documentation.
+2026-09-27 (#252): play's e2e and unit fakes sent partials without `audio_end_s`, which real partials always carry; once grouping read it, the missing field made every fake turn look simultaneous. Give a fake every field the protocol guarantees.
 
 **A CI conclusion does not say whether the gate ran.**
 Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
@@ -265,7 +265,6 @@ record. These are the lessons not already stated there.
 
 **Check an audit lane's findings against the code and a clean checkout before filing.**
 2026-09-18: a luna audit described the playground from issue text written before #164/#165 landed, and another reported "production differs from the repository" because it read uncommitted #163 files. Reading the cited lines took minutes.
-
 
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.

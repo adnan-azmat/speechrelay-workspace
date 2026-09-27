@@ -1,7 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-27** (UTC; eighteenth session, 03:56Z to about
-05:40Z: #251 finished and rolled out, #217's cutover recorded).
+Last updated: **2026-09-27** (UTC; nineteenth session: #253, #252 and #254
+done and closed; #255 and #256 measured on the cluster).
 
 ## Maintenance contract
 
@@ -12,91 +12,78 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 18 on #251 (closed), #217, #218, #252. The fleet is
-closed (window 04:39:57Z–04:54:27Z, 14.5 min, about $0.17, probe closed:
-pass). Production control `/api/health` 200, level 17/17.
+Latest comments: session 19 on #252, #253, #254, #256 (closed), #255
+(`status:review`), #71, #257 (new). No fleet window was opened this session.
 
-- **HEAT4 + N3 is on the fleet (#251, closed).** Image `cuk`
-  (`sha256:1f9987f8…`, core `5a78f51`), bundle
-  `dicon-serve/2026-09-27-heat4-amd64` (pre-quantized `heat4_int8/`, N3 as
-  `sortformer.nemo`, `se_dicon_int8/` kept for rollback), deployment
-  `sr251-heat4-cuk`: one 16-core worker per VM, ingress upstream port 8000
-  only; pinned as the template default (core `e17d355`). The server refuses a
-  HEAT4 layout admitting two sessions per VM (core `3e6d1fb`). Rollback:
-  `OPERATING_WINDOW.md`.
-- **Measured.** Pre-quantized artifact on the 24 held-out windows (Slurm
-  15895–15897, clean `3e6d1fb`): cpWER 29.838%, tcpWER 30.862%, the same
-  words, speakers and timings as load-time int8 in 24/24 windows; ASR load
-  4.9 s. Fleet: eight-speaker 120 s clip through `api.speechrelay.online`, lag
-  p50 0.86 s / p99 1.19 s / max 1.83 s, flat, seven of eight voices; live
-  playground 125.3 s, `end_of_stream`, an `unknown` final shown as "Unknown
-  speaker" (`docs/planning/2026-09-27/heat4-int8-artifact/`, `rollout-251/`).
-  Not a capacity figure.
-- **Play (`eae942d`, live):** the owner-approved consent sentence ("up to
-  eight speakers per session, four at a time"), `unknown` words kept in the
-  view and exports, copy correct for limits 1–8. **Turn fragmentation is still
-  live:** overlapping speakers produce one-word turns (#252).
-- **#217:** the nine stale projections revoked through the fence and the
-  second scan complete (94 records, no live orphan, missing 0, drift 0); the
-  cutover is recorded; both one-time grants are spent. #217 and #218 stay
-  open for untested acceptance items listed in their session 18 comments.
-- **www and docs still say two speakers** and promise a four-speaker upgrade
-  (#253).
+- **HEAT4 + N3 on the fleet is unchanged** since session 18 (image `cuk`,
+  deployment `sr251-heat4-cuk`, one 16-core worker per VM, capacity 0).
+- **Overlapping speech shows as side-by-side lanes (#252, play `6ed35e8`,
+  live).** Turns carry their `audio_end_s`; turns within 1.3 s form a stretch,
+  and a stretch in which a speaker comes back is shown as one lane per speaker
+  (stacked on narrow screens); a turn of 15+ words stays its own. On the two
+  saved HEAT4 sessions: demo 130 turns (58 one-word) → 8 blocks with no
+  one-word turn outside lanes; rollout 97 → 12 with one. Copy and download head
+  such a stretch and list each lane. **Not yet seen in a live session.**
+- **www and docs say eight speakers, four at a time** (#253), no paid upgrade,
+  and the planned API price covers every speaker count up to eight (owner).
+  The docs protocol pages still describe the `dicon` engine (#257).
+- **Core guard re-expressed (#254, `87ded7f`):** a claim of five to eight
+  speakers must sit in a section naming HEAT4 or N3; more than eight is refused
+  everywhere.
+- **#255 measured** (workspace `docs/planning/2026-09-27/n3-int8/`): N3 int8
+  is about 19% faster per step and worse on every accuracy estimate (tcpWER
+  +0.6 to +1.2 pp, DER proxy +0.5 pp; intervals include zero). Thread count
+  alone changes every window (0.78 pp). N3 stays fp32 pending the owner.
+- **#256 measured** (workspace `docs/planning/2026-09-27/gpu-heat4/`): one A40
+  carried 1–4 sessions flat, 8 while streaming (41 s shared end-of-stream
+  step), and 16 failed; bf16 changes words. The same method on 16 CPU cores:
+  1 session flat, 2 fall behind, 4 collapse. Compute per audio second per
+  session is 0.17 s on the GPU and 0.59 s on the CPU. Azure GPU quota is 0;
+  the regional vCPU quota (20) fits one 16-core worker. **Owner: stay on CPU;
+  GPU decided later.** Closed.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, evidence |
-| dicon_serve | `55a7db1` | #251 `cf34064`, `3e6d1fb`, `5a78f51`, `e17d355`, `91b061b`; DECISIONS `3e23d32`, `55a7db1` |
-| speechrelay-www | `0ce841e` | unchanged |
-| speechrelay-docs | `cede4dc` | unchanged |
-| speechrelay-play | `eae942d` | #251 consent line, unknown speaker, copy 1–8 |
-| speechrelay-control | `05c3f1e` | unchanged (live scripts ran from it, uncommitted) |
+| workspace | session record commit | handoff, records, #255/#256 receipts, #252/#253 evidence |
+| dicon_serve | `9fe4932` | #254 `87ded7f`; traps and OPERATING_WINDOW `09eb39d`; DECISIONS `9fe4932` |
+| speechrelay-www | `bf8541a` | #253 `e96e125`, API price line `bf8541a` |
+| speechrelay-docs | `2f74f03` | #253 `5dabc14`, API price line `2f74f03` |
+| speechrelay-play | `6ed35e8` | #252 lanes |
+| speechrelay-control | `05c3f1e` | unchanged |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core 834 passed / 16 skipped, 62 deploy-asset
-checks; play 294 vitest, build, bundle 188.8/200 kB, 60 Chromium e2e. Core's
-receipt records governance `unknown` from the doctor's 10 s cap (the files
-pass directly, 17 tests); play's receipt is ok. CI green on core `91b061b`
-and play `eae942d`.
+Local checks at these HEADs: core 841 passed / 16 skipped; play 301 vitest,
+build, bundle 189.3/200 kB, 62 Chromium e2e; www 249 and docs 190 vitest with
+format, lint, typecheck and build; check receipts pass in all four moved
+repositories. CI green on every HEAD in the table (doctor probe at close).
 
 ## Next session
 
-Size: big, five tasks: the three HEAT4 playground follow-ups, then the two
-experiments the owner added (DECISIONS "2026-09-27 — Two experiments next…").
-Submit the Slurm jobs for 4 and 5 early (commit first) and do 1–3 while they
-run. Read DECISIONS "2026-09-27 — Overlapping speech shows as side-by-side
-lanes…" and REVIEW-2 finding 5 first.
+Size: big, three tasks, all in the key store's fence and recovery code and one
+docs follow-up. No owner input needed for them.
 
-1. **#253: www and docs say eight speakers, four at a time.** Ordinary copy
-   under DECISIONS `3073ad9`; update each repository's availability test with
-   a positive index; no figures; legal pages untouched; screenshots at
-   375/768/1440.
-2. **#252: side-by-side lanes for overlapping speech (owner, 2026-09-27).**
-   Pure-module grouping in play's `transcript.ts` with the saved trace
-   `docs/planning/2026-09-27/heat4-demo/ui-events.json` as the regression
-   fixture; lanes stack on narrow screens; exports complete and in a defined
-   order; "Unknown speaker" keeps its turn. SpeechRelay UI skill, screenshots
-   and a keyboard pass. A live check needs a fleet window (standing).
-3. **#254: re-express the four-slot docs guard** in core for HEAT4's eight
-   identities and update core `AGENTS.md`'s serving-defaults invariant; a test
-   that fails against today's guard.
-4. **#255: N3 int8 vs fp32 under HEAT4** on Slurm with session 18's harness
-   (`docs/planning/2026-09-27/heat4-int8-artifact/quality.py`, 24 held-out
-   windows; fp32 arm = 15895–15897): diarizer time, RTF on 8 and 16 cores,
-   cpWER/tcpWER, DER, identities on the eight-speaker clip, word delay. The
-   fp32 guard is lifted only in research code. Recommendation to the owner;
-   no serving change.
-5. **#256: HEAT4 + N3 on one GPU** (Slurm GPU partition, research code; the
-   service stays CPU-only): concurrent real-time sessions per GPU with flat
-   lag, transcript agreement with CPU int8, then Azure GPU list prices and
-   read-only quota → cost per session against ~$0.63/h per CPU session. No GPU
-   VM, quota request or spend without a new approval.
+1. **#217: the five untested acceptance items** listed in its session 18
+   comment (COMMIT-ack ambiguity through a driver proxy, activation failure and
+   response loss on the token route, idempotency note, no-secret assertions on
+   every failure boundary, deletion whose store revocation fails). Offline in
+   `speechrelay-control`; each test run against the old code first.
+2. **#218: the three untested items** (fairness under repeated revocation
+   failure, replay after a crash between store revoke and state save, no-secret
+   assertion over the repair pass's logs). Same files as #217, so do it second.
+3. **#257: docs protocol pages for HEAT4.** Speaker scopes and counts per engine
+   from core `docs/API.md` and the vendored contract (`speakers_8`, 1–8 under
+   HEAT4, what `auto` means); fix `docs/API.md` first if it is stale. Update
+   `tests/protocol-parity.test.ts`. Screenshots at 375/768/1440.
 
-**Safe alternate:** #217's untested acceptance items (COMMIT-fault proxy,
-activation failure, no-secret assertions), offline in control.
+**Safe alternate:** open a short fleet window and watch one eight-speaker
+playground session to see #252's lanes live (standing fleet permission; about
+$0.17 per 15 minutes; `live-checks` skill).
 
 ## Pending owner questions
 
+- **#255, N3 int8:** the owner asked for the trade-offs before choosing; they
+  were given at session 19's close. Recommended: keep fp32 and close #255.
+  Until answered, N3 stays fp32 and #255 stays `status:review`.
 - **Reminder every session (owner, 2026-09-25): #93 is parked** until the
   owner decides how to serve live traffic.
 - Payments (merchant of record, #71) stay decided-later.
