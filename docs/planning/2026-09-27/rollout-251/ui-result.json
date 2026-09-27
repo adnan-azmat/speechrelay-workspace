@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "keyboardFocus": true,
+  "pageErrors": [],
+  "completed": {
+    "type": "session.completed",
+    "session_id": "828744d1e4e948ac97f878d12615a853",
+    "request_id": "f0095dbef0934722894ba2e767b60316",
+    "seq": 187,
+    "audio_seconds": 125.282375,
+    "reason": "end_of_stream"
+  },
+  "errors": [],
+  "finals": 6,
+  "speakers": [
+    "unknown",
+    "speaker_0",
+    "speaker_1",
+    "speaker_2",
+    "speaker_5",
+    "speaker_6"
+  ],
+  "close": {
+    "code": 1000,
+    "reason": "session completed"
+  }
+}

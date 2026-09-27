@@ -1,0 +1,19 @@
+Enable succeeded: 
+[stdout]
+25769803776 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+DICON_PORT=8000
+DICON_ASR_ENGINE=heat4
+DICON_HEAT4_ARTIFACT=/models/heat4_int8
+DICON_THREADS=16
+DICON_WORKERS_PER_VM=1
+DICON_MAX_SPEAKERS_PER_SESSION=8
+{"ready":true,"reason":null,"ApplicationHealthState":"Healthy"}
+heat4_int8/tokenizer/5f463a58a6f9401796aae466cbf12f7d_vocab.txt: OK
+heat4_int8/tokenizer/e8dc9587bf16427491071501d9080e4e_tokenizer.model: OK
+sortformer.nemo: OK
+load_asr_s":4.3
+rss_after_load_gb":2.28
+"asr_engine":"heat4"
+
+[stderr]
+

@@ -1,8 +1,7 @@
 # Handoff
 
-Last updated: **2026-09-27** (UTC; seventeenth session, 2026-09-26 16:44Z to
-2026-09-27 about 03:15Z: #217 cutover steps 3a and 4; HEAT4 + N3 integrated,
-made the default and demoed live; #99's erasure verified complete).
+Last updated: **2026-09-27** (UTC; eighteenth session, 03:56Z to about
+05:40Z: #251 finished and rolled out, #217's cutover recorded).
 
 ## Maintenance contract
 
@@ -13,98 +12,75 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 17 on #217, #218, #99, #249, #251. The fleet is
-closed (demo window 22:59:51Z–03:02:34Z, 4.05 h, about $2.75, probe closed:
+Latest comments: session 18 on #251 (closed), #217, #218, #252. The fleet is
+closed (window 04:39:57Z–04:54:27Z, 14.5 min, about $0.17, probe closed:
 pass). Production control `/api/health` 200, level 17/17.
 
-- **HEAT4 + N3 is the served default in code, not yet in the fleet (#251).**
-  Core `24fe04c`: the HEAT4 engine (in-process N3 fp32, four recognition rows,
-  eight identities, least-recent routing, committed words only, overflow
-  reported as `unknown`), and server defaults `DICON_ASR_ENGINE=heat4`,
-  `DICON_HEAT4_PRECISION=int8`, `DICON_MAX_SESSIONS=1`, four rows;
-  `DICON_HEAT4_ARTIFACT` is required. Core `929bb2c`: the playground contract
-  grants `speakers_8`. Control `05c3f1e` (`PLAYGROUND_SPEAKERS`, default 8,
-  re-vendored keystore) and play `37bc687` (labels 0–7, default 8, copy from
-  the limit) are **deployed**. The fleet's pinned image and deploy template
-  still run the old engine, which **refuses every `speakers_8` grant**: no
-  fleet window may open before #251's rollout.
-- **Measured.** Slurm (Intel 6238R, one session): HEAT4 int8 kept real time
-  on 16 cores, fp32 did not; held-out 24 windows int8 30.86% / fp32 31.11%
-  tcpWER (ordinary DiCoN 31.23%, historical). Four-arm gate: N3 + [70,9]
-  28.67% vs SF + [70,13] 29.11% tcpWER, intervals too wide to call.
-  Fleet (worker 26, F16als_v6): one 8-speaker session lag p50 0.49 s, max
-  1.43 s, 7 of 8 speakers; two concurrent sessions lag to 21.5 s; live
-  playground 125 s, seven speakers, no errors
-  (`docs/planning/2026-09-27/heat4-demo/`, `heat4-integration/`).
-- **Astra re-review (`heat4-integration/REVIEW-2.md`): changes requested
-  before the rollout.** P1 an image-only rollout fails at start and the
-  two-container template can admit two sessions per VM; P1 play drops
-  `unknown` words from the view and exports; P2 the demo's loopback forwarder
-  collapses failed-auth throttling (gone with the VM); P2 the consent line and
-  www/docs still say two speakers, and the play policy test is too weak; P2
-  turn fragmentation; P3 one-speaker copy, stale prose in
-  `docs/research/HEAT4_INTEGRATION.md` and play `AGENTS.md`.
-- **#217:** step 3a done (variables Production only, previews deleted), step
-  4 done (core `64ef09e`, control `f30c159`), the first scan found a resume
-  defect (control `3a628b9`) and nine stale projections; step 5 incomplete,
-  cutover not recorded (`docs/planning/2026-09-26/cutover-217/`).
-- **#99:** the 2026-09-27 03:00Z sweep scanned 52 owners, 11 deletions, 0
-  failed, 0 errors; the exempt user's erasure reads `complete`
-  (`docs/planning/2026-09-26/sweep-99/sweep-0927.log`, `read-0927.log`).
+- **HEAT4 + N3 is on the fleet (#251, closed).** Image `cuk`
+  (`sha256:1f9987f8…`, core `5a78f51`), bundle
+  `dicon-serve/2026-09-27-heat4-amd64` (pre-quantized `heat4_int8/`, N3 as
+  `sortformer.nemo`, `se_dicon_int8/` kept for rollback), deployment
+  `sr251-heat4-cuk`: one 16-core worker per VM, ingress upstream port 8000
+  only; pinned as the template default (core `e17d355`). The server refuses a
+  HEAT4 layout admitting two sessions per VM (core `3e6d1fb`). Rollback:
+  `OPERATING_WINDOW.md`.
+- **Measured.** Pre-quantized artifact on the 24 held-out windows (Slurm
+  15895–15897, clean `3e6d1fb`): cpWER 29.838%, tcpWER 30.862%, the same
+  words, speakers and timings as load-time int8 in 24/24 windows; ASR load
+  4.9 s. Fleet: eight-speaker 120 s clip through `api.speechrelay.online`, lag
+  p50 0.86 s / p99 1.19 s / max 1.83 s, flat, seven of eight voices; live
+  playground 125.3 s, `end_of_stream`, an `unknown` final shown as "Unknown
+  speaker" (`docs/planning/2026-09-27/heat4-int8-artifact/`, `rollout-251/`).
+  Not a capacity figure.
+- **Play (`eae942d`, live):** the owner-approved consent sentence ("up to
+  eight speakers per session, four at a time"), `unknown` words kept in the
+  view and exports, copy correct for limits 1–8. **Turn fragmentation is still
+  live:** overlapping speakers produce one-word turns (#252).
+- **#217:** the nine stale projections revoked through the fence and the
+  second scan complete (94 records, no live orphan, missing 0, drift 0); the
+  cutover is recorded; both one-time grants are spent. #217 and #218 stay
+  open for untested acceptance items listed in their session 18 comments.
+- **www and docs still say two speakers** and promise a four-speaker upgrade
+  (#253).
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, evidence |
-| dicon_serve | `3073ad9` | `64ef09e`; #249 `2b88060` (parallel); HEAT4 `24fe04c`, `929bb2c`; DECISIONS `9ebdea7`, `42b742d`, `75b63b6`, `3073ad9` |
+| dicon_serve | `3e23d32` | #251 `cf34064`, `3e6d1fb`, `5a78f51`, `e17d355`, `91b061b`; DECISIONS `3e23d32` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
-| speechrelay-play | `231890f` | eight-speaker playground `37bc687`; e2e fix |
-| speechrelay-control | `05c3f1e` | `f30c159`, `3a628b9`, `d8a153a`, `05c3f1e` |
+| speechrelay-play | `eae942d` | #251 consent line, unknown speaker, copy 1–8 |
+| speechrelay-control | `05c3f1e` | unchanged (live scripts ran from it, uncommitted) |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core 830 passed / 14 skipped (the Azure SDK
-tests need `PYTHONPATH=<scratch azsdk>` locally; CI installs it), control 58
-files / 538 tests, play 288 tests plus build and bundle budget. Receipts are
-written at session close.
-
-The review worktrees `SpeechRelay-lanes/heat4-{core,play,control}` hold only
-integrated work; remove them (`git worktree remove`, after deleting their
-`node_modules` symlinks). Builds here need `next build --webpack`. Live checks:
-the workspace `live-checks` skill; run every live check yourself.
+Local checks at these HEADs: core 834 passed / 16 skipped, 62 deploy-asset
+checks; play 294 vitest, build, bundle 188.8/200 kB, 60 Chromium e2e. Core's
+receipt records governance `unknown` from the doctor's 10 s cap (the files
+pass directly, 17 tests); play's receipt is ok. CI green on core `91b061b`
+and play `eae942d`.
 
 ## Next session
 
-Size: big, so three tasks. #251 comes first because the deployed front ends
-now depend on it. Read #251's session 17 comment and `REVIEW-2.md` first.
+Size: big, so three tasks, all the HEAT4 playground follow-ups. Read
+DECISIONS "2026-09-27 — Overlapping speech shows as side-by-side lanes…" and
+REVIEW-2 finding 5 first.
 
-1. **#251 part 1, code (no fleet).** (a) Build the pre-quantized HEAT4 int8
-   artifact on Slurm from the fp32 export
-   (`/home3/adnan/exp/DiCoN_refine20260925/artifacts/heat4/`), with a manifest
-   of file hashes like `se_dicon_int8/`; re-score it on the 24 held-out
-   windows against load-time int8 (30.86%); load it without a `.nemo` restore
-   (DECISIONS `75b63b6`). (b) REVIEW-2 fixes: enforce one HEAT4 session per VM
-   at host level; render `unknown` words in play's view and exports (not as an
-   eighth speaker); singular copy for one speaker; a positive-index copy test;
-   stale prose. Each fix with a test that fails first. (c) **The consent line
-   (owner-approved, DECISIONS `3073ad9`):** in play, change only "This playground
-   handles two speakers per session." to "This playground handles up to eight
-   speakers per session, four at a time."; keep the rest of the paragraph
-   word for word, and assert the new sentence with a positive index before
-   Start.
-2. **#251 part 2, the atomic rollout.** One change to the deploy template:
-   one 16-core container on port 8000, the ingress upstream on 8000 only, the
-   HEAT4 artifact in the model bundle, the engine variables, 24 GiB, and a
-   `/tmp` sized for the artifact (none needed if 1a removes the restore).
-   Diff the template against the last deployment and run `what-if` first;
-   CI-publish the image (`workflow_dispatch`, `publish=true`); worker-tier
-   deploy with ingress 0 (standing); then one window: an 8-speaker backend
-   session and a live playground session as the exempt user. Capacity back to
-   0, hours on #251.
-3. **#217/#218: the second scan and the nine revocations (authorized,
-   DECISIONS `9ebdea7`),** then record the cutover and close both if their
-   acceptance holds (details in #217's session 17 comment; production control
-   is past `3a628b9`). **Safe alternate** if task 2 stalls: www and docs copy
-   to the eight-speaker playground, with their availability tests.
+1. **#253: www and docs say eight speakers, four at a time.** Ordinary copy
+   under DECISIONS `3073ad9`; update each repository's availability test with
+   a positive index; no figures; legal pages untouched; screenshots at
+   375/768/1440.
+2. **#252: side-by-side lanes for overlapping speech (owner, 2026-09-27).**
+   Pure-module grouping in play's `transcript.ts` with the saved trace
+   `docs/planning/2026-09-27/heat4-demo/ui-events.json` as the regression
+   fixture; lanes stack on narrow screens; exports complete and in a defined
+   order; "Unknown speaker" keeps its turn. SpeechRelay UI skill, screenshots
+   and a keyboard pass. A live check needs a fleet window (standing).
+3. **#254: re-express the four-slot docs guard** in core for HEAT4's eight
+   identities and update core `AGENTS.md`'s serving-defaults invariant; a test
+   that fails against today's guard.
+
+**Safe alternate:** #217's untested acceptance items (COMMIT-fault proxy,
+activation failure, no-secret assertions), offline in control.
 
 ## Pending owner questions
 
@@ -114,12 +90,10 @@ now depend on it. Read #251's session 17 comment and `REVIEW-2.md` first.
 
 ## Live holds and prior-session evidence
 
-- **No fleet window before #251's rollout:** the deployed playground asks for
-  eight speakers and the fleet image refuses the grant.
 - **#93:** `status:blocked`, engineering go, parked by the owner.
-- **#217/#218:** the fence is deployed; the older production deployments
-  keep the old `put` writer behind Vercel SSO; the deletion race stays
-  formally open until the cutover is recorded.
+- **#217/#218:** the fence is relied on; never promote a control deployment
+  older than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No further scan
+  or store write is authorized.
 - **#246 residual:** two sockets routed to different worker VMs each get a
   session.
 - **#41 monitor** watches every window; scaling workers in before ingress

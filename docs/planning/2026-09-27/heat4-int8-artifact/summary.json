@@ -1,0 +1,47 @@
+{
+  "load_time_int8": {
+    "jobs": [
+      "15841",
+      "15851",
+      "15852"
+    ],
+    "git": [
+      "42b742d+dirty"
+    ],
+    "cpWER_percent": 29.838,
+    "tcpWER_percent": 30.862,
+    "rtf_mean": 0.913
+  },
+  "prequant_int8": {
+    "jobs": [
+      "15895",
+      "15896",
+      "15897"
+    ],
+    "git": [
+      "3e6d1fb"
+    ],
+    "cpWER_percent": 29.838,
+    "tcpWER_percent": 30.862,
+    "rtf_mean": 0.761,
+    "load_asr_s": [
+      4.93,
+      4.94,
+      4.93
+    ],
+    "rss_after_load_gb": [
+      2.36,
+      2.35,
+      2.35
+    ]
+  },
+  "windows_with_identical_hypotheses": "24/24",
+  "cp_prequant_minus_load_time_ci95_pp": [
+    0.0,
+    0.0
+  ],
+  "tcp_prequant_minus_load_time_ci95_pp": [
+    0.0,
+    0.0
+  ]
+}

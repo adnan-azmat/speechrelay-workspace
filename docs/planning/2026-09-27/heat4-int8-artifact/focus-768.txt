@@ -1,0 +1,40 @@
+DIV:Conversation:solid
+BUTTON:Copy transcript:solid
+BUTTON:Download transcript:solid
+BUTTON:Clear transcript and start over:solid
+A:Open dashboard:solid
+BUTTON:Turn sound on:solid
+BUTTON:Pause example:solid
+BUTTON:Replay example:solid
+A:SpeechRelay:solid
+A:Pricing:solid
+A:Playground:solid
+A:Docs:solid
+A:Dashboard:solid
+A:Privacy Policy:solid
+A:Terms of Service:solid
+A:Data Processing Addendum:solid
+BODY:Skip to main contentSpeechRelayMenuPrici:none
+A:Skip to main content:solid
+A:SpeechRelay:solid
+BUTTON:Menu:solid
+DIV:Conversation:solid
+BUTTON:Copy transcript:solid
+BUTTON:Download transcript:solid
+BUTTON:Clear transcript and start over:solid
+A:Open dashboard:solid
+BUTTON:Turn sound on:solid
+BUTTON:Pause example:solid
+BUTTON:Replay example:solid
+A:SpeechRelay:solid
+A:Pricing:solid
+A:Playground:solid
+A:Docs:solid
+A:Dashboard:solid
+A:Privacy Policy:solid
+A:Terms of Service:solid
+A:Data Processing Addendum:solid
+BODY:Skip to main contentSpeechRelayMenuPrici:none
+A:Skip to main content:solid
+A:SpeechRelay:solid
+BUTTON:Menu:solid

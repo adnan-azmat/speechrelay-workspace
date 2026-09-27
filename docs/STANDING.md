@@ -90,23 +90,25 @@ When a fact here stops being true, change it or delete it.
   **A second scan on the same terms is authorized, and the nine stale
   `active` projections with no store row are revoked through the fence**
   (nine Merges of `revoked_at`). (DECISIONS: "2026-09-27 — #217's second
-  scan, the nine stale keys, and N3 precision before rollout")
+  scan, the nine stale keys, and N3 precision before rollout") **Both were
+  used in session 18 and the cutover is recorded** (nine revoked, the scan
+  complete with no live orphan, missing 0, drift 0); no further scan or store
+  write is authorized.
 - **HEAT4 + N3 is the served default (owner, 2026-09-27, #251).** The worker
   defaults to the HEAT4 engine: released N3 fp32 at 800 ms, the HEAT4 ASR in
-  int8 (to ship as a pre-quantized artifact), up to eight speakers with four
+  int8 (a pre-quantized artifact), up to eight speakers with four
   recognized at once, **one session per 16-core VM** (two lagged to 21.5 s on
   the fleet), MT only. The playground asks for eight (control
   `PLAYGROUND_SPEAKERS`, play `NEXT_PUBLIC_PLAYGROUND_MAX_SPEAKERS`, both
-  default 8). A worker on the old engine refuses a `speakers_8` grant, so no
-  fleet window opens before the rollout; setting both variables to 2 is the
-  fallback. (DECISIONS: "2026-09-27 — HEAT4 with N3 is the served default…";
-  "2026-09-27 — HEAT4 ships as a pre-quantized int8 artifact…")
-- **N3 + 800 ms goes to the fleet after an int8 measurement (owner,
-  2026-09-27, #251).** The defaults are merged (core `2b88060`, #249) but the
-  fleet's pinned image still serves Sortformer v2.1. Measure N3 int8 against
-  fp32 on Slurm first; the owner picks the diarizer precision, then publish,
-  roll out the worker tier and check capacity. The ASR stays per-channel int8
-  with fp32 decoder and joint. (Same DECISIONS entry.)
+  default 8). A worker on the old `dicon` engine refuses a `speakers_8`
+  grant, so a rollback sets both variables to 2 first. (DECISIONS: "2026-09-27 — HEAT4 with N3 is the served default…";
+  "2026-09-27 — HEAT4 ships as a pre-quantized int8 artifact…") **On the
+  fleet since 2026-09-27** (session 18): image `cuk`, bundle
+  `dicon-serve/2026-09-27-heat4-amd64` with `heat4_int8/`, one 16-core worker
+  per VM, the template's defaults; `asrEngine=dicon` with 2×8 and a 2-speaker
+  cap is the rollback (`OPERATING_WINDOW.md`), after setting control and play
+  to two speakers. Overlapping speech is to show as side-by-side lanes (owner,
+  #252).
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -234,9 +236,9 @@ When a fact here stops being true, change it or delete it.
   The identity is Transcript, and the design plans for one to eight speakers")
 - **The design plans for one to eight speakers per audio**, so nothing visual
   may encode two: the speaker set is eight colours per mode, all AA, and every
-  turn carries the speaker's name beside its coloured rule. It changes no
-  product claim — the playground still runs two speakers and the contract still
-  counts `auto` as four slots. Engineering consequences are #196. (Same
+  turn carries the speaker's name beside its coloured rule. Since 2026-09-27
+  the playground handles up to eight, four at a time (HEAT4); words the worker
+  cannot attribute show as "Unknown speaker" with a neutral rule. (Same
   DECISIONS entry.)
 - `src/design/DESIGN_PRINCIPLES.md` is the written standard for front-end work
   in all five repositories, required by each `AGENTS.md` and vendored with the
@@ -594,14 +596,16 @@ When a fact here stops being true, change it or delete it.
   in `keystore/record.ts`. A new store method goes through `guarded`, and a new
   catch around one logs `classifyFailure`, never `describeError`. The bounded,
   read-only Table inventory is `scanKeyInventory` (#218, control `96396d5`); do
-  not extend `TableKeyStore.list` for recovery work. `attributeInventory`
+  not extend `TableKeyStore.list` for recovery work (its resume across calls
+  is proven live, 2026-09-27). `attributeInventory`
   (control `dfad728`) labels entries known / project-only orphan / unmanaged
   from `api_keys` and `playground_grants` only. The one authorized live scan is
   spent (2026-09-25: 79 records, all expired playground or API credentials,
   none revoked, coverage complete). The second (2026-09-26, session 17)
   showed `checkDatabaseKeys` complete with drift 0, but the inventory could
   not resume across calls (Azure's continuation markers are opaque; fixed in
-  control `3a628b9`, offline only). A third is authorized (see above). The
+  control `3a628b9`). The second (2026-09-27, session 18) resumed across three
+  calls and completed: 94 records, no live orphan, missing 0, drift 0. The
   connection-string check throws fixed text only (control `40615e6`).
   `checkDatabaseKeys` (control `b016526`) is the reverse check: live database
   keys with no stored credential, and `api_keys` revocations the store missed,
@@ -693,6 +697,11 @@ Ask only when the relevant task has a reviewable result.
   promote one older than the fence deployment. A variable's targets can be
   changed without reading its value: `vercel api
   /v9/projects/<id>/env/<envId> -X PATCH` with `{"target":[...]}`.
+- The model container `speechrelayartifacts/models` has no blob write role
+  for the session identity (Owner plus Blob Data Reader). Session 18 published
+  the #251 bundle with `az storage blob … --auth-mode key` (the CLI fetches the
+  account key through the Owner role and never prints it). Bundles are
+  write-once by convention: always a new version prefix.
 - The control plane's Vercel project is `speechrelay-app`, not
   `speechrelay-control`; `vercel project ls` finds it. `vercel link` writes a
   credential-bearing `.env.local` (gitignored).

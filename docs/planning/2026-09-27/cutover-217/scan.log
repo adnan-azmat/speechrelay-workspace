@@ -1,0 +1,6 @@
+2026-09-27T04:31:30.633Z inventory.call {"call":1,"resumed":false,"entries":40,"pages":2,"bytes":23749,"stopped":"entries","coverage":"partial"}
+2026-09-27T04:31:30.840Z inventory.call {"call":2,"resumed":true,"entries":40,"pages":2,"bytes":22038,"stopped":"entries","coverage":"partial"}
+2026-09-27T04:31:30.943Z inventory.call {"call":3,"resumed":true,"entries":14,"pages":1,"bytes":8149,"stopped":"exhausted","coverage":"complete"}
+2026-09-27T04:31:31.016Z inventory.summary {"coverage":"complete","records":94,"credential":85,"partial_tombstone":9,"malformed":0,"revoked":9,"expired":85,"playground":82,"live":0,"attribution":{"known_api":0,"known_playground":94,"project_orphan":0,"unmanaged":0}}
+2026-09-27T04:31:31.016Z finding.live_orphans {"count":0,"keys":[]}
+2026-09-27T04:31:31.166Z check_database_keys {"coverage":"complete","inFlight":0,"missing":[],"drift":[]}
