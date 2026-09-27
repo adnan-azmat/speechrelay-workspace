@@ -46,7 +46,7 @@ pass). Production control `/api/health` 200, level 17/17.
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, evidence |
-| dicon_serve | `3e23d32` | #251 `cf34064`, `3e6d1fb`, `5a78f51`, `e17d355`, `91b061b`; DECISIONS `3e23d32` |
+| dicon_serve | `55a7db1` | #251 `cf34064`, `3e6d1fb`, `5a78f51`, `e17d355`, `91b061b`; DECISIONS `3e23d32`, `55a7db1` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
 | speechrelay-play | `eae942d` | #251 consent line, unknown speaker, copy 1–8 |
@@ -61,9 +61,11 @@ and play `eae942d`.
 
 ## Next session
 
-Size: big, so three tasks, all the HEAT4 playground follow-ups. Read
-DECISIONS "2026-09-27 — Overlapping speech shows as side-by-side lanes…" and
-REVIEW-2 finding 5 first.
+Size: big, five tasks: the three HEAT4 playground follow-ups, then the two
+experiments the owner added (DECISIONS "2026-09-27 — Two experiments next…").
+Submit the Slurm jobs for 4 and 5 early (commit first) and do 1–3 while they
+run. Read DECISIONS "2026-09-27 — Overlapping speech shows as side-by-side
+lanes…" and REVIEW-2 finding 5 first.
 
 1. **#253: www and docs say eight speakers, four at a time.** Ordinary copy
    under DECISIONS `3073ad9`; update each repository's availability test with
@@ -78,6 +80,17 @@ REVIEW-2 finding 5 first.
 3. **#254: re-express the four-slot docs guard** in core for HEAT4's eight
    identities and update core `AGENTS.md`'s serving-defaults invariant; a test
    that fails against today's guard.
+4. **#255: N3 int8 vs fp32 under HEAT4** on Slurm with session 18's harness
+   (`docs/planning/2026-09-27/heat4-int8-artifact/quality.py`, 24 held-out
+   windows; fp32 arm = 15895–15897): diarizer time, RTF on 8 and 16 cores,
+   cpWER/tcpWER, DER, identities on the eight-speaker clip, word delay. The
+   fp32 guard is lifted only in research code. Recommendation to the owner;
+   no serving change.
+5. **#256: HEAT4 + N3 on one GPU** (Slurm GPU partition, research code; the
+   service stays CPU-only): concurrent real-time sessions per GPU with flat
+   lag, transcript agreement with CPU int8, then Azure GPU list prices and
+   read-only quota → cost per session against ~$0.63/h per CPU session. No GPU
+   VM, quota request or spend without a new approval.
 
 **Safe alternate:** #217's untested acceptance items (COMMIT-fault proxy,
 activation failure, no-secret assertions), offline in control.
