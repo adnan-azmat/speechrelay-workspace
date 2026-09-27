@@ -18,6 +18,7 @@ Modes:
 
 import argparse
 import contextlib
+import dataclasses
 import hashlib
 import json
 import os
@@ -76,6 +77,16 @@ try:
     norm = get_text_norm("whisper_nsf")
     cast = (lambda: torch.autocast("cuda", dtype=torch.bfloat16)) if a.dtype == "bf16" else contextlib.nullcontext
 
+    class GpuHeatEngine(HeatStreamingEngine):
+        # The serving engine builds the STNO conditioning with torch.from_numpy,
+        # a CPU tensor; move it to the model's device before the ASR scheduler
+        # checks it. Research only: the service is CPU-only.
+        def _prepare_asr_work(self, *args, **kwargs):
+            work = super()._prepare_asr_work(*args, **kwargs)
+            if work is None:
+                return None
+            return dataclasses.replace(work, stno=work.stno.to(self.pipeline.cfg.device))
+
     def build(sessions):
         cfg = PipelineConfig(
             nemo_path=NEMO, threads=len(os.sched_getaffinity(0)), blank_bias=0.5,
@@ -91,7 +102,7 @@ try:
         cfg.device = "cuda:0"
         began = time.perf_counter()
         pipeline = HeatPipeline(cfg)
-        engine = HeatStreamingEngine(
+        engine = GpuHeatEngine(
             RealEngineConfig(cfg, max_sortformer_sessions=max(4, sessions), max_asr_rows=max(16, 4 * sessions)),
             pipeline=pipeline,
         )
