@@ -1,0 +1,27 @@
+DIV[region] Conversation outline=solid/3px
+  PageDown in conversation: scrollTop 0 -> 0
+BUTTON Jump to latest words outline=solid/3px
+BUTTON Copy transcript outline=solid/3px
+BUTTON Download transcript outline=solid/3px
+BUTTON Clear transcript and start over outline=solid/3px
+A Open dashboard outline=solid/3px
+BUTTON Turn sound on outline=solid/3px
+BUTTON Pause example outline=solid/3px
+BUTTON Replay example outline=solid/3px
+A SpeechRelay outline=solid/3px
+A Pricing outline=solid/3px
+A Playground outline=solid/3px
+A Docs outline=solid/3px
+A Dashboard outline=solid/3px
+A Privacy Policy outline=solid/3px
+A Terms of Service outline=solid/3px
+A Data Processing Addendum outline=solid/3px
+BODY Skip to main contentSpeechRelayMenuPrici outline=none/3px
+A Skip to main content outline=solid/3px
+A SpeechRelay outline=solid/3px
+A Pricing outline=solid/3px
+A Playground outline=solid/3px
+A Docs outline=solid/3px
+A Dashboard outline=solid/3px
+A Sign out outline=solid/3px
+scrollWidth=1440
