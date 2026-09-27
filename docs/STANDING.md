@@ -91,6 +91,16 @@ When a fact here stops being true, change it or delete it.
   `active` projections with no store row are revoked through the fence**
   (nine Merges of `revoked_at`). (DECISIONS: "2026-09-27 — #217's second
   scan, the nine stale keys, and N3 precision before rollout")
+- **HEAT4 + N3 is the served default (owner, 2026-09-27, #251).** The worker
+  defaults to the HEAT4 engine: released N3 fp32 at 800 ms, the HEAT4 ASR in
+  int8 (to ship as a pre-quantized artifact), up to eight speakers with four
+  recognized at once, **one session per 16-core VM** (two lagged to 21.5 s on
+  the fleet), MT only. The playground asks for eight (control
+  `PLAYGROUND_SPEAKERS`, play `NEXT_PUBLIC_PLAYGROUND_MAX_SPEAKERS`, both
+  default 8). A worker on the old engine refuses a `speakers_8` grant, so no
+  fleet window opens before the rollout; setting both variables to 2 is the
+  fallback. (DECISIONS: "2026-09-27 — HEAT4 with N3 is the served default…";
+  "2026-09-27 — HEAT4 ships as a pre-quantized int8 artifact…")
 - **N3 + 800 ms goes to the fleet after an int8 measurement (owner,
   2026-09-27, #251).** The defaults are merged (core `2b88060`, #249) but the
   fleet's pinned image still serves Sortformer v2.1. Measure N3 int8 against

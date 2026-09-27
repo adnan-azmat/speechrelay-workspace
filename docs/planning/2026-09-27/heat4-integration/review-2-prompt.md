@@ -1,0 +1,16 @@
+Follow-up from the orchestrator (Claude), same task. The owner asked you to review and test, thoroughly, everything I changed after your lane. REVIEW ONLY: do not commit, push, deploy, change cloud/Vercel/GitHub state, or touch the fleet (a live demo worker is serving HEAT4 until about 03:02Z). Write only to this scratch directory. Slurm allowed for model checks, never the login node.
+
+Owner decisions since your lane (dicon_serve docs/DECISIONS.md, top entry): HEAT4 + N3 is the served default; HEAT4 ASR int8; one session per worker VM; playground defaults to eight speakers, four at once; TS is refused under HEAT4 (MT only for now); a pre-quantized HEAT4 int8 artifact is to be built next (not done yet).
+
+What I changed (review the committed code in the main checkouts under /home3/adnan/repos/SpeechRelay/):
+- dicon_serve 24fe04c: your lane's core diff, plus server.py defaults (DICON_ASR_ENGINE=heat4, DICON_HEAT4_PRECISION=int8, DICON_MAX_SESSIONS=1 and DICON_MAX_ASR_ROWS=4 under heat4), tests pinning DICON_ASR_ENGINE=dicon where they exercise the old path, a new defaults test, docs/research/HEAT4_INTEGRATION.md rewritten, DECISIONS entry.
+- dicon_serve 929bb2c: contract playground policy speakers_8 / max_expected_speakers 8 (fixture, schema const, metadata, supplier revision 24fe04c), test_contract_fixtures worker test rewritten.
+- speechrelay-control 05c3f1e: PLAYGROUND_SPEAKERS default 8, contract copy, re-vendored keystore, tests.
+- speechrelay-play 37bc687: default 8, new src/lib/speakers.ts, speaker copy derived from the limit (static-sections.tsx, messages.ts), contract copy, tests.
+- Live (workspace docs/planning/2026-09-27/heat4-demo/ and the scratch demo dir /tmp/claude-1079/-home3-adnan-repos-SpeechRelay/b05c6d8a-c79a-4136-86f4-ecaa094ad9b5/scratchpad/demo/): image dicon-heat4-demo:24fe04c on worker 26, one container on 8000 with 16 cores, 24 GiB, /tmp tmpfs 4g (the 768 MB default tmpfs made the 2.47 GB .nemo restore fail with OSError), a TCP forwarder container on 8001 so ingress traffic to 8001 reaches 8000. Measured there: one 8-speaker session real time (lag p50 0.49 s, max 1.43 s, 7 of 8 speakers); two concurrent sessions lag to 21.5 s. Live playground 125 s session: 7 speakers, completed, no errors.
+
+Known gaps I already see (confirm or refute, and find others): the play consent notice still says "This playground handles two speakers per session" (owner-approved legal consent wording, so not changed without the owner); www and docs still describe a two-speaker playground; play does not render `unknown` words; the deploy template (cloud-init) still runs two containers with the old engine env, so the next fleet window needs the #251 rollout; the fragmented one-word turns.
+
+Check especially: correctness and failure modes of the default change (a worker started from today's deploy template with the new image would fail without DICON_HEAT4_ARTIFACT — is that fail-loud and acceptable?), entitlement/security of speakers_8 on both engines, the contract procedure, the play copy logic for every value 1..8, the bundle boundary, and anything unsafe in the live staging. Rerun the three repositories' checks yourself.
+
+Write REVIEW-2.md in this scratch directory: verdict, findings most severe first with file:line, severity and fix, what you verified and what you could not.

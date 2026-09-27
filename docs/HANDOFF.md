@@ -1,9 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-26** (UTC; seventeenth session, 16:44Z to about 23:00Z:
-#217 cutover steps 3a and 4 done, the one scan ran and found a resume
-defect, now fixed; a second scan and the N3 rollout path authorized). A
-scoped session merged #249 in parallel (core `2b88060`).
+Last updated: **2026-09-27** (UTC; seventeenth session, 2026-09-26 16:44Z to
+2026-09-27 about 03:15Z: #217 cutover steps 3a and 4; HEAT4 + N3 integrated,
+made the default and demoed live; #99's erasure verified complete).
 
 ## Maintenance contract
 
@@ -14,159 +13,120 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 17 on #217, #218, #99, #249; #251 filed. A demo
-fleet window opened 22:59:51Z (see Live holds). Production control `dpl_BzBFiVWpqGasgb3i2rPrchbH2oiY`
-(`d8a153a`), `/api/health` 200 level 17/17.
+Latest comments: session 17 on #217, #218, #99, #249, #251. The fleet is
+closed (demo window 22:59:51Z–03:02:34Z, 4.05 h, about $2.75, probe closed:
+pass). Production control `/api/health` 200, level 17/17.
 
-- **#217 cutover.** Step 1 D = `dpl_3HhindANFQeUCRv3sYwobXkPBsQd`
-  (`108c99f`, Ready 2026-09-26 09:25:53Z); step 2 drain passed. **Step 3a
-  done** (17:04–17:05Z): `DATABASE_URL` and the three `KEYSTORE_*` variables
-  are Production only; the only two preview deployments were deleted and now
-  answer 404 (`docs/planning/2026-09-26/cutover-217/step3a.log`). The 114
-  older production deployments keep the old `put` writer behind Vercel SSO;
-  never roll back before D. **Step 4 done:** the worker's Table issue inserts
-  and a revocation-only row reads as no key (dicon_serve `64ef09e`,
-  re-vendored in control `f30c159`). **Step 5 incomplete:** the scan at
-  17:07:35Z (`scan.mts`, `scan.log`) gave `checkDatabaseKeys` coverage
-  complete, drift 0, inFlight 0, missing 9; the inventory read 40 rows
-  (all expired, all known playground) and then refused Azure's opaque
-  continuation marker. Fixed in control `3a628b9`, offline only. **Step 6
-  not recorded**; no store write was made.
-- **The nine missing keys** (`missing-9.log`): `active` playground
-  projections issued 2026-08-31 16:13Z–18:03Z, grants `released`, no store
-  row, so they cannot authenticate. The owner authorized revoking them through
-  the fence.
-- **Found, not changed (#217, session 16):** a deletion whose store
-  revocation fails returns before recording content intents; the activation's
-  marker and `prepared` checks each cover the other in tests.
-- **#249 merged by a parallel session:** N3 + 800 ms defaults in core
-  `2b88060` (PR #250), temporary live check in workspace
-  `docs/planning/2026-09-27/n3-249/`, fleet returned to 0 (0.36 h). The
-  fleet's pinned image still serves Sortformer v2.1. **#251** holds the
-  rollout: N3 int8 against fp32 first, then the owner picks precision.
-- **#99:** at 16:55Z the exempt user's erasure was still `pending` (expected
-  before the 2026-09-27 03:00Z run); staged sessions 404
-  (`docs/planning/2026-09-26/sweep-99/read-0926-s17.log`).
-- CI: dicon_serve 36257667158 (`64ef09e`) green, and the SDK tests ran
-  there. Control CI failed twice on a history test's 5 s timeout (4.84 s on
-  green runs, 5.08 s today) and passed on `d8a153a` (36259134207, every step)
-  after that test got a 60 s budget.
+- **HEAT4 + N3 is the served default in code, not yet in the fleet (#251).**
+  Core `24fe04c`: the HEAT4 engine (in-process N3 fp32, four recognition rows,
+  eight identities, least-recent routing, committed words only, overflow
+  reported as `unknown`), and server defaults `DICON_ASR_ENGINE=heat4`,
+  `DICON_HEAT4_PRECISION=int8`, `DICON_MAX_SESSIONS=1`, four rows;
+  `DICON_HEAT4_ARTIFACT` is required. Core `929bb2c`: the playground contract
+  grants `speakers_8`. Control `05c3f1e` (`PLAYGROUND_SPEAKERS`, default 8,
+  re-vendored keystore) and play `37bc687` (labels 0–7, default 8, copy from
+  the limit) are **deployed**. The fleet's pinned image and deploy template
+  still run the old engine, which **refuses every `speakers_8` grant**: no
+  fleet window may open before #251's rollout.
+- **Measured.** Slurm (Intel 6238R, one session): HEAT4 int8 kept real time
+  on 16 cores, fp32 did not; held-out 24 windows int8 30.86% / fp32 31.11%
+  tcpWER (ordinary DiCoN 31.23%, historical). Four-arm gate: N3 + [70,9]
+  28.67% vs SF + [70,13] 29.11% tcpWER, intervals too wide to call.
+  Fleet (worker 26, F16als_v6): one 8-speaker session lag p50 0.49 s, max
+  1.43 s, 7 of 8 speakers; two concurrent sessions lag to 21.5 s; live
+  playground 125 s, seven speakers, no errors
+  (`docs/planning/2026-09-27/heat4-demo/`, `heat4-integration/`).
+- **Astra re-review (`heat4-integration/REVIEW-2.md`): changes requested
+  before the rollout.** P1 an image-only rollout fails at start and the
+  two-container template can admit two sessions per VM; P1 play drops
+  `unknown` words from the view and exports; P2 the demo's loopback forwarder
+  collapses failed-auth throttling (gone with the VM); P2 the consent line and
+  www/docs still say two speakers, and the play policy test is too weak; P2
+  turn fragmentation; P3 one-speaker copy, stale prose in
+  `docs/research/HEAT4_INTEGRATION.md` and play `AGENTS.md`.
+- **#217:** step 3a done (variables Production only, previews deleted), step
+  4 done (core `64ef09e`, control `f30c159`), the first scan found a resume
+  defect (control `3a628b9`) and nine stale projections; step 5 incomplete,
+  cutover not recorded (`docs/planning/2026-09-26/cutover-217/`).
+- **#99:** the 2026-09-27 03:00Z sweep scanned 52 owners, 11 deletions, 0
+  failed, 0 errors; the exempt user's erasure reads `complete`
+  (`docs/planning/2026-09-26/sweep-99/sweep-0927.log`, `read-0927.log`).
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, cutover evidence |
-| dicon_serve | `42b742d` | #217 `64ef09e`; #249 merge `2b88060` (parallel session); DECISIONS `9ebdea7`, `42b742d` |
+| workspace | session record commit | handoff, records, evidence |
+| dicon_serve | `627dba7` | `64ef09e`; #249 `2b88060` (parallel); HEAT4 `24fe04c`, `929bb2c`; DECISIONS `9ebdea7`, `42b742d`, `75b63b6` |
 | speechrelay-www | `0ce841e` | unchanged |
 | speechrelay-docs | `cede4dc` | unchanged |
-| speechrelay-play | `5bb56eb` | unchanged |
-| speechrelay-control | `d8a153a` | re-vendor `f30c159`, #218 `3a628b9`, test budget `d8a153a` |
+| speechrelay-play | `231890f` | eight-speaker playground `37bc687`; e2e fix |
+| speechrelay-control | `05c3f1e` | `f30c159`, `3a628b9`, `d8a153a`, `05c3f1e` |
 | speechrelay-status | `904dfff` | unchanged |
 
-Receipts on the clean checkouts: dicon_serve `42b742d` `governance_tests`
-pass, `text_hygiene` pass; speechrelay-control `d8a153a` all 5 checks pass.
-www, docs, play and status are unchanged and `ok`. Local control suite 58 files / 529 tests with
-`--testTimeout=60000`, plus format, lint, typecheck, build; core fast tier 798
-passed / 16 skipped.
+Local checks at these HEADs: core 830 passed / 14 skipped (the Azure SDK
+tests need `PYTHONPATH=<scratch azsdk>` locally; CI installs it), control 58
+files / 538 tests, play 288 tests plus build and bundle budget. Receipts are
+written at session close.
 
-Builds here need `next build --webpack`. A `.ts` script run with `tsx` inside
-control is CommonJS and rejects top-level `await`; name it `.mts`. Live
-checks: the workspace `live-checks` skill. **Run every live check yourself;
-never ask the owner to click through one** (owner, 2026-09-25).
+The review worktrees `SpeechRelay-lanes/heat4-{core,play,control}` hold only
+integrated work; remove them (`git worktree remove`, after deleting their
+`node_modules` symlinks). Builds here need `next build --webpack`. Live checks:
+the workspace `live-checks` skill; run every live check yourself.
 
 ## Next session
 
-Size: big (a Slurm measurement, a live scan and possibly a fleet rollout), so
-four tasks with a safe alternate. Read #217's session 17 comment, #251, and
-`docs/planning/2026-09-26/cutover-217/` first.
+Size: big, so three tasks. #251 comes first because the deployed front ends
+now depend on it. Read #251's session 17 comment and `REVIEW-2.md` first.
 
-1. **#99: the sweep read, if the session starts before a 03:00Z run.** Wait
-   in the background until about 03:08Z, run `vercel logs --environment
-   production --since <03:00Z> --json` in `speechrelay-control` and record the
-   `retention_sweep.done` counts (including `keysAdopted`, `keysAbandoned`,
-   `keysRevoked`, `keyRevokesFailed`). Then `live.mjs login --as exempt` and
-   `--as limited`, and `docs/planning/2026-09-26/sweep-99/sweep.mjs read` for
-   the erasure status (`complete` expected after the 2026-09-27 run). If
-   03:00Z has passed that day, read only the erasure status and the log since
-   the last run. **Do not wait more than about an hour** (owner, 2026-09-26).
-   If the erasure is still `pending` after 2026-09-27 03:00Z, debug from the
-   code before changing anything.
-2. **#217/#218: the second scan, the nine revocations, the cutover record
-   (authorized, DECISIONS `9ebdea7`).** Production must run control ≥
-   `3a628b9`. Run `docs/planning/2026-09-26/cutover-217/scan.mts` once more
-   (pull the production env to a mode-600 scratch file, delete it after),
-   with the inventory bound below the row count; log the continuation's
-   decoded shape (marker lengths only) so the resume is visible. Revoke
-   findings through the fence only. Then revoke the nine stale keys
-   (`missing-9.log`) with `requestRevocation` + `completeRevocations` for
-   exactly those ids, and re-run `checkDatabaseKeys` within the same scan
-   script's single run if possible (a separate run is a third scan, not
-   authorized). Record D, the drain, step 3a's evidence, dicon_serve
-   `64ef09e` and the counts in `dicon_serve/docs/DECISIONS.md` and on #217;
-   close #217 and #218 if their acceptance holds.
-3. **Read `docs/planning/2026-09-27/astra-review/REPORT.md` first** (an
-   independent Codex review the owner asked for). Its blocking findings: play
-   drops N3 speaker labels 4–7 without an error (`transcript.ts:152`,
-   `playground.tsx:993`; the worker can select slot 7 for a two-speaker
-   session), and nobody has measured N3 + `[70,9]` against the old SF +
-   `[70,13]`; its four-arm Slurm ablation (A–D, same audio and artifact) is
-   the quality gate before any rollout. HEAT4 scores 32.54% tcpWER against
-   31.23% for ordinary DiCoN on the same windows (not "better than
-   baseline"), and the HEAT timing runs used the old int8 ASR, not HEAT4.
-   The file store still lets an issuance collide with a fence (report §8).
-   **#251 on the cluster (Slurm only, never Azure; DECISIONS `42b742d`).**
-   (a) N3 fp32 against our PyTorch per-channel int8 (`quantize_diar`), then
-   the ONNX streaming-step int8 build against its own fp32 step after
-   checking its hash, licence and cache semantics: diarizer time per chunk,
-   RTF, peak RSS, DER and cpWER. (b) HEAT4 (DiCoN_NTU job 14673; prototype
-   dicon_serve `research/heat4-serving-20260924`) with N3 fp32: does one
-   session of up to 8 speakers, at most 4 overlapping, keep real time with
-   the HEAT4 ASR in fp32, and if not, in int8? Commit before submitting;
-   post the numbers on #251 with a recommendation and **ask the owner for
-   the precision as soon as they are in**.
-4. **#251: the N3 rollout, once the owner has picked the precision.**
-   CI-publish the image and the model bundle (N3 checkpoint pinned), deploy
-   the worker tier (ingress 0, standing; diff the template against the last
-   deployment first), then one window: a ≥120 s multi-session check with
-   flat lag and one playground session as the exempt user. Capacity back to
-   0, hours and cost on #251; no published figure. **Safe alternate if the
-   owner has not answered:** fix #217's deletion path so a failed store
-   revocation still records the content intents (control), with a fault
-   test that fails against today's code.
+1. **#251 part 1, code (no fleet).** (a) Build the pre-quantized HEAT4 int8
+   artifact on Slurm from the fp32 export
+   (`/home3/adnan/exp/DiCoN_refine20260925/artifacts/heat4/`), with a manifest
+   of file hashes like `se_dicon_int8/`; re-score it on the 24 held-out
+   windows against load-time int8 (30.86%); load it without a `.nemo` restore
+   (DECISIONS `75b63b6`). (b) REVIEW-2 fixes: enforce one HEAT4 session per VM
+   at host level; render `unknown` words in play's view and exports (not as an
+   eighth speaker); singular copy for one speaker; a positive-index copy test;
+   stale prose. Each fix with a test that fails first.
+2. **#251 part 2, the atomic rollout.** One change to the deploy template:
+   one 16-core container on port 8000, the ingress upstream on 8000 only, the
+   HEAT4 artifact in the model bundle, the engine variables, 24 GiB, and a
+   `/tmp` sized for the artifact (none needed if 1a removes the restore).
+   Diff the template against the last deployment and run `what-if` first;
+   CI-publish the image (`workflow_dispatch`, `publish=true`); worker-tier
+   deploy with ingress 0 (standing); then one window: an 8-speaker backend
+   session and a live playground session as the exempt user. Capacity back to
+   0, hours on #251.
+3. **#217/#218: the second scan and the nine revocations (authorized,
+   DECISIONS `9ebdea7`),** then record the cutover and close both if their
+   acceptance holds (details in #217's session 17 comment; production control
+   is past `3a628b9`). **Safe alternate** if task 2 stalls: www and docs copy
+   to the eight-speaker playground, with their availability tests.
 
 ## Pending owner questions
 
-None open; all four this session were answered (DECISIONS `9ebdea7`).
-**Reminder every session (owner, 2026-09-25): #93 is parked** until the owner
-decides how to serve live traffic; carry a one-line reminder in the closing
-questions. #251's precision choice is asked when task 3's numbers are in.
-Payments (merchant of record, #71) stay decided-later.
+- **The play consent line** (owner-approved legal wording) still says "This
+  playground handles two speakers per session" while the page says eight.
+  Recommended: "This playground handles up to eight speakers per session,
+  four at a time." Not changed without the owner.
+- **Reminder every session (owner, 2026-09-25): #93 is parked** until the
+  owner decides how to serve live traffic.
+- Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
 
-- **Demo window (owner, 2026-09-26 22:59Z):** the fleet is up with N3 fp32
-  staged on worker instance 26 (not the VMSS model), closing at 03:02Z by
-  the session's safety timer. If this session ended first, check
-  `fleet.sh status` and close it, reporting the hours
-  (`docs/planning/2026-09-27/n3-demo/`).
-- **#93:** `status:blocked`, engineering go, parked by the owner. Nothing
-  exposed beyond the demo window.
-- **#217/#218:** the fence is deployed and every known `put` writer is
-  closed except the older production deployments behind Vercel SSO; the
-  deletion race stays formally open until the cutover is recorded (task 2).
+- **No fleet window before #251's rollout:** the deployed playground asks for
+  eight speakers and the fleet image refuses the grant.
+- **#93:** `status:blocked`, engineering go, parked by the owner.
+- **#217/#218:** the fence is deployed; the older production deployments
+  keep the old `put` writer behind Vercel SSO; the deletion race stays
+  formally open until the cutover is recorded.
 - **#246 residual:** two sockets routed to different worker VMs each get a
-  session; windows run one VM.
-- **#41 monitor** watches every window: opening one is silent; scaling workers
-  in before ingress mails "api down". Redeploy with the token in
-  `~/.config/speechrelay/cf/workers` (`dicon_serve/deploy/monitor/README.md`).
-  #248 holds the rest of SR-050, parked on cost.
+  session.
+- **#41 monitor** watches every window; scaling workers in before ingress
+  mails "api down". #248 holds the rest of SR-050, parked on cost.
 - **Always-on hosting** is planning only
-  (`docs/planning/2026-09-27/n3-249/HOSTING_OPTIONS.md`); no recurring spend
-  is approved.
-- **Storage:** the limited test user is on 30 days and has no stored sessions.
-  The exempt user's whole-history erasure is `pending` (task 1).
+  (`docs/planning/2026-09-27/n3-249/HOSTING_OPTIONS.md`).
 - **CSP:** a static-site route that stops being prerendered, or a control page
-  that becomes static, loses the strict policy (see each repository's
-  AGENTS.md or `docs/TRAPS.md`).
+  that becomes static, loses the strict policy.
 - **#155:** its throwaway waitlist row is still there for the owner. **#118**
   remains the prerequisite for the playground waitlist destination.
 
