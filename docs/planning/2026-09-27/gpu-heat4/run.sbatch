@@ -4,7 +4,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --hint=nomultithread
-#SBATCH --mem=64G
+#SBATCH --mem=0
 #SBATCH --time=01:30:00
 #SBATCH --output=/home3/adnan/exp/gpu-heat4-20260927/run-%j.log
 # #256: the served HEAT4 + N3 engine on one GPU (research harness only).
