@@ -1,7 +1,8 @@
 # #256: HEAT4 + N3 on one GPU
 
 Session 19, 2026-09-27. Research only: the service stays CPU-only and no Azure
-resource, quota request or spend was made.
+resource, quota request or spend was made. Owner decision at the close: stay on
+CPU, explain the difference from the cluster, decide on GPU later.
 
 ## What ran
 
@@ -39,6 +40,26 @@ resource, quota request or spend was made.
 | 4 | 0.21 / 0.31 / 2.00 | 0.000 | 0.28 / 0.36 / 2.37 | 2.96 |
 | 8 | 0.27 / 0.31 / **41.1** | 0.006 | 1.99 / 3.37 / 54.8 | 3.06 |
 | 16 | engine error: "ASR preroll exceeded the retained audio lookback" | | same | |
+
+**The same method on the CPU** (15958, the served build: torch 2.6.0+cpu,
+pre-quantized int8 ASR, N3 fp32 batched; 16 physical cores of an Intel Xeon
+Gold 6336Y, whole node reserved):
+
+| sessions | queue lag p50 / p99 / end s | slope s per s | peak RSS GB |
+|---|---|---|---|
+| 1 | 0.15 / 0.47 / 1.74 | 0.001 | 2.90 |
+| 2 | 1.37 / 3.34 / 5.56 | 0.027 (falls behind) | 3.14 |
+| 4 | 41.7 / 94.3 / 100.0 | 0.858 (collapses) | 3.51 |
+
+One CPU session keeps real time on 16 cores and two do not, which matches the
+fleet (two lagged to 21.5 s on AMD). **Why:** the engine's compute per second
+of audio, summed over sessions from the timelines, is 0.59 s for one CPU
+session and 0.17 s for one GPU session, about 3.5 times less. It grows almost
+linearly with sessions on both (CPU 0.99 at two, GPU 0.66 at four), because N3
+runs one session per call on the GPU and ASR batches only two rows; a session
+keeps real time while the total stays under 1.0. So the GPU's advantage today
+is raw speed per session, not batching; batched N3 on CUDA is what could add
+more.
 
 - "end" is the last step: every session ends in the same step here, so the
   final flush of all of them lands at once. At 8 fp32 sessions streaming stayed

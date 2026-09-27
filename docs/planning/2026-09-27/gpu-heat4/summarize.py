@@ -1,5 +1,6 @@
 """#256 summary: HEAT4 + N3 on one NVIDIA A40 (Slurm 15955-15957) against the
-served CPU int8 build on the same 24 windows (session 18, 15895-15897)."""
+served CPU int8 build: the same 24 windows (session 18, 15895-15897) and the
+same lockstep concurrency on 16 CPU cores (15958; peak_gpu_gb is RSS there)."""
 import glob
 import json
 from pathlib import Path
@@ -29,10 +30,11 @@ result = {
 }
 for path in sorted(glob.glob(str(E / "gpu-concurrent-*.json"))):
     r = json.loads(Path(path).read_text())
-    if r["job_id"] not in ("15956", "15957"):
+    if r["job_id"] not in ("15956", "15957", "15958"):
         continue
-    result[f"concurrent_{r['dtype']}"] = {
-        "job": r["job_id"], "status": r["status"], "node": r["node"],
+    name = "cpu16_int8" if r.get("cpu_model") else r["dtype"]
+    result[f"concurrent_{name}"] = {
+        "job": r["job_id"], "status": r["status"], "node": r["node"], "cpu_model": r.get("cpu_model"),
         "stopped_by": r.get("error"),
         "runs": [{"sessions": x["sessions"], "peak_gpu_gb": round(x["peak_gpu_gb"], 2),
                   **{k: round(v, 3) for k, v in x["lag"].items()},
