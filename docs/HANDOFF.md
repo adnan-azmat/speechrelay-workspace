@@ -1,8 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-28** (UTC; nineteenth session: #253, #252 and #254
-done and closed; #255 and #256 measured on the cluster; follow-up the next
-day: N3 CPU efficiency; #258 shipped and measured on the fleet).
+Last updated: **2026-09-28** (UTC; twentieth session: #217 fixes and tests,
+#218 and #257 closed, #255 closed on the owner's answer, #259 measured: the
+next lever is two 8-core workers per VM).
 
 ## Maintenance contract
 
@@ -13,112 +13,88 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 19 on #252, #253, #254, #256 (closed), #255
-(`status:review`), #71, #257 (new). No fleet window was opened this session.
+Latest comments: session 20 on #217 (`status:review`), #218, #255, #257
+(closed), #259 (`status:ready`). No fleet window was opened this session.
 
-- **HEAT4 + N3 on the fleet is unchanged** since session 18 (image `cuk`,
-  deployment `sr251-heat4-cuk`, one 16-core worker per VM, capacity 0).
-- **Overlapping speech shows as side-by-side lanes (#252, play `6ed35e8`,
-  live).** Turns carry their `audio_end_s`; turns within 1.3 s form a stretch,
-  and a stretch in which a speaker comes back is shown as one lane per speaker
-  (stacked on narrow screens); a turn of 15+ words stays its own. On the two
-  saved HEAT4 sessions: demo 130 turns (58 one-word) → 8 blocks with no
-  one-word turn outside lanes; rollout 97 → 12 with one. Copy and download head
-  such a stretch and list each lane. **Not yet seen in a live session.**
-- **www and docs say eight speakers, four at a time** (#253), no paid upgrade,
-  and the planned API price covers every speaker count up to eight (owner).
-  The docs protocol pages still describe the `dicon` engine (#257).
-- **Core guard re-expressed (#254, `87ded7f`):** a claim of five to eight
-  speakers must sit in a section naming HEAT4 or N3; more than eight is refused
-  everywhere.
-- **#255 measured** (workspace `docs/planning/2026-09-27/n3-int8/`): N3 int8
-  is about 19% faster per step and worse on every accuracy estimate (tcpWER
-  +0.6 to +1.2 pp, DER proxy +0.5 pp; intervals include zero). Thread count
-  alone changes every window (0.78 pp). N3 stays fp32 pending the owner.
-- **#256 measured** (workspace `docs/planning/2026-09-27/gpu-heat4/`): one A40
-  carried 1–4 sessions flat, 8 while streaming (41 s shared end-of-stream
-  step), and 16 failed; bf16 changes words. The same method on 16 CPU cores:
-  1 session flat, 2 fall behind, 4 collapse. Compute per audio second per
-  session is 0.17 s on the GPU and 0.59 s on the CPU. Azure GPU quota is 0;
-  the regional vCPU quota (20) fits one 16-core worker. **Owner: stay on CPU;
-  GPU decided later.** Closed.
-
-- **The optimised CPU pipeline is on the fleet (#258 closed, #259 open).**
-  Image `cun` (`sha256:25cec937…`, core `28da53e`, pinned `817a123`):
-  N3 dense CPU attention (−59% N3, probabilities identical to six decimals),
-  HEAT4 ASR cached positions, logits argmax and the label loop's CPU exit,
-  the scheduler's early full-cohort collection, HEAT4 N3 FIFO 192 / update
-  200 (owner). Codex review applied (`docs/planning/2026-09-28/n3-efficiency/
-  review-3/REVIEW-3.md`): empty-row guard, narrower gates, corrected claims.
-  On the fleet (AMD EPYC 9V74) one session is flat through the service (p99
-  2.65 s); **two sessions still rise** (0.060 s/s with `cun`, 0.093 with
-  `cum`; 14 threads worse). About 28% of CPU is Python/engine bookkeeping and
-  9% tensor copies (profile 16224). Windows today: 73.7 min (~$0.84) and
-  41.7 min (~$0.47), both closed. Served layout: one session per VM.
-  Receipts: `docs/planning/2026-09-28/` (`n3-efficiency/`, `fleet-258/`,
-  `scheduler-259/`, `fleet-259/`), core AZURE_VALIDATION §35–36.
+- **The fleet is unchanged since session 19:** image `cun` (core `28da53e`),
+  deployment `sr259-cun`, one 16-core HEAT4 worker per VM, capacity 0.
+- **#259 measured (workspace `docs/planning/2026-09-28/engine-259/`).** A
+  cProfile of one session put REVIEW-3's engine candidates at about 2% (mel
+  preparation) and 5% (decoder) of engine time; the "outside operators" time is
+  per-call overhead inside the models. Direct int8 op calls and dropout removal:
+  identical words, no measurable gain. Pointwise convolutions as linear: encoder
+  −4%, pipeline −2 to −3%, words changed in 23/24 windows; not shipped.
+  **The served stack on 8 cores keeps pace with 16 for one session** (24
+  windows: RTF 0.4012 vs 0.4017; tcpWER 30.41 vs 31.19%, within noise; DER
+  proxy and word delay equal; eight-speaker clip on a Gold 6132: RTF 0.66, lag
+  slope 0.0004 s/s, 7/8 identities). Intel only; the fleet is AMD.
+- **Owner (2026-09-28, DECISIONS `4538284`):** N3 stays fp32 (#255 closed);
+  **2×8 HEAT4 may become the served layout if a fleet test passes every
+  REVIEW-3 gate** (STANDING, HEAT4 bullet).
+- **Key store (control `ea53dd6`, live):** the repair pass revokes longest-due
+  first (a key failing daily no longer starves others; #218 closed); a
+  deletion whose store revocation failed is carried on by the sweep's
+  finalization; the token route's failure boundaries are tested with
+  no-secret checks. #217 stays in review for two items the offline tier cannot
+  prove: a driver-level COMMIT proxy and two-connection locking.
+- **Docs protocol pages give per-engine speaker scopes, counts and modes**
+  (core `docs/API.md` `20a0621` fixed first; docs `e581f2a`, live; #257 closed).
+- #252's side-by-side lanes are still not seen in a live session.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, #255/#256 receipts, #252/#253 evidence |
-| dicon_serve | `817a123` | #254 `87ded7f`; traps `09eb39d`; DECISIONS `9fe4932`; #258 `6c63d5d`, `952b860`; #259 `28da53e`, `817a123` |
-| speechrelay-www | `bf8541a` | #253 `e96e125`, API price line `bf8541a` |
-| speechrelay-docs | `2f74f03` | #253 `5dabc14`, API price line `2f74f03` |
-| speechrelay-play | `6ed35e8` | #252 lanes |
-| speechrelay-control | `05c3f1e` | unchanged |
+| workspace | session record commit | handoff, records, #259 and #257 receipts |
+| dicon_serve | `4538284` | API.md `20a0621` (#257); DECISIONS `4538284` |
+| speechrelay-www | `bf8541a` | unchanged |
+| speechrelay-docs | `e581f2a` | #257 |
+| speechrelay-play | `6ed35e8` | unchanged |
+| speechrelay-control | `ea53dd6` | #217, #218 |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core 841 passed / 16 skipped; play 301 vitest,
-build, bundle 189.3/200 kB, 62 Chromium e2e; www 249 and docs 190 vitest with
-format, lint, typecheck and build; check receipts pass in all four moved
-repositories. CI green on every HEAD in the table (doctor probe at close).
+Local checks at these HEADs: control 546 vitest with format, lint and
+typecheck; docs 191 vitest with format, lint, typecheck and build; core
+capacity guard 14 passed (core code unchanged). CI results at close are in the
+doctor probe.
 
 ## Next session
 
-Size: big, four tasks: the service overhead that stops two sessions per VM
-first, then the key store's fence and recovery code and one docs follow-up.
-No owner input needed to start them.
+Size: big, three tasks. No owner input needed to start them.
 
-1. **#259: cut the engine's per-step Python work and tensor copies so two
-   sessions hold through the service.** The profile (workspace
-   `docs/planning/2026-09-28/scheduler-259/profile-16224.json`) puts about 28%
-   of CPU outside PyTorch operators and 9% in `copy_`/`cat`. Candidates, from
-   REVIEW-3 §4: a readiness precheck and bounded mel-window cache in
-   `_prepare_asr_work`, bounded decoder history (no cumulative deepcopy and
-   detokenization), fewer packs and copies per step. Measure each with
-   `sched_ab.py` (real scheduler, ABBA, same words), then re-test two sessions
-   through the service in a fleet window. One session per VM stays served
-   until two hold; changing it is the owner's decision.
-2. **#217: the five untested acceptance items** listed in its session 18
-   comment (COMMIT-ack ambiguity through a driver proxy, activation failure and
-   response loss on the token route, idempotency note, no-secret assertions on
-   every failure boundary, deletion whose store revocation fails). Offline in
-   `speechrelay-control`; each test run against the old code first.
-3. **#218: the three untested items** (fairness under repeated revocation
-   failure, replay after a crash between store revoke and state save, no-secret
-   assertion over the repair pass's logs). Same files as #217, so do it second.
-4. **#257: docs protocol pages for HEAT4.** Speaker scopes and counts per engine
-   from core `docs/API.md` and the vendored contract (`speakers_8`, 1–8 under
-   HEAT4, what `auto` means); fix `docs/API.md` first if it is stale. Update
-   `tests/protocol-parity.test.ts`. Screenshots at 375/768/1440.
+1. **#259: test two 8-core HEAT4 workers per VM on the fleet, and serve it if
+   every gate passes.** Take `sr259-cun`'s parameters, change only
+   `workersPerVm=2` and `workerCores=8` (image `cun` unchanged), run
+   `what-if`, deploy at ingress 0, open a window. Run two concurrent 600 s
+   sessions through the service (`fleet-259/vm-two-sessions.sh` method) plus
+   one alone; gates per session: lag slope ≤0.001 s/s, final-minute median ≤
+   first-minute + 0.25 s, queue p99 ≤1 s, ≥15% headroom. Check how nginx
+   spreads two simultaneous connects across the two workers (#82). If all
+   pass, record it as the served layout (DECISIONS, STANDING, core
+   `AGENTS.md` "one session per 16-core worker VM", OPERATING_WINDOW); if
+   not, restore one 16-core worker. Capacity back to 0, hours reported.
+2. **#260: see #252's side-by-side lanes live** in the same window: one
+   eight-speaker playground session as a test-login user (`live-checks`
+   skill), screenshot the lanes, check copy and download.
+3. **#217: real-Postgres evidence for the two remaining items.** In the
+   scratchpad, run `embedded-postgres` (LESSONS: signed-in dashboard locally)
+   with two `pg` connections: a deletion racing an activation (the user lock
+   and marker order), and a proxy that drops the COMMIT acknowledgement at the
+   driver. Evidence script in the workspace, not in control's offline tier.
+   Close #217 if both hold.
 
-**Safe alternate:** open a short fleet window and watch one eight-speaker
-playground session to see #252's lanes live (standing fleet permission; about
-$0.17 per 15 minutes; `live-checks` skill).
+**Safe alternate:** if a window cannot be opened, measure 2×8 in-process on
+Slurm: two separate processes pinned to disjoint 8-core sets, each running one
+session through the real scheduler (`scheduler-259/sched_ab.py` method).
 
 ## Pending owner questions
 
-- **#255, N3 int8:** the owner asked for the trade-offs before choosing; they
-  were given at session 19's close. Recommended: keep fp32 and close #255.
-  Until answered, N3 stays fp32 and #255 stays `status:review`.
-- **Reminder every session (owner, 2026-09-25): #93 is parked** until the
-  owner decides how to serve live traffic.
+- None open. **Reminder every session (owner, 2026-09-25): #93 is parked**
+  until the owner decides how to serve live traffic.
 - Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
 
 - **#93:** `status:blocked`, engineering go, parked by the owner.
-- **#217/#218:** the fence is relied on; never promote a control deployment
+- **#217:** the fence is relied on; never promote a control deployment
   older than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No further scan
   or store write is authorized.
 - **#246 residual:** two sockets routed to different worker VMs each get a

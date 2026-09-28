@@ -1,0 +1,51 @@
+{
+ "control": {
+  "asr_encoder_s_per_audio_s": 0.2104,
+  "n3_s_per_audio_s": 0.1562,
+  "pipeline_rtf": 0.4017,
+  "cpu_s_per_audio_s": 6.401,
+  "cpWER_percent": 30.53,
+  "tcpWER_percent": 31.19,
+  "der_proxy_percent": 20.69,
+  "word_delay_p50_p95_s": [
+   2.89,
+   4.78
+  ]
+ },
+ "pointwise": {
+  "asr_encoder_s_per_audio_s": 0.2013,
+  "n3_s_per_audio_s": 0.156,
+  "pipeline_rtf": 0.3926,
+  "cpu_s_per_audio_s": 6.257,
+  "cpWER_percent": 29.94,
+  "tcpWER_percent": 30.43,
+  "der_proxy_percent": 20.69,
+  "word_delay_p50_p95_s": [
+   2.87,
+   4.66
+  ]
+ },
+ "windows_same_words": "1/24",
+ "tcpWER_diff_pp": -0.758,
+ "tcpWER_diff_pp_95ci": [
+  -1.708,
+  0.207
+ ],
+ "per_job_encoder_ratio": {
+  "16239": {
+   "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+   "encoder": 0.9531,
+   "pipeline": 0.9715
+  },
+  "16240": {
+   "cpu": "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz",
+   "encoder": 0.959,
+   "pipeline": 0.9829
+  },
+  "16241": {
+   "cpu": "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz",
+   "encoder": 0.9584,
+   "pipeline": 0.9793
+  }
+ }
+}

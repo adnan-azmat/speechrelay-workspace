@@ -1,0 +1,49 @@
+{
+ "16_cores": {
+  "cpu": [
+   "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+   "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz",
+   "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz"
+  ],
+  "pipeline_rtf": 0.4017,
+  "worst_window_lag_p99_s": 0.505,
+  "tcpWER_percent": 31.19,
+  "der_proxy_percent": 20.69,
+  "word_delay_p50_p95_s": [
+   2.89,
+   4.78
+  ]
+ },
+ "8_cores": {
+  "cpu": [
+   "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz",
+   "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz"
+  ],
+  "pipeline_rtf": 0.4012,
+  "worst_window_lag_p99_s": 0.426,
+  "tcpWER_percent": 30.41,
+  "der_proxy_percent": 20.69,
+  "word_delay_p50_p95_s": [
+   2.88,
+   4.79
+  ]
+ },
+ "tcpWER_diff_pp_8_minus_16": -0.778,
+ "tcpWER_diff_pp_95ci": [
+  -1.68,
+  0.124
+ ],
+ "eight_speaker_clip_8_cores": {
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+  "rtf": 0.662,
+  "lag_slope_s_per_s": 0.00043,
+  "lag": {
+   "p50": 0.202,
+   "p99": 0.536,
+   "max": 1.962,
+   "last": 1.962
+  },
+  "identities_recovered": 7,
+  "words": 395
+ }
+}

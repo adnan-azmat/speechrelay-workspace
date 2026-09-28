@@ -11,11 +11,14 @@
             decoder scores (confidence is None), so labels match except on exact
             ties; the per-symbol log-softmax over 1025 outputs is skipped.
   stack     poscache + joint-logits (the exact ASR arms together)
+  pointwise the Conformer convolution module's two kernel-1 Conv1d layers
+            computed as an fp32 linear over the same weights (#259, workspace
+            docs/planning/2026-09-28/engine-259/); summation order can differ
 """
 
 import torch
 
-ARMS = ("control", "rel-sdpa", "poscache", "both", "joint-logits", "stack")
+ARMS = ("control", "rel-sdpa", "poscache", "both", "joint-logits", "stack", "pointwise")
 
 
 class _CachedPositions(torch.nn.Module):
@@ -37,6 +40,17 @@ class _CachedPositions(torch.nn.Module):
         return out
 
 
+class _PointwiseAsLinear(torch.nn.Module):
+    def __init__(self, conv):
+        super().__init__()
+        assert conv.kernel_size == (1,) and conv.groups == 1 and conv.stride == (1,) and conv.padding == (0,)
+        self.weight = torch.nn.Parameter(conv.weight.detach()[:, :, 0].contiguous(), requires_grad=False)
+        self.bias = None if conv.bias is None else torch.nn.Parameter(conv.bias.detach(), requires_grad=False)
+
+    def forward(self, x):  # (B, C, T)
+        return torch.nn.functional.linear(x.transpose(1, 2), self.weight, self.bias).transpose(1, 2)
+
+
 def apply(arm: str, asr_model) -> dict:
     if arm not in ARMS:
         raise ValueError(f"unknown ASR arm {arm!r}")
@@ -47,6 +61,14 @@ def apply(arm: str, asr_model) -> dict:
             m.use_pytorch_sdpa = True
         if arm in ("poscache", "both", "stack"):
             m.linear_pos = _CachedPositions(m.linear_pos)
+    if arm == "pointwise":
+        from nemo.collections.asr.parts.submodules.conformer_modules import ConformerConvolution
+
+        convs = [m for m in asr_model.modules() if isinstance(m, ConformerConvolution)]
+        assert len(convs) == 24, f"expected 24 convolution modules, found {len(convs)}"
+        for m in convs:
+            m.pointwise_conv1 = _PointwiseAsLinear(m.pointwise_conv1)
+            m.pointwise_conv2 = _PointwiseAsLinear(m.pointwise_conv2)
     if arm in ("joint-logits", "stack"):
         # Since core 6c63d5d the served HeatPipeline already sets False.
         assert asr_model.joint.log_softmax in (None, False), "expected the automatic CPU log-softmax"

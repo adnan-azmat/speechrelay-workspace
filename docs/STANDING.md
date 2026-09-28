@@ -111,8 +111,8 @@ When a fact here stops being true, change it or delete it.
   play `6ed35e8`, not yet seen in a live session). **SpeechRelay stays on CPU
   (owner, 2026-09-27, #256):** one A40 on the cluster carried four sessions
   flat, but at Azure list prices a GPU costs more per session than the CPU VM;
-  no Azure GPU use without a new decision. N3 stays fp32 while the owner weighs
-  the int8 trade-offs (#255). The `centralindia` regional quota is 20 vCPUs,
+  no Azure GPU use without a new decision. **N3 stays fp32 (owner, 2026-09-28,
+  #255 closed).** The `centralindia` regional quota is 20 vCPUs,
   which fits one 16-core worker beside ingress: one playground session at a
   time. (DECISIONS: "2026-09-27 — SpeechRelay stays on CPU…")
   **The optimised CPU pipeline is served (owner, 2026-09-28; #258, #259):**
@@ -122,7 +122,14 @@ When a fact here stops being true, change it or delete it.
   one session keeps real time; two do not through the service yet (#259), so
   one session per VM stands. Rollback: image `cum`, then `cuk`
   (OPERATING_WINDOW). (DECISIONS: "2026-09-28 — The optimised CPU
-  pipeline ships, with FIFO 192…")
+  pipeline ships, with FIFO 192…") **Two 8-core HEAT4 workers per VM
+  (`workersPerVm=2`, `workerCores=8`) may become the served layout** if a
+  fleet test passes every REVIEW-3 gate (each of two sessions: lag slope
+  ≤0.001 s/s, final-minute median ≤ first-minute + 0.25 s, queue p99 ≤1 s,
+  ≥15% headroom) and 8-core word quality is within the thread-count noise
+  (met on Slurm, 2026-09-28); otherwise one session per VM stays. (DECISIONS:
+  "2026-09-28 — N3 stays fp32; two 8-core HEAT4 workers per VM may be served
+  if they pass the gates")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
@@ -410,7 +417,8 @@ When a fact here stops being true, change it or delete it.
   four at a time, and the planned API price covers every speaker count up to
   eight** (#253, owner 2026-09-27; www `e96e125`/`bf8541a`, docs
   `5dabc14`/`2f74f03`). No paid playground upgrade is promised. The docs
-  protocol pages still describe the `dicon` engine's limits (#257).
+  protocol pages give speaker scopes, counts and modes per engine, transcribed
+  from core `docs/API.md` (#257; core `20a0621`, docs `e581f2a`).
 - The waitlist collects a name (required), an email (required) and an
   organization (optional) into `api_access_waitlist`; the page promises no
   date, no position and no reply, and the owner reviews or exports the rows
@@ -630,9 +638,12 @@ When a fact here stops being true, change it or delete it.
   keys with no stored credential, and `api_keys` revocations the store missed,
   claimed only from a complete scan it runs itself after reading the database.
   A playground key has an `api_keys` row too; the grant decides its surface
-  (control `e223fd7`, `docs/TRAPS.md`). #217's fence design (`key_projections`,
-  `createOnce`, revoke-only repair) and its quiescence protocol are proposed
-  on #217 and in workspace `docs/planning/2026-09-26/cleanup-intent-217/`.
+  (control `e223fd7`, `docs/TRAPS.md`). #217's fence (`key_projections`,
+  `createOnce`, revoke-only repair) is live and relied on since 2026-09-27.
+  The repair revokes in the order it lists keys (longest due first) and a
+  deletion whose store revocation failed is carried on by the daily sweep's
+  finalization, which records the content intents itself (control `ea53dd6`,
+  #218 closed). Issuance has no idempotency key yet (control `docs/TRAPS.md`).
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not

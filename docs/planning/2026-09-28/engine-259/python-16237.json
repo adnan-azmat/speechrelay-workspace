@@ -1,0 +1,847 @@
+{
+ "seconds": 60,
+ "by_tottime": [
+  {
+   "fn": "~:0:<built-in method torch._ops.quantized.linear_dynamic>",
+   "calls": 34354,
+   "tottime_s": 5.035,
+   "cumtime_s": 5.035
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.linear>",
+   "calls": 16711,
+   "tottime_s": 4.151,
+   "cumtime_s": 4.151
+  },
+  {
+   "fn": "~:0:<built-in method torch.conv1d>",
+   "calls": 12913,
+   "tottime_s": 2.35,
+   "cumtime_s": 2.35
+  },
+  {
+   "fn": "~:0:<built-in method torch.cat>",
+   "calls": 22482,
+   "tottime_s": 0.909,
+   "cumtime_s": 0.909
+  },
+  {
+   "fn": "transformer_encoder.py:116:_dense_masked_attention",
+   "calls": 3007,
+   "tottime_s": 0.896,
+   "cumtime_s": 1.502
+  },
+  {
+   "fn": "~:0:<built-in method torch.matmul>",
+   "calls": 13481,
+   "tottime_s": 0.792,
+   "cumtime_s": 0.792
+  },
+  {
+   "fn": "~:0:<method 'masked_fill' of 'torch._C.TensorBase' objects>",
+   "calls": 20160,
+   "tottime_s": 0.673,
+   "cumtime_s": 0.673
+  },
+  {
+   "fn": "~:0:<built-in method torch.layer_norm>",
+   "calls": 31840,
+   "tottime_s": 0.628,
+   "cumtime_s": 0.628
+  },
+  {
+   "fn": "conformer_modules.py:160:forward",
+   "calls": 4272,
+   "tottime_s": 0.578,
+   "cumtime_s": 14.373
+  },
+  {
+   "fn": "module.py:1743:_call_impl",
+   "calls": 212247,
+   "tottime_s": 0.535,
+   "cumtime_s": 24.89
+  },
+  {
+   "fn": "components.py:151:_apply_rotary",
+   "calls": 6014,
+   "tottime_s": 0.491,
+   "cumtime_s": 0.935
+  },
+  {
+   "fn": "module.py:1915:__getattr__",
+   "calls": 442985,
+   "tottime_s": 0.409,
+   "cumtime_s": 0.409
+  },
+  {
+   "fn": "multi_head_attention.py:272:forward",
+   "calls": 4272,
+   "tottime_s": 0.351,
+   "cumtime_s": 5.726
+  },
+  {
+   "fn": "~:0:<built-in method torch.lstm>",
+   "calls": 468,
+   "tottime_s": 0.325,
+   "cumtime_s": 0.325
+  },
+  {
+   "fn": "~:0:<built-in method torch.einsum>",
+   "calls": 8900,
+   "tottime_s": 0.299,
+   "cumtime_s": 0.299
+  },
+  {
+   "fn": "_pytree.py:917:tree_iter",
+   "calls": 515310,
+   "tottime_s": 0.295,
+   "cumtime_s": 0.711
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.silu>",
+   "calls": 12816,
+   "tottime_s": 0.292,
+   "cumtime_s": 0.292
+  },
+  {
+   "fn": "module.py:1735:_wrapped_call_impl",
+   "calls": 212247,
+   "tottime_s": 0.257,
+   "cumtime_s": 24.9
+  },
+  {
+   "fn": "~:0:<built-in method torch.equal>",
+   "calls": 4272,
+   "tottime_s": 0.246,
+   "cumtime_s": 0.246
+  },
+  {
+   "fn": "~:0:<built-in method torch.stack>",
+   "calls": 2319,
+   "tottime_s": 0.243,
+   "cumtime_s": 0.243
+  },
+  {
+   "fn": "~:0:<built-in method torch.conv2d>",
+   "calls": 890,
+   "tottime_s": 0.237,
+   "cumtime_s": 0.237
+  },
+  {
+   "fn": "~:0:<built-in method torch.softmax>",
+   "calls": 7279,
+   "tottime_s": 0.222,
+   "cumtime_s": 0.222
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.gelu>",
+   "calls": 3007,
+   "tottime_s": 0.222,
+   "cumtime_s": 0.222
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.pad>",
+   "calls": 9931,
+   "tottime_s": 0.216,
+   "cumtime_s": 0.216
+  },
+  {
+   "fn": "transformer_encoder.py:707:forward",
+   "calls": 3007,
+   "tottime_s": 0.209,
+   "cumtime_s": 7.732
+  },
+  {
+   "fn": "linear.py:49:forward",
+   "calls": 34354,
+   "tottime_s": 0.186,
+   "cumtime_s": 6.292
+  },
+  {
+   "fn": "components.py:146:_rotate_half",
+   "calls": 6014,
+   "tottime_s": 0.174,
+   "cumtime_s": 0.444
+  },
+  {
+   "fn": "<speechrelay label-loop cpu exit>:1:torch_impl",
+   "calls": 306,
+   "tottime_s": 0.147,
+   "cumtime_s": 1.007
+  },
+  {
+   "fn": "functional.py:1401:dropout",
+   "calls": 43383,
+   "tottime_s": 0.143,
+   "cumtime_s": 0.27
+  },
+  {
+   "fn": "_pytree.py:681:_is_namedtuple_instance",
+   "calls": 309186,
+   "tottime_s": 0.14,
+   "cumtime_s": 0.166
+  },
+  {
+   "fn": "fddt_fused.py:50:_fused_forward",
+   "calls": 4450,
+   "tottime_s": 0.117,
+   "cumtime_s": 0.516
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._get_tracing_state>",
+   "calls": 212344,
+   "tottime_s": 0.115,
+   "cumtime_s": 0.115
+  },
+  {
+   "fn": "~:0:<method 'transpose' of 'torch._C.TensorBase' objects>",
+   "calls": 68487,
+   "tottime_s": 0.113,
+   "cumtime_s": 0.113
+  },
+  {
+   "fn": "features.py:413:forward",
+   "calls": 665,
+   "tottime_s": 0.106,
+   "cumtime_s": 0.399
+  },
+  {
+   "fn": "~:0:<method 'to' of 'torch._C.TensorBase' objects>",
+   "calls": 69989,
+   "tottime_s": 0.103,
+   "cumtime_s": 0.103
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.glu>",
+   "calls": 4272,
+   "tottime_s": 0.103,
+   "cumtime_s": 0.103
+  },
+  {
+   "fn": "~:0:<method 'view' of 'torch._C.TensorBase' objects>",
+   "calls": 45392,
+   "tottime_s": 0.099,
+   "cumtime_s": 0.099
+  },
+  {
+   "fn": "_pytree.py:692:_get_node_type",
+   "calls": 309186,
+   "tottime_s": 0.095,
+   "cumtime_s": 0.26
+  },
+  {
+   "fn": "conformer_modules.py:320:forward",
+   "calls": 4272,
+   "tottime_s": 0.094,
+   "cumtime_s": 3.384
+  },
+  {
+   "fn": "~:0:<built-in method torch.dropout>",
+   "calls": 43383,
+   "tottime_s": 0.08,
+   "cumtime_s": 0.08
+  },
+  {
+   "fn": "encoder.py:101:forward_internal_explicit",
+   "calls": 178,
+   "tottime_s": 0.079,
+   "cumtime_s": 15.906
+  },
+  {
+   "fn": "normalization.py:216:forward",
+   "calls": 31840,
+   "tottime_s": 0.079,
+   "cumtime_s": 0.856
+  },
+  {
+   "fn": "_pytree.py:699:_is_leaf",
+   "calls": 206124,
+   "tottime_s": 0.079,
+   "cumtime_s": 0.266
+  },
+  {
+   "fn": "functional.py:2889:layer_norm",
+   "calls": 31840,
+   "tottime_s": 0.077,
+   "cumtime_s": 0.741
+  },
+  {
+   "fn": "~:0:<method 'reshape' of 'torch._C.TensorBase' objects>",
+   "calls": 5325,
+   "tottime_s": 0.075,
+   "cumtime_s": 0.075
+  },
+  {
+   "fn": "components.py:193:forward",
+   "calls": 3007,
+   "tottime_s": 0.073,
+   "cumtime_s": 1.053
+  },
+  {
+   "fn": "conformer_modules.py:382:forward",
+   "calls": 8544,
+   "tottime_s": 0.064,
+   "cumtime_s": 3.754
+  },
+  {
+   "fn": "~:0:<built-in method builtins.any>",
+   "calls": 36001,
+   "tottime_s": 0.061,
+   "cumtime_s": 0.84
+  },
+  {
+   "fn": "transformer_encoder.py:380:forward",
+   "calls": 3007,
+   "tottime_s": 0.06,
+   "cumtime_s": 3.995
+  },
+  {
+   "fn": "functional.py:210:einsum",
+   "calls": 8900,
+   "tottime_s": 0.059,
+   "cumtime_s": 0.372
+  },
+  {
+   "fn": "~:0:<method 'contiguous' of 'torch._C.TensorBase' objects>",
+   "calls": 3104,
+   "tottime_s": 0.058,
+   "cumtime_s": 0.058
+  },
+  {
+   "fn": "subsampling.py:711:apply_channel_mask",
+   "calls": 1602,
+   "tottime_s": 0.053,
+   "cumtime_s": 0.058
+  },
+  {
+   "fn": "multi_head_attention.py:204:update_cache",
+   "calls": 4272,
+   "tottime_s": 0.052,
+   "cumtime_s": 0.42
+  },
+  {
+   "fn": "multi_head_attention.py:104:forward_qkv",
+   "calls": 4272,
+   "tottime_s": 0.051,
+   "cumtime_s": 2.676
+  },
+  {
+   "fn": "~:0:<built-in method builtins.len>",
+   "calls": 481243,
+   "tottime_s": 0.05,
+   "cumtime_s": 0.067
+  },
+  {
+   "fn": "_ops.py:1112:__call__",
+   "calls": 34354,
+   "tottime_s": 0.05,
+   "cumtime_s": 5.986
+  },
+  {
+   "fn": "~:0:<built-in method builtins.isinstance>",
+   "calls": 260561,
+   "tottime_s": 0.049,
+   "cumtime_s": 0.072
+  },
+  {
+   "fn": "multi_head_attention.py:125:forward_attention",
+   "calls": 4272,
+   "tottime_s": 0.049,
+   "cumtime_s": 1.068
+  },
+  {
+   "fn": "_ops.py:1002:<lambda>",
+   "calls": 103062,
+   "tottime_s": 0.049,
+   "cumtime_s": 0.067
+  },
+  {
+   "fn": "~:0:<method 'unsqueeze' of 'torch._C.TensorBase' objects>",
+   "calls": 34841,
+   "tottime_s": 0.047,
+   "cumtime_s": 0.047
+  }
+ ],
+ "by_cumtime": [
+  {
+   "fn": "profile_python.py:38:run",
+   "calls": 1,
+   "tottime_s": 0.001,
+   "cumtime_s": 26.71
+  },
+  {
+   "fn": "heat_engine.py:315:process",
+   "calls": 188,
+   "tottime_s": 0.001,
+   "cumtime_s": 26.708
+  },
+  {
+   "fn": "_contextlib.py:113:decorate_context",
+   "calls": 2547,
+   "tottime_s": 0.016,
+   "cumtime_s": 26.708
+  },
+  {
+   "fn": "real_engine.py:305:process",
+   "calls": 188,
+   "tottime_s": 0.005,
+   "cumtime_s": 26.705
+  },
+  {
+   "fn": "module.py:1735:_wrapped_call_impl",
+   "calls": 212247,
+   "tottime_s": 0.257,
+   "cumtime_s": 24.9
+  },
+  {
+   "fn": "module.py:1743:_call_impl",
+   "calls": 212247,
+   "tottime_s": 0.535,
+   "cumtime_s": 24.89
+  },
+  {
+   "fn": "heat_engine.py:215:_asr_round",
+   "calls": 363,
+   "tottime_s": 0.002,
+   "cumtime_s": 18.336
+  },
+  {
+   "fn": "real_engine.py:666:_asr_round",
+   "calls": 363,
+   "tottime_s": 0.01,
+   "cumtime_s": 18.316
+  },
+  {
+   "fn": "asr_batch.py:196:tick",
+   "calls": 363,
+   "tottime_s": 0.014,
+   "cumtime_s": 17.722
+  },
+  {
+   "fn": "asr_batch.py:247:_run_group",
+   "calls": 178,
+   "tottime_s": 0.023,
+   "cumtime_s": 17.702
+  },
+  {
+   "fn": "encoder.py:79:conditioned_stream_step",
+   "calls": 178,
+   "tottime_s": 0.002,
+   "cumtime_s": 15.927
+  },
+  {
+   "fn": "encoder.py:39:forward",
+   "calls": 178,
+   "tottime_s": 0.012,
+   "cumtime_s": 15.919
+  },
+  {
+   "fn": "encoder.py:101:forward_internal_explicit",
+   "calls": 178,
+   "tottime_s": 0.079,
+   "cumtime_s": 15.906
+  },
+  {
+   "fn": "conformer_modules.py:160:forward",
+   "calls": 4272,
+   "tottime_s": 0.578,
+   "cumtime_s": 14.373
+  },
+  {
+   "fn": "real_engine.py:462:_diarizer_round",
+   "calls": 363,
+   "tottime_s": 0.008,
+   "cumtime_s": 8.348
+  },
+  {
+   "fn": "diarizer_batch.py:491:tick",
+   "calls": 360,
+   "tottime_s": 0.008,
+   "cumtime_s": 8.08
+  },
+  {
+   "fn": "inference.py:158:forward_streaming_step",
+   "calls": 97,
+   "tottime_s": 0.006,
+   "cumtime_s": 8.041
+  },
+  {
+   "fn": "inference.py:46:frontend_encoder",
+   "calls": 97,
+   "tottime_s": 0.001,
+   "cumtime_s": 7.787
+  },
+  {
+   "fn": "transformer_encoder.py:1022:forward",
+   "calls": 97,
+   "tottime_s": 0.001,
+   "cumtime_s": 7.775
+  },
+  {
+   "fn": "transformer_encoder.py:1053:forward_internal",
+   "calls": 97,
+   "tottime_s": 0.014,
+   "cumtime_s": 7.774
+  },
+  {
+   "fn": "transformer_encoder.py:707:forward",
+   "calls": 3007,
+   "tottime_s": 0.209,
+   "cumtime_s": 7.732
+  },
+  {
+   "fn": "linear.py:49:forward",
+   "calls": 34354,
+   "tottime_s": 0.186,
+   "cumtime_s": 6.292
+  },
+  {
+   "fn": "_ops.py:1112:__call__",
+   "calls": 34354,
+   "tottime_s": 0.05,
+   "cumtime_s": 5.986
+  },
+  {
+   "fn": "multi_head_attention.py:272:forward",
+   "calls": 4272,
+   "tottime_s": 0.351,
+   "cumtime_s": 5.726
+  },
+  {
+   "fn": "~:0:<built-in method torch._ops.quantized.linear_dynamic>",
+   "calls": 34354,
+   "tottime_s": 5.035,
+   "cumtime_s": 5.035
+  },
+  {
+   "fn": "linear.py:124:forward",
+   "calls": 16711,
+   "tottime_s": 0.034,
+   "cumtime_s": 4.203
+  },
+  {
+   "fn": "~:0:<built-in method torch._C._nn.linear>",
+   "calls": 16711,
+   "tottime_s": 4.151,
+   "cumtime_s": 4.151
+  },
+  {
+   "fn": "transformer_encoder.py:380:forward",
+   "calls": 3007,
+   "tottime_s": 0.06,
+   "cumtime_s": 3.995
+  },
+  {
+   "fn": "conformer_modules.py:382:forward",
+   "calls": 8544,
+   "tottime_s": 0.064,
+   "cumtime_s": 3.754
+  },
+  {
+   "fn": "conformer_modules.py:320:forward",
+   "calls": 4272,
+   "tottime_s": 0.094,
+   "cumtime_s": 3.384
+  },
+  {
+   "fn": "container.py:248:forward",
+   "calls": 6528,
+   "tottime_s": 0.032,
+   "cumtime_s": 3.323
+  },
+  {
+   "fn": "transformer_encoder.py:261:forward",
+   "calls": 3007,
+   "tottime_s": 0.007,
+   "cumtime_s": 3.198
+  },
+  {
+   "fn": "multi_head_attention.py:104:forward_qkv",
+   "calls": 4272,
+   "tottime_s": 0.051,
+   "cumtime_s": 2.676
+  },
+  {
+   "fn": "conv.py:374:forward",
+   "calls": 12913,
+   "tottime_s": 0.032,
+   "cumtime_s": 2.42
+  },
+  {
+   "fn": "conv.py:357:_conv_forward",
+   "calls": 12913,
+   "tottime_s": 0.024,
+   "cumtime_s": 2.374
+  },
+  {
+   "fn": "~:0:<built-in method torch.conv1d>",
+   "calls": 12913,
+   "tottime_s": 2.35,
+   "cumtime_s": 2.35
+  },
+  {
+   "fn": "common.py:1141:wrapped_call",
+   "calls": 971,
+   "tottime_s": 0.013,
+   "cumtime_s": 1.762
+  },
+  {
+   "fn": "transformer_encoder.py:116:_dense_masked_attention",
+   "calls": 3007,
+   "tottime_s": 0.896,
+   "cumtime_s": 1.502
+  },
+  {
+   "fn": "asr_batch.py:331:_decode_row",
+   "calls": 306,
+   "tottime_s": 0.01,
+   "cumtime_s": 1.43
+  },
+  {
+   "fn": "rnnt_decoding.py:692:rnnt_decoder_predictions_tensor",
+   "calls": 306,
+   "tottime_s": 0.004,
+   "cumtime_s": 1.408
+  },
+  {
+   "fn": "rnnt_greedy_decoding.py:200:__call__",
+   "calls": 306,
+   "tottime_s": 0.004,
+   "cumtime_s": 1.254
+  },
+  {
+   "fn": "rnnt_greedy_decoding.py:735:forward",
+   "calls": 306,
+   "tottime_s": 0.005,
+   "cumtime_s": 1.205
+  },
+  {
+   "fn": "rnnt_greedy_decoding.py:779:_greedy_decode_blank_as_pad_loop_labels",
+   "calls": 306,
+   "tottime_s": 0.007,
+   "cumtime_s": 1.07
+  },
+  {
+   "fn": "multi_head_attention.py:125:forward_attention",
+   "calls": 4272,
+   "tottime_s": 0.049,
+   "cumtime_s": 1.068
+  },
+  {
+   "fn": "components.py:193:forward",
+   "calls": 3007,
+   "tottime_s": 0.073,
+   "cumtime_s": 1.053
+  },
+  {
+   "fn": "label_looping_base.py:277:__call__",
+   "calls": 306,
+   "tottime_s": 0.003,
+   "cumtime_s": 1.011
+  },
+  {
+   "fn": "<speechrelay label-loop cpu exit>:1:torch_impl",
+   "calls": 306,
+   "tottime_s": 0.147,
+   "cumtime_s": 1.007
+  },
+  {
+   "fn": "components.py:151:_apply_rotary",
+   "calls": 6014,
+   "tottime_s": 0.491,
+   "cumtime_s": 0.935
+  },
+  {
+   "fn": "~:0:<built-in method torch.cat>",
+   "calls": 22482,
+   "tottime_s": 0.909,
+   "cumtime_s": 0.909
+  },
+  {
+   "fn": "_ops.py:1000:_must_dispatch_in_python",
+   "calls": 34354,
+   "tottime_s": 0.036,
+   "cumtime_s": 0.902
+  },
+  {
+   "fn": "_pytree.py:1224:tree_any",
+   "calls": 34354,
+   "tottime_s": 0.029,
+   "cumtime_s": 0.866
+  },
+  {
+   "fn": "causal_convs.py:144:forward",
+   "calls": 4272,
+   "tottime_s": 0.016,
+   "cumtime_s": 0.857
+  },
+  {
+   "fn": "normalization.py:216:forward",
+   "calls": 31840,
+   "tottime_s": 0.079,
+   "cumtime_s": 0.856
+  },
+  {
+   "fn": "~:0:<built-in method builtins.any>",
+   "calls": 36001,
+   "tottime_s": 0.061,
+   "cumtime_s": 0.84
+  },
+  {
+   "fn": "~:0:<built-in method torch.matmul>",
+   "calls": 13481,
+   "tottime_s": 0.792,
+   "cumtime_s": 0.792
+  },
+  {
+   "fn": "functional.py:2889:layer_norm",
+   "calls": 31840,
+   "tottime_s": 0.077,
+   "cumtime_s": 0.741
+  },
+  {
+   "fn": "_pytree.py:917:tree_iter",
+   "calls": 515310,
+   "tottime_s": 0.295,
+   "cumtime_s": 0.711
+  },
+  {
+   "fn": "~:0:<method 'masked_fill' of 'torch._C.TensorBase' objects>",
+   "calls": 20160,
+   "tottime_s": 0.673,
+   "cumtime_s": 0.673
+  },
+  {
+   "fn": "dicon.py:371:_condition_layer_input",
+   "calls": 4272,
+   "tottime_s": 0.027,
+   "cumtime_s": 0.629
+  },
+  {
+   "fn": "~:0:<built-in method torch.layer_norm>",
+   "calls": 31840,
+   "tottime_s": 0.628,
+   "cumtime_s": 0.628
+  },
+  {
+   "fn": "fddt_fused.py:50:_fused_forward",
+   "calls": 4450,
+   "tottime_s": 0.117,
+   "cumtime_s": 0.516
+  },
+  {
+   "fn": "subsampling.py:385:forward",
+   "calls": 178,
+   "tottime_s": 0.004,
+   "cumtime_s": 0.515
+  },
+  {
+   "fn": "real_engine.py:779:_prepare_asr_work",
+   "calls": 1268,
+   "tottime_s": 0.025,
+   "cumtime_s": 0.476
+  },
+  {
+   "fn": "components.py:146:_rotate_half",
+   "calls": 6014,
+   "tottime_s": 0.174,
+   "cumtime_s": 0.444
+  },
+  {
+   "fn": "subsampling.py:726:forward",
+   "calls": 178,
+   "tottime_s": 0.011,
+   "cumtime_s": 0.436
+  },
+  {
+   "fn": "audio_preprocessing.py:81:forward",
+   "calls": 665,
+   "tottime_s": 0.004,
+   "cumtime_s": 0.421
+  },
+  {
+   "fn": "multi_head_attention.py:204:update_cache",
+   "calls": 4272,
+   "tottime_s": 0.052,
+   "cumtime_s": 0.42
+  },
+  {
+   "fn": "audio_preprocessing.py:282:get_features",
+   "calls": 665,
+   "tottime_s": 0.002,
+   "cumtime_s": 0.415
+  },
+  {
+   "fn": "module.py:1915:__getattr__",
+   "calls": 442985,
+   "tottime_s": 0.409,
+   "cumtime_s": 0.409
+  },
+  {
+   "fn": "rnnt.py:701:predict",
+   "calls": 468,
+   "tottime_s": 0.007,
+   "cumtime_s": 0.408
+  },
+  {
+   "fn": "features.py:413:forward",
+   "calls": 665,
+   "tottime_s": 0.106,
+   "cumtime_s": 0.399
+  },
+  {
+   "fn": "functional.py:210:einsum",
+   "calls": 8900,
+   "tottime_s": 0.059,
+   "cumtime_s": 0.372
+  },
+  {
+   "fn": "rnn.py:227:forward",
+   "calls": 468,
+   "tottime_s": 0.003,
+   "cumtime_s": 0.368
+  },
+  {
+   "fn": "rnn.py:1042:forward",
+   "calls": 468,
+   "tottime_s": 0.007,
+   "cumtime_s": 0.353
+  },
+  {
+   "fn": "~:0:<built-in method torch.lstm>",
+   "calls": 468,
+   "tottime_s": 0.325,
+   "cumtime_s": 0.325
+  },
+  {
+   "fn": "activation.py:431:forward",
+   "calls": 12816,
+   "tottime_s": 0.012,
+   "cumtime_s": 0.323
+  },
+  {
+   "fn": "dropout.py:69:forward",
+   "calls": 43383,
+   "tottime_s": 0.043,
+   "cumtime_s": 0.312
+  },
+  {
+   "fn": "functional.py:2358:silu",
+   "calls": 12816,
+   "tottime_s": 0.016,
+   "cumtime_s": 0.31
+  },
+  {
+   "fn": "~:0:<built-in method torch.einsum>",
+   "calls": 8900,
+   "tottime_s": 0.299,
+   "cumtime_s": 0.299
+  },
+  {
+   "fn": "asr_fast_paths.py:52:forward",
+   "calls": 4272,
+   "tottime_s": 0.038,
+   "cumtime_s": 0.299
+  }
+ ]
+}

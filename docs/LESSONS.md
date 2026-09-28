@@ -34,6 +34,7 @@ lesson when it stops applying, and merge lessons that say the same thing.
 **A negative assertion about an id nobody created is vacuous, and a status code does not say which branch produced it.**
 2026-09-07: an ownership-fence test never seeded the other account; seeded for real it caught the mutation (9 prefixes, not 6).
 #87 shipped a `store_content` test passing for the speaker reason. Pin other inputs out of the way and assert the refusal message.
+2026-09-28 (#217): a no-secret check joined console calls with `String(value)`; the route logs an object, which prints `[object Object]`, so a mutation logging the error text passed. Serialize logged objects (JSON) before searching them, and inject an error that actually carries the secret.
 
 **Write containment checks as an allowlist, never a denylist of guessed names.**
 2026-09-07: #99's check forbade `content/models`, but model blobs start `models/`; it would have passed a rule aimed at them.
@@ -110,9 +111,6 @@ that produces the new transcript.
 **`expect.arrayContaining` only asserts containment.**
 Made exact in play, it immediately showed `session.state` had never been covered.
 
-**The Write tool can turn a `\u0000` escape into a real NUL byte.**
-Do not use sentinel control characters in source.
-
 **A server-rendered "local" time is the server's time zone.**
 2026-09-21 (#172): a server component that formats a timestamp with
 `Intl.DateTimeFormat().resolvedOptions().timeZone` renders UTC in production,
@@ -170,6 +168,9 @@ A palette with more than one surface needs the worst pair, not a representative 
 
 **A guard can forbid recording the decision that changes it.**
 2026-09-18: the core repository's four-slot guard scans every file under `docs/` for the phrase "eight speaker", and the previous session wrote the owner's "one to eight speakers, with a different diarizer" decision into `docs/DECISIONS.md`, where owner decisions have to go. CI went red on `main` and stayed red for four hours, through two more pushes, because nothing local looks at it. Two lessons: when a decision contradicts a guard, the guard's *intent* is what to re-express — here, "nothing may promise more than four speakers **on Sortformer**" — and the exemption is written so that deleting the condition re-arms it, not so the doc passes. And a red default branch is invisible to every local check: `workspace_doctor.py --probe-github` now reports each repository's newest CI conclusion for exactly this reason.
+
+**An operator profile's "outside any operator" time is not the caller's code.**
+2026-09-28 (#259): torch.profiler put 28% of one session's CPU outside PyTorch operators, read as engine bookkeeping; cProfile showed it was per-call overhead inside the models (212k module calls), while the engine's own candidates were 2% and 5%. Profile the Python (cProfile) before choosing Python cuts.
 
 **Pin an optimisation to a reference implementation, not a golden number.**
 2026-09-21 (#148): the resampler was rewritten with a copy of the algorithm it replaced living in the test, so a 60 s 48 kHz stream is proven byte-identical and a dropped interpolation fails immediately. A hand-recorded checksum would have shown the same thing but nobody could re-derive it; the reference can be read beside the new code.
