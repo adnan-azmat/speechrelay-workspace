@@ -48,7 +48,8 @@ def apply(arm: str, asr_model) -> dict:
         if arm in ("poscache", "both", "stack"):
             m.linear_pos = _CachedPositions(m.linear_pos)
     if arm in ("joint-logits", "stack"):
-        assert asr_model.joint.log_softmax is None, "expected the automatic CPU log-softmax"
+        # Since core 6c63d5d the served HeatPipeline already sets False.
+        assert asr_model.joint.log_softmax in (None, False), "expected the automatic CPU log-softmax"
         asr_model.joint.log_softmax = False
     return {"layers": len(layers), "linear_pos_type": type(layers[0].linear_pos).__name__,
             "joint_log_softmax": asr_model.joint.log_softmax}
