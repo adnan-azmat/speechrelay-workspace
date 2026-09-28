@@ -1,0 +1,503 @@
+{
+  "n3_attention_16_cores": {
+    "base-f264-u222": {
+      "jobs": [
+        "16072",
+        "16075",
+        "16078"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.475,
+      "asr_encoder_s_per_audio_s": 0.297,
+      "pipeline_rtf": 0.826,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        3.24,
+        8.09
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.0
+    },
+    "math-f264-u222": {
+      "jobs": [
+        "16072",
+        "16075",
+        "16078"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.193,
+      "asr_encoder_s_per_audio_s": 0.263,
+      "pipeline_rtf": 0.503,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        2.95,
+        5.04
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.0
+    },
+    "sdpa-f264-u222": {
+      "jobs": [
+        "16072",
+        "16075",
+        "16078"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.194,
+      "asr_encoder_s_per_audio_s": 0.285,
+      "pipeline_rtf": 0.53,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        2.96,
+        5.1
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.00016199999999999548
+    }
+  },
+  "n3_attention_8_cores": {
+    "base-f264-u222": {
+      "jobs": [
+        "16073",
+        "16076",
+        "16079"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.567,
+      "asr_encoder_s_per_audio_s": 0.308,
+      "pipeline_rtf": 0.933,
+      "cpWER_percent": 29.84,
+      "tcpWER_percent": 30.86,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        3.61,
+        10.53
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.0
+    },
+    "math-f264-u222": {
+      "jobs": [
+        "16073",
+        "16076",
+        "16079"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.218,
+      "asr_encoder_s_per_audio_s": 0.24,
+      "pipeline_rtf": 0.504,
+      "cpWER_percent": 29.84,
+      "tcpWER_percent": 30.86,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        2.96,
+        4.99
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.0
+    },
+    "sdpa-f264-u222": {
+      "jobs": [
+        "16073",
+        "16076",
+        "16079"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.256,
+      "asr_encoder_s_per_audio_s": 0.303,
+      "pipeline_rtf": 0.615,
+      "cpWER_percent": 29.84,
+      "tcpWER_percent": 30.86,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        3.03,
+        5.14
+      ],
+      "windows_same_words_as_base-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_base-f264-u222": 0.00016199999999999548
+    }
+  },
+  "n3_fifo_16_cores_on_sdpa": {
+    "sdpa-f192-u222": {
+      "jobs": [
+        "16074",
+        "16077",
+        "16080"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.171,
+      "asr_encoder_s_per_audio_s": 0.276,
+      "pipeline_rtf": 0.496,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.19,
+      "der_proxy_percent": 20.69,
+      "word_delay_p50_p95_s": [
+        2.95,
+        4.97
+      ],
+      "windows_same_words_as_sdpa-f264-u222": "5/24",
+      "max_n3_probability_difference_vs_sdpa-f264-u222": 0.976092
+    },
+    "sdpa-f264-u200": {
+      "jobs": [
+        "16074",
+        "16077",
+        "16080"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.181,
+      "asr_encoder_s_per_audio_s": 0.271,
+      "pipeline_rtf": 0.501,
+      "cpWER_percent": 30.72,
+      "tcpWER_percent": 31.31,
+      "der_proxy_percent": 21.39,
+      "word_delay_p50_p95_s": [
+        2.95,
+        5.12
+      ],
+      "windows_same_words_as_sdpa-f264-u222": "8/24",
+      "max_n3_probability_difference_vs_sdpa-f264-u222": 0.9418660000000001
+    },
+    "sdpa-f264-u222": {
+      "jobs": [
+        "16074",
+        "16077",
+        "16080"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+        "Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz"
+      ],
+      "n3_s_per_audio_s": 0.185,
+      "asr_encoder_s_per_audio_s": 0.281,
+      "pipeline_rtf": 0.517,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        2.96,
+        5.06
+      ],
+      "windows_same_words_as_sdpa-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_sdpa-f264-u222": 0.0
+    }
+  },
+  "asr_16_cores_on_n3_sdpa": {
+    "asr-control-n3-sdpa-f264-u222": {
+      "jobs": [
+        "16085",
+        "16086",
+        "16087"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6230R CPU @ 2.10GHz"
+      ],
+      "n3_s_per_audio_s": 0.315,
+      "asr_encoder_s_per_audio_s": 0.46,
+      "pipeline_rtf": 0.854,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        3.31,
+        24.38
+      ],
+      "windows_same_words_as_asr-control-n3-sdpa-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_asr-control-n3-sdpa-f264-u222": 0.0
+    },
+    "asr-poscache-n3-sdpa-f264-u222": {
+      "jobs": [
+        "16085",
+        "16086",
+        "16087"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6230R CPU @ 2.10GHz"
+      ],
+      "n3_s_per_audio_s": 0.284,
+      "asr_encoder_s_per_audio_s": 0.394,
+      "pipeline_rtf": 0.752,
+      "cpWER_percent": 30.53,
+      "tcpWER_percent": 31.64,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        3.18,
+        16.36
+      ],
+      "windows_same_words_as_asr-control-n3-sdpa-f264-u222": "24/24",
+      "max_n3_probability_difference_vs_asr-control-n3-sdpa-f264-u222": 0.0
+    },
+    "asr-rel-sdpa-n3-sdpa-f264-u222": {
+      "jobs": [
+        "16085",
+        "16086",
+        "16087"
+      ],
+      "cpu": [
+        "Intel(R) Xeon(R) Gold 6230R CPU @ 2.10GHz"
+      ],
+      "n3_s_per_audio_s": 0.19,
+      "asr_encoder_s_per_audio_s": 0.275,
+      "pipeline_rtf": 0.516,
+      "cpWER_percent": 30.02,
+      "tcpWER_percent": 31.09,
+      "der_proxy_percent": 21.58,
+      "word_delay_p50_p95_s": [
+        2.96,
+        4.94
+      ],
+      "windows_same_words_as_asr-control-n3-sdpa-f264-u222": "0/24",
+      "max_n3_probability_difference_vs_asr-control-n3-sdpa-f264-u222": 0.0
+    }
+  },
+  "eight_speaker_clip_16_cores": {
+    "base-f264-u222": {
+      "identities_recovered": 7,
+      "words": 423,
+      "n3_s_per_audio_s": 0.443,
+      "rtf": 0.852
+    },
+    "sdpa-f264-u222": {
+      "identities_recovered": 7,
+      "words": 423,
+      "n3_s_per_audio_s": 0.178,
+      "rtf": 0.576
+    }
+  },
+  "concurrency": {
+    "base-f264-u222_16c": {
+      "job": "16082",
+      "status": "passed",
+      "cpu": "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz",
+      "runs": [
+        {
+          "sessions": 1,
+          "compute_s_per_audio_s": 0.591,
+          "cpu_s": 1131.2,
+          "queue_p50": 0.1508,
+          "queue_p99": 0.4665,
+          "queue_max_streaming": 0.4723,
+          "end_step_s": 1.7468,
+          "slope_s_per_s": 0.0007,
+          "words": {
+            "s0": 423
+          },
+          "peak_rss_gb": 2.9366
+        },
+        {
+          "sessions": 2,
+          "compute_s_per_audio_s": 0.986,
+          "cpu_s": 1881.4,
+          "queue_p50": 1.307,
+          "queue_p99": 3.055,
+          "queue_max_streaming": 3.2145,
+          "end_step_s": 2.9217,
+          "slope_s_per_s": 0.024,
+          "words": {
+            "s0": 383,
+            "s1": 396
+          },
+          "peak_rss_gb": 4.7831
+        },
+        {
+          "sessions": 3,
+          "compute_s_per_audio_s": 1.417,
+          "cpu_s": 2711.3,
+          "queue_p50": 19.5898,
+          "queue_p99": 47.5693,
+          "queue_max_streaming": 48.0712,
+          "end_step_s": 4.3672,
+          "slope_s_per_s": 0.4407,
+          "words": {
+            "s0": 381,
+            "s1": 365,
+            "s2": 396
+          },
+          "peak_rss_gb": 4.9467
+        },
+        {
+          "sessions": 4,
+          "compute_s_per_audio_s": 1.774,
+          "cpu_s": 3395.6,
+          "queue_p50": 38.7964,
+          "queue_p99": 88.8259,
+          "queue_max_streaming": 89.6218,
+          "end_step_s": 5.4073,
+          "slope_s_per_s": 0.8015,
+          "words": {
+            "s0": 383,
+            "s1": 350,
+            "s2": 457,
+            "s3": 394
+          },
+          "peak_rss_gb": 4.9766
+        }
+      ]
+    },
+    "base-f264-u222_8c": {
+      "job": "16083",
+      "status": "passed",
+      "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "runs": [
+        {
+          "sessions": 1,
+          "compute_s_per_audio_s": 0.992,
+          "cpu_s": 947.5,
+          "queue_p50": 1.6564,
+          "queue_p99": 3.8882,
+          "queue_max_streaming": 4.0796,
+          "end_step_s": 2.9783,
+          "slope_s_per_s": 0.033,
+          "words": {
+            "s0": 350
+          },
+          "peak_rss_gb": 2.7994
+        },
+        {
+          "sessions": 2,
+          "compute_s_per_audio_s": 1.703,
+          "cpu_s": 1624.1,
+          "queue_p50": 34.7631,
+          "queue_p99": 80.4815,
+          "queue_max_streaming": 81.4118,
+          "end_step_s": 5.1115,
+          "slope_s_per_s": 0.7321,
+          "words": {
+            "s0": 412,
+            "s1": 390
+          },
+          "peak_rss_gb": 4.474
+        }
+      ]
+    },
+    "sdpa-f264-u222_16c": {
+      "job": "16082",
+      "status": "passed",
+      "cpu": "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz",
+      "runs": [
+        {
+          "sessions": 1,
+          "compute_s_per_audio_s": 0.396,
+          "cpu_s": 758.1,
+          "queue_p50": 0.0107,
+          "queue_p99": 0.3129,
+          "queue_max_streaming": 0.3482,
+          "end_step_s": 1.2161,
+          "slope_s_per_s": 0.0003,
+          "words": {
+            "s0": 423
+          },
+          "peak_rss_gb": 2.938
+        },
+        {
+          "sessions": 2,
+          "compute_s_per_audio_s": 0.719,
+          "cpu_s": 1376.6,
+          "queue_p50": 0.248,
+          "queue_p99": 0.5889,
+          "queue_max_streaming": 0.6014,
+          "end_step_s": 2.1919,
+          "slope_s_per_s": 0.0008,
+          "words": {
+            "s0": 383,
+            "s1": 396
+          },
+          "peak_rss_gb": 4.735
+        },
+        {
+          "sessions": 3,
+          "compute_s_per_audio_s": 1.119,
+          "cpu_s": 2142.4,
+          "queue_p50": 5.4938,
+          "queue_p99": 14.1621,
+          "queue_max_streaming": 14.2453,
+          "end_step_s": 3.4975,
+          "slope_s_per_s": 0.1298,
+          "words": {
+            "s0": 381,
+            "s1": 365,
+            "s2": 396
+          },
+          "peak_rss_gb": 5.9056
+        },
+        {
+          "sessions": 4,
+          "compute_s_per_audio_s": 1.401,
+          "cpu_s": 2681.6,
+          "queue_p50": 20.3775,
+          "queue_p99": 45.7569,
+          "queue_max_streaming": 46.1068,
+          "end_step_s": 4.2405,
+          "slope_s_per_s": 0.4114,
+          "words": {
+            "s0": 383,
+            "s1": 350,
+            "s2": 457,
+            "s3": 394
+          },
+          "peak_rss_gb": 5.9591
+        }
+      ]
+    },
+    "sdpa-f264-u222_8c": {
+      "job": "16083",
+      "status": "passed",
+      "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "runs": [
+        {
+          "sessions": 1,
+          "compute_s_per_audio_s": 0.706,
+          "cpu_s": 674.7,
+          "queue_p50": 0.2418,
+          "queue_p99": 0.5745,
+          "queue_max_streaming": 0.5964,
+          "end_step_s": 2.1633,
+          "slope_s_per_s": 0.0008,
+          "words": {
+            "s0": 350
+          },
+          "peak_rss_gb": 2.8058
+        },
+        {
+          "sessions": 2,
+          "compute_s_per_audio_s": 1.312,
+          "cpu_s": 1255.1,
+          "queue_p50": 15.0698,
+          "queue_p99": 35.7821,
+          "queue_max_streaming": 36.3047,
+          "end_step_s": 4.0353,
+          "slope_s_per_s": 0.3276,
+          "words": {
+            "s0": 412,
+            "s1": 390
+          },
+          "peak_rss_gb": 4.5632
+        }
+      ]
+    }
+  }
+}
