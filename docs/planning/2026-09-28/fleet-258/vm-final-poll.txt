@@ -1,0 +1,12 @@
+Enable succeeded: 
+[stdout]
+07:18:03 done
+06:54:03 out-n1.json
+07:03:32 out-n2.json
+07:18:01 out-n3.json
+out-n1.json passed   {'compute_s_per_audio_s': 0.53, 'queue_p50': 0.21142256849998375, 'queue_p99': 0.581398185419909, 'queue_max': 3.0608128400000396, 'slope_s_per_s': 0.00014371821035467284, 'first_minute_median': 0.11528472600007689, 'last_minute_median': 0.23083868699995946, 'end_step_s': 1.5781486909999103, 'words': {'s0': 1852}, 'peak_rss_gb': 2.8876914978027344, 'n3_dense': True, 'cpu_model': 'AMD EPYC 9V74 80-Core Processor'}
+out-n2.json passed   {'compute_s_per_audio_s': 0.916, 'queue_p50': 0.46152800299995533, 'queue_p99': 2.7279795220696443, 'queue_max': 3.7139584750000267, 'slope_s_per_s': 0.00017110688706043205, 'first_minute_median': 0.373153911000081, 'last_minute_median': 0.4379699734998326, 'end_step_s': 2.6194850429999406, 'words': {'s0': 1837, 's1': 1892}, 'peak_rss_gb': 2.993846893310547, 'n3_dense': True, 'cpu_model': 'AMD EPYC 9V74 80-Core Processor'}
+out-n3.json passed   {'compute_s_per_audio_s': 1.416, 'queue_p50': 122.51553764499795, 'queue_p99': 245.82884602022762, 'queue_max': 247.64112722199752, 'slope_s_per_s': 0.41976265683651803, 'first_minute_median': 9.45233477900031, 'last_minute_median': 235.34976604949765, 'end_step_s': 4.4869032329997935, 'words': {'s0': 1986, 's1': 1870, 's2': 1833}, 'peak_rss_gb': 3.3006668090820312, 'n3_dense': True, 'cpu_model': 'AMD EPYC 9V74 80-Core Processor'}
+dicon-serve-0 Up 33 minutes (healthy)
+
+[stderr]

@@ -1,0 +1,8 @@
+Enable succeeded: 
+[stdout]
+started; image sha256:bf54b3eeba15046ec923c02751fe56038ffad0122d74403656b28ea5142f8de3
+e258b0b7be672aa9 /srv/research/eight-600s.wav
+8695e9934f513416 /srv/research/vmconc.py
+
+[stderr]
+

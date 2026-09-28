@@ -1,0 +1,16 @@
+Enable succeeded: 
+[stdout]
+== dicon-serve-test
+{"timestamp":"2026-09-28T07:41:32Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"HEAT4","diarizer":"nvidia/Nemotron-3-Diarization","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":1.6,"max_asr_batch_rows":2,"enrollment_cache_entries":0,"target_prefill_
+{"timestamp":"2026-09-28T07:43:08Z","level":"info","event":"session.created","session_id":"0c57238d22444cddb6f8b487463fd52d","request_id":"e45e9cc294134a1c9f1e0ffe03ea2a09","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T07:43:09Z","level":"info","event":"session.created","session_id":"2b30e31f9e3b40b2b1d8dd44c893f570","request_id":"310e1825106840fd863c64007112743d","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T07:54:05Z","level":"info","event":"session.completed","session_id":"0c57238d22444cddb6f8b487463fd52d","reason":"end_of_stream","audio_seconds":600.0,"finalization_seconds":1.48,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T07:54:06Z","level":"info","event":"session.completed","session_id":"2b30e31f9e3b40b2b1d8dd44c893f570","reason":"end_of_stream","audio_seconds":600.0,"finalization_seconds":1.172,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-test totals
+      2 "event":"session.completed"
+      2 "event":"session.created"
+      1 "event":"worker.ready"
+      5 "level":"info"
+
+[stderr]
+
