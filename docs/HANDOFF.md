@@ -43,22 +43,25 @@ Latest comments: session 19 on #252, #253, #254, #256 (closed), #255
   the regional vCPU quota (20) fits one 16-core worker. **Owner: stay on CPU;
   GPU decided later.** Closed.
 
-- **The optimised CPU pipeline is on the fleet (#258, closed).** Core
-  `6c63d5d`: N3 CPU attention as dense masked matmuls (was eager
-  FlexAttention; −59% N3, bit-identical), HEAT4 ASR cached positions and
-  logits argmax (exact), HEAT4 N3 FIFO 192 / update 200 (owner). Image `cum`
-  (`sha256:bf54b3ee…`), deployment `sr258-stack-cum`, pinned in core
-  `952b860`. Window 06:42:48Z–07:56:28Z (73.7 min, about $0.84), closed. On
-  the fleet's AMD EPYC 9V74: one session 0.53 compute per audio second, flat
-  through the service (p99 2.5 s); the engine alone holds two (0.92, flat),
-  but **two through the service rise to about 53 s** (#259). Served layout
-  stays one session per VM. Receipts: `docs/planning/2026-09-28/n3-efficiency/`,
-  `fleet-258/`, core AZURE_VALIDATION §35.
+- **The optimised CPU pipeline is on the fleet (#258 closed, #259 open).**
+  Image `cun` (`sha256:25cec937…`, core `28da53e`, pinned `817a123`):
+  N3 dense CPU attention (−59% N3, probabilities identical to six decimals),
+  HEAT4 ASR cached positions, logits argmax and the label loop's CPU exit,
+  the scheduler's early full-cohort collection, HEAT4 N3 FIFO 192 / update
+  200 (owner). Codex review applied (`docs/planning/2026-09-28/n3-efficiency/
+  review-3/REVIEW-3.md`): empty-row guard, narrower gates, corrected claims.
+  On the fleet (AMD EPYC 9V74) one session is flat through the service (p99
+  2.65 s); **two sessions still rise** (0.060 s/s with `cun`, 0.093 with
+  `cum`; 14 threads worse). About 28% of CPU is Python/engine bookkeeping and
+  9% tensor copies (profile 16224). Windows today: 73.7 min (~$0.84) and
+  41.7 min (~$0.47), both closed. Served layout: one session per VM.
+  Receipts: `docs/planning/2026-09-28/` (`n3-efficiency/`, `fleet-258/`,
+  `scheduler-259/`, `fleet-259/`), core AZURE_VALIDATION §35–36.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, #255/#256 receipts, #252/#253 evidence |
-| dicon_serve | `952b860` | #254 `87ded7f`; traps `09eb39d`; DECISIONS `9fe4932`; #258 `6c63d5d`, `952b860` |
+| dicon_serve | `817a123` | #254 `87ded7f`; traps `09eb39d`; DECISIONS `9fe4932`; #258 `6c63d5d`, `952b860`; #259 `28da53e`, `817a123` |
 | speechrelay-www | `bf8541a` | #253 `e96e125`, API price line `bf8541a` |
 | speechrelay-docs | `2f74f03` | #253 `5dabc14`, API price line `2f74f03` |
 | speechrelay-play | `6ed35e8` | #252 lanes |
@@ -76,13 +79,16 @@ Size: big, four tasks: the service overhead that stops two sessions per VM
 first, then the key store's fence and recovery code and one docs follow-up.
 No owner input needed to start them.
 
-1. **#259: two HEAT4 sessions hold in the engine but not through the
-   service.** Reproduce on Slurm with the in-process scheduler (two sessions,
-   different audio, 0/320 ms offsets); measure batch widths, queue delay, N3,
-   ASR and Python time against lockstep; fix what is cheap, then re-test two
-   sessions through the service in a fleet window (standing permission; the
-   guard lift is a test-instance change only, as in `fleet-258/`). One session
-   per VM stays served until two hold; changing it is the owner's decision.
+1. **#259: cut the engine's per-step Python work and tensor copies so two
+   sessions hold through the service.** The profile (workspace
+   `docs/planning/2026-09-28/scheduler-259/profile-16224.json`) puts about 28%
+   of CPU outside PyTorch operators and 9% in `copy_`/`cat`. Candidates, from
+   REVIEW-3 §4: a readiness precheck and bounded mel-window cache in
+   `_prepare_asr_work`, bounded decoder history (no cumulative deepcopy and
+   detokenization), fewer packs and copies per step. Measure each with
+   `sched_ab.py` (real scheduler, ABBA, same words), then re-test two sessions
+   through the service in a fleet window. One session per VM stays served
+   until two hold; changing it is the owner's decision.
 2. **#217: the five untested acceptance items** listed in its session 18
    comment (COMMIT-ack ambiguity through a driver proxy, activation failure and
    response loss on the token route, idempotency note, no-secret assertions on
