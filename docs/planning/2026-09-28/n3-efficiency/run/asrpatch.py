@@ -6,11 +6,16 @@
             input is the very same tensor slice; the per-channel dynamic int8
             Linear's output depends only on its input, so reuse is exact
   both      the two together
+  joint-logits  greedy argmax on the joint's raw logits instead of log-softmax.
+            Blank bias is already folded into the joint's bias and nothing reads
+            decoder scores (confidence is None), so labels match except on exact
+            ties; the per-symbol log-softmax over 1025 outputs is skipped.
+  stack     poscache + joint-logits (the exact ASR arms together)
 """
 
 import torch
 
-ARMS = ("control", "rel-sdpa", "poscache", "both")
+ARMS = ("control", "rel-sdpa", "poscache", "both", "joint-logits", "stack")
 
 
 class _CachedPositions(torch.nn.Module):
@@ -40,9 +45,13 @@ def apply(arm: str, asr_model) -> dict:
     for m in layers:
         if arm in ("rel-sdpa", "both"):
             m.use_pytorch_sdpa = True
-        if arm in ("poscache", "both"):
+        if arm in ("poscache", "both", "stack"):
             m.linear_pos = _CachedPositions(m.linear_pos)
-    return {"layers": len(layers), "linear_pos_type": type(layers[0].linear_pos).__name__}
+    if arm in ("joint-logits", "stack"):
+        assert asr_model.joint.log_softmax is None, "expected the automatic CPU log-softmax"
+        asr_model.joint.log_softmax = False
+    return {"layers": len(layers), "linear_pos_type": type(layers[0].linear_pos).__name__,
+            "joint_log_softmax": asr_model.joint.log_softmax}
 
 
 def cache_stats(asr_model) -> dict:
