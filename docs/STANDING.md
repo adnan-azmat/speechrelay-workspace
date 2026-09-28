@@ -115,6 +115,13 @@ When a fact here stops being true, change it or delete it.
   the int8 trade-offs (#255). The `centralindia` regional quota is 20 vCPUs,
   which fits one 16-core worker beside ingress: one playground session at a
   time. (DECISIONS: "2026-09-27 — SpeechRelay stays on CPU…")
+  **The optimised CPU pipeline is served (owner, 2026-09-28; #258):** image
+  `cum` from core `6c63d5d`, deployment `sr258-stack-cum`: dense N3 CPU
+  attention, cached ASR positions, logits argmax, HEAT4 N3 FIFO 192 / update
+  200. On the fleet one session keeps real time with headroom; two do not
+  through the service yet (#259), so one session per VM stands. Rollback: the
+  image `cuk` (OPERATING_WINDOW). (DECISIONS: "2026-09-28 — The optimised CPU
+  pipeline ships, with FIFO 192…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")

@@ -2,7 +2,7 @@
 
 Last updated: **2026-09-28** (UTC; nineteenth session: #253, #252 and #254
 done and closed; #255 and #256 measured on the cluster; follow-up the next
-day: N3 CPU efficiency, #258 filed).
+day: N3 CPU efficiency; #258 shipped and measured on the fleet).
 
 ## Maintenance contract
 
@@ -43,17 +43,22 @@ Latest comments: session 19 on #252, #253, #254, #256 (closed), #255
   the regional vCPU quota (20) fits one 16-core worker. **Owner: stay on CPU;
   GPU decided later.** Closed.
 
-- **N3 CPU efficiency (2026-09-28, owner request; #258).** Served N3 spends
-  most of its CPU in eager FlexAttention. Plain-matmul or SDPA attention cuts
-  N3 by 59% with identical words (24/24 windows) and lets **two HEAT4 sessions
-  keep real time on 16 Intel cores** (whole node), or one on 8. Advisory by
-  Codex gpt-6-astra; receipt `docs/planning/2026-09-28/n3-efficiency/`. Not on
-  the fleet's AMD CPU yet; nothing in serving changed.
+- **The optimised CPU pipeline is on the fleet (#258, closed).** Core
+  `6c63d5d`: N3 CPU attention as dense masked matmuls (was eager
+  FlexAttention; −59% N3, bit-identical), HEAT4 ASR cached positions and
+  logits argmax (exact), HEAT4 N3 FIFO 192 / update 200 (owner). Image `cum`
+  (`sha256:bf54b3ee…`), deployment `sr258-stack-cum`, pinned in core
+  `952b860`. Window 06:42:48Z–07:56:28Z (73.7 min, about $0.84), closed. On
+  the fleet's AMD EPYC 9V74: one session 0.53 compute per audio second, flat
+  through the service (p99 2.5 s); the engine alone holds two (0.92, flat),
+  but **two through the service rise to about 53 s** (#259). Served layout
+  stays one session per VM. Receipts: `docs/planning/2026-09-28/n3-efficiency/`,
+  `fleet-258/`, core AZURE_VALIDATION §35.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, #255/#256 receipts, #252/#253 evidence |
-| dicon_serve | `9fe4932` | #254 `87ded7f`; traps and OPERATING_WINDOW `09eb39d`; DECISIONS `9fe4932` |
+| dicon_serve | `952b860` | #254 `87ded7f`; traps `09eb39d`; DECISIONS `9fe4932`; #258 `6c63d5d`, `952b860` |
 | speechrelay-www | `bf8541a` | #253 `e96e125`, API price line `bf8541a` |
 | speechrelay-docs | `2f74f03` | #253 `5dabc14`, API price line `2f74f03` |
 | speechrelay-play | `6ed35e8` | #252 lanes |
@@ -67,16 +72,17 @@ repositories. CI green on every HEAD in the table (doctor probe at close).
 
 ## Next session
 
-Size: big, four tasks: the N3 serving change first (largest win found), then
-the key store's fence and recovery code and one docs follow-up. No owner input
-needed to start them.
+Size: big, four tasks: the service overhead that stops two sessions per VM
+first, then the key store's fence and recovery code and one docs follow-up.
+No owner input needed to start them.
 
-1. **#258: serve N3 attention as plain matmuls (or SDPA) on the CPU path.**
-   Keep every served default; pin probabilities against eager FlexAttention on
-   recorded inputs (bit-identical for the math path; `run/n3patch.py` is the
-   research version). Push, roll the image out, then in a fleet window measure
-   one and two ≥10-minute sessions on one F16als_v6. Two sessions per VM stays
-   the owner's decision after that evidence.
+1. **#259: two HEAT4 sessions hold in the engine but not through the
+   service.** Reproduce on Slurm with the in-process scheduler (two sessions,
+   different audio, 0/320 ms offsets); measure batch widths, queue delay, N3,
+   ASR and Python time against lockstep; fix what is cheap, then re-test two
+   sessions through the service in a fleet window (standing permission; the
+   guard lift is a test-instance change only, as in `fleet-258/`). One session
+   per VM stays served until two hold; changing it is the owner's decision.
 2. **#217: the five untested acceptance items** listed in its session 18
    comment (COMMIT-ack ambiguity through a driver proxy, activation failure and
    response loss on the token route, idempotency note, no-secret assertions on
