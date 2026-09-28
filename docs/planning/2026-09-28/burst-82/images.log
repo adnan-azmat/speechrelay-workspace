@@ -1,0 +1,9 @@
+Enable succeeded: 
+[stdout]
+dicon-serve-0 Up About a minute (healthy)
+dicon-serve-1 Up About a minute (healthy)
+/dicon-serve-0 speechrelayacr.azurecr.io/dicon-serve@sha256:a9d231dd4b48f4e2944f1b6f8066bacbc1f26e90a06550b42769a95fd422209b
+/dicon-serve-1 speechrelayacr.azurecr.io/dicon-serve@sha256:a9d231dd4b48f4e2944f1b6f8066bacbc1f26e90a06550b42769a95fd422209b
+
+[stderr]
+

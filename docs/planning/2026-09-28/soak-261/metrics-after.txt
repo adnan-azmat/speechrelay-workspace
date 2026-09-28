@@ -1,0 +1,21 @@
+Enable succeeded: 
+[stdout]
+== 8000
+http 200
+dicon_session_rejections_total 1.0
+dicon_sessions_created_total 13.0
+dicon_upstream_retry_refusals_total 2.0
+dicon_active_sessions 0.0
+dicon_scheduler_batch_seconds_sum 2711.766066426081
+== 8001
+http 200
+dicon_session_rejections_total 1.0
+dicon_sessions_created_total 13.0
+dicon_upstream_retry_refusals_total 2.0
+dicon_active_sessions 0.0
+dicon_scheduler_batch_seconds_sum 2723.2244635280185
+dicon-serve-0 memory.peak 1900466176
+dicon-serve-1 memory.peak 2004017152
+
+[stderr]
+

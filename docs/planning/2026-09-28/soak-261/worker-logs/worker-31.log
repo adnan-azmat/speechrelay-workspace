@@ -1,0 +1,31 @@
+Enable succeeded: 
+[stdout]
+id":"509b7168356649e090042f44d6fd48d2","request_id":"72111d7dc89d4bdaa606215a775bd4e0","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T14:32:05Z","level":"info","event":"session.cancelled","session_id":"509b7168356649e090042f44d6fd48d2","request_id":"72111d7dc89d4bdaa606215a775bd4e0","reason":"disconnect"}
+{"timestamp":"2026-09-28T14:32:05Z","level":"info","event":"session.completed","session_id":"509b7168356649e090042f44d6fd48d2","reason":"cancelled","audio_seconds":0.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T14:32:08Z","level":"info","event":"session.created","session_id":"b79242648629477bb6ad5cc6bf3fa762","request_id":"49829c64353d4f8c9e3d2323f9b7ad38","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T14:32:08Z","level":"info","event":"session.cancelled","session_id":"b79242648629477bb6ad5cc6bf3fa762","request_id":"49829c64353d4f8c9e3d2323f9b7ad38","reason":"disconnect"}
+{"timestamp":"2026-09-28T14:32:08Z","level":"info","event":"session.completed","session_id":"b79242648629477bb6ad5cc6bf3fa762","reason":"cancelled","audio_seconds":0.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T14:32:13Z","level":"info","event":"session.created","session_id":"0550c4c9dad24c77a70d831d466bf42e","request_id":"3dc558e281ae4fd0b887bb17b0cfe9d8","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T14:32:13Z","level":"info","event":"session.cancelled","session_id":"0550c4c9dad24c77a70d831d466bf42e","request_id":"3dc558e281ae4fd0b887bb17b0cfe9d8","reason":"disconnect"}
+{"timestamp":"2026-09-28T14:32:13Z","level":"info","event":"session.completed","session_id":"0550c4c9dad24c77a70d831d466bf42e","reason":"cancelled","audio_seconds":0.0,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T14:33:36Z","level":"info","event":"session.created","session_id":"6f7505c7dfb94ebea86ff714f37554e5","request_id":"1696685cabdd4499a54512a3d9bb5ba1","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T14:35:16Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"overload","retryable":true}
+{"timestamp":"2026-09-28T14:35:16Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"overload","retryable":true}
+{"timestamp":"2026-09-28T14:35:17Z","level":"info","event":"websocket.refused","stage":"create","code":"overload","retryable":true}
+{"timestamp":"2026-09-28T15:05:43Z","level":"info","event":"session.cancelled","session_id":"6f7505c7dfb94ebea86ff714f37554e5","request_id":"1696685cabdd4499a54512a3d9bb5ba1","reason":"disconnect"}
+{"timestamp":"2026-09-28T15:05:43Z","level":"info","event":"session.completed","session_id":"6f7505c7dfb94ebea86ff714f37554e5","reason":"cancelled","audio_seconds":1925.76,"finalization_seconds":null,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T15:07:40Z","level":"info","event":"session.created","session_id":"a56374dbc601413280d4c0fd541b23a6","request_id":"99bd93429c8842579bcf82137c22b033","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T15:08:37Z","level":"info","event":"session.completed","session_id":"a56374dbc601413280d4c0fd541b23a6","reason":"end_of_stream","audio_seconds":54.8053125,"finalization_seconds":1.207,"partials_coalesced":0,"slow_consumer":false}
+{"timestamp":"2026-09-28T15:34:24Z","level":"info","event":"session.created","session_id":"759362061fe54dd4930c7958e52c799a","request_id":"475e6a7a28bc4ed8949fa3165c2cf8fd","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T16:34:27Z","level":"info","event":"session.completed","session_id":"759362061fe54dd4930c7958e52c799a","reason":"end_of_stream","audio_seconds":3600.0,"finalization_seconds":1.466,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-1 totals
+     11 "event":"session.cancelled"
+     13 "event":"session.completed"
+     13 "event":"session.created"
+      3 "event":"websocket.refused"
+      1 "event":"worker.ready"
+     41 "level":"info"
+
+[stderr]
+

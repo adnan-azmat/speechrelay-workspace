@@ -1,0 +1,11 @@
+{"round": 0, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 1, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 2, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 3, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 4, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 5, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 6, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 7, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 8, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"round": 9, "results": [{"frame": "session.accepted"}, {"frame": "session.accepted"}]}
+{"tally": {"session.accepted": 20}}

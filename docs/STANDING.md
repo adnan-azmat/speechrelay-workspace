@@ -128,7 +128,14 @@ When a fact here stops being true, change it or delete it.
   two concurrent 600 s sessions flat (slope ±0.0001 s/s, p99 ≤1.11 s, 42–43%
   headroom; AZURE_VALIDATION §37). Two sessions sharing one 16-core worker
   fell behind, which is why the worker refuses that. Rollback: `cun` as one
-  16-core worker, then `cum`, `cuk` (OPERATING_WINDOW). Residual: #82.
+  16-core worker, then `cum`, `cuk` (OPERATING_WINDOW). **Since 2026-09-28
+  (#82, closed) the fleet runs image `cuq` (core `2872cfc`, deployment
+  `sr82-cuq`, the template default):** nginx shares its `least_conn` counters
+  in a zone, and a full worker refuses the ingress's marked `/v1/stream`
+  upgrade with 503 so nginx tries the other worker; the unmarked last try
+  still gives the client `overload` and 1013. `cup` is its rollback. A
+  3600 s pair on 2×8 (#261, open) did not drift and kept its words, but one
+  session had four unexplained lag stalls of 17–29 s (AZURE_VALIDATION §38).
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -644,7 +651,12 @@ When a fact here stops being true, change it or delete it.
   The repair revokes in the order it lists keys (longest due first) and a
   deletion whose store revocation failed is carried on by the daily sweep's
   finalization, which records the content intents itself (control `ea53dd6`,
-  #218 closed). Issuance has no idempotency key yet (control `docs/TRAPS.md`).
+  #218 closed). Issuance has no idempotency key yet (control `docs/TRAPS.md`;
+  #262, blocked until API issuance opens). **#217 closed 2026-09-28** on
+  real-Postgres evidence: a COMMIT the server refuses and a lost COMMIT
+  acknowledgement never publish a key, and deletion and activation serialise
+  on the user lock in both orders (workspace
+  `docs/planning/2026-09-28/pg-217/`, a reusable `embedded-postgres` harness).
 - The playground page is a server shell (`page.tsx`, `static-sections.tsx`)
   around the client island `playground.tsx`; `StreamSession`, `PcmResampler` and
   the worklet source load on the Start press (#151, play `f02dbfd`). Do not

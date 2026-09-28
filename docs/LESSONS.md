@@ -44,6 +44,7 @@ A `sed` that does not match proves nothing (docs' multi-line `<SiteHeader>` need
 A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see `docs/DELEGATION.md`, *Reviewing*).
 2026-09-17 (#134): a mutation inserted a duplicate `description` key above the real one; the later key won and the test "passed". Change the existing value instead.
 2026-09-23 (#216): a deadline hook "on the first listing" fired on an empty tier that sorts first (`30d` before `90d`), so a mutation survived; aim a hook at the exact call and see the mutation fail.
+2026-09-28 (#217): removing two of the key fence's guards left the outcome unchanged, because the schema's check constraint refused the write (logged `database_constraint`). Read the failure the mutated run logged before calling a test weak or the guard redundant.
 
 **A stub must behave like the real thing, or you will "fix" correct code — or pass broken code.**
 2026-09-17: a mock `az` exited 1 on an empty `list --query`; real `az` exits 0. Stub runs are otherwise cheap, real verification.
@@ -117,8 +118,6 @@ Made exact in play, it immediately showed `session.state` had never been covered
 not the reader's zone, and hydrating a client-formatted value over it warns.
 Render the ISO string (or the `<time dateTime>` value) first, then let a small
 client island replace it after mount; both sides then agree on the first paint.
-`history-panel.tsx` has the same issue, which can show now that storage is on
-(#107).
 
 **To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
 2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.

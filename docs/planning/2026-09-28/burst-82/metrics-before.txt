@@ -1,0 +1,13 @@
+Enable succeeded: 
+[stdout]
+== 8000
+http 200
+dicon_active_sessions 0.0
+== 8001
+http 200
+dicon_active_sessions 0.0
+dicon-serve-0 memory.peak 1719922688
+dicon-serve-1 memory.peak 1720430592
+
+[stderr]
+

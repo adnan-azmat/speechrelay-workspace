@@ -1,0 +1,19 @@
+Enable succeeded: 
+[stdout]
+203:# max_fails=0: a full worker's 503 must not mark it down, or every
+206:  zone speech_relay_workers 64k;
+208:  server 10.42.1.10:8000 max_fails=0;
+209:  server 10.42.1.10:8001 max_fails=0;
+216:  location / {
+232:  location = /v1/stream {
+243:    proxy_set_header X-SpeechRelay-Upstream-Retry 1;
+244:    proxy_next_upstream error timeout http_503;
+245:    proxy_intercept_errors on;
+246:    error_page 503 = @stream_last_try;
+249:  location @stream_last_try {
+260:    proxy_set_header X-SpeechRelay-Upstream-Retry "";
+worker_processes auto;
+2
+
+[stderr]
+
