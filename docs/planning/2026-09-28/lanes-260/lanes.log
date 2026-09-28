@@ -1,0 +1,5 @@
+2026-09-28T12:05:53.014Z session {"type":"session.completed","reason":"end_of_stream","audio_seconds":95.0699375,"speakers":4,"finals":4}
+2026-09-28T12:05:56.162Z shot {"width":1440,"overflow":0}
+2026-09-28T12:05:56.801Z shot {"width":768,"overflow":0}
+2026-09-28T12:05:57.412Z shot {"width":375,"overflow":0}
+2026-09-28T12:05:57.412Z console-errors []

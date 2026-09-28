@@ -1,0 +1,11 @@
+Enable succeeded: 
+[stdout]
+== 8000
+dicon_scheduler_batch_seconds_sum 345.79841000899944
+dicon_scheduler_batch_seconds_count 1876
+== 8001
+dicon_scheduler_batch_seconds_sum 339.4354387949995
+dicon_scheduler_batch_seconds_count 1876
+
+[stderr]
+

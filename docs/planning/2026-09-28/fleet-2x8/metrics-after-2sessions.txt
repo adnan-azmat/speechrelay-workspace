@@ -1,0 +1,36 @@
+Enable succeeded: 
+[stdout]
+== 8000
+http 200
+dicon_sessions_created_total 1.0
+dicon_host_slot_budget 2.0
+dicon_process_peak_rss_bytes 3056717824
+dicon_command_queue_delay_seconds_bucket{le="0.1"} 1878
+dicon_command_queue_delay_seconds_bucket{le="0.25"} 1878
+dicon_command_queue_delay_seconds_bucket{le="0.5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="1"} 1878
+dicon_command_queue_delay_seconds_bucket{le="2.5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="10"} 1878
+dicon_command_queue_delay_seconds_bucket{le="+Inf"} 1878
+dicon_command_queue_delay_seconds_sum 0.29428025900017474
+dicon_command_queue_delay_seconds_count 1878
+== 8001
+http 200
+dicon_sessions_created_total 1.0
+dicon_host_slot_budget 2.0
+dicon_process_peak_rss_bytes 3133136896
+dicon_command_queue_delay_seconds_bucket{le="0.1"} 1878
+dicon_command_queue_delay_seconds_bucket{le="0.25"} 1878
+dicon_command_queue_delay_seconds_bucket{le="0.5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="1"} 1878
+dicon_command_queue_delay_seconds_bucket{le="2.5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="5"} 1878
+dicon_command_queue_delay_seconds_bucket{le="10"} 1878
+dicon_command_queue_delay_seconds_bucket{le="+Inf"} 1878
+dicon_command_queue_delay_seconds_sum 0.28008774499926403
+dicon_command_queue_delay_seconds_count 1878
+Model name:                              AMD EPYC 9V74 80-Core Processor
+
+[stderr]
+

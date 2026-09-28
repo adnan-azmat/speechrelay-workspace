@@ -97,8 +97,8 @@ When a fact here stops being true, change it or delete it.
 - **HEAT4 + N3 is the served default (owner, 2026-09-27, #251).** The worker
   defaults to the HEAT4 engine: released N3 fp32 at 800 ms, the HEAT4 ASR in
   int8 (a pre-quantized artifact), up to eight speakers with four
-  recognized at once, **one session per 16-core VM** (two lagged to 21.5 s on
-  the fleet), MT only. The playground asks for eight (control
+  recognized at once, one session per worker (two workers per VM since #259,
+  below), MT only. The playground asks for eight (control
   `PLAYGROUND_SPEAKERS`, play `NEXT_PUBLIC_PLAYGROUND_MAX_SPEAKERS`, both
   default 8). A worker on the old `dicon` engine refuses a `speakers_8`
   grant, so a rollback sets both variables to 2 first. (DECISIONS: "2026-09-27 — HEAT4 with N3 is the served default…";
@@ -119,17 +119,18 @@ When a fact here stops being true, change it or delete it.
   image `cun` from core `28da53e`, deployment `sr259-cun`: dense N3 CPU
   attention, cached ASR positions, logits argmax, the label loop's CPU exit,
   early full-cohort collection, HEAT4 N3 FIFO 192 / update 200. On the fleet
-  one session keeps real time; two do not through the service yet (#259), so
-  one session per VM stands. Rollback: image `cum`, then `cuk`
-  (OPERATING_WINDOW). (DECISIONS: "2026-09-28 — The optimised CPU
-  pipeline ships, with FIFO 192…") **Two 8-core HEAT4 workers per VM
-  (`workersPerVm=2`, `workerCores=8`) may become the served layout** if a
-  fleet test passes every REVIEW-3 gate (each of two sessions: lag slope
-  ≤0.001 s/s, final-minute median ≤ first-minute + 0.25 s, queue p99 ≤1 s,
-  ≥15% headroom) and 8-core word quality is within the thread-count noise
-  (met on Slurm, 2026-09-28); otherwise one session per VM stays. (DECISIONS:
-  "2026-09-28 — N3 stays fp32; two 8-core HEAT4 workers per VM may be served
-  if they pass the gates")
+  (DECISIONS: "2026-09-28 — The optimised CPU pipeline ships, with FIFO
+  192…") **Two HEAT4 sessions per VM are served since 2026-09-28 (#259):**
+  two 8-core workers per F16als_v6, one session each, N3 fp32 (owner goal
+  "two sessions per vm heat4 and n3, f32 if possible"; conditional approval
+  of 2×8). Image `cup` (core `1cdc2ba`), deployment `sr259-2x8-cup`, template
+  defaults `workersPerVm=2`, `workerCores=8` (core `247ef37`). Fleet test:
+  two concurrent 600 s sessions flat (slope ±0.0001 s/s, p99 ≤1.11 s, 42–43%
+  headroom; AZURE_VALIDATION §37). Two sessions sharing one 16-core worker
+  fell behind, which is why the worker refuses that. Rollback: `cun` as one
+  16-core worker, then `cum`, `cuk` (OPERATING_WINDOW). Residual: #82.
+  (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
+  stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
   the publish job once. Both are done. (DECISIONS: "2026-09-17 — #43: the owner
   authorizes the orchestrator to run the activation script")
