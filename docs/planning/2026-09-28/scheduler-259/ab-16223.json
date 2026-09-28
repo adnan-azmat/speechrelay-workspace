@@ -1,0 +1,130 @@
+[
+ {
+  "phase": 0.0,
+  "arm": "old",
+  "order": 1,
+  "engine_s_per_stream_s": 1.272,
+  "n3_s": 47.2,
+  "encoder_s": 90.1,
+  "decoder_s": 10.85,
+  "process_calls": 376,
+  "slopes": [
+   0.362,
+   0.363
+  ],
+  "label_loop_cpu_exit": false,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.0,
+  "arm": "new",
+  "order": 2,
+  "engine_s_per_stream_s": 1.185,
+  "n3_s": 45.4,
+  "encoder_s": 84.3,
+  "decoder_s": 7.93,
+  "process_calls": 376,
+  "slopes": [
+   0.226,
+   0.226
+  ],
+  "label_loop_cpu_exit": true,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.0,
+  "arm": "new",
+  "order": 3,
+  "engine_s_per_stream_s": 1.165,
+  "n3_s": 43.2,
+  "encoder_s": 84.8,
+  "decoder_s": 7.36,
+  "process_calls": 376,
+  "slopes": [
+   0.183,
+   0.183
+  ],
+  "label_loop_cpu_exit": true,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.0,
+  "arm": "old",
+  "order": 4,
+  "engine_s_per_stream_s": 1.168,
+  "n3_s": 42.6,
+  "encoder_s": 84.0,
+  "decoder_s": 9.31,
+  "process_calls": 376,
+  "slopes": [
+   0.227,
+   0.227
+  ],
+  "label_loop_cpu_exit": false,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.16,
+  "arm": "old",
+  "order": 1,
+  "engine_s_per_stream_s": 1.312,
+  "n3_s": 51.0,
+  "encoder_s": 90.5,
+  "decoder_s": 10.04,
+  "process_calls": 384,
+  "slopes": [
+   0.369,
+   0.369
+  ],
+  "label_loop_cpu_exit": false,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.16,
+  "arm": "new",
+  "order": 2,
+  "engine_s_per_stream_s": 1.263,
+  "n3_s": 49.6,
+  "encoder_s": 88.7,
+  "decoder_s": 7.49,
+  "process_calls": 383,
+  "slopes": [
+   0.301,
+   0.302
+  ],
+  "label_loop_cpu_exit": true,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.16,
+  "arm": "new",
+  "order": 3,
+  "engine_s_per_stream_s": 1.288,
+  "n3_s": 52.0,
+  "encoder_s": 89.3,
+  "decoder_s": 7.51,
+  "process_calls": 383,
+  "slopes": [
+   0.319,
+   0.32
+  ],
+  "label_loop_cpu_exit": true,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ },
+ {
+  "phase": 0.16,
+  "arm": "old",
+  "order": 4,
+  "engine_s_per_stream_s": 1.264,
+  "n3_s": 49.4,
+  "encoder_s": 87.2,
+  "decoder_s": 9.54,
+  "process_calls": 384,
+  "slopes": [
+   0.324,
+   0.326
+  ],
+  "label_loop_cpu_exit": false,
+  "cpu": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz"
+ }
+]

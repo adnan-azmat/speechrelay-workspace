@@ -3,8 +3,10 @@
 Owner request: reduce N3's CPU use without hurting accuracy or latency, then
 look for similar savings in the rest of the pipeline. Advisory by Codex
 gpt-6-astra (`REPORT.md` for N3, `REPORT-2.md` for the rest); experiments run
-by the orchestrator on Slurm (Intel Xeon cluster nodes, never Azure). Research
-code only: nothing in `dicon_serve` changed. `summarize.py` writes
+by the orchestrator on Slurm (Intel Xeon cluster nodes, never Azure). This is
+the experiment record as of its writing; the change later shipped (core
+`6c63d5d`, #258) and was measured on the fleet (`../fleet-258/`), and Astra's
+review corrected some claims below (`review-3/REVIEW-3.md`). `summarize.py` writes
 `summary.json` from `/home3/adnan/exp/{n3,asr}-efficiency-20260928/`.
 
 ## What was tested
@@ -31,7 +33,7 @@ code only: nothing in `dicon_serve` changed. `summarize.py` writes
 |---|---|---|---|---|---|---|
 | today (eager flex) | 0.475 | 0.826 | 31.64% | 21.58% | 3.24 / 8.09 s | — |
 | **sdpa** | **0.194 (−59%)** | 0.530 | 31.64% | 21.58% | 2.96 / 5.10 s | 24/24 identical (max prob. diff 1.6e-4) |
-| **math** | **0.193 (−59%)** | 0.503 | 31.64% | 21.58% | 2.95 / 5.04 s | 24/24 identical (bit-identical probabilities) |
+| **math** | **0.193 (−59%)** | 0.503 | 31.64% | 21.58% | 2.95 / 5.04 s | 24/24 identical (probabilities identical to six decimals as saved) |
 
 At 8 cores (16073/16076/16079): N3 0.567 → 0.256 (sdpa) / 0.218 (math), pipeline
 RTF 0.933 → 0.615 / 0.504, identical words. Smoke 16071: `sdpa-compile` was
@@ -50,8 +52,10 @@ Eight-speaker clip (16081): 7 of 8 identities and 423 words both ways; N3
 | 8 cores, 1 session | 0.99, falls behind (slope 0.033) | **0.71, flat (p99 0.57 s)** |
 | 8 cores, 2 sessions | collapses | falls behind (36 s) |
 
-Word counts per session are identical between today and sdpa at every count.
-"s/s" is engine compute per second of audio summed over sessions.
+Word counts per session are identical between today and sdpa at every count
+(equal counts, not a transcript comparison). "s/s" is engine seconds per
+second of stream, all sessions together (not per summed audio second), with
+simulated real-time arrivals.
 
 **FIFO on sdpa, 16 cores** (16074/16077/16080; shards on 6132 and 6238R nodes,
 pairs in-job): FIFO 192 cuts N3 a further 8% (0.185 → 0.171); tcpWER 31.64 →

@@ -1,0 +1,14 @@
+Enable succeeded: 
+[stdout]
+== dicon-serve-0
+{"timestamp":"2026-09-28T09:40:19Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"HEAT4","diarizer":"nvidia/Nemotron-3-Diarization","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":1.6,"max_asr_batch_rows":2,"enrollment_cache_entries":0,"target_prefill_
+{"timestamp":"2026-09-28T09:40:56Z","level":"info","event":"session.created","session_id":"f796b7d53686451f962156515f4552bf","request_id":"cc65a152e36244bbba3c1e87d21633f3","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T09:50:58Z","level":"info","event":"session.completed","session_id":"f796b7d53686451f962156515f4552bf","reason":"end_of_stream","audio_seconds":600.0,"finalization_seconds":1.294,"partials_coalesced":0,"slow_consumer":false}
+-- dicon-serve-0 totals
+      1 "event":"session.completed"
+      1 "event":"session.created"
+      1 "event":"worker.ready"
+      3 "level":"info"
+
+[stderr]
+

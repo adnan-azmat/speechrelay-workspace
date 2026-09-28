@@ -1,0 +1,7 @@
+Enable succeeded: 
+[stdout]
+served worker: running healthy
+DICON_THREADS=16
+
+[stderr]
+

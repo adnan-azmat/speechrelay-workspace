@@ -50,11 +50,13 @@ it started.
 
 - On the fleet's AMD CPU the optimised pipeline runs one session with room to
   spare (0.53 of 1.0) and the engine alone can just carry two (0.92).
-- **Through the real service, two sessions do not hold**: the scheduler,
-  WebSocket handling and sessions that are not aligned to the same chunk add
-  work the lockstep test does not see. Keep one session per VM.
-- The AMD EPYC 9V74 needs more compute per session than the cluster's Xeon
-  6336Y (0.53 against about 0.40 for one session), so Intel-only capacity
-  results overstate the fleet.
+- **Through the real service, two sessions do not hold.** The cause is a
+  hypothesis tested in #259 (REVIEW-3 §3): serialized pushes build a backlog
+  the scheduler's queue metric does not see, unaligned sessions split model
+  batches, and every batch waited 8 ms. Keep one session per VM.
+- One session took 0.53 s per second here and about 0.40 on the cluster's
+  Xeon 6336Y, but workload length, profile and harness also differed, so this
+  is not a clean hardware comparison. The lockstep figures are simulated
+  real-time arrivals, not paced audio.
 
 Nothing here is a published capacity or latency figure.
