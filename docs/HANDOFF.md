@@ -1,7 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-27** (UTC; nineteenth session: #253, #252 and #254
-done and closed; #255 and #256 measured on the cluster).
+Last updated: **2026-09-28** (UTC; nineteenth session: #253, #252 and #254
+done and closed; #255 and #256 measured on the cluster; follow-up the next
+day: N3 CPU efficiency, #258 filed).
 
 ## Maintenance contract
 
@@ -42,6 +43,13 @@ Latest comments: session 19 on #252, #253, #254, #256 (closed), #255
   the regional vCPU quota (20) fits one 16-core worker. **Owner: stay on CPU;
   GPU decided later.** Closed.
 
+- **N3 CPU efficiency (2026-09-28, owner request; #258).** Served N3 spends
+  most of its CPU in eager FlexAttention. Plain-matmul or SDPA attention cuts
+  N3 by 59% with identical words (24/24 windows) and lets **two HEAT4 sessions
+  keep real time on 16 Intel cores** (whole node), or one on 8. Advisory by
+  Codex gpt-6-astra; receipt `docs/planning/2026-09-28/n3-efficiency/`. Not on
+  the fleet's AMD CPU yet; nothing in serving changed.
+
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, #255/#256 receipts, #252/#253 evidence |
@@ -59,18 +67,25 @@ repositories. CI green on every HEAD in the table (doctor probe at close).
 
 ## Next session
 
-Size: big, three tasks, all in the key store's fence and recovery code and one
-docs follow-up. No owner input needed for them.
+Size: big, four tasks: the N3 serving change first (largest win found), then
+the key store's fence and recovery code and one docs follow-up. No owner input
+needed to start them.
 
-1. **#217: the five untested acceptance items** listed in its session 18
+1. **#258: serve N3 attention as plain matmuls (or SDPA) on the CPU path.**
+   Keep every served default; pin probabilities against eager FlexAttention on
+   recorded inputs (bit-identical for the math path; `run/n3patch.py` is the
+   research version). Push, roll the image out, then in a fleet window measure
+   one and two ≥10-minute sessions on one F16als_v6. Two sessions per VM stays
+   the owner's decision after that evidence.
+2. **#217: the five untested acceptance items** listed in its session 18
    comment (COMMIT-ack ambiguity through a driver proxy, activation failure and
    response loss on the token route, idempotency note, no-secret assertions on
    every failure boundary, deletion whose store revocation fails). Offline in
    `speechrelay-control`; each test run against the old code first.
-2. **#218: the three untested items** (fairness under repeated revocation
+3. **#218: the three untested items** (fairness under repeated revocation
    failure, replay after a crash between store revoke and state save, no-secret
    assertion over the repair pass's logs). Same files as #217, so do it second.
-3. **#257: docs protocol pages for HEAT4.** Speaker scopes and counts per engine
+4. **#257: docs protocol pages for HEAT4.** Speaker scopes and counts per engine
    from core `docs/API.md` and the vendored contract (`speakers_8`, 1–8 under
    HEAT4, what `auto` means); fix `docs/API.md` first if it is stale. Update
    `tests/protocol-parity.test.ts`. Screenshots at 375/768/1440.
