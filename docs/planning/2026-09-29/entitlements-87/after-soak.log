@@ -1,0 +1,5 @@
+2026-09-28T18:03:47.277Z token {"ok":true,"store_content":true}
+2026-09-28T18:03:47.802Z transcriptions-ts-mode {"status":400,"body":"{\"error\":{\"code\":\"validation\",\"message\":\"heat4 supports mt_asr only\",\"retryable\":false}}"}
+2026-09-28T18:03:47.880Z transcriptions-nine-speakers {"status":400,"body":"{\"error\":{\"code\":\"validation\",\"message\":\"expected_num_speakers must be auto or 1..8\",\"retryable\":false}}"}
+2026-09-28T18:03:47.951Z metrics-admin {"status":403,"body":"{\"error\":{\"code\":\"forbidden\",\"message\":\"token lacks required scope\",\"retryable\":false}}"}
+2026-09-28T18:03:48.022Z metadata-admin {"status":403,"body":"{\"error\":{\"code\":\"forbidden\",\"message\":\"token lacks required scope\",\"retryable\":false}}"}

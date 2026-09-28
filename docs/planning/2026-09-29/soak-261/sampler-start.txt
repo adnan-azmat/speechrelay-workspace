@@ -1,0 +1,12 @@
+Enable succeeded: 
+[stdout]
+/usr/bin/python3
+started; lines: 2
+1790614974 w0=0/0/0/0 w1=0/0/0/0 A=0/0.0/0.0 B=0/0.0/0.0 c0=0.00 c1=0.00 o=0.01 top=
+1790614979 w0=0/0/0/0 w1=0/0/0/0 A=0/0.0/0.0 B=0/0.0/0.0 c0=0.00 c1=0.00 o=0.00 top=
+Mon 2026-09-28 17:07:09 UTC 4min 7s left  Mon 2026-09-28 17:02:09 UTC 52s ago      dicon-content-ship.timer       dicon-content-ship.service
+Mon 2026-09-28 17:07:09 UTC 4min 7s left  Mon 2026-09-28 17:02:09 UTC 52s ago      dicon-usage-ship.timer         dicon-usage-ship.service
+Tue 2026-09-29 17:02:09 UTC 23h left      Mon 2026-09-28 17:02:09 UTC 52s ago      dicon-content-reap.timer       dicon-content-reap.service
+
+[stderr]
+

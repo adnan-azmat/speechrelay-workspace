@@ -1,0 +1,63 @@
+Enable succeeded: 
+[stdout]
+session_id":"16077e7ec8b347cab784d0bdad85e1fe","request_id":"ac59d50977754600a3c464e15ea5205a","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-28T17:00:52Z","level":"info","event":"session.completed","session_id":"16077e7ec8b347cab784d0bdad85e1fe","reason":"cancelled","audio_seconds":0.0,"finalization_seconds":null,"partials_coalesced":0,"
+{"timestamp":"2026-09-28T17:03:29Z","level":"info","event":"session.created","session_id":"adaf27b3d1da4bebb50a4edb6dda977a","request_id":"9a14d4bf7d63458390bbd9a41db5207d","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T18:03:31Z","level":"info","event":"session.completed","session_id":"adaf27b3d1da4bebb50a4edb6dda977a","reason":"end_of_stream","audio_seconds":3600.0,"finalization_seconds":1.448,"partials_coales
+== dicon-serve-1
+{"timestamp":"2026-09-28T17:00:48Z","level":"info","event":"session.created","session_id":"60fb4e43adaa40708292d56cccd42395","request_id":"3ee52cb7a2414d35b626e6c945ae2f06","mode":"mt_asr","expected_num_speakers":2}
+{"timestamp":"2026-09-28T17:00:53Z","level":"info","event":"session.completed","session_id":"60fb4e43adaa40708292d56cccd42395","reason":"cancelled","audio_seconds":0.0,"finalization_seconds":null,"partials_coalesced":0,"
+{"timestamp":"2026-09-28T17:03:29Z","level":"info","event":"session.created","session_id":"7fdc86ae61624800a2671ac966347d9e","request_id":"d4f6644b96e14d338bc5b573350a6b44","mode":"mt_asr","expected_num_speakers":8}
+{"timestamp":"2026-09-28T18:03:31Z","level":"info","event":"session.completed","session_id":"7fdc86ae61624800a2671ac966347d9e","reason":"end_of_stream","audio_seconds":3600.0,"finalization_seconds":1.516,"partials_coales
+== ship units (epoch unit event)
+1790614933 systemd[1]: dicon-content-ship.service: Deactivated
+1790614933 systemd[1]: Finished Ship
+1790614933 systemd[1]: dicon-usage-ship.service: Deactivated
+1790614933 systemd[1]: Finished Ship
+1790615246 systemd[1]: dicon-content-ship.service: Deactivated
+1790615246 systemd[1]: Finished Ship
+1790615247 systemd[1]: dicon-usage-ship.service: Deactivated
+1790615247 systemd[1]: Finished Ship
+1790615546 systemd[1]: dicon-content-ship.service: Deactivated
+1790615546 systemd[1]: Finished Ship
+1790615546 systemd[1]: dicon-usage-ship.service: Deactivated
+1790615546 systemd[1]: Finished Ship
+1790615852 systemd[1]: dicon-usage-ship.service: Deactivated
+1790615852 systemd[1]: Finished Ship
+1790615852 systemd[1]: dicon-content-ship.service: Deactivated
+1790615852 systemd[1]: Finished Ship
+1790616207 systemd[1]: dicon-content-ship.service: Deactivated
+1790616207 systemd[1]: Finished Ship
+1790616207 systemd[1]: dicon-usage-ship.service: Deactivated
+1790616207 systemd[1]: Finished Ship
+1790616566 systemd[1]: dicon-usage-ship.service: Deactivated
+1790616566 systemd[1]: Finished Ship
+1790616566 systemd[1]: dicon-content-ship.service: Deactivated
+1790616566 systemd[1]: Finished Ship
+1790616902 systemd[1]: dicon-content-ship.service: Deactivated
+1790616902 systemd[1]: Finished Ship
+1790616902 systemd[1]: dicon-usage-ship.service: Deactivated
+1790616902 systemd[1]: Finished Ship
+1790617218 systemd[1]: dicon-content-ship.service: Deactivated
+1790617218 systemd[1]: Finished Ship
+1790617218 systemd[1]: dicon-usage-ship.service: Deactivated
+1790617218 systemd[1]: Finished Ship
+1790617526 systemd[1]: dicon-usage-ship.service: Deactivated
+1790617526 systemd[1]: Finished Ship
+1790617526 systemd[1]: dicon-content-ship.service: Deactivated
+1790617526 systemd[1]: Finished Ship
+1790617886 systemd[1]: dicon-content-ship.service: Deactivated
+1790617886 systemd[1]: Finished Ship
+1790617886 systemd[1]: dicon-usage-ship.service: Deactivated
+1790617886 systemd[1]: Finished Ship
+1790618246 systemd[1]: dicon-content-ship.service: Deactivated
+1790618246 systemd[1]: Finished Ship
+1790618246 systemd[1]: dicon-usage-ship.service: Deactivated
+1790618246 systemd[1]: Finished Ship
+1790618552 systemd[1]: dicon-usage-ship.service: Deactivated
+1790618552 systemd[1]: Finished Ship
+1790618553 systemd[1]: dicon-content-ship.service: Deactivated
+1790618553 systemd[1]: Finished Ship
+
+[stderr]
+

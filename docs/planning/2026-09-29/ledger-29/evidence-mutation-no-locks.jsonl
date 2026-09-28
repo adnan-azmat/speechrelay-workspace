@@ -1,0 +1,2 @@
+{"scenario":"lifetime_pair","version":"18.4","earlier":201,"waiting":[],"secondFinishedWhileFirstHeld":true,"bodies":[{"status":201,"token":true,"error":null},{"status":201,"token":true,"error":null}],"issued":3,"notReleased":3,"reservedSeconds":900}
+{"scenario":"daily_pair","version":"18.4","earlier":201,"waiting":[],"secondFinishedWhileFirstHeld":true,"bodies":[{"status":429,"token":false,"error":"playground_grant_limit"},{"status":201,"token":true,"error":null}],"issued":2,"notReleased":2,"reservedSeconds":600}

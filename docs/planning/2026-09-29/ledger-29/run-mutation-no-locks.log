@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-control
+
+ ❯ tests/ledger-evidence.test.ts (2 tests | 2 failed) 404ms
+     × lifetime: two requests at once with room for one more grant issue exactly one 221ms
+     × daily: two requests at once with one grant left today issue exactly one 181ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ledger-evidence.test.ts > #29 on a real Postgres > lifetime: two requests at once with room for one more grant issue exactly one
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/ledger-evidence.test.ts:241:47
+    239|     await record("lifetime_pair", { version, earlier: earlier!.status,…
+    240|     expect(earlier!.status).toBe(201);
+    241|     expect(pair.secondFinishedWhileFirstHeld).toBe(false);
+       |                                               ^
+    242|     expect(pair.waiting).toHaveLength(1);
+    243|     expect(pair.bodies.map((b) => b.status).sort()).toEqual([201, 403]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ledger-evidence.test.ts > #29 on a real Postgres > daily: two requests at once with one grant left today issue exactly one
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/ledger-evidence.test.ts:260:47
+    258|     await record("daily_pair", { version, earlier: earlier!.status, ..…
+    259|     expect(earlier!.status).toBe(201);
+    260|     expect(pair.secondFinishedWhileFirstHeld).toBe(false);
+       |                                               ^
+    261|     expect(pair.waiting).toHaveLength(1);
+    262|     expect(pair.bodies.map((b) => b.status).sort()).toEqual([201, 429]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  01:07:15
+   Duration  1.44s (transform 217ms, setup 0ms, import 915ms, tests 404ms, environment 0ms)
+

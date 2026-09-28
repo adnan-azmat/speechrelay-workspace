@@ -53,6 +53,12 @@ When a fact here stops being true, change it or delete it.
   session") (unverified 2026-09-17: the 2026-09-15 push entry lists "creating or
   changing cloud resources" as outside the push permission; this separate grant
   was not revoked, but confirm with the owner before a real deploy.)
+- **#45 restore drill (owner, 2026-09-28):** one throwaway Neon branch of
+  production at a past point in time, read-only checks including one
+  read-only `scanKeyInventory` listing, runbook, and the branch deleted in the
+  same session. The API key is in `~/.config/speechrelay/neon` (mode 600).
+  Nothing else in Neon. (DECISIONS: "2026-09-28 — #45: a restore drill on a
+  throwaway Neon branch comes next")
 - **Still an explicit ask:** Vercel paid tiers, Neon, DNS writes and any other
   spending. The 2026-09-07 DMARC authorization covered the `_dmarc` TXT record
   only. (DECISIONS: "Standing authorizations for future sessions"; "2026-09-07,
@@ -133,9 +139,14 @@ When a fact here stops being true, change it or delete it.
   `sr82-cuq`, the template default):** nginx shares its `least_conn` counters
   in a zone, and a full worker refuses the ingress's marked `/v1/stream`
   upgrade with 503 so nginx tries the other worker; the unmarked last try
-  still gives the client `overload` and 1013. `cup` is its rollback. A
-  3600 s pair on 2×8 (#261, open) did not drift and kept its words, but one
-  session had four unexplained lag stalls of 17–29 s (AZURE_VALIDATION §38).
+  still gives the client `overload` and 1013. `cup` is its rollback. **Two
+  concurrent 3600 s sessions on 2×8 pass every gate (#261 closed
+  2026-09-28)** with the client on a compute node: lag p50 0.69 s, slope
+  +0.00002 s/s, no stall over 5 s, #245's word rule in every bucket
+  (workspace `docs/planning/2026-09-29/soak-261/`). The first run's 17–29 s
+  stalls (client on the login node) did not recur. Worker 0 bumps to
+  1.5–2.4 s at every 5-minute ship run, because the ship units load the model
+  stack (#265).
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -521,6 +532,11 @@ When a fact here stops being true, change it or delete it.
   alone. (DECISIONS: "2026-09-07, owner decisions taken at the end of the sixth
   session")
 
+- **#99 and #87 closed 2026-09-28 on audited evidence.** #87's refusals and
+  ownership checks were seen live on `cuq` over all three creation transports
+  (workspace `docs/planning/2026-09-29/entitlements-87/`). #99's one residual,
+  the blob-version cleanup behind "erased within 10 days", is #263 (observable
+  from 2026-10-07).
 - **The playground launch bar is met (2026-09-24):** storage is proven live
   and the owner-approved legal rewrite is published (www `e2fda34`, with
   control `8469af8` and play `9d1901d` for the consent lines). Its
@@ -651,7 +667,12 @@ When a fact here stops being true, change it or delete it.
   The repair revokes in the order it lists keys (longest due first) and a
   deletion whose store revocation failed is carried on by the daily sweep's
   finalization, which records the content intents itself (control `ea53dd6`,
-  #218 closed). Issuance has no idempotency key yet (control `docs/TRAPS.md`;
+  #218 closed). **Playground issuance serialises per identity (#29 closed
+  2026-09-28):** on a real Postgres, two requests at once wait on the user
+  row lock, or on the ledger `for update` without it, and never reserve past
+  the lifetime or daily limit; with both locks removed the lifetime is
+  overdrawn (workspace `docs/planning/2026-09-29/ledger-29/`). Redemption
+  across worker VMs is #264. Issuance has no idempotency key yet (control `docs/TRAPS.md`;
   #262, blocked until API issuance opens). **#217 closed 2026-09-28** on
   real-Postgres evidence: a COMMIT the server refuses and a lost COMMIT
   acknowledgement never publish a key, and deletion and activation serialise

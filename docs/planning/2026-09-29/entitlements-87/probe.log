@@ -1,0 +1,19 @@
+2026-09-28T17:00:45.705Z token {"kind":"exempt","status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-28T17:00:45.825Z retention {"kind":"limited","status":200,"body":{"surface":"playground","retention_seconds":0}}
+2026-09-28T17:00:46.205Z token {"kind":"limited","status":201,"store_content":false}
+2026-09-28T17:00:46.306Z retention {"kind":"limited","status":200,"body":{"surface":"playground","retention_seconds":2592000}}
+2026-09-28T17:00:46.679Z ws-ts-mode {"http":101,"frames":[{"type":"error","code":"validation","retryable":false,"message":"session creation failed"},{"close":4400,"reason":""}]}
+2026-09-28T17:00:47.261Z post-ts-mode {"http":400,"body":"{\"error\":{\"code\":\"validation\",\"message\":\"heat4 supports mt_asr only\",\"retryable\":false}}"}
+2026-09-28T17:00:47.533Z ws-nine-speakers {"http":101,"frames":[{"type":"error","code":"validation","retryable":false,"message":"session creation failed"},{"close":4400,"reason":""}]}
+2026-09-28T17:00:47.612Z post-nine-speakers {"http":422,"body":"{\"error\":{\"code\":\"validation\",\"message\":\"request validation failed\",\"retryable\":false,\"details\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"expected_num_speakers\"],\"msg\":\"Input should be 'auto', 1, 2, 3, 4, 5, 6, 7 or 8\"}]}}"}
+2026-09-28T17:00:48.532Z ws-store-without-scope {"http":101,"frames":[{"type":"error","code":"forbidden","retryable":false,"message":"session creation failed"},{"close":4400,"reason":""}]}
+2026-09-28T17:00:48.621Z post-store-without-scope {"http":403,"body":"{\"error\":{\"code\":\"forbidden\",\"message\":\"token is not entitled to content retention\",\"retryable\":false}}"}
+2026-09-28T17:00:49.423Z held {"frames":[{"type":"session.accepted","session_id":"60fb4e43adaa40708292d56cccd42395"}]}
+2026-09-28T17:00:49.518Z post-create {"http":200,"session_id":"16077e7ec8b347cab784d0bdad85e1fe"}
+2026-09-28T17:00:49.973Z attach-other-account {"http":403,"body":""}
+2026-09-28T17:00:49.973Z attach-unknown {"http":403,"body":""}
+2026-09-28T17:00:49.973Z attach-identical true
+2026-09-28T17:00:50.410Z resume-other-account {"http":101,"frames":[{"type":"error","code":"validation","retryable":false,"message":"session resume is disabled on this worker","session_id":"16077e7ec8b347cab784d0bdad85e1fe"},{"close":4400,"reason":"session resume is disabled on this worker"}]}
+2026-09-28T17:00:50.410Z resume-unknown {"http":101,"frames":[{"type":"error","code":"validation","retryable":false,"message":"session resume is disabled on this worker","session_id":"00000000000000000000000000000000"},{"close":4400,"reason":"session resume is disabled on this worker"}]}
+2026-09-28T17:00:50.411Z resume-identical true
+2026-09-28T17:00:52.146Z attach-owner {"http":101,"frames":[]}

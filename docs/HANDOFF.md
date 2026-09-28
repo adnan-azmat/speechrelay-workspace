@@ -1,8 +1,9 @@
 # Handoff
 
-Last updated: **2026-09-29** (UTC; twenty-first session: #82 fixed and live on
-image `cuq`, #217 closed on real-Postgres evidence, #261's 3600 s soak run and
-left open for its stalls).
+Last updated: **2026-09-28** (UTC; twenty-second session. Its local date was
+2026-09-29, which names its evidence folder `docs/planning/2026-09-29/`.
+#261, #87, #29 and #99 closed; the owner chose the #45 restore drill and a
+history UX review for next).
 
 ## Maintenance contract
 
@@ -13,93 +14,90 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 21 on #82 and #217 (both closed), #261
-(`status:ready`), #87, #29 and #99 (all now `status:ready`), and #262 (new,
-blocked until API issuance opens).
+Latest comments: session 22 on #261, #87, #29 and #99 (all closed) and on #45
+(now `status:ready`). New issues: #263 (blocked to 2026-10-07), #264
+(blocked), #265, #266 and #267 (ready).
 
-- **#82 closed: a full worker's upgrade is retried on the other worker.**
-  Image `cuq` (core `2872cfc`, CI run 36433954230), deployment `sr82-cuq`,
-  now the template default (core `152a150`). nginx shares its `least_conn`
-  counters in a zone. A full worker refuses the ingress's marked `/v1/stream`
-  upgrade with 503, and the unmarked last try keeps the `overload` frame.
-  Live: 20/20 burst connects admitted, 10 per worker; with both workers full
-  a client still gets `overload` + 1013 and `/ready` stays 200
-  (AZURE_VALIDATION §38; workspace `docs/planning/2026-09-28/burst-82/`).
-- **#261 open.** Two concurrent 3600 s HEAT4 sessions on 2×8: no drift, words
-  intact (the #245 rule passes), `memory.peak` 1.90/2.00 GB. But session 0 had
-  four lag stalls of 17–29 s (p99 24 s) and settled near 1.6 s against 1.0 s
-  for session 1, and the first/final-minute gate fails for both. The cause is
-  not established (`soak-261/`). The client ran on the login node.
-- **#217 closed.** On a local Postgres 18.4 through the real `pg` driver:
-  - a COMMIT the server refuses, or whose acknowledgement is lost, never
-    publishes a key;
-  - deletion and activation wait on the user lock in both orders (seen in
-    `pg_stat_activity`), and deletion wins.
-  The harness is reusable (`docs/planning/2026-09-28/pg-217/`). Idempotency
-  moved to #262.
-- Window 14:25:11Z–16:37:53Z (2 h 12.7 min, about $1.50; it included an owner
-  demo), closed, probe closed: pass. Capacity 0/0.
+- **#261 closed.** Two concurrent 3600 s HEAT4 sessions on 2×8 pass every
+  gate with the client on a compute node: lag p50 0.69 s, slope +0.00002 s/s,
+  no stall over 5 s (AZURE_VALIDATION §39; `docs/planning/2026-09-29/soak-261/`).
+  Worker 0 bumps to 1.5–2.4 s at every 5-minute ship run (#265).
+- **#87 closed.** Refusals on all three creation transports, cross-account
+  attach identical to an unknown id, admin 403, all live on `cuq`
+  (`entitlements-87/`).
+- **#29 closed.** Issuance serialises per identity on a real Postgres; the
+  lock-free mutation overdraws (`ledger-29/`). Cross-VM redemption is #264.
+- **#99 closed** on an audit of every acceptance item. The blob-version
+  cleanup residual is #263.
+- Window 16:56:55Z–18:10:15Z (1 h 13 min, about $0.83), closed ingress
+  first, probe closed: pass. Capacity 0/0.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, `burst-82/`, `soak-261/`, `pg-217/` |
-| dicon_serve | `152a150` | #82 `2872cfc`; `cuq` pin, AZURE_VALIDATION §38, traps |
+| workspace | session record commit | handoff, records, `docs/planning/2026-09-29/` |
+| dicon_serve | `e5a7064` | `2336ad6` soak client records session ids; DECISIONS, AZURE_VALIDATION §39, run-command trap |
 | speechrelay-www | `bf8541a` | unchanged |
 | speechrelay-docs | `e581f2a` | unchanged |
 | speechrelay-play | `6ed35e8` | unchanged |
-| speechrelay-control | `ea53dd6` | unchanged (#217 evidence ran against it) |
+| speechrelay-control | `ea53dd6` | unchanged (#29 evidence ran against it) |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core 856 passed / 16 skipped, ruff, deploy assets 63 PASS.
-CI results at close are in the doctor probe.
+Local checks at these HEADs: core ruff, text hygiene, docs-capacity and
+governance tests (31 passed). The full core suite was not rerun (only a script
+and docs changed); CI results are in the doctor probe.
 
 ## Next session
 
-Size: big, four tasks. No owner input needed to start them. #87 and #261 share
-one fleet window (about $1).
+Size: medium, four tasks. #45 needs the owner's Neon key file; the other
+three need nothing from the owner. #265, #266 and #267 share one fleet window
+(about $1).
 
-1. **#261: rerun the 3600 s pair and find session 0's stalls.**
-   - Run the client from a Slurm compute node, not the login node.
-   - Record which worker each session lands on.
-   - Sample both workers' metrics every 30 s (queue delay, batch seconds,
-     active sessions) and `docker stats`.
-   - Line each stall up with the host's 5-minute ship timers, to tell a
-     worker stall from a tunnel or client one.
-   Fix or explain the stalls, then close or narrow.
-2. **#87: live negative checks on `cuq`** in the same window: a TS create,
-   `store_content` without the scope, and a speaker count over the grant, each
-   seen as its error frame and close code. Then the cross-account attach and
-   resume check (`live.mjs cross`/`pair`). Check the acceptance and close, or
-   name the residual.
-3. **#29: reservation locking on a real Postgres** with the `pg-217` harness.
-   Two concurrent token requests for one non-exempt identity must serialise on
-   the ledger lock and never overdraw the lifetime or daily limit. Record
-   cross-VM redemption as the residual. Close or narrow.
-4. **#99: acceptance audit.** Check each item and #102–#109 against the
-   recorded evidence, then close or write the residual.
+1. **#45: restore drill on a throwaway Neon branch** (owner, 2026-09-28;
+   DECISIONS entry of that date). Read the key from
+   `~/.config/speechrelay/neon` into `NEON_API_KEY`, never printed; if the
+   file is missing, ask the owner and do the others first. One branch of
+   production at a past point in time. Time the restore. Read-only checks:
+   migration level, row counts, and ledger/grants against one read-only
+   `scanKeyInventory`. Write the runbook from what ran, then delete the branch
+   and confirm it is gone. Nothing else in Neon.
+2. **#265: ship units without the model stack.** Import the pipeline lazily
+   in `dicon_serve/cli.py`; measure one ship run's CPU before and after; keep
+   `--tmpfs /tmp`. New image through CI publish, worker-tier deploy at ingress
+   0 (what-if against `sr82-cuq` first). In the window, `host_sampler.py`
+   must show no worker-0 bump at ship times.
+3. **#266: worker log capture keeps both containers.** One run-command per
+   container, large output fetched in pieces, totals first; prove it in the
+   same window by comparing line counts.
+4. **#267: production-grade UX review of stored sessions** (owner request).
+   Record → history → detail → download → delete → retention, with the
+   `speechrelay-ui` and `live-checks` skills, inspected screenshots at
+   375/768/1440 px and keyboard/focus checks, one live session in the same
+   window, and fixes for routine defects. Brand, legal and consent wording go
+   to the owner.
 
-**Safe alternate:** if no window can be opened, do #29 and #99 and leave #261
-and #87 for the next window.
+**Safe alternate:** without the Neon key file, do #265, #266 and #267. With no
+window possible, do #265's code and local measurement, #266's code, and
+#267's plan and fixture-based critique, marked as not live.
 
 ## Pending owner questions
 
 - None open. **Reminder every session (owner, 2026-09-25): #93 is parked**
   until the owner decides how to serve live traffic.
+- The owner saves the Neon API key to `~/.config/speechrelay/neon` (mode 600)
+  before the next session (agreed 2026-09-28).
 - Payments (merchant of record, #71) stay decided-later.
-- After these four tasks, the queue holds almost only owner-parked work
-  (#93, #248 cost, #91, #9). The next session's closing question should ask
-  what comes after.
 
 ## Live holds and prior-session evidence
 
 - **#93:** `status:blocked`, engineering go, parked by the owner.
 - **#217's fence** is relied on: never promote a control deployment older
-  than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No further scan or
-  store write is authorized.
+  than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No store write is
+  authorized; #45's grant allows one read-only listing only.
 - **Rollback:** `cup` (image before `cuq`) with the same template; the older
   chain is in `dicon_serve/docs/OPERATING_WINDOW.md`.
-- **#246 residual:** two sockets routed to different worker VMs each get a
-  session.
+- **#264:** two sockets on one token on different worker VMs each get a
+  session; not possible with one worker VM.
+- **#263:** observe the blob-version cleanup from 2026-10-07.
 - **#41 monitor** watches every window; scaling workers in before ingress
   mails "api down". #248 holds the rest of SR-050, parked on cost.
 - **Always-on hosting** is planning only

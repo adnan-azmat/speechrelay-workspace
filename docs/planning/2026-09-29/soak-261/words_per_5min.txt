@@ -1,0 +1,325 @@
+{
+ "scored_sessions": 2,
+ "unscored": [],
+ "pass": false,
+ "per_session": [
+  {
+   "session_index": 0,
+   "completed": true,
+   "audio_s": 3601.6,
+   "baseline_words_per_5min_0_25": {
+    "0": 156.4,
+    "1": 526.6
+   },
+   "buckets": [
+    {
+     "minutes": "0-5",
+     "labels": {
+      "speaker_0": 275,
+      "speaker_1": 626
+     },
+     "reference": {
+      "0": 129,
+      "1": 548
+     }
+    },
+    {
+     "minutes": "5-10",
+     "labels": {
+      "speaker_0": 342,
+      "speaker_1": 591
+     },
+     "reference": {
+      "0": 203,
+      "1": 483
+     }
+    },
+    {
+     "minutes": "10-15",
+     "labels": {
+      "speaker_0": 312,
+      "speaker_1": 578
+     },
+     "reference": {
+      "0": 188,
+      "1": 492
+     }
+    },
+    {
+     "minutes": "15-20",
+     "labels": {
+      "speaker_0": 349,
+      "speaker_1": 602
+     },
+     "reference": {
+      "0": 182,
+      "1": 530
+     }
+    },
+    {
+     "minutes": "20-25",
+     "labels": {
+      "speaker_0": 229,
+      "speaker_1": 673
+     },
+     "reference": {
+      "0": 80,
+      "1": 580
+     }
+    },
+    {
+     "minutes": "25-30",
+     "labels": {
+      "speaker_0": 353,
+      "speaker_1": 535
+     },
+     "reference": {
+      "0": 228,
+      "1": 432
+     }
+    },
+    {
+     "minutes": "30-35",
+     "labels": {
+      "speaker_0": 330,
+      "speaker_1": 563
+     },
+     "reference": {
+      "0": 208,
+      "1": 464
+     }
+    },
+    {
+     "minutes": "35-40",
+     "labels": {
+      "speaker_0": 320,
+      "speaker_1": 616
+     },
+     "reference": {
+      "0": 139,
+      "1": 550
+     }
+    },
+    {
+     "minutes": "40-45",
+     "labels": {
+      "speaker_0": 251,
+      "speaker_1": 644
+     },
+     "reference": {
+      "0": 134,
+      "1": 536
+     }
+    },
+    {
+     "minutes": "45-50",
+     "labels": {
+      "speaker_0": 372,
+      "speaker_1": 505
+     },
+     "reference": {
+      "0": 233,
+      "1": 407
+     }
+    },
+    {
+     "minutes": "50-55",
+     "labels": {
+      "speaker_0": 287,
+      "speaker_1": 599,
+      "speaker_2": 1
+     },
+     "reference": {
+      "0": 146,
+      "1": 560
+     }
+    },
+    {
+     "minutes": "55-60",
+     "labels": {
+      "speaker_0": 319,
+      "speaker_1": 608
+     },
+     "reference": {
+      "0": 152,
+      "1": 529
+     }
+    },
+    {
+     "minutes": "60-65",
+     "labels": {
+      "speaker_0": 1,
+      "speaker_1": 6,
+      "speaker_2": 1,
+      "unknown": 9
+     },
+     "reference": {
+      "0": 0,
+      "1": 17
+     }
+    }
+   ],
+   "failing_buckets": [],
+   "pass": true
+  },
+  {
+   "session_index": 1,
+   "completed": true,
+   "audio_s": 3601.6,
+   "baseline_words_per_5min_0_25": {
+    "0": 156.4,
+    "1": 526.6
+   },
+   "buckets": [
+    {
+     "minutes": "0-5",
+     "labels": {
+      "speaker_0": 275,
+      "speaker_1": 626
+     },
+     "reference": {
+      "0": 129,
+      "1": 548
+     }
+    },
+    {
+     "minutes": "5-10",
+     "labels": {
+      "speaker_0": 342,
+      "speaker_1": 591
+     },
+     "reference": {
+      "0": 203,
+      "1": 483
+     }
+    },
+    {
+     "minutes": "10-15",
+     "labels": {
+      "speaker_0": 312,
+      "speaker_1": 578
+     },
+     "reference": {
+      "0": 188,
+      "1": 492
+     }
+    },
+    {
+     "minutes": "15-20",
+     "labels": {
+      "speaker_0": 349,
+      "speaker_1": 602
+     },
+     "reference": {
+      "0": 182,
+      "1": 530
+     }
+    },
+    {
+     "minutes": "20-25",
+     "labels": {
+      "speaker_0": 229,
+      "speaker_1": 673
+     },
+     "reference": {
+      "0": 80,
+      "1": 580
+     }
+    },
+    {
+     "minutes": "25-30",
+     "labels": {
+      "speaker_0": 353,
+      "speaker_1": 535
+     },
+     "reference": {
+      "0": 228,
+      "1": 432
+     }
+    },
+    {
+     "minutes": "30-35",
+     "labels": {
+      "speaker_0": 330,
+      "speaker_1": 563
+     },
+     "reference": {
+      "0": 208,
+      "1": 464
+     }
+    },
+    {
+     "minutes": "35-40",
+     "labels": {
+      "speaker_0": 320,
+      "speaker_1": 616
+     },
+     "reference": {
+      "0": 139,
+      "1": 550
+     }
+    },
+    {
+     "minutes": "40-45",
+     "labels": {
+      "speaker_0": 251,
+      "speaker_1": 644
+     },
+     "reference": {
+      "0": 134,
+      "1": 536
+     }
+    },
+    {
+     "minutes": "45-50",
+     "labels": {
+      "speaker_0": 372,
+      "speaker_1": 505
+     },
+     "reference": {
+      "0": 233,
+      "1": 407
+     }
+    },
+    {
+     "minutes": "50-55",
+     "labels": {
+      "speaker_0": 287,
+      "speaker_1": 599,
+      "speaker_2": 1
+     },
+     "reference": {
+      "0": 146,
+      "1": 560
+     }
+    },
+    {
+     "minutes": "55-60",
+     "labels": {
+      "speaker_0": 319,
+      "speaker_1": 608
+     },
+     "reference": {
+      "0": 152,
+      "1": 529
+     }
+    },
+    {
+     "minutes": "60-65",
+     "labels": {
+      "speaker_0": 1,
+      "speaker_1": 6,
+      "speaker_2": 1,
+      "unknown": 9
+     },
+     "reference": {
+      "0": 0,
+      "1": 17
+     }
+    }
+   ],
+   "failing_buckets": [],
+   "pass": true
+  }
+ ]
+}

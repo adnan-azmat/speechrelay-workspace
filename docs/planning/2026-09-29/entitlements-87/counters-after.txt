@@ -1,0 +1,16 @@
+Enable succeeded: 
+[stdout]
+== 8000
+http 200
+dicon_entitlement_rejections_total 1.0
+dicon_session_ownership_rejections_total 1.0
+dicon_sessions_created_total 1.0
+dicon_active_sessions 0.0
+== 8001
+http 200
+dicon_entitlement_rejections_total 1.0
+dicon_sessions_created_total 1.0
+dicon_active_sessions 0.0
+
+[stderr]
+

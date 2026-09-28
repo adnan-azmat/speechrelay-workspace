@@ -1,0 +1,4 @@
+session 0 adaf27b3d1da4bebb50a4edb6dda977a on dicon-serve-0: close=1000 p50=0.69 p99=2.01 max=3.33 slope=+0.00002 (pass) first/final=0.66/0.72 (pass)
+  stalls over 5 s: 0
+session 1 7fdc86ae61624800a2671ac966347d9e on dicon-serve-1: close=1000 p50=0.69 p99=0.85 max=1.84 slope=+0.00002 (pass) first/final=0.66/0.72 (pass)
+  stalls over 5 s: 0
