@@ -33,7 +33,9 @@ ROOT = Path("/home3/adnan/exp/stack-efficiency-20260928")
 PREQUANT = "/home3/adnan/exp/heat4-int8-artifact-20260927/heat4_int8"
 EIGHT = "/home3/adnan/exp/heat4-integration-20260927/eight-120s.wav"
 name = f"asr-{a.asr_arm}-n3-{a.arm}-f{a.fifo}-u{a.update}" + ("-int8" if a.diar_int8 else "")
-output = ROOT / f"concurrent-{name}-c{a.cores}-{os.environ['SLURM_JOB_ID']}.json"
+# The session count is in the name: one process runs one count, and the
+# first version of this file let each count overwrite the last (job 16092).
+output = ROOT / f"concurrent-{name}-c{a.cores}-n{a.sessions[0]}-{os.environ['SLURM_JOB_ID']}.json"
 report = {
     "status": "failed", "arm": name, "cores": a.cores, "job_id": os.environ["SLURM_JOB_ID"],
     "node": os.uname().nodename,
