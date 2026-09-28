@@ -1,0 +1,30 @@
+{
+  "old": {
+    "rtf": 0.7820787056400959,
+    "tcpWER": 31.640385009215645,
+    "words_equal_old": 24,
+    "words_speaker_times_equal_fifo": 2,
+    "probabilities_equal_fifo_6dp": 0
+  },
+  "stack": {
+    "rtf": 0.5151282628865577,
+    "tcpWER": 31.640385009215645,
+    "words_equal_old": 24,
+    "words_speaker_times_equal_fifo": 2,
+    "probabilities_equal_fifo_6dp": 0
+  },
+  "fifo": {
+    "rtf": 0.4779710217585994,
+    "tcpWER": 31.189842310055294,
+    "words_equal_old": 5,
+    "words_speaker_times_equal_fifo": 24,
+    "probabilities_equal_fifo_6dp": 24
+  },
+  "served": {
+    "rtf": 0.45108289565671134,
+    "tcpWER": 31.189842310055294,
+    "words_equal_old": 5,
+    "words_speaker_times_equal_fifo": 24,
+    "probabilities_equal_fifo_6dp": 24
+  }
+}

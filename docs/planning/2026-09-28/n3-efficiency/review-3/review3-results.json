@@ -1,0 +1,293 @@
+{
+  "core_revision": "952b860",
+  "job_states": {
+    "16217": "COMPLETED",
+    "16218": "COMPLETED",
+    "16219": "COMPLETED"
+  },
+  "scheduler": [
+    {
+      "file": "/home3/adnan/exp/astra-review3-20260928/scheduler-direct-p0-w8-t16-16218.json",
+      "args": {
+        "mode": "direct",
+        "phase": 0,
+        "wait_ms": 8,
+        "threads": 16,
+        "seconds": 120
+      },
+      "status": "passed",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "process_s_per_stream_duration": 1.087163734602897,
+      "n3_s": 39.89287594566122,
+      "encoder_s": 78.5578486463055,
+      "decoder_s": 7.870775609277189,
+      "n3_forwards": 190,
+      "n3_mean_batch": 2.0,
+      "asr_forwards": 606,
+      "asr_mean_batch": 2.0,
+      "process_calls": 375,
+      "mean_work_sessions": 2.0,
+      "process_cpu_s": 2077.28317067,
+      "gap_s_including_idle": 0.007681914605200291,
+      "sessions": [
+        {
+          "index": 0,
+          "final_word_count": 404,
+          "attributed_final_sha256": "00c9c29663965e4a3c6072d74d4e0c0fe39ff2e9281b3f74eb4dae5ea9bf8e9f"
+        },
+        {
+          "index": 1,
+          "final_word_count": 351,
+          "attributed_final_sha256": "c7fb00e64a3f58e9222fdd7f6277f6608e141605bd1d49112cb0b9072e54927a"
+        }
+      ],
+      "queue_percentiles": null
+    },
+    {
+      "file": "/home3/adnan/exp/astra-review3-20260928/scheduler-scheduler-p0-w8-t16-16218.json",
+      "args": {
+        "mode": "scheduler",
+        "phase": 0,
+        "wait_ms": 8,
+        "threads": 16,
+        "seconds": 120
+      },
+      "status": "passed",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "process_s_per_stream_duration": 1.16347570309105,
+      "n3_s": 42.52454370772466,
+      "encoder_s": 83.1827585613355,
+      "decoder_s": 9.489034065511078,
+      "n3_forwards": 190,
+      "n3_mean_batch": 2.0,
+      "asr_forwards": 606,
+      "asr_mean_batch": 2.0,
+      "process_calls": 376,
+      "mean_work_sessions": 2.0,
+      "process_cpu_s": 2273.920151752,
+      "gap_s_including_idle": 5.226457914337516,
+      "sessions": [
+        {
+          "index": 0,
+          "final_word_count": 404,
+          "attributed_final_sha256": "00c9c29663965e4a3c6072d74d4e0c0fe39ff2e9281b3f74eb4dae5ea9bf8e9f",
+          "slope": 0.22054311885635677,
+          "lag_percentiles": {
+            "50": 11.459029107019305,
+            "95": 21.977933251697564,
+            "99": 22.479213182566312
+          },
+          "errors": 0,
+          "completed": true
+        },
+        {
+          "index": 1,
+          "final_word_count": 351,
+          "attributed_final_sha256": "c7fb00e64a3f58e9222fdd7f6277f6608e141605bd1d49112cb0b9072e54927a",
+          "slope": 0.22031765757563082,
+          "lag_percentiles": {
+            "50": 15.522216716585675,
+            "95": 22.403588921071957,
+            "99": 22.74664982593171
+          },
+          "errors": 0,
+          "completed": true
+        }
+      ],
+      "queue_percentiles": {
+        "50": 0.008376429323107004,
+        "95": 0.008521207026205957,
+        "99": 0.008576440997421742
+      }
+    },
+    {
+      "file": "/home3/adnan/exp/astra-review3-20260928/scheduler-scheduler-p0.16-w1.0-t16-16218.json",
+      "args": {
+        "mode": "scheduler",
+        "phase": 0.16,
+        "wait_ms": 1.0,
+        "threads": 16,
+        "seconds": 120
+      },
+      "status": "passed",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "process_s_per_stream_duration": 1.2868414280936122,
+      "n3_s": 49.95371905295178,
+      "encoder_s": 89.08006673445925,
+      "decoder_s": 9.656716735102236,
+      "n3_forwards": 379,
+      "n3_mean_batch": 1.0026385224274406,
+      "asr_forwards": 688,
+      "asr_mean_batch": 1.7616279069767442,
+      "process_calls": 385,
+      "mean_work_sessions": 1.9532467532467532,
+      "process_cpu_s": 2471.954803173,
+      "gap_s_including_idle": 2.555456847883761,
+      "sessions": [
+        {
+          "index": 0,
+          "final_word_count": 407,
+          "attributed_final_sha256": "cbafe82aef63890ebac76469b3726803d3423f55b0b948d7db3f0e9066c183d1",
+          "slope": 0.3206258459974688,
+          "lag_percentiles": {
+            "50": 16.19402862311341,
+            "95": 33.66899750074557,
+            "99": 33.99492597372494
+          },
+          "errors": 0,
+          "completed": true
+        },
+        {
+          "index": 1,
+          "final_word_count": 406,
+          "attributed_final_sha256": "265468f8466a0b5af3682525456e325b0ce33d499cfc816ba869ad34e7272c03",
+          "slope": 0.32115381847867713,
+          "lag_percentiles": {
+            "50": 19.581490854034193,
+            "95": 34.06041702537331,
+            "99": 36.01511529630981
+          },
+          "errors": 0,
+          "completed": true
+        }
+      ],
+      "queue_percentiles": {
+        "50": 0.0014148158952593803,
+        "95": 0.0014809087151661515,
+        "99": 0.001657102233730257
+      }
+    },
+    {
+      "file": "/home3/adnan/exp/astra-review3-20260928/scheduler-scheduler-p0.16-w8-t12-16218.json",
+      "args": {
+        "mode": "scheduler",
+        "phase": 0.16,
+        "wait_ms": 8,
+        "threads": 12,
+        "seconds": 120
+      },
+      "status": "passed",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "process_s_per_stream_duration": 1.3879168499144725,
+      "n3_s": 61.81538708368316,
+      "encoder_s": 89.47961419867352,
+      "decoder_s": 9.640207165852189,
+      "n3_forwards": 379,
+      "n3_mean_batch": 1.0026385224274406,
+      "asr_forwards": 688,
+      "asr_mean_batch": 1.7616279069767442,
+      "process_calls": 384,
+      "mean_work_sessions": 1.9583333333333333,
+      "process_cpu_s": 2028.6582133550003,
+      "gap_s_including_idle": 4.877765054348856,
+      "sessions": [
+        {
+          "index": 0,
+          "final_word_count": 396,
+          "attributed_final_sha256": "dc4d9f08e8e408d89e1083920c60237bd0f3c4116724a673d5c7d0ba5be4a975",
+          "slope": 0.46526224742967254,
+          "lag_percentiles": {
+            "50": 31.0551250491105,
+            "95": 47.46696350654772,
+            "99": 48.15716052678077
+          },
+          "errors": 0,
+          "completed": true
+        },
+        {
+          "index": 1,
+          "final_word_count": 407,
+          "attributed_final_sha256": "0b7592eec4a87c6834cb32f15701844d5165d6a597bccc71058a9d3c0bfd2643",
+          "slope": 0.46626487368035885,
+          "lag_percentiles": {
+            "50": 26.79941044491715,
+            "95": 48.008069152780806,
+            "99": 50.30278803565539
+          },
+          "errors": 0,
+          "completed": true
+        }
+      ],
+      "queue_percentiles": {
+        "50": 0.008316135499626398,
+        "95": 0.008445098996162415,
+        "99": 0.008527595968917013
+      }
+    },
+    {
+      "file": "/home3/adnan/exp/astra-review3-20260928/scheduler-scheduler-p0.16-w8-t16-16218.json",
+      "args": {
+        "mode": "scheduler",
+        "phase": 0.16,
+        "wait_ms": 8,
+        "threads": 16,
+        "seconds": 120
+      },
+      "status": "passed",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+      "process_s_per_stream_duration": 1.2206684527220204,
+      "n3_s": 47.44666648330167,
+      "encoder_s": 82.4507104489021,
+      "decoder_s": 8.190417687874287,
+      "n3_forwards": 379,
+      "n3_mean_batch": 1.0026385224274406,
+      "asr_forwards": 688,
+      "asr_mean_batch": 1.7616279069767442,
+      "process_calls": 384,
+      "mean_work_sessions": 1.9583333333333333,
+      "process_cpu_s": 2381.224806604,
+      "gap_s_including_idle": 4.891135543119162,
+      "sessions": [
+        {
+          "index": 0,
+          "final_word_count": 396,
+          "attributed_final_sha256": "dc4d9f08e8e408d89e1083920c60237bd0f3c4116724a673d5c7d0ba5be4a975",
+          "slope": 0.2718913059903459,
+          "lag_percentiles": {
+            "50": 19.26307363787666,
+            "95": 28.553359703451388,
+            "99": 28.84036211843266
+          },
+          "errors": 0,
+          "completed": true
+        },
+        {
+          "index": 1,
+          "final_word_count": 407,
+          "attributed_final_sha256": "0b7592eec4a87c6834cb32f15701844d5165d6a597bccc71058a9d3c0bfd2643",
+          "slope": 0.27231758115960236,
+          "lag_percentiles": {
+            "50": 17.233740943716832,
+            "95": 28.8003855430521,
+            "99": 30.553959964164527
+          },
+          "errors": 0,
+          "completed": true
+        }
+      ],
+      "queue_percentiles": {
+        "50": 0.008420675527304411,
+        "95": 0.008512146188877523,
+        "99": 0.008655060734599837
+      }
+    }
+  ],
+  "decoder": {
+    "file": "/home3/adnan/exp/astra-review3-20260928/decoder-16219.json",
+    "median_s": {
+      "control": 0.8472054489539005,
+      "cpu_exit": 0.6224697859724984
+    },
+    "fraction_saved": 0.265267017886745,
+    "captured_calls": 240,
+    "differences": 0
+  },
+  "script_sha256": {
+    "correctness.py": "2690e1e7cb341e7a434a7e10c187737fc9806729f632a2be6d3264f4946601e2",
+    "correctness.sbatch": "c511ede850f50e6e436b38b66aab12e6b1eaa4a17fc9ffa458451e2b0b196ca2",
+    "decoder_probe.py": "1510a49602bf1149a9f7f4229dfa021b537ea8240d95ea85a6eab45641f5be8c",
+    "decoder_probe.sbatch": "9d584206fe1985d98b9f3d5bc50dfd9b22dd2e7fcc255dfee39a6083e94f00d8",
+    "scheduler_probe.py": "65d14d97ad9a61973c33fac4c7021233522cdf722230840436577bca96d23787",
+    "scheduler_probe.sbatch": "ca8fa1199716527d78e97bb7bd6c158e09febb08d398cd40511beef5ff1baf1a"
+  }
+}
