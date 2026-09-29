@@ -28,12 +28,20 @@ When a fact here stops being true, change it or delete it.
   again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
   **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
   have failed or your spending limit needs to be increased"; jobs fail with
-  zero steps). Unverified by CI since then: speechrelay-control `2a6c2f7`,
-  `0ec2610`, `4bd6e97`, `630591f`, whose local receipt passes all five checks
-  at `630591f`;
-  dicon_serve `3d0e2d9`, `40a0467` (docs, records and one script; local receipt
-  and full suite pass). Once the owner clears billing, one run per repository
-  on its `main` HEAD covers them.
+  zero steps). Still blocked at the end of session 24 (2026-09-29). Unverified by CI
+  since then, each HEAD with a passing local receipt:
+  - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`;
+  - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`;
+  - speechrelay-play `7eafd82`.
+
+  Once the owner clears billing, one run per repository on its `main` HEAD
+  covers them.
+- **Worker images while Actions is blocked (owner, 2026-09-29):** a session
+  may run `scripts/acr_build.sh --push` from the host on a clean, pushed
+  `main` commit, only after the fast tier, governance, hygiene and
+  deploy-asset checks pass locally, and records the digest and build gates as
+  CI would. Once Actions runs again, CI is the only publisher. (DECISIONS:
+  "2026-09-29 — Images may be built from the host while Actions is blocked…")
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
   project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not
@@ -156,7 +164,10 @@ When a fact here stops being true, change it or delete it.
   (#265 closed) the fleet runs image `cur` (core `c1d8520`, deployment
   `sr265-cur`, the template default):** the ship units no longer import the
   model stack, and worker 0 no longer bumps at ship runs (585–650 ms against
-  1.5–2.4 s on `cuq`; AZURE_VALIDATION §40). `cuq` is its rollback.
+  1.5–2.4 s on `cuq`; AZURE_VALIDATION §40). `cuq` is its rollback. **Since 2026-09-29 (#268 closed) the fleet runs
+  image `cus` (core `69c0ed4`, deployment `sr268-cus`, the template
+  default):** stored sessions keep the conversation's turns
+  (AZURE_VALIDATION §41). `cur` is its rollback.
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -534,8 +545,19 @@ When a fact here stops being true, change it or delete it.
   `has_transcript` in `/api/sessions`) and Delete. Control's page CSP has
   `media-src` for the content account only (`AZURE_CONTENT_ACCOUNT`), and the
   player re-signs its 60-second audio link before a fetch once it is 50 s
-  old. HEAT4 stores one final per speaker for the whole session, so stored
-  pages show one block per speaker without times until #268.
+  old. **Since #268/#270 (session 24; core `69c0ed4`, control `93ee96d`)**
+  the worker also stores one `transcript.turn` line per turn at session end,
+  built from the partials by play's own rule and positioned by their
+  `audio_end_s`; control reads those in stored order and groups them with
+  play's `groupTurns` rule into "Speaking at the same time" lanes, on the page
+  and in the text download (live: the download, times removed, is
+  byte-identical to the playground's own). Sessions stored before keep one
+  block per speaker without times. Turn times follow the publication, not
+  the speech, until #271.
+- **History stays `complete` past its page cap (#269, control `30e6675`).**
+  A view lists at most 9 keys (three per grant in 90 days, three per
+  project); a key the cap cannot list is left finished, like one in its
+  cooldown. Before the fix every view was `partial` from 12 keys.
 - **The test-only login has two users (#244, control `0f8f001`).** No
   parameter signs in `test-login-user` (exempt, on
   `PLAYGROUND_UNLIMITED_ACCOUNTS`); `?user=limited` signs in

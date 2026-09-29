@@ -1,9 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-28** (UTC; twenty-third session. Its local date was
-2026-09-29, so its evidence is under `docs/planning/2026-09-29/`: `ship-265/`,
-`logs-266/`, `window-265/`, `ux-267/`. #265, #266 and #267 closed; the owner
-chose #268, #269 and #270 for next and sent #45 back to the queue).
+Last updated: **2026-09-29** (UTC; twenty-fourth session. Evidence is under
+`docs/planning/2026-09-29/`: `turns-270/`, `window-268/`, `history-269/`.
+#268, #269 and #270 closed; the owner chose #45, #271, #272 and #273 for next).
 
 ## Maintenance contract
 
@@ -14,75 +13,84 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 23 on #265, #266, #267 (all closed) and #45 (back in
-the queue, `status:ready`). New: #268 (ready), #269 (ready), #270 (blocked on
-#268).
+Latest comments: session 24 on #268, #269, #270 (all closed) and #45 (still
+`status:ready`, waiting for the owner's key file). New: #271, #272, #273 (all
+ready).
 
-- **#265 closed.** The fleet runs image `cur` (deployment `sr265-cur`, the
-  template default). Ship units no longer import the model stack: one dry-run
-  1.81 → 0.08 CPU s; on the fleet worker 0 peaked at 585–650 ms at ship runs
-  against 1.5–2.4 s on `cuq` (AZURE_VALIDATION §40). `cuq` is the rollback.
-- **#266 closed.** `capture_worker_logs.sh` saves each container whole and
-  checks the line count against the VM's (live, also forced into pieces).
-- **#267 closed.** Stored sessions read as transcripts on the session page,
-  Delete asks first, and two live playback defects were fixed: the page CSP
-  blocked every recording from playing, and a seek after a 60 s pause hung on
-  the expired signed link. Critique: `docs/planning/2026-09-29/ux-267/README.md`.
-- Window 19:48:14Z–20:29:34Z (41 min, about $0.47), closed ingress first,
-  probe closed: pass. Capacity 0/0.
+- **#268 closed.** The fleet runs image `cus` (core `69c0ed4`, deployment
+  `sr268-cus`, the template default; `cur` is the rollback). The recorder
+  stores one `transcript.turn` per turn at session end beside the finals,
+  built from the partials by play's rule. Live: control's download of a
+  recorded session, times removed, is byte-identical to the playground's own
+  download (AZURE_VALIDATION §41).
+- **#270 closed.** The session page and text download show stored turns in
+  order with times and "Speaking at the same time" lanes; old sessions keep
+  one block per speaker. Checked live at 375/768/1440 with keyboard.
+- **#269 closed.** History was `partial` on every view from 12 keys (four
+  grants); fixed, and the exempt account is `complete` after a one-time
+  catch-up (49 views).
+- Image `cus` was built by `scripts/acr_build.sh --push` from the host because
+  Actions is billing-blocked; the owner approved that while blocked
+  (DECISIONS 2026-09-29).
+- Window 02:23:20Z–02:36:58Z (13 min 38 s, about $0.16), closed ingress
+  first, probe closed: pass. Capacity 0/0.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
 | workspace | session record commit | handoff, records, `docs/planning/2026-09-29/` |
-| dicon_serve | `40a0467` | `adf4cec` lazy pipeline import, `c1d8520` log capture, `3d0e2d9` records (image `cur`, §40), DECISIONS |
-| speechrelay-control | `630591f` | `6b22b18` transcript page and delete, `907b21c` CSP `media-src`, `c171563`/`fdacf61`/`2a6c2f7`/`0ec2610` audio re-sign, `4bd6e97` untimed turns, TRAPS |
+| dicon_serve | `eeb1705` | `69c0ed4` turn log, `b5f14e8` contract example, `77406ff` image `cus` records, `5c03b5e` DECISIONS, `eeb1705` AGENTS trap |
+| speechrelay-control | `57f241a` | `93ee96d` turns and lanes, `56b5eac` stretch rule, `30e6675` history cap, `57f241a` TRAPS |
+| speechrelay-play | `7eafd82` | contract re-pin and replay test |
 | speechrelay-www | `bf8541a` | unchanged |
 | speechrelay-docs | `e581f2a` | unchanged |
-| speechrelay-play | `6ed35e8` | unchanged (result screen reviewed live, no change needed) |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core full suite 857 passed and deploy assets
-(63); control format, lint, typecheck, 554 tests and build, and both check
-receipts pass. **GitHub Actions is billing-blocked since about 21:03Z**
-(jobs refused with zero steps), so the doctor reports `ci=failure` for
-dicon_serve and speechrelay-control: that is the block, not a test result.
-Vercel deploys are unaffected.
+Local checks at these HEADs: core full suite 860 passed / 16 skipped, ruff,
+governance, hygiene, deploy assets (63), receipt pass; control format, lint,
+typecheck, 560 tests, build; play format, lint, typecheck, 302 tests. **GitHub
+Actions is still billing-blocked**, so the doctor reports `ci=failure` for
+the repositories pushed since 2026-09-28 21:03Z: that is the block, not a test
+result (STANDING lists the SHAs). Vercel deploys are unaffected.
 
 ## Next session
 
-Size: big, three tasks (owner, 2026-09-28, session 23). One fleet window
-(about $1) for #268 and #270 together; nothing is needed from the owner.
+Size: medium, four tasks (owner, 2026-09-29, session 24). One fleet window
+(about $0.20) covers #271, #272 and #273 together.
 
-1. **#268: the worker stores turn-level transcripts** (cross-repo, P1).
-   HEAT4 stores one `transcript.final` per speaker for the whole session
-   (measured: two finals for a 600 s session), so saved sessions lose order,
-   times and overlap. Store the turns the playground already builds, in
-   session time (core trap: ASR-row timestamps restart), extend
-   `stored_transcript_lines` in `contracts/v1/`, re-pin control and play
-   byte-identically. New image through CI publish, worker-tier deploy at
-   ingress 0 with what-if against `sr265-cur` first.
-2. **#270: the session page renders those turns** (control, blocked only on
-   #268). Order, start times, overlap lanes like play's result screen; old
-   sessions keep one block per speaker (`turnsAreTimed`). Record one session
-   live in the same window and compare with what the playground showed; 375,
-   768 and 1440 px with keyboard checks (`speechrelay-ui`, `live-checks`).
-3. **#269: history sync budget** (control, P3). Measure at what key count a
-   view stops being `complete`; fix for ordinary accounts or explain it in
-   the copy. Fixture first, then the exempt account live.
+1. **#45: restore drill** (cross-repo, P1), first. The owner is saving
+   `~/.config/speechrelay/neon` (mode 600); check it exists without reading it
+   out (`stat -c '%a %s'`). The 2026-09-28 grant: one throwaway Neon branch of
+   production at a past point in time, read-only checks including one
+   read-only `scanKeyInventory` listing, runbook, branch deleted the same
+   session. Nothing else in Neon.
+2. **#271: stored turn times follow the speech** (cross-repo, P2). Add the
+   words' session-time span (HEAT4 word times are session time; `dicon`'s are
+   not) to each `transcript.turn`, keeping `start_s`/`end_s` for grouping;
+   the wire stays unchanged. Contract, re-pins, new image (host ACR Task
+   while Actions is blocked), deploy at ingress 0 with what-if against
+   `sr268-cus`.
+3. **#272: play the recording from a turn** (control, P2), after #271: a
+   turn's time seeks the page's player, through the re-sign path; 375/768/1440
+   and keyboard (`speechrelay-ui`); live, within 0.3 s of the turn's first
+   word, also after the signed link expired.
+4. **#273: a drained or cancelled session keeps its turns** (core, P3), live
+   in the same window (drain mails "api down"/"recovered"; say so).
 
-**Safe alternate:** with no window possible, do #268's worker and contract
-change with tests, #270 against fixture lines, and #269, marked as not live.
+**Safe alternate:** without the key file, skip #45 and do the other three.
+With no window possible, do #271 and #272 with tests and a local render,
+marked not live.
 
 ## Pending owner questions
 
-- **Owner action: clear the GitHub billing or spending limit.** Actions stopped
-  starting jobs at about 2026-09-28 21:03Z. Afterwards the next session
-  re-runs CI once per repository on its `main` HEAD (STANDING lists the
-  unverified SHAs); until then pushes rest on local receipts.
+- **Owner action: clear the GitHub billing or spending limit.** Actions has
+  refused jobs since about 2026-09-28 21:03Z. Afterwards one CI run per
+  repository on its `main` HEAD covers the unverified SHAs in STANDING, and CI
+  becomes the only image publisher again.
+- **Owner action: save `~/.config/speechrelay/neon`** (steps given in session
+  24: Neon console → Account settings → API keys → Create; save with
+  `read -rs` in your own terminal; `stat` shows 600).
 - **Reminder every session (owner, 2026-09-25): #93 is parked** until the
   owner decides how to serve live traffic.
-- #45 (restore drill) is back in the queue; its 2026-09-28 grant stands and
-  needs the owner's key file `~/.config/speechrelay/neon` (mode 600).
 - Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
@@ -91,7 +99,7 @@ change with tests, #270 against fixture lines, and #269, marked as not live.
 - **#217's fence** is relied on: never promote a control deployment older
   than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No store write is
   authorized.
-- **Rollback:** `cuq` (image before `cur`) with the same template; the older
+- **Rollback:** `cur` (image before `cus`) with the same template; the older
   chain is in `dicon_serve/docs/OPERATING_WINDOW.md`.
 - **#264:** two sockets on one token on different worker VMs each get a
   session; not possible with one worker VM.

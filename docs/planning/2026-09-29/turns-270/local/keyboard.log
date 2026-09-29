@@ -1,0 +1,2 @@
+tab-order ["A:Skip to main content|solid","A:SpeechRelay|solid","BUTTON:Menu|solid","A:Overview|solid","A:Usage|solid","A:Sessions|solid","A:Settings|solid","A:Back to session history|solid","AUDIO:Session audio|solid","AUDIO:Session audio|none","AUDIO:Session audio|none","DIV:Conversation|solid"]
+scroll {"t0":0,"afterArrows":80,"afterEnd":521}

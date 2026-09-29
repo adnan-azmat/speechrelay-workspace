@@ -1,0 +1,8 @@
+2026-09-29T02:35:06.995Z stored-lines {"transcript.final":2,"transcript.turn":32}
+2026-09-29T02:35:07.000Z compare {"identical":true,"controlChars":1435,"playChars":1435}
+2026-09-29T02:35:10.785Z detail {"width":375,"overflow_px":0,"blocks":11,"lanes":5,"wire_names":false}
+2026-09-29T02:35:12.215Z detail {"width":768,"overflow_px":0,"blocks":11,"lanes":5,"wire_names":false}
+2026-09-29T02:35:13.326Z detail {"width":1440,"overflow_px":0,"blocks":11,"lanes":5,"wire_names":false}
+2026-09-29T02:35:14.401Z tab-order ["A:Skip to main content|solid","A:SpeechRelay|solid","A:Pricing|solid","A:Playground|solid","A:Docs|solid","A:Dashboard|solid","BUTTON:Sign out|solid","A:Overview|solid","A:Usage|solid","A:Sessions|solid","A:Settings|solid","A:Back to session history|solid","AUDIO:Session audio|solid","AUDIO:Session audio|none","AUDIO:Session audio|none","DIV:Conversation|solid"]
+2026-09-29T02:35:15.034Z region-end-scroll 1018
+2026-09-29T02:35:15.034Z console-errors []
