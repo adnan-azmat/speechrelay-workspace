@@ -1,0 +1,4 @@
+      2 "event":"session.completed"
+      2 "event":"session.created"
+      1 "event":"worker.ready"
+      5 "level":"info"

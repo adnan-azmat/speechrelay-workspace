@@ -54,15 +54,15 @@ A shell-quoting slip reported "no tests". Typecheck the mutation, then run (see 
 2026-09-26 (#218, #217): a fake that sent the literal partition key as Azure's continuation header let a check pass that refused the real, opaque marker, and the one live scan could not resume. The worker's in-memory Table fakes accepted `list_entities(query_filter=...)`, which the real SDK rejects. Drive the real SDK over a transport-level fake (control `tests/helpers/table-transport.ts`, core `tests/test_table_keystore_sdk.py`), with header and body shapes copied from the service's documentation.
 2026-09-27 (#252): play's e2e and unit fakes sent partials without `audio_end_s`, which real partials always carry; once grouping read it, the missing field made every fake turn look simultaneous. Give a fake every field the protocol guarantees.
 
+**Verifying a front-end fix on production is a push per attempt; batch attempts locally first.**
+2026-09-28 (#267): eight control pushes in one session, four of them successive audio-player fixes each checked live, spent Actions minutes against the one-push-per-task rule, and Actions then blocked on billing. When only production can show the defect (signed URLs, CSP), trace it first (`live/audio-debug.mjs` found the real cause in one run), then push one fix.
+
 **A CI conclusion does not say whether the gate ran.**
 Green: `pnpm format:check` is the first step in every JS repo's CI; one byte of Markdown hides lint, typecheck, test and build. Read which steps ran.
 Red: 2026-09-23 (#215) every job "failed" with zero steps because Actions refused to start them for account billing; only the check-run annotations say so, and `--log-failed` prints nothing. The doctor's `ci=` probe reports the conclusion only. A `cancelled` conclusion can just mean a duplicate run on the same SHA was superseded (control `8f1d0b1`, 2026-09-23); list the runs for that SHA.
 
 **Credentials are not product availability.**
-2026-09-19 (#191): the control deployment already had content credentials while
-storage remained held by the `store_content` scope. A default-off
-`CONTENT_STORAGE_LIVE` signal keeps the dashboard from promising session history
-merely because an adapter is configured; enable it only with the release proof.
+2026-09-19 (#191): control had content credentials while storage was still held by the `store_content` scope; the default-off `CONTENT_STORAGE_LIVE` keeps the dashboard from promising history just because an adapter is configured.
 
 **An origin guard must be tested before authentication, not after it.**
 2026-09-19 (#132): the control API now refuses missing, foreign and cross-site
@@ -285,7 +285,7 @@ record. These are the lessons not already stated there.
 **A one-shot live run proves only the paths its bounds force; a time-gated check needs the session to wait.** 2026-09-25 (#218): the single authorized scan used `maxEntries` 100 on a 79-row table, so the cross-call resume never ran; set the bounds below the expected count before spending a one-time grant. #99's 03:00Z sweep read missed three sessions that started earlier; a background wait until the gate (a `sleep` loop run in the background) keeps the session for it. 2026-09-26 (#99): an empty history under retention Off proved nothing, since the list hides such rows at once; turning retention back on and seeing the rows stay gone did. A job that logs nothing about what it did cannot be credited with it afterwards.
 
 **A path that never ran on a host is not done, however many offline checks pass.**
-2026-09-24 (#107): the content shipper had unit tests, 61 deploy-asset checks and a contract fixture, and it had never shipped a byte: its read-only container could not import torch without `/tmp`. The first live session found it in ten minutes. Budget a live pass early for any spool, timer or one-shot container, and read its journal before concluding anything from an empty dashboard.
+2026-09-24 (#107): the content shipper had unit tests, 61 deploy-asset checks and a contract fixture, and it had never shipped a byte: its read-only container could not import torch without `/tmp`. The first live session found it in ten minutes. Budget a live pass early for any spool, timer or one-shot container, and read its journal before concluding anything from an empty dashboard. 2026-09-28 (#267): the session page's audio player had never played anything in production (the strict CSP blocked its redirect to storage) although storage, history and download were "verified live"; nobody had pressed play in a browser, and pressing play again after a minute found the expired-link stall. Exercise each control of a live feature, with the stored data production actually writes (HEAT4's one final per speaker).
 
 **uvicorn's default WebSocket implementation closes TCP with the close frame, and the tunnel then lost the frames.** 2026-09-24 (#240): with sansio the worker sent error frame, close and FIN at once. nginx logged `101`, 98 bytes, and the public client saw `1006` with no frame. Running with `ws="websockets"`, which waits for the client's close, delivered `forbidden` + `4400` on the public URL. A raw-socket probe of a local app shows the FIN timing in seconds; read the ingress byte count before blaming the worker.
 

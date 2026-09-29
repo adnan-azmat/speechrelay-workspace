@@ -1,0 +1,8 @@
+2026-09-28T21:18:25.165Z short-playing {"t":3.9,"paused":false,"error":null}
+2026-09-28T21:19:46.193Z short-after-75s-pause-and-seek {"t":46.3,"paused":false,"error":null,"alerts":[],"source_requests":1}
+2026-09-28T21:20:08.174Z long-playing {"t":319.9,"paused":false,"error":null,"source_requests":1}
+2026-09-28T21:20:28.186Z long-playing {"t":339.9,"paused":false,"error":null,"source_requests":1}
+2026-09-28T21:20:48.196Z long-playing {"t":359.9,"paused":false,"error":null,"source_requests":1}
+2026-09-28T21:21:08.210Z long-playing {"t":379.9,"paused":false,"error":null,"source_requests":1}
+2026-09-28T21:21:28.219Z long-playing {"t":400,"paused":false,"error":null,"source_requests":1}
+2026-09-28T21:21:28.222Z long-alerts []

@@ -1,0 +1,2 @@
+instance 33 dicon-serve-0: 3 of 3 kept lines (140 in the container log) -> worker-logs-pieces/worker-33-dicon-serve-0.log
+instance 33 dicon-serve-1: 5 of 5 kept lines (142 in the container log) -> worker-logs-pieces/worker-33-dicon-serve-1.log

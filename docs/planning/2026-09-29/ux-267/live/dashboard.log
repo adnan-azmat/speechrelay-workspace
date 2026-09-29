@@ -1,0 +1,16 @@
+2026-09-28T20:11:31.655Z history {"width":375,"overflow_px":0,"rows":13,"first":"Sep 29, 2026, 3:52 AM | Audio | 50 seconds | Kept for | 30 days | Open transcript | Download transcript | Download audio | Delete session"}
+2026-09-28T20:11:33.520Z detail {"width":375,"overflow_px":0,"turns":2,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:52:45 AM GMT+8 (Asia/Singapore). 50 seconds of audio, 2 speakers."}
+2026-09-28T20:11:35.979Z history {"width":768,"overflow_px":0,"rows":13,"first":"Sep 29, 2026, 3:52 AM | Audio | 50 seconds | Kept for | 30 days | Open transcript | Download transcript | Download audio | Delete session"}
+2026-09-28T20:11:36.850Z detail {"width":768,"overflow_px":0,"turns":2,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:52:45 AM GMT+8 (Asia/Singapore). 50 seconds of audio, 2 speakers."}
+2026-09-28T20:11:39.515Z history {"width":1440,"overflow_px":0,"rows":13,"first":"Sep 29, 2026, 3:52 AM | Audio | 50 seconds | Kept for | 30 days | Open transcript | Download transcript | Download audio | Delete session"}
+2026-09-28T20:11:40.304Z detail {"width":1440,"overflow_px":0,"turns":2,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:52:45 AM GMT+8 (Asia/Singapore). 50 seconds of audio, 2 speakers."}
+2026-09-28T20:11:46.324Z audio-playing {"t":3.9,"duration":50.38025,"paused":false,"error":null,"buffered":50}
+2026-09-28T20:11:46.332Z audio-paused-waiting-75s {"t":3.9,"duration":50.38025,"paused":true,"error":null,"buffered":50}
+2026-09-28T20:13:39.058Z play-rejected "Error: locator.evaluate: AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"
+2026-09-28T20:13:43.068Z audio-after-seek {"t":42.4,"duration":50.38025,"paused":true,"error":2,"buffered":50}
+2026-09-28T20:13:43.482Z text-download {"status":200,"disposition":"attachment; filename=\"4347898dcd84409eb6957440810e5430.txt\"","wire_names":false,"head":["Speaker 1 (0:00)","saturday august fifteenth the sea unbroken all round no land",""]}
+2026-09-28T20:13:45.821Z confirm {"focus":"BUTTON:Delete permanently"}
+2026-09-28T20:13:47.218Z deleted {"oldest_started":"2026-09-25T01:58:04.813Z","before":13,"after":12,"focus":"H2:Session history"}
+2026-09-28T20:13:50.195Z after-reload {"rows":12,"still_listed":false}
+2026-09-28T20:13:51.260Z settings-retention "Retention |  | Lowering this applies to sessions already stored and raising it does not. |  | Check current settings | Playground | Off | 7 days | 30 days | 90 days | Personal, Default | Off | 7 days | 30 days | 90 days | Personal, Playground | Off | 7 days | 30 days | 90 days | Erase playground history |  | Removes every playground session stored for your account: transcripts and audio. Sessions "
+2026-09-28T20:13:51.260Z page-errors []

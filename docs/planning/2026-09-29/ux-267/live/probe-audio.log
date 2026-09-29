@@ -1,0 +1,4 @@
+redirect 303 speechrelayartifacts.blob.core.windows.net
+blob 206 audio/wav bytes 0-43/1612212 RIFF
+csp media-src: (none) | default-src: default-src 'self'
+console ["Loading media from  '<blob-url>' violates the following Content Security Policy directive: \"default-src 'self'\". Note that 'media-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked.","play: Error: locator.evaluate: NotSupportedError: Failed to load because no supported source was found."]

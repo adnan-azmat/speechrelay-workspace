@@ -1,0 +1,8 @@
+2026-09-28T21:10:03.838Z source {"status":303,"retry":false}
+2026-09-28T21:10:04.116Z blob {"status":206,"range":null}
+2026-09-28T21:10:07.318Z paused {"t":3,"paused":true,"error":null,"buffered_to":59}
+2026-09-28T21:11:22.319Z seek-and-play {}
+2026-09-28T21:12:00.472Z source {"status":303,"retry":true}
+2026-09-28T21:12:00.765Z blob {"status":206,"range":null}
+2026-09-28T21:12:01.188Z blob {"status":206,"range":"bytes=17268736-"}
+2026-09-28T21:12:08.011Z after-seek {"t":547,"paused":false,"error":null,"buffered_to":8,"alerts":[]}

@@ -1,0 +1,21 @@
+== before (dicon_serve e5a7064)
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+torch imported by cli: True modules: 1082
+== after (working tree with the lazy import)
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+/home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ship-265/measure.sh: line 12: /usr/bin/time: No such file or directory
+torch imported by cli: False modules: 156
+== new test against the old cli.py (must fail)
+tests/test_cli_imports.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli_imports.py::test_ship_commands_do_not_import_the_model_stack
+1 failed in 1.63s

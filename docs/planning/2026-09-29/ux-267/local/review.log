@@ -1,0 +1,25 @@
+history {"width":375,"overflow_px":0,"rows":13}
+detail {"id":"review-long","width":375,"overflow_px":0,"turns":42,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:14:13 AM GMT+8 (Asia/Singapore). 4 minutes 21 seconds of audio, 3 speakers."}
+transcript-measure {"width":375,"font":"\"Source Serif 4\"","rules":4,"scrolls":true}
+detail {"id":"review-empty","width":375,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 26, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 8 seconds of audio."}
+detail {"id":"review-nothing","width":375,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 25, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 12 seconds of audio."}
+history {"width":768,"overflow_px":0,"rows":13}
+detail {"id":"review-long","width":768,"overflow_px":0,"turns":42,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:14:13 AM GMT+8 (Asia/Singapore). 4 minutes 21 seconds of audio, 3 speakers."}
+transcript-measure {"width":768,"font":"\"Source Serif 4\"","rules":4,"scrolls":true}
+detail {"id":"review-empty","width":768,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 26, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 8 seconds of audio."}
+detail {"id":"review-nothing","width":768,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 25, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 12 seconds of audio."}
+history {"width":1440,"overflow_px":0,"rows":13}
+detail {"id":"review-long","width":1440,"overflow_px":0,"turns":42,"wire_names":false,"lead":"Recorded Sep 29, 2026, 3:14:13 AM GMT+8 (Asia/Singapore). 4 minutes 21 seconds of audio, 3 speakers."}
+transcript-measure {"width":1440,"font":"\"Source Serif 4\"","rules":4,"scrolls":true}
+detail {"id":"review-empty","width":1440,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 26, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 8 seconds of audio."}
+detail {"id":"review-nothing","width":1440,"overflow_px":0,"turns":0,"wire_names":false,"lead":"Recorded Sep 25, 2026, 3:34:13 AM GMT+8 (Asia/Singapore). 12 seconds of audio."}
+tab-order ["A:Skip to main content","A:SpeechRelay","A:Pricing","A:Playground","A:Docs","A:Dashboard","BUTTON:Sign out","A:Overview","A:Usage","A:Sessions","A:Settings","A:Back to session history","AUDIO:Your browser cannot play this audio. Download the ","AUDIO:Your browser cannot play this audio. Download the ","AUDIO:Your browser cannot play this audio. Download the ","DIV:●Speaker 1at 0:01Testing, one, two.■Speaker 2at 0:","A:Transcript","A:Transcript data","A:Audio","BUTTON:Delete session"]
+delete-button-focus {"tag":"BUTTON","text":"Delete session","outline":"solid 3px"}
+after-first-press {"focus":{"tag":"BUTTON","text":"Delete permanently","outline":"solid 3px"},"prompt":1}
+after-escape {"focus":{"tag":"BUTTON","text":"Delete session","outline":"solid 3px"},"prompt":0}
+uncertain {"alert":"Could not confirm the deletion. Check session history to see whether the session is still there before trying again.","focus":{"tag":"BUTTON","text":"Delete session","outline":"solid 3px"},"stillShown":2}
+deleted {"focus":{"tag":"H1","text":"Session deleted","outline":"solid 3px"},"h1":"Session deleted"}
+deleted-session-url {"title":"Session · SpeechRelay Control","h1":"That page does not exist"}
+list-delete {"before":12,"after":11,"focus":{"tag":"H2","text":"Session history","outline":"none 3px"}}
+text-download {"status":200,"head":["Speaker 1 (0:00)","Thanks for joining. Before we look at the numbers, can everyone hear me clearly?","","Speaker 2 (0:06)"]}
+page-errors []

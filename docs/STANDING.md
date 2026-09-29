@@ -26,6 +26,14 @@ When a fact here stops being true, change it or delete it.
   CI is the
   push evidence again; the local-receipt rules apply only if Actions is blocked
   again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
+  **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
+  have failed or your spending limit needs to be increased"; jobs fail with
+  zero steps). Unverified by CI since then: speechrelay-control `2a6c2f7`,
+  `0ec2610`, `4bd6e97`, `630591f`, whose local receipt passes all five checks
+  at `630591f`;
+  dicon_serve `3d0e2d9`, `40a0467` (docs, records and one script; local receipt
+  and full suite pass). Once the owner clears billing, one run per repository
+  on its `main` HEAD covers them.
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
   project `speechrelay-app`) auto-deploy on push; `speechrelay-status` is not
@@ -144,9 +152,11 @@ When a fact here stops being true, change it or delete it.
   2026-09-28)** with the client on a compute node: lag p50 0.69 s, slope
   +0.00002 s/s, no stall over 5 s, #245's word rule in every bucket
   (workspace `docs/planning/2026-09-29/soak-261/`). The first run's 17–29 s
-  stalls (client on the login node) did not recur. Worker 0 bumps to
-  1.5–2.4 s at every 5-minute ship run, because the ship units load the model
-  stack (#265).
+  stalls (client on the login node) did not recur. **Since 2026-09-28
+  (#265 closed) the fleet runs image `cur` (core `c1d8520`, deployment
+  `sr265-cur`, the template default):** the ship units no longer import the
+  model stack, and worker 0 no longer bumps at ship runs (585–650 ms against
+  1.5–2.4 s on `cuq`; AZURE_VALIDATION §40). `cuq` is its rollback.
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -514,6 +524,18 @@ When a fact here stops being true, change it or delete it.
   control `965b86f`). History serves first the keys that may have gained
   content since they were last listed, newest grant first, so a new session
   shows on the first load once uploaded (#243, control `fe7d1b7`).
+- **Stored sessions read as transcripts (#267, closed 2026-09-28; control
+  `6b22b18`…`4bd6e97`).** The session page leads with the audio player and
+  the stored transcript as serif turns with the speaker's name, mark and
+  colour rule, then downloads, details and Delete; the text download uses the
+  same names (`Speaker 1`), never wire ids. Delete asks first everywhere and
+  tells deleted, already deleted, refused and unconfirmed apart. History rows
+  offer Open transcript, the downloads that exist (`has_audio`,
+  `has_transcript` in `/api/sessions`) and Delete. Control's page CSP has
+  `media-src` for the content account only (`AZURE_CONTENT_ACCOUNT`), and the
+  player re-signs its 60-second audio link before a fetch once it is 50 s
+  old. HEAT4 stores one final per speaker for the whole session, so stored
+  pages show one block per speaker without times until #268.
 - **The test-only login has two users (#244, control `0f8f001`).** No
   parameter signs in `test-login-user` (exempt, on
   `PLAYGROUND_UNLIMITED_ACCOUNTS`); `?user=limited` signs in

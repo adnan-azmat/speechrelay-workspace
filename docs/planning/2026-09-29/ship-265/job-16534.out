@@ -1,0 +1,21 @@
+== before (dicon_serve e5a7064)
+usage ship --dry-run	run1	cpu_s=1.87	wall_s=1.74	maxrss_mb=400	exit=0
+usage ship --dry-run	run2	cpu_s=1.81	wall_s=1.48	maxrss_mb=406	exit=0
+usage ship --dry-run	run3	cpu_s=1.82	wall_s=1.49	maxrss_mb=400	exit=0
+content ship --dry-run	run1	cpu_s=1.82	wall_s=1.49	maxrss_mb=403	exit=0
+content ship --dry-run	run2	cpu_s=1.81	wall_s=1.48	maxrss_mb=400	exit=0
+content ship --dry-run	run3	cpu_s=1.81	wall_s=1.48	maxrss_mb=402	exit=0
+torch imported by cli: True modules: 1082
+== after (working tree with the lazy import)
+usage ship --dry-run	run1	cpu_s=0.08	wall_s=0.10	maxrss_mb=23	exit=0
+usage ship --dry-run	run2	cpu_s=0.08	wall_s=0.08	maxrss_mb=23	exit=0
+usage ship --dry-run	run3	cpu_s=0.08	wall_s=0.08	maxrss_mb=23	exit=0
+content ship --dry-run	run1	cpu_s=0.08	wall_s=0.08	maxrss_mb=23	exit=0
+content ship --dry-run	run2	cpu_s=0.08	wall_s=0.08	maxrss_mb=23	exit=0
+content ship --dry-run	run3	cpu_s=0.08	wall_s=0.08	maxrss_mb=23	exit=0
+torch imported by cli: False modules: 156
+== new test against the old cli.py (must fail)
+tests/test_cli_imports.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli_imports.py::test_ship_commands_do_not_import_the_model_stack
+1 failed in 1.52s

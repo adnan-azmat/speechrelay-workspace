@@ -1,0 +1,10 @@
+#!/bin/bash
+# Stub: list-instances -> two instances; run-command runs the script locally and,
+# like Azure, returns only the last 4096 bytes of stdout inside [stdout]/[stderr].
+case "$*" in
+  *list-instances*) printf '3\n7\n' ;;
+  *run-command*)
+    while [ $# -gt 0 ]; do [ "$1" = --scripts ] && { script=$2; break; }; shift; done
+    out=$(PATH=$STUB_BIN:$PATH bash -c "$script" 2>/dev/null | tail -c 4096)
+    printf 'Enable succeeded: \n[stdout]\n%s\n\n[stderr]\n\n' "$out" ;;
+esac

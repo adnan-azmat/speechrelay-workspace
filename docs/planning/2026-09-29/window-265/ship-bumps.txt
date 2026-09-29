@@ -1,0 +1,6 @@
+samples 228; away from ship runs: w0 median 619 ms, max 669; w1 median 618 ms, max 670; o max 0.18
+ship run  | w0 max ms | w1 max ms | other cores max
+19:58:27Z |       650 |       650 | 0.01
+20:03:27Z |       637 |       634 | 0.01
+20:08:27Z |       636 |       637 | 0.02
+20:13:27Z |       585 |       582 | 0.00

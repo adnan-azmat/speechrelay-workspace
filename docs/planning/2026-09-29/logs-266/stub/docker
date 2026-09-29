@@ -1,0 +1,9 @@
+#!/bin/bash
+case "$1" in
+  ps) printf 'dicon-serve-0\ndicon-serve-1\nother\n' ;;
+  logs) c=${@: -1}; for i in $(seq 1 3000); do
+      echo "{\"level\":\"info\",\"event\":\"session.partial\",\"c\":\"$c\",\"i\":$i,\"pad\":\"$(printf '%040d' $i)\"}"
+      [ $((i % 7)) = 0 ] && echo "noise line $i"
+      [ $((i % 500)) = 0 ] && echo "{\"level\":\"warning\",\"event\":\"backpressure\",\"c\":\"$c\"}"
+    done ;;
+esac

@@ -1,0 +1,10 @@
+node:internal/modules/run_main:105
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: AbortError: The play() request was interrupted by a new load request. https://goo.gl/LdLk22
+    at /home3/adnan/repos/SpeechRelay/docs/planning/2026-09-29/ux-267/live/audio-expiry.mjs:23:29 {
+  log: []
+}
+
+Node.js v24.3.0
