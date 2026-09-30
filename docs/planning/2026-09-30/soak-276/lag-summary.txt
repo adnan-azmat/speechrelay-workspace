@@ -1,0 +1,2 @@
+session 7ebc9566c52841978fa756ef749f32c4: completed=True close=1000 errors=0 gaps=0 audio_end_max=3601.6s partials=5774
+lag p50=0.72 p99=0.88 max=1.58 s; slope after 30 s=+0.00002 s/s; first/final minute median=0.69/0.75 s; partials over 5 s: 0

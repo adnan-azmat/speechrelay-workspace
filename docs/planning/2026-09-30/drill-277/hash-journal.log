@@ -1,0 +1,35 @@
+run-command journal start 11:02:55Z
+Enable succeeded: 
+[stdout]
+0013 systemd[1]: dicon-serve@1.service: Scheduled restart job, restart counter is at 2.
+2026-09-30T11:00:44+0000 dicon000013 systemd[1]: Stopped DiCoN streaming service container 1.
+2026-09-30T11:00:44+0000 dicon000013 systemd[1]: dicon-serve@1.service: Consumed 14.625s CPU time.
+2026-09-30T11:00:44+0000 dicon000013 systemd[1]: Starting DiCoN streaming service container 1...
+2026-09-30T11:00:44+0000 dicon000013 docker[18298]: Error response from daemon: No such container: dicon-serve-1
+2026-09-30T11:00:44+0000 dicon000013 systemd[1]: Started DiCoN streaming service container 1.
+2026-09-30T11:00:49+0000 dicon000013 start-dicon[18478]: Login Succeeded
+                                                       RESPONSE Status: 401 Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+                                                       X-Ms-Error-Code: NoAuthenticationInformation
+                                                       RESPONSE Status: 401 Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+                                                       X-Ms-Error-Code: NoAuthenticationInformation
+                                                       RESPONSE Status: 401 Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+                                                       X-Ms-Error-Code: NoAuthenticationInformation
+                                                       RESPONSE Status: 401 Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+                                                       X-Ms-Error-Code: NoAuthenticationInformation
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Elapsed Time (Minutes): 0.0333
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Number of File Transfers: 14
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Total Number of Transfers: 14
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Number of File Transfers Completed: 14
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Number of File Transfers Failed: 0
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Number of File Transfers Skipped: 0
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Total Number of Bytes Transferred: 2197133413
+2026-09-30T11:00:52+0000 dicon000013 start-dicon[18488]: Final Job Status: Completed
+2026-09-30T11:00:58+0000 dicon000013 start-dicon[18728]: Status: Image is up to date for speechrelayacr.azurecr.io/dicon-serve@sha256:f7cb9c4089afdd47b39f767abfcf746bb9cbd1056bf4356828a0d10f812fd6c0
+2026-09-30T11:01:15+0000 dicon000013 start-dicon[18309]: WARNING:root:We couldn't create lhotse utilities directory: /home/serve/.lhotse/tools (not enough space/no permissions?)
+2026-09-30T11:01:15+0000 dicon000013 start-dicon[18309]: WARNING:nv_one_logger.api.config:OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with O
+2026-09-30T11:01:15+0000 dicon000013 start-dicon[18309]: WARNING:nv_one_logger.training_telemetry.api.training_telemetry_provider:No exporters were provided. This means that no telemetry data will be 
+2026-09-30T11:01:23+0000 dicon000013 start-dicon[18309]: {"timestamp":"2026-09-30T11:01:23Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"HEAT4","diarizer":"nvidia/Nemotron-3-Diari
+
+[stderr]
+
+run-command journal end 11:03:27Z

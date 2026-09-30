@@ -28,13 +28,14 @@ When a fact here stops being true, change it or delete it.
   again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
   **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
   have failed or your spending limit needs to be increased"; jobs fail with
-  zero steps). Still blocked at the end of session 26 (2026-09-30). Unverified by CI
+  zero steps). Still blocked at the end of session 27 (2026-09-30). Unverified by CI
   since then, each HEAD with a passing local receipt:
   - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`,
     `2f523af`, `1f7e6d9`, `9651bf7`;
   - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`,
     `c6ebf2b`, `52f2f4f`, `f3853b5`, `3cbd523`, `dbfe581`, `b0fab3e`, `9a7d633`, `1788a25`,
-    `7ffebf7`, `dd4f9bf`, `c3244ca`, `4601ee4`, `b2e74d6`, `b18437f`;
+    `7ffebf7`, `dd4f9bf`, `c3244ca`, `4601ee4`, `b2e74d6`, `b18437f`, `71a65bf`, `b9fb8b9`,
+    `661c619`, `8eb411d`, `699a696`;
   - speechrelay-play `7eafd82`, `bab5dad`.
 
   Once the owner clears billing, one run per repository on its `main` HEAD
@@ -81,8 +82,11 @@ When a fact here stops being true, change it or delete it.
   and was not touched. Point-in-time history is **6 hours** (free plan), and
   the owner accepts that with no other backup until launch (DECISIONS
   2026-09-30). The key store and the usage journals get no new backup either
-  (owner, session 26): their restore path (#45) is recovery from the database
-  and what was uploaded, and the storage account stays LRS until launch. Any further Neon action needs a new grant. The API key stays in
+  (owner, session 26): their restore path is recovery from the database and
+  what was uploaded (core `docs/RESTORE.md`, #45 closed in session 27), and the
+  storage account stays LRS until launch. The `apikeys` table has no soft
+  delete or versioning; the `usage` journals have blob versioning and 7-day
+  soft delete; the template declares both, so a redeploy recreates them. Any further Neon action needs a new grant. The API key stays in
   `~/.config/speechrelay/neon` (mode 600; the API needs `org_id`).
 - **Still an explicit ask:** Vercel paid tiers, Neon, DNS writes and any other
   spending. The 2026-09-07 DMARC authorization covered the `_dmarc` TXT record

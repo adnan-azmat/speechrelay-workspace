@@ -32,6 +32,8 @@ Run `node live.mjs` with no step, or read its header, for the step list.
 | the session page: seek from a turn, re-sign after 75 s, keyboard (#272) | `node docs/planning/2026-09-30/play-272/live/page.mjs <id> <dir> --seek` |
 | when each speaker's last word is published (#274) | `record` also writes `<out>/partials-<kind>.json` (every published word with `audio_end_s`); on the #271 clip, `python docs/planning/2026-09-30/held-274/lastwords.py <clip.json> <partials>` |
 | what a VM does during its shutdown (#275) | `docs/planning/2026-09-30/flush-275/worker-probe.sh` by run-command on the worker, `ingress-poll.sh <worker-ip>` on the ingress, read `journalctl -u grace-poll` there. It holds the shutdown up to 15 min on purpose: the scale-in then takes that long |
+| when each word of a soak was published, and split words (#276) | `--record-partials` also saves `partial_words`; `python docs/planning/2026-09-30/soak-276/word_lag.py <soak.json> <clip.json>` (forced alignments; a lone short word matched late is usually a false match, read it) |
+| a worker restart or local hash mismatch (#277) | `docs/planning/2026-09-30/drill-277/run.sh crash\|hash\|journal` (run-command, no session open), with `public-ready.sh` polling the public path; see its README |
 | a session the client abandons mid-stream (#273) | `node docs/planning/2026-09-30/cancel-273/cancel.mjs <clip> <seconds> <dir>` |
 | what the playground shows for a drain (#92, #247) | `node docs/planning/2026-09-25/drain-92/drain.mjs <clip-with-5-s-lead-silence> <out>` after `login`; when it writes `<out>/streaming`, `az vmss scale -g speechrelay-dev -n dicon-workers --new-capacity 0 -o none` with ingress up, then `fleet.sh close` |
 

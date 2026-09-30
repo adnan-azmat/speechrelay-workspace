@@ -1,9 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-30** (UTC; twenty-sixth session. Evidence is under
-`docs/planning/2026-09-30/`: `flush-275/`, `held-274/`, `window-275/`. #275
-and #274 closed; #45's four runbooks written; #276 and #277 filed; the owner
-chose #276, #277 and #45's restore path for next).
+Last updated: **2026-09-30** (UTC; twenty-seventh session. Evidence is under
+`docs/planning/2026-09-30/`: `soak-276/`, `drill-277/`. #276, #277 and #45
+closed; #278 and #279 filed; the owner chose #279, #278 and #196 for next).
 
 ## Maintenance contract
 
@@ -14,75 +13,81 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 26 on #275 and #274 (both closed), #45
-(`status:ready`, runbooks done, restore path left, owner answer), and the new
-#276 and #277 (ready).
+Latest comments: session 27 on #276, #277 and #45 (all closed), and on the
+new #278 and #279 and on #196 (all three ready, owner's order).
 
 - **The fleet runs image `cux`** (core `c3244ca`, deployment `sr275-cux`, the
-  template default). `cuv` is the rollback, but only with its own template
-  (core `1788a25`): it has no `ship --wait`, so this template's shutdown flush
-  fails on it (OPERATING_WINDOW).
-- **#275:** `dicon-spool-flush.service` ships recordings and usage after both
-  workers stop at shutdown. Live: a session ended normally (ship timer
-  stopped) and one drained by a worker scale-in were both stored about a
-  second after the drain and are in history with audio. The VM ran a stuck
-  stop unit for 600 s before it went, so the grace is at least 10 minutes;
-  the stop path is bounded under 4 minutes (AZURE_VALIDATION §43).
-- **#274:** HEAT4 closes an open word after 13 idle frames. Offline (Slurm
-  17626) max lag 36.08 → 2.64 s on the turns clip and 16.64 → 2.64 s on the
-  120 s mix, identical final words; live on `cux` every run's last word came
-  1.77–2.44 s after the run ended. No soak longer than 2 minutes yet (#276).
-- **#45:** core `docs/RUNBOOKS.md` (overload, crash-loop, hash mismatch,
-  region outage), written from the code, none induced on the fleet (#277).
-  All Azure dependencies are in `centralindia` and the one storage account is
-  LRS; no failover.
-- Images were built from the host (`acr_build.sh --push`) because Actions is
-  still billing-blocked: `cuw` (`7ffebf7`, never deployed) and `cux`.
-- Window 08:41:11Z–09:06:10Z (24 min 59 s, about $0.28), closed ingress first,
-  capacity 0/0, probe closed: pass. The worker scale-in with ingress up made
-  the #41 monitor mail "api down" and "api recovered" (not checked from here).
+  template default); unchanged this session. `cuv` is the rollback only with
+  its own template (core `1788a25`; OPERATING_WINDOW).
+- **#276 (closed):** one 3600 s session on `cux`: lag p50 0.72 s, p99 0.88 s,
+  slope +0.00002 s/s; #245's word rule in every bucket; words published p99
+  2.77 s after they ended, 5 over 3 s. The idle word close split **4 of about
+  10,900 words** (`ing`, `ly`); the offline replay of the same clip reproduces
+  them (Slurm 17672) and gives none without the idle close, but then 425 words
+  are over 3 s late against 5 (17671). That is #279.
+- **#277 (closed):** a killed worker is ready again 39.6–44.8 s later, the
+  other worker unaffected; every worker start re-copies the 2.2 GB bundle
+  before the hash check, so a byte damaged on the VM heals on restart and a
+  mismatch the check reports points at the source. RUNBOOKS corrected.
+  **Found:** while a worker restarts, a public request the ingress sends to it
+  hangs until it returns (36.25 s measured), because the LB probe makes the
+  dead port unanswering and nginx has no `proxy_connect_timeout`. That is #278.
+- **#45 (closed):** core `docs/RESTORE.md` now also covers the key store and
+  the usage journals (no new backup; recover from the database, the template
+  and blob versioning). Nothing was run for it.
+- Window 09:52:12Z–11:13:17Z (81 min 5 s, both scale sets, about $0.92),
+  closed ingress first, capacity 0/0, probe closed: pass. The kills were made
+  with ingress up; whether the #41 monitor mailed during them (its 5-minute
+  check may have hit a hung request) was not checked from here.
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, `docs/planning/2026-09-30/{flush-275,held-274,window-275}/`, live-checks skill (`record` saves partials; new rows) |
-| dicon_serve | `b18437f` | `7ffebf7` shutdown flush, `dd4f9bf`/`c3244ca` idle word close, `4601ee4` image `cux` records, `b2e74d6` RUNBOOKS, `b18437f` DECISIONS |
+| workspace | session record commit | handoff, records, `docs/planning/2026-09-30/{soak-276,drill-277}/`, live-checks skill (two rows) |
+| dicon_serve | `699a696` | `71a65bf` soak records words, `b9fb8b9` RESTORE key store and usage, `661c619` RUNBOOKS drilled, `8eb411d` AZURE_VALIDATION §44, `699a696` DECISIONS |
 | speechrelay-control | `9651bf7` | unchanged |
 | speechrelay-play | `bab5dad` | unchanged |
 | speechrelay-www | `bf8541a` | unchanged |
 | speechrelay-docs | `e581f2a` | unchanged |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core fast tier 866 passed / 16 skipped at
-`c3244ca` (docs-only commits after it), ruff and format clean, governance 17,
-hygiene on every commit, deploy assets 64, receipt pass at `b18437f`. **GitHub
-Actions is still billing-blocked**, so the doctor reports `ci=failure` for
-dicon_serve, speechrelay-control and speechrelay-play: that is the block, not a
-test result (STANDING lists the SHAs). Vercel deploys are unaffected.
+Local checks: core fast tier 866 passed / 16 skipped at `8eb411d` (only
+DECISIONS after it), ruff and format clean, governance 17, hygiene on every
+commit, deploy assets 64, receipt at `699a696`. **GitHub Actions is still
+billing-blocked**, so the doctor reports `ci=failure` for dicon_serve,
+speechrelay-control and speechrelay-play: that is the block, not a test result
+(STANDING lists the SHAs). Vercel deploys are unaffected.
 
 ## Next session
 
-Size: big, three tasks (owner, 2026-09-30, session 26). One fleet window
-covers #276 and #277.
+Size: big, three tasks (owner, 2026-09-30, session 27). One image build, one
+template rollout at capacity 0 and one fleet window cover #279 and #278.
 
-1. **#276: a 3600 s soak on image `cux`** (core, P2), first: it runs for an
-   hour. One two-speaker session through `api.speechrelay.online`
-   (`live-checks`: `token-file`, `soak_concurrent.py` on `mix_2spk_3600s.wav`
-   with `--min-seconds 3600 --record-partials`), scored as #245/#261 were:
-   flat lag, #245's word rule per 5 minutes, no word more than about 3 s
-   late, no split word.
-2. **#277: drill the #45 runbooks on the fleet** (core, P2), in the same
-   window after the soak: `docker kill` one worker and time the restart;
-   corrupt one model byte on the VM and confirm `sha256sum -c` refuses it and
-   whether the restart's copy heals it. Correct `RUNBOOKS.md`, mark steps
-   exercised. No change to shared storage, the bundle or the template.
-3. **#45: the key-store and usage restore path** (cross-repo, P1),
-   documentation only, with **no new backup** (owner, session 26): a lost
-   `apikeys` table is repaired by re-issuing from the database (#217's fence,
-   `checkDatabaseKeys`), usage from the database and uploaded journals. Then
-   close #45 if nothing else in its scope remains.
+1. **#279: the idle word close stops publishing fragments** (core, P3), first.
+   Reproduce offline: `docs/planning/2026-09-30/soak-276/replay-3600.sbatch`
+   with `ARM=idle13` (about 40 min on Slurm; `held-274/replay.py` counts
+   `fragments`). Change the rule in the HEAT4 word assembler
+   (`service/heat_engine.py`, `HEAT4_IDLE_CLOSE_FRAMES`, and the ASR's
+   `idle_close_frames`), then accept only when the 3600 s replay shows no
+   fragment and no more late words than idle13 (5 over 3 s), and the 120 s
+   and turns clips keep #274's figures. Commit before any Slurm run (a dirty
+   tree cannot be cited).
+2. **#278: a short `proxy_connect_timeout` on the ingress** (core, P2):
+   `deploy/azure/cloud-init-ingress.yaml`, plain routes and `/v1/stream` both
+   move on after a connect timeout, `max_fails=0` kept (#82), a deploy-asset
+   check for the directive. Then build the image from the host
+   (`acr_build.sh --push`, the 2026-09-29 rule, clean pushed `main`, checks
+   first), `what-if` against `sr275-cux`, deploy at capacity 0 and ingress 0,
+   open a window: repeat #277's crash drill with `public-ready.sh` and timed
+   `curl`s (no request over about the timeout), #274's live clip for #279,
+   and one two-session check. Record AZURE_VALIDATION §45 and the rollback.
+3. **#196: close-out** (cross-repo, P3): check each point in its body against
+   what is now true (HEAT4 with N3 serves up to eight, `speakers_8`, www and
+   docs copy and the price since #253) and close it with citations, or say
+   what remains.
 
-**Safe alternate:** with no window possible, do #45 first, then write #277's
-drill script and #276's scorer offline and mark both not run.
+**Safe alternate:** with no window possible, do #279 and #278 offline to the
+point of a pushed commit and a built image, do #196, and mark the live checks
+not run.
 
 ## Pending owner questions
 
@@ -92,8 +97,8 @@ drill script and #276's scorer offline and mark both not run.
   becomes the only image publisher again.
 - **Reminder every session (owner, 2026-09-25): #93 is parked** until the
   owner decides how to serve live traffic. Storage redundancy (LRS, no
-  failover) and the 6-hour database history are launch-time cost decisions
-  there.
+  failover, no table backup) and the 6-hour database history are launch-time
+  cost decisions there.
 - Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence

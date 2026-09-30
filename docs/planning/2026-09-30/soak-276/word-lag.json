@@ -1,0 +1,209 @@
+{
+ "session_index": 0,
+ "reference_words": 11431,
+ "matched_words": 9811,
+ "unmatched_turns": 9,
+ "lag_p50_s": 2.12,
+ "lag_p95_s": 2.58,
+ "lag_p99_s": 2.77,
+ "lag_max_s": 14.14,
+ "over_3s": 8,
+ "late_words": [
+  {
+   "lag_s": 14.14,
+   "word": "that",
+   "word_end_s": 470.34,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 11.65,
+   "word": "to",
+   "word_end_s": 3025.79,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 11.56,
+   "word": "the",
+   "word_end_s": 3025.88,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 3.69,
+   "word": "weighed",
+   "word_end_s": 1730.71,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 3.13,
+   "word": "eighty",
+   "word_end_s": 1656.39,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 3.08,
+   "word": "it",
+   "word_end_s": 3117.56,
+   "label": "speaker_1"
+  },
+  {
+   "lag_s": 3.06,
+   "word": "am",
+   "word_end_s": 2287.5,
+   "label": "speaker_0"
+  },
+  {
+   "lag_s": 3.05,
+   "word": "could",
+   "word_end_s": 1967.51,
+   "label": "speaker_1"
+  }
+ ],
+ "split_words": [
+  {
+   "word": "invariably",
+   "end_s": 1129.59,
+   "pieces": [
+    "in",
+    "variably"
+   ],
+   "label": "speaker_1"
+  },
+  {
+   "word": "reweighed",
+   "end_s": 1144.77,
+   "pieces": [
+    "re",
+    "weighed"
+   ],
+   "label": "speaker_1"
+  },
+  {
+   "word": "invariably",
+   "end_s": 2307.37,
+   "pieces": [
+    "in",
+    "variably"
+   ],
+   "label": "speaker_1"
+  },
+  {
+   "word": "around",
+   "end_s": 2653.85,
+   "pieces": [
+    "a",
+    "round"
+   ],
+   "label": "speaker_0"
+  },
+  {
+   "word": "intangible",
+   "end_s": 2764.8,
+   "pieces": [
+    "in",
+    "tangible"
+   ],
+   "label": "speaker_1"
+  },
+  {
+   "word": "invariably",
+   "end_s": 2894.3,
+   "pieces": [
+    "in",
+    "variably"
+   ],
+   "label": "speaker_1"
+  },
+  {
+   "word": "reweighed",
+   "end_s": 3506.96,
+   "pieces": [
+    "re",
+    "weighed"
+   ],
+   "label": "speaker_1"
+  }
+ ],
+ "turns_last_word_unmatched": 206,
+ "last_words_unmatched": [
+  {
+   "word": "exhibit",
+   "end_s": 10.78
+  },
+  {
+   "word": "viaduct",
+   "end_s": 24.84
+  },
+  {
+   "word": "sway",
+   "end_s": 33.01
+  },
+  {
+   "word": "anxious",
+   "end_s": 49.36
+  },
+  {
+   "word": "years",
+   "end_s": 62.54
+  },
+  {
+   "word": "current",
+   "end_s": 81.28
+  },
+  {
+   "word": "city",
+   "end_s": 90.74
+  },
+  {
+   "word": "sail",
+   "end_s": 103.73
+  },
+  {
+   "word": "seriously",
+   "end_s": 136.97
+  },
+  {
+   "word": "current",
+   "end_s": 147.98
+  },
+  {
+   "word": "freshens",
+   "end_s": 151.12
+  },
+  {
+   "word": "ideal",
+   "end_s": 163.85
+  },
+  {
+   "word": "fear",
+   "end_s": 165.81
+  },
+  {
+   "word": "galvanometer",
+   "end_s": 174.84
+  },
+  {
+   "word": "it",
+   "end_s": 206.45
+  },
+  {
+   "word": "times",
+   "end_s": 228.16
+  },
+  {
+   "word": "lighting",
+   "end_s": 282.89
+  },
+  {
+   "word": "congratulation",
+   "end_s": 293.55
+  },
+  {
+   "word": "stations",
+   "end_s": 304.28
+  },
+  {
+   "word": "me",
+   "end_s": 307.27
+  }
+ ]
+}

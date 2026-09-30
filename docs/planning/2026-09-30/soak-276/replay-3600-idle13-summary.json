@@ -1,0 +1,74 @@
+{
+ "job": "17672",
+ "arm": "idle13",
+ "wav": "/home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_3600s.wav",
+ "committed_default": 13,
+ "core_revision": "661c61928ea715e54f8adf1db2ef7fa57af4292a",
+ "core_dirty": false,
+ "wall_s": 2364.6,
+ "audio_s": 3600.0,
+ "words": 10921,
+ "lag_max_s": 3403.6,
+ "lag_p50_s": 2.32,
+ "late_over_3s": [
+  {
+   "speaker": "unknown",
+   "word": "he",
+   "start": 197.92,
+   "end": 198.0,
+   "audio_end_s": 3601.6,
+   "lag_s": 3403.6
+  },
+  {
+   "speaker": "unknown",
+   "word": "the",
+   "start": 529.12,
+   "end": 529.2,
+   "audio_end_s": 3601.6,
+   "lag_s": 3072.4
+  },
+  {
+   "speaker": "unknown",
+   "word": "we",
+   "start": 582.72,
+   "end": 582.8,
+   "audio_end_s": 3601.6,
+   "lag_s": 3018.8
+  },
+  {
+   "speaker": "unknown",
+   "word": "the",
+   "start": 1748.88,
+   "end": 1748.96,
+   "audio_end_s": 3601.6,
+   "lag_s": 1852.64
+  },
+  {
+   "speaker": "unknown",
+   "word": "at",
+   "start": 3042.64,
+   "end": 3042.72,
+   "audio_end_s": 3601.6,
+   "lag_s": 558.88
+  }
+ ],
+ "piece_gap_frames_max": 9,
+ "piece_gap_frames_hist": {
+  "0": 7399,
+  "1": 1584,
+  "2": 1005,
+  "3": 417,
+  "4": 195,
+  "5": 91,
+  "6": 66,
+  "7": 43,
+  "8": 15,
+  "9": 3
+ },
+ "fragments": [
+  "ing",
+  "ple",
+  "ly",
+  "ly"
+ ]
+}

@@ -1,0 +1,18 @@
+run-command crash start 11:06:43Z
+Enable succeeded: 
+[stdout]
+before: w0=200 w1=200 unit=active restarts=2
+kill 11:06:52.754Z
++0.2s unit=active w1=000 container=unhealthy w0=200
++1.3s unit=activating w1=000 container=
+absent w0=200
++5.4s unit=active w1=000 container=
+absent w0=200
++27.3s unit=active w1=000 container=starting w0=200
++32.4s unit=active w1=000 container=healthy w0=200
++39.6s unit=active w1=200 container=healthy w0=200
+ready again after 39.6s; seconds w0 was not 200: 0; restarts=3
+
+[stderr]
+
+run-command crash end 11:07:47Z

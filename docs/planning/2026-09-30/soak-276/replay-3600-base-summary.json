@@ -1,0 +1,273 @@
+{
+ "job": "17671",
+ "arm": "base",
+ "wav": "/home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_3600s.wav",
+ "committed_default": 13,
+ "core_revision": "661c61928ea715e54f8adf1db2ef7fa57af4292a",
+ "core_dirty": false,
+ "wall_s": 2393.4,
+ "audio_s": 3600.0,
+ "words": 10917,
+ "lag_max_s": 3403.6,
+ "lag_p50_s": 2.32,
+ "late_over_3s": [
+  {
+   "speaker": "speaker_0",
+   "word": "sight",
+   "start": 6.72,
+   "end": 6.8,
+   "audio_end_s": 11.52,
+   "lag_s": 4.72
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "distant",
+   "start": 12.88,
+   "end": 13.04,
+   "audio_end_s": 24.96,
+   "lag_s": 11.92
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "diagonal",
+   "start": 24.64,
+   "end": 24.88,
+   "audio_end_s": 32.64,
+   "lag_s": 7.76
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "sway",
+   "start": 32.72,
+   "end": 32.8,
+   "audio_end_s": 44.16,
+   "lag_s": 11.36
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "told",
+   "start": 43.04,
+   "end": 43.12,
+   "audio_end_s": 48.0,
+   "lag_s": 4.88
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "glasses",
+   "start": 46.8,
+   "end": 47.2,
+   "audio_end_s": 63.36,
+   "lag_s": 16.16
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "now",
+   "start": 65.12,
+   "end": 65.2,
+   "audio_end_s": 81.92,
+   "lag_s": 16.72
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "curve",
+   "start": 80.88,
+   "end": 80.96,
+   "audio_end_s": 86.4,
+   "lag_s": 5.44
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "wide",
+   "start": 84.72,
+   "end": 84.8,
+   "audio_end_s": 90.88,
+   "lag_s": 6.08
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "seat",
+   "start": 90.4,
+   "end": 90.48,
+   "audio_end_s": 97.92,
+   "lag_s": 7.44
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "raft",
+   "start": 96.08,
+   "end": 96.16,
+   "audio_end_s": 101.12,
+   "lag_s": 4.96
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "change",
+   "start": 99.28,
+   "end": 99.36,
+   "audio_end_s": 103.04,
+   "lag_s": 3.68
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "way",
+   "start": 102.48,
+   "end": 102.56,
+   "audio_end_s": 115.84,
+   "lag_s": 13.28
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "prospects",
+   "start": 116.8,
+   "end": 116.96,
+   "audio_end_s": 125.44,
+   "lag_s": 8.48
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "culture",
+   "start": 124.16,
+   "end": 124.24,
+   "audio_end_s": 129.28,
+   "lag_s": 5.04
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "impatience",
+   "start": 128.96,
+   "end": 129.28,
+   "audio_end_s": 138.88,
+   "lag_s": 9.6
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "sixteenth",
+   "start": 138.88,
+   "end": 139.04,
+   "audio_end_s": 148.48,
+   "lag_s": 9.44
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "freshest",
+   "start": 150.72,
+   "end": 151.04,
+   "audio_end_s": 165.12,
+   "lag_s": 14.08
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "for",
+   "start": 165.68,
+   "end": 165.76,
+   "audio_end_s": 175.36,
+   "lag_s": 9.6
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "waves",
+   "start": 178.16,
+   "end": 178.24,
+   "audio_end_s": 190.72,
+   "lag_s": 12.48
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "light",
+   "start": 189.2,
+   "end": 189.28,
+   "audio_end_s": 193.28,
+   "lag_s": 4.0
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "width",
+   "start": 191.6,
+   "end": 191.68,
+   "audio_end_s": 195.84,
+   "lag_s": 4.16
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "time",
+   "start": 194.56,
+   "end": 194.64,
+   "audio_end_s": 199.04,
+   "lag_s": 4.4
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "not",
+   "start": 198.8,
+   "end": 198.88,
+   "audio_end_s": 206.72,
+   "lag_s": 7.84
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "sleep",
+   "start": 211.44,
+   "end": 211.52,
+   "audio_end_s": 229.12,
+   "lag_s": 17.6
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "remembrance",
+   "start": 230.48,
+   "end": 230.72,
+   "audio_end_s": 247.68,
+   "lag_s": 16.96
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "kind",
+   "start": 246.56,
+   "end": 246.64,
+   "audio_end_s": 250.88,
+   "lag_s": 4.24
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "length",
+   "start": 251.36,
+   "end": 251.44,
+   "audio_end_s": 261.12,
+   "lag_s": 9.68
+  },
+  {
+   "speaker": "speaker_1",
+   "word": "cities",
+   "start": 261.28,
+   "end": 261.36,
+   "audio_end_s": 270.08,
+   "lag_s": 8.72
+  },
+  {
+   "speaker": "speaker_0",
+   "word": "side",
+   "start": 270.8,
+   "end": 270.88,
+   "audio_end_s": 284.16,
+   "lag_s": 13.28
+  }
+ ],
+ "piece_gap_frames_max": 239,
+ "piece_gap_frames_hist": {
+  "0": 7399,
+  "1": 1584,
+  "2": 1005,
+  "3": 417,
+  "4": 195,
+  "5": 91,
+  "6": 66,
+  "7": 43,
+  "8": 15,
+  "9": 3,
+  "15": 1,
+  "38": 1,
+  "57": 1,
+  "239": 1
+ },
+ "fragments": []
+}

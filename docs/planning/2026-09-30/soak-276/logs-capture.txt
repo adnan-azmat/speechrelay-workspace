@@ -1,0 +1,2 @@
+instance 39 dicon-serve-0: 5 of 5 kept lines (142 in the container log) -> docs/planning/2026-09-30/soak-276/worker-logs/worker-39-dicon-serve-0.log
+instance 39 dicon-serve-1: 1 of 1 kept lines (138 in the container log) -> docs/planning/2026-09-30/soak-276/worker-logs/worker-39-dicon-serve-1.log

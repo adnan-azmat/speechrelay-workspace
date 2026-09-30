@@ -1,0 +1,25 @@
+run-command hash start 11:00:28Z
+Enable succeeded: 
+[stdout]
+corrupted se_dicon_int8/manifest.json (1784 bytes) at byte 892: sha256 d04d98bccac0c505… -> f50dd216df399b4c…
+host check as start-dicon runs it:
+se_dicon_int8/manifest.json: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit=1
+before: w0=200 w1=200 unit=active restarts=1
+kill 11:00:38.996Z
++0.2s unit=active w1=000 container=unhealthy w0=200
++1.3s unit=activating w1=000 container=
+absent w0=200
++5.4s unit=active w1=000 container=
+absent w0=200
++32.4s unit=active w1=000 container=starting w0=200
++37.6s unit=active w1=000 container=healthy w0=200
++44.8s unit=active w1=200 container=healthy w0=200
+ready again after 44.8s; seconds w0 was not 200: 0; restarts=2
+after restart: sha256 d04d98bccac0c505… mtime 2026-09-30 11:00:50
+exit=0
+
+[stderr]
+
+run-command hash end 11:02:01Z
