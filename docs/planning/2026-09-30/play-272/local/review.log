@@ -1,0 +1,16 @@
+detail {"id":"turns-new","width":375,"overflow_px":0,"controls":8,"first":["Play from 0:00, Speaker 1","Play from 0:05, Speaker 2","Play from 0:07, Speaker 3"],"min_height_px":40,"text_times":[]}
+detail {"id":"turns-new","width":768,"overflow_px":0,"controls":8,"first":["Play from 0:00, Speaker 1","Play from 0:05, Speaker 2","Play from 0:07, Speaker 3"],"min_height_px":40,"text_times":[]}
+detail {"id":"turns-new","width":1440,"overflow_px":0,"controls":8,"first":["Play from 0:00, Speaker 1","Play from 0:05, Speaker 2","Play from 0:07, Speaker 3"],"min_height_px":40,"text_times":[]}
+detail {"id":"turns-no-audio","width":375,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":["at 0:00","at ","at 0:05"]}
+detail {"id":"turns-no-audio","width":768,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":["at 0:00","at ","at 0:05"]}
+detail {"id":"turns-no-audio","width":1440,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":["at 0:00","at ","at 0:05"]}
+detail {"id":"turns-old-heat4","width":375,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":[]}
+detail {"id":"turns-old-heat4","width":768,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":[]}
+detail {"id":"turns-old-heat4","width":1440,"overflow_px":0,"controls":0,"first":[],"min_height_px":null,"text_times":[]}
+seek {"label":"Play from 0:07, Speaker 3","want":7.87,"got":7.877,"within_0_3":true}
+seek {"label":"Play from 0:22, Speaker 2","want":22.62,"got":22.598,"within_0_3":true}
+seek-after-expiry {"want":5.95,"got":5.961,"within_0_3":true,"new_requests":[]}
+tab-order ["A:Skip to main content|solid 3px","A:SpeechRelay|solid 3px","A:Pricing|solid 3px","A:Playground|solid 3px","A:Docs|solid 3px","A:Dashboard|solid 3px","BUTTON:Sign out|solid 3px","A:Overview|solid 3px","A:Usage|solid 3px","A:Sessions|solid 3px","A:Settings|solid 3px","A:Back to session history|solid 3px","AUDIO:Session audio|solid 3px","AUDIO:Session audio|none 3px","AUDIO:Session audio|none 3px","DIV:Conversation|solid 3px","BUTTON:Play from 0:00, Speaker 1|solid 3px","BUTTON:Play from 0:05, Speaker 2|solid 3px"]
+enter-plays {"at":5.95,"focus_kept":"Play from 0:05, Speaker 2"}
+audio-requests {"total":2,"signed":0}
+errors []

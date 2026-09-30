@@ -28,6 +28,9 @@ Run `node live.mjs` with no step, or read its header, for the step list.
 | one token, two sockets (#246) | `live.mjs pair <clip> --as limited` |
 | the signed-out journey to a session (#130) | `live.mjs journey <clip-with-5-s-lead-silence>` |
 | a long soak through production | `live.mjs token-file`, then `DICON_BEARER="$(cat ~/.cache/speechrelay-live/token)" python dicon_serve/scripts/soak_concurrent.py <wav> --sessions 1 --min-seconds 3600 --record-partials --json <out>`. **`--min-seconds` sets how much audio is streamed** (default 120, it truncates the clip): 3000 on a 3600 s clip streamed 3000 s (2026-09-25). One exempt token may open several sockets (no quota, so no #246 slot). Score with `docs/planning/2026-09-25/soak-53/words_per_5min.py` |
+| where a stored turn's words start (#271) | `python docs/planning/2026-09-30/turns-271/make_clip.py <out.wav>` (two speakers taking turns, known word onsets), `record` it, `fetch.mjs <id> <dir> <wav>`, then `onsets.py` |
+| the session page: seek from a turn, re-sign after 75 s, keyboard (#272) | `node docs/planning/2026-09-30/play-272/live/page.mjs <id> <dir> --seek` |
+| a session the client abandons mid-stream (#273) | `node docs/planning/2026-09-30/cancel-273/cancel.mjs <clip> <seconds> <dir>` |
 | what the playground shows for a drain (#92, #247) | `node docs/planning/2026-09-25/drain-92/drain.mjs <clip-with-5-s-lead-silence> <out>` after `login`; when it writes `<out>/streaming`, `az vmss scale -g speechrelay-dev -n dicon-workers --new-capacity 0 -o none` with ingress up, then `fleet.sh close` |
 
 Clips: `/home3/adnan/data/TS_ASR/long_session_245/clip/` (`mix_2spk_120s.wav`,
@@ -49,6 +52,9 @@ the scratchpad and `test -s` them first.
   `docs/planning/<date>/<task>/` as evidence, and inspect every screenshot.
 - Read LESSONS "A scripted live playground session wastes grants…" before a
   browser run.
+- **Wait for a recorded session to reach history before closing a window**
+  or scaling in: the spool ships every 5 minutes and a scale-in deletes it
+  (#275, until fixed).
 - **A test login replaces that user's previous session** (2026-09-25): after
   `journey` or any browser step that signs in, the cookie saved for API steps
   answers 401. Run `login` again, or load the saved state into the browser

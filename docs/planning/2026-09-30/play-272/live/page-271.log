@@ -1,0 +1,7 @@
+2026-09-30T05:52:20.183Z page {"width":375,"overflow_px":0,"blocks":14,"lanes":0,"controls":["Play from 0:05, Speaker 1","Play from 0:12, Speaker 2","Play from 0:10, Speaker 1","Play from 0:26, Speaker 2"],"wire_names":false,"control_count":14}
+2026-09-30T05:52:21.569Z page {"width":768,"overflow_px":0,"blocks":14,"lanes":0,"controls":["Play from 0:05, Speaker 1","Play from 0:12, Speaker 2","Play from 0:10, Speaker 1","Play from 0:26, Speaker 2"],"wire_names":false,"control_count":14}
+2026-09-30T05:52:22.622Z page {"width":1440,"overflow_px":0,"blocks":14,"lanes":0,"controls":["Play from 0:05, Speaker 1","Play from 0:12, Speaker 2","Play from 0:10, Speaker 1","Play from 0:26, Speaker 2"],"wire_names":false,"control_count":14}
+2026-09-30T05:52:29.186Z seek {"label":"Play from 0:12, Speaker 2","played_from":12.967,"audio_requests":1}
+2026-09-30T05:54:22.675Z seek-after-expiry {"label":"Play from 1:45, Speaker 2","played_from":105.92,"new_requests":[{"at":"2026-09-30T05:54:21.586Z","signed":true}]}
+2026-09-30T05:54:24.321Z keyboard {"focused":"Play from 0:05, Speaker 1","playing":true,"focus_kept":"Play from 0:05, Speaker 1"}
+2026-09-30T05:54:24.321Z errors []

@@ -1,0 +1,46 @@
+{
+ "transaction_read_only": "on",
+ "write_refused_sqlstate": "25006",
+ "first_query_ms": 198,
+ "migrations": {
+  "applied": 17,
+  "last_applied_ms": "1790412210791",
+  "journal_entries": 17,
+  "journal_last_tag": "0016_key_projections",
+  "journal_last_when": 1790412210791
+ },
+ "row_counts": {
+  "account_deletions": 0,
+  "accounts": 5,
+  "api_access_waitlist": 2,
+  "api_keys": 114,
+  "billing_events": 0,
+  "content_deletions": 43,
+  "content_scan_progress": 393,
+  "content_scan_retry": 0,
+  "content_sweep_state": 0,
+  "key_projections": 114,
+  "memberships": 5,
+  "organizations": 5,
+  "plans": 3,
+  "playground_attempts": 94,
+  "playground_grants": 114,
+  "playground_ledger": 5,
+  "playground_settings": 3,
+  "project_entitlements": 0,
+  "projects": 10,
+  "rate_limit_hits": 2,
+  "rate_limit_salt": 1,
+  "sessions": 9,
+  "stored_sessions": 32,
+  "users": 5,
+  "verification_tokens": 0
+ },
+ "latest": {
+  "playground_grants": "n/a: 42703",
+  "api_keys": "2026-09-29 02:28:29.491+00",
+  "sessions": "2026-10-28 15:07:26.638+00",
+  "stored_sessions": "n/a: 42703",
+  "users": "n/a: 42703"
+ }
+}

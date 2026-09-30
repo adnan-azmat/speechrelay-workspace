@@ -1,0 +1,112 @@
+2026/09/30 06:04:38 Executing step ID: architecture-gate. Timeout(sec): 3600, Working directory: '', Network: 'acb_default_network'
+2026/09/30 06:04:38 Launching container with name: architecture-gate
+2026/09/30 06:04:38 Successfully executed container: architecture-gate
+2026/09/30 06:04:38 Executing step ID: constraint-pin-gate. Timeout(sec): 3600, Working directory: '', Network: 'acb_default_network'
+2026/09/30 06:04:38 Launching container with name: constraint-pin-gate
+constraint pins matched: 196/196
+2026/09/30 06:04:39 Successfully executed container: constraint-pin-gate
+2026/09/30 06:04:39 Executing step ID: fast-test-tier. Timeout(sec): 3600, Working directory: '/opt/dicon_serve', Network: 'acb_default_network'
+2026/09/30 06:04:39 Launching container with name: fast-test-tier
+........................................................................ [  8%]
+....................................ssss...............s................ [ 17%]
+........................................................................ [ 25%]
+...ss..ss.s.......s.s................................................... [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................ssssssssssssss.................. [ 85%]
+........................................................................ [ 93%]
+...................................................                      [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../../usr/local/lib/python3.10/site-packages/_pytest/cacheprovider.py:469
+  /usr/local/lib/python3.10/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /opt/dicon_serve/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/opt/dicon_serve/pytest-cache-files-yjgj5skm'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+817 passed, 26 skipped, 35 deselected, 2 warnings in 39.64s
+2026/09/30 06:05:22 Successfully executed container: fast-test-tier
+2026/09/30 06:05:22 Executing step ID: build-production. Timeout(sec): 3600, Working directory: '', Network: 'acb_default_network'
+2026/09/30 06:05:22 Launching container with name: build-production
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2026/09/30 06:05:23 Successfully executed container: build-production
+2026/09/30 06:05:23 Executing step ID: push-production. Timeout(sec): 3600, Working directory: '', Network: 'acb_default_network'
+2026/09/30 06:05:23 Pushing image: speechrelayacr.azurecr.io/dicon-serve:cuu, attempt 1
+The push refers to repository [speechrelayacr.azurecr.io/dicon-serve]
+6b0cba81d345: Preparing
+f38849a7b56d: Preparing
+8882deaf094a: Preparing
+a0d598c9b4d9: Preparing
+6b6b31de8d48: Preparing
+e933ee52eb64: Preparing
+60b472a6d531: Preparing
+00c43d09189c: Preparing
+69ecf0e1ab1a: Preparing
+fa1502cf2cc5: Preparing
+a489974ddc08: Preparing
+9340b536c270: Preparing
+f8b039c8308f: Preparing
+e9789f62dacb: Preparing
+a07f4ed3adbe: Preparing
+69ecf0e1ab1a: Waiting
+fa1502cf2cc5: Waiting
+a489974ddc08: Waiting
+9340b536c270: Waiting
+f8b039c8308f: Waiting
+e9789f62dacb: Waiting
+a07f4ed3adbe: Waiting
+e933ee52eb64: Waiting
+60b472a6d531: Waiting
+00c43d09189c: Waiting
+a0d598c9b4d9: Pushed
+6b6b31de8d48: Pushed
+8882deaf094a: Pushed
+6b0cba81d345: Pushed
+f38849a7b56d: Pushed
+e933ee52eb64: Pushed
+fa1502cf2cc5: Pushed
+9340b536c270: Layer already exists
+f8b039c8308f: Layer already exists
+e9789f62dacb: Layer already exists
+a489974ddc08: Pushed
+69ecf0e1ab1a: Pushed
+a07f4ed3adbe: Pushed
+00c43d09189c: Pushed
+60b472a6d531: Pushed
+cuu: digest: sha256:f2d5f9acebe276ffe697c47edcc17beb8f3baae099588d2d33e65d4190efbbbc size: 3463
+2026/09/30 06:06:49 Successfully pushed image: speechrelayacr.azurecr.io/dicon-serve:cuu
+2026/09/30 06:06:49 Executing step ID: print-pushed-digest. Timeout(sec): 3600, Working directory: '', Network: 'acb_default_network'
+2026/09/30 06:06:49 Launching container with name: print-pushed-digest
+speechrelayacr.azurecr.io/dicon-serve@sha256:f2d5f9acebe276ffe697c47edcc17beb8f3baae099588d2d33e65d4190efbbbc
+2026/09/30 06:06:50 Successfully executed container: print-pushed-digest
+2026/09/30 06:06:50 Step ID: build-development marked as successful (elapsed time in seconds: 158.286299)
+2026/09/30 06:06:50 Step ID: architecture-gate marked as successful (elapsed time in seconds: 0.493155)
+2026/09/30 06:06:50 Step ID: constraint-pin-gate marked as successful (elapsed time in seconds: 0.866326)
+2026/09/30 06:06:50 Step ID: fast-test-tier marked as successful (elapsed time in seconds: 43.008148)
+2026/09/30 06:06:50 Step ID: build-production marked as successful (elapsed time in seconds: 0.678883)
+2026/09/30 06:06:50 Step ID: push-production marked as successful (elapsed time in seconds: 86.565359)
+2026/09/30 06:06:50 Step ID: print-pushed-digest marked as successful (elapsed time in seconds: 0.598837)
+
+Run ID: cuu was successful after 4m53s
+exit=0

@@ -28,11 +28,13 @@ When a fact here stops being true, change it or delete it.
   again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
   **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
   have failed or your spending limit needs to be increased"; jobs fail with
-  zero steps). Still blocked at the end of session 24 (2026-09-29). Unverified by CI
+  zero steps). Still blocked at the end of session 25 (2026-09-30). Unverified by CI
   since then, each HEAD with a passing local receipt:
-  - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`;
-  - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`;
-  - speechrelay-play `7eafd82`.
+  - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`,
+    `2f523af`, `1f7e6d9`, `9651bf7`;
+  - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`,
+    `c6ebf2b`, `52f2f4f`, `f3853b5`, `3cbd523`, `dbfe581`, `b0fab3e`, `9a7d633`, `1788a25`;
+  - speechrelay-play `7eafd82`, `bab5dad`.
 
   Once the owner clears billing, one run per repository on its `main` HEAD
   covers them.
@@ -69,12 +71,16 @@ When a fact here stops being true, change it or delete it.
   session") (unverified 2026-09-17: the 2026-09-15 push entry lists "creating or
   changing cloud resources" as outside the push permission; this separate grant
   was not revoked, but confirm with the owner before a real deploy.)
-- **#45 restore drill (owner, 2026-09-28):** one throwaway Neon branch of
-  production at a past point in time, read-only checks including one
-  read-only `scanKeyInventory` listing, runbook, and the branch deleted in the
-  same session. The API key is in `~/.config/speechrelay/neon` (mode 600).
-  Nothing else in Neon. (DECISIONS: "2026-09-28 — #45: a restore drill on a
-  throwaway Neon branch comes next")
+- **#45 restore drill (owner, 2026-09-28): used and spent** (session 25,
+  2026-09-30). One branch of production at a past time, read-only checks, one
+  read-only key-table listing, branch deleted and confirmed gone; runbook
+  `dicon_serve/docs/RESTORE.md`. Production is the Neon project
+  `speechrelay` (Postgres 17, branch `main`); a second project `SpeechRelay`
+  (Postgres 18) in the same organization is not used by `speechrelay-app`
+  and was not touched. Point-in-time history is **6 hours** (free plan), and
+  the owner accepts that with no other backup until launch (DECISIONS
+  2026-09-30). Any further Neon action needs a new grant. The API key stays in
+  `~/.config/speechrelay/neon` (mode 600; the API needs `org_id`).
 - **Still an explicit ask:** Vercel paid tiers, Neon, DNS writes and any other
   spending. The 2026-09-07 DMARC authorization covered the `_dmarc` TXT record
   only. (DECISIONS: "Standing authorizations for future sessions"; "2026-09-07,
@@ -167,7 +173,10 @@ When a fact here stops being true, change it or delete it.
   1.5–2.4 s on `cuq`; AZURE_VALIDATION §40). `cuq` is its rollback. **Since 2026-09-29 (#268 closed) the fleet runs
   image `cus` (core `69c0ed4`, deployment `sr268-cus`, the template
   default):** stored sessions keep the conversation's turns
-  (AZURE_VALIDATION §41). `cur` is its rollback.
+  (AZURE_VALIDATION §41). **Since 2026-09-30 (#271 closed) the fleet runs
+  image `cuv` (core `dbfe581`, deployment `sr271-cuv`, the template
+  default):** each stored turn also carries its words' spoken span
+  (AZURE_VALIDATION §42). `cus` is its rollback.
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -552,8 +561,16 @@ When a fact here stops being true, change it or delete it.
   play's `groupTurns` rule into "Speaking at the same time" lanes, on the page
   and in the text download (live: the download, times removed, is
   byte-identical to the playground's own). Sessions stored before keep one
-  block per speaker without times. Turn times follow the publication, not
-  the speech, until #271.
+  block per speaker without times. **Since #271/#272 (session 25; core
+  `dbfe581`, control `9651bf7`)** a HEAT4 turn also stores
+  `speech_start_s`/`speech_end_s`, its words' session-time span, leaving out
+  words HEAT4 held back from the speaker's previous turn (#274) when they lag
+  the turn's median by more than 3 s; the wire is unchanged. Each timed turn's
+  time on the session page is a button, "Play from 1:05, Speaker 2", that
+  seeks the page player 0.3 s before `speech_start_s` (else `start_s`)
+  through the player's own re-sign path; the owner accepted the stored value
+  as HEAT4's own word time, which trails the audio by 0.14–0.51 s (DECISIONS
+  2026-09-30).
 - **History stays `complete` past its page cap (#269, control `30e6675`).**
   A view lists at most 9 keys (three per grant in 90 days, three per
   project); a key the cap cannot list is left finished, like one in its

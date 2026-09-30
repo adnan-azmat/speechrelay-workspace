@@ -1,0 +1,4 @@
+dicon-serve-1 Up 39 seconds (healthy)
+dicon-serve-0 Up 39 seconds (healthy)
+/dicon-serve-1 speechrelayacr.azurecr.io/dicon-serve@sha256:f2d5f9acebe276ffe697c47edcc17beb8f3baae099588d2d33e65d4190efbbbc
+/dicon-serve-0 speechrelayacr.azurecr.io/dicon-serve@sha256:f2d5f9acebe276ffe697c47edcc17beb8f3baae099588d2d33e65d4190efbbbc
