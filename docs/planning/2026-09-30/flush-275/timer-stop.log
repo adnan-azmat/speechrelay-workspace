@@ -1,0 +1,15 @@
+Enable succeeded: 
+[stdout]
+08:50:53
+NEXT LEFT LAST                        PASSED       UNIT                     ACTIVATES
+n/a  n/a  Wed 2026-09-30 08:46:23 UTC 4min 30s ago dicon-content-ship.timer dicon-content-ship.service
+
+2026-09-30T08:46:24+0000 dicon000012 systemd[1]: dicon-content-ship.service: Deactivated successfully.
+2026-09-30T08:46:24+0000 dicon000012 systemd[1]: Finished Ship completed DiCoN session recordings.
+4d0aea563fec4cdfb4f98ec3fbcdf20c
+audio.pcm
+manifest.json
+transcript.jsonl
+
+[stderr]
+

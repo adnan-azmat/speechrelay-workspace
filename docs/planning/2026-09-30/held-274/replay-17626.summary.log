@@ -1,0 +1,9 @@
+dd4f9bffe7547d7dbd83084f1e22b2903c441599
+base /home3/adnan/exp/held-274-20260930/turns.wav {'words': 247, 'lag_max_s': 36.08, 'lag_p50_s': 2.32, 'piece_gap_frames_max': 6, 'wall_s': 58.3} late>3s: 15 fragments: []
+idle6 /home3/adnan/exp/held-274-20260930/turns.wav {'words': 247, 'lag_max_s': 2.64, 'lag_p50_s': 2.24, 'piece_gap_frames_max': 6, 'wall_s': 59.2} late>3s: 0 fragments: []
+idle10 /home3/adnan/exp/held-274-20260930/turns.wav {'words': 247, 'lag_max_s': 2.64, 'lag_p50_s': 2.24, 'piece_gap_frames_max': 6, 'wall_s': 61.4} late>3s: 0 fragments: []
+idle13 /home3/adnan/exp/held-274-20260930/turns.wav {'words': 247, 'lag_max_s': 2.64, 'lag_p50_s': 2.24, 'piece_gap_frames_max': 6, 'wall_s': 58.8} late>3s: 0 fragments: []
+base /home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_120s.wav {'words': 370, 'lag_max_s': 16.64, 'lag_p50_s': 2.32, 'piece_gap_frames_max': 8, 'wall_s': 56.2} late>3s: 14 fragments: []
+idle6 /home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_120s.wav {'words': 371, 'lag_max_s': 2.64, 'lag_p50_s': 2.32, 'piece_gap_frames_max': 6, 'wall_s': 56.7} late>3s: 0 fragments: ['ers']
+idle10 /home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_120s.wav {'words': 370, 'lag_max_s': 2.64, 'lag_p50_s': 2.32, 'piece_gap_frames_max': 8, 'wall_s': 56.7} late>3s: 0 fragments: []
+idle13 /home3/adnan/data/TS_ASR/long_session_245/clip/mix_2spk_120s.wav {'words': 370, 'lag_max_s': 2.64, 'lag_p50_s': 2.32, 'piece_gap_frames_max': 8, 'wall_s': 56.7} late>3s: 0 fragments: []

@@ -86,7 +86,7 @@ function pcm(path) {
 // until the server closes it or `maxSeconds` of audio has been sent.
 function stream(name, grant, audio, maxSeconds) {
   return new Promise((resolve) => {
-    const out = { name, events: [], sentSeconds: 0, sessionId: null, close: null };
+    const out = { name, events: [], sentSeconds: 0, sessionId: null, close: null, partials: [] };
     const ws = new WebSocket(`${WS}/v1/stream`, ["dicon.v1", `bearer.${grant.token}`]);
     ws.binaryType = "arraybuffer";
     let timer = null;
@@ -98,6 +98,8 @@ function stream(name, grant, audio, maxSeconds) {
       if (typeof m.data !== "string") return;
       const e = JSON.parse(m.data);
       if (e.type === "transcript.final") out.finals = (out.finals ?? 0) + 1;
+      // Words as published, with the session time the worker had reached (#274).
+      if (e.type === "transcript.partial" && e.appended?.length) out.partials.push({ speaker: e.speaker, appended: e.appended, audio_end_s: e.audio_end_s, sent_s: out.sentSeconds });
       if (["transcript.partial", "transcript.final", "speaker.update"].includes(e.type)) return;
       out.events.push({ at: out.sentSeconds, type: e.type, state: e.state, code: e.code, reason: e.reason, message: e.message, quota_audio_seconds: e.quota_audio_seconds, consumed_audio_seconds: e.consumed_audio_seconds, grace_audio_seconds: e.grace_audio_seconds, audio_seconds: e.audio_seconds });
       if (e.type === "session.accepted") {
@@ -124,7 +126,7 @@ function stream(name, grant, audio, maxSeconds) {
     ws.onclose = (c) => {
       clearTimeout(timer);
       out.close = { code: c.code, reason: c.reason };
-      log(`${name}-done`, out);
+      log(`${name}-done`, { ...out, partials: out.partials.length });
       resolve(out);
     };
   });
@@ -149,6 +151,7 @@ const steps = {
     const grant = await token(await api());
     const run = await stream("record", grant, pcm(clip), Number(seconds));
     writeFileSync(`${outDir}/record-${kind}.json`, JSON.stringify({ sessionId: run.sessionId, finals: run.finals ?? 0, close: run.close }));
+    writeFileSync(`${outDir}/partials-${kind}.json`, JSON.stringify(run.partials, null, 0));
   },
 
   async pair(clip) {

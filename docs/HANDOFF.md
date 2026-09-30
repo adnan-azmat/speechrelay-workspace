@@ -1,10 +1,9 @@
 # Handoff
 
-Last updated: **2026-09-30** (UTC; twenty-fifth session. Evidence is under
-`docs/planning/2026-09-30/`: `restore-45/`, `turns-271/`, `play-272/`,
-`cancel-273/`, `drain-273/`, `window-271/`. #271, #272 and #273 closed; the
-#45 drill done; #274 and #275 filed from live findings; the owner chose #275,
-#274 and #45's remaining runbooks for next).
+Last updated: **2026-09-30** (UTC; twenty-sixth session. Evidence is under
+`docs/planning/2026-09-30/`: `flush-275/`, `held-274/`, `window-275/`. #275
+and #274 closed; #45's four runbooks written; #276 and #277 filed; the owner
+chose #276, #277 and #45's restore path for next).
 
 ## Maintenance contract
 
@@ -15,79 +14,75 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 25 on #45 (`status:ready`, drill done, runbooks
-left), #271, #272, #273 (all closed), and the new #274 and #275 (ready).
+Latest comments: session 26 on #275 and #274 (both closed), #45
+(`status:ready`, runbooks done, restore path left, owner answer), and the new
+#276 and #277 (ready).
 
-- **#45 drill done** under the 2026-09-28 grant, which is now spent. One Neon
-  branch of production at 04:23:15Z, ready 3.9 s after the request,
-  read-only enforced (25006), migrations 17 of 17, 114 keys/grants/projections,
-  `checkDatabaseKeys` over one listing: missing 0, drift 0; branch deleted and
-  confirmed gone. Runbook `dicon_serve/docs/RESTORE.md`. **Point-in-time
-  history is 6 hours** and there is no other backup; the owner accepts that
-  until launch (DECISIONS 2026-09-30).
-- **The fleet runs image `cuv`** (core `dbfe581`, deployment `sr271-cuv`, the
-  template default; `cus` is the rollback). Stored HEAT4 turns carry
-  `speech_start_s`/`speech_end_s`, leaving out words held back from the
-  speaker's previous turn. Measured on a clip with known word onsets: every
-  matched turn starts 0.14–0.51 s after its first word (HEAT4's own timing;
-  accepted by the owner). The intermediate images `cut` and `cuu` were
-  superseded the same day (AZURE_VALIDATION §42).
-- **Control `9651bf7` is in production:** a timed turn's time plays the
-  recording from 0.3 s before its first word; live within 0.3 s, also after
-  the signed link expired.
-- **#273:** an abandoned session keeps its turns (16 lines, no finals, page
-  seen). A **drained** session was lost with its VM: filed as #275.
+- **The fleet runs image `cux`** (core `c3244ca`, deployment `sr275-cux`, the
+  template default). `cuv` is the rollback, but only with its own template
+  (core `1788a25`): it has no `ship --wait`, so this template's shutdown flush
+  fails on it (OPERATING_WINDOW).
+- **#275:** `dicon-spool-flush.service` ships recordings and usage after both
+  workers stop at shutdown. Live: a session ended normally (ship timer
+  stopped) and one drained by a worker scale-in were both stored about a
+  second after the drain and are in history with audio. The VM ran a stuck
+  stop unit for 600 s before it went, so the grace is at least 10 minutes;
+  the stop path is bounded under 4 minutes (AZURE_VALIDATION §43).
+- **#274:** HEAT4 closes an open word after 13 idle frames. Offline (Slurm
+  17626) max lag 36.08 → 2.64 s on the turns clip and 16.64 → 2.64 s on the
+  120 s mix, identical final words; live on `cux` every run's last word came
+  1.77–2.44 s after the run ended. No soak longer than 2 minutes yet (#276).
+- **#45:** core `docs/RUNBOOKS.md` (overload, crash-loop, hash mismatch,
+  region outage), written from the code, none induced on the fleet (#277).
+  All Azure dependencies are in `centralindia` and the one storage account is
+  LRS; no failover.
 - Images were built from the host (`acr_build.sh --push`) because Actions is
-  still billing-blocked (DECISIONS 2026-09-29).
-- Windows 05:36:32Z–06:00:50Z, 06:08:58Z–06:25:28Z, 06:42:49Z–06:56:09Z
-  (54 min 8 s, about $0.61), each closed ingress first, probe closed: pass.
-  Capacity 0/0. The drain in the second window made the #41 monitor mail
-  "api down" and "api recovered" (not checked from here).
+  still billing-blocked: `cuw` (`7ffebf7`, never deployed) and `cux`.
+- Window 08:41:11Z–09:06:10Z (24 min 59 s, about $0.28), closed ingress first,
+  capacity 0/0, probe closed: pass. The worker scale-in with ingress up made
+  the #41 monitor mail "api down" and "api recovered" (not checked from here).
 
 | Repository | HEAD | Work |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, `docs/planning/2026-09-30/`, live-checks skill rows |
-| dicon_serve | `1788a25` | `c6ebf2b` RESTORE.md, `52f2f4f` turn spans, `f3853b5`/`3cbd523`/`dbfe581` held-back words, `b0fab3e` image `cuv` records, `9a7d633` DECISIONS, `1788a25` AGENTS trap |
-| speechrelay-control | `9651bf7` | `2f523af` contract re-pin, `1f7e6d9` play from a turn, `9651bf7` 0.3 s lead |
-| speechrelay-play | `bab5dad` | contract re-pin |
+| workspace | session record commit | handoff, records, `docs/planning/2026-09-30/{flush-275,held-274,window-275}/`, live-checks skill (`record` saves partials; new rows) |
+| dicon_serve | `b18437f` | `7ffebf7` shutdown flush, `dd4f9bf`/`c3244ca` idle word close, `4601ee4` image `cux` records, `b2e74d6` RUNBOOKS, `b18437f` DECISIONS |
+| speechrelay-control | `9651bf7` | unchanged |
+| speechrelay-play | `bab5dad` | unchanged |
 | speechrelay-www | `bf8541a` | unchanged |
 | speechrelay-docs | `e581f2a` | unchanged |
 | speechrelay-status | `904dfff` | unchanged |
 
-Local checks at these HEADs: core full suite 862 passed / 16 skipped, ruff,
-governance 17, hygiene, deploy assets 63, receipt pass (a first receipt
-recorded governance `unknown` while two other receipts were building; a lone
-rerun passed in 1.3 s); control receipt all 5 checks pass (563 tests, build);
-play receipt all 5 checks pass. **GitHub
+Local checks at these HEADs: core fast tier 866 passed / 16 skipped at
+`c3244ca` (docs-only commits after it), ruff and format clean, governance 17,
+hygiene on every commit, deploy assets 64, receipt pass at `b18437f`. **GitHub
 Actions is still billing-blocked**, so the doctor reports `ci=failure` for
 dicon_serve, speechrelay-control and speechrelay-play: that is the block, not a
 test result (STANDING lists the SHAs). Vercel deploys are unaffected.
 
 ## Next session
 
-Size: big, three tasks (owner, 2026-09-30, session 25). One fleet window
-covers #275's live check and #274's live check.
+Size: big, three tasks (owner, 2026-09-30, session 26). One fleet window
+covers #276 and #277.
 
-1. **#275: a scale-in loses recordings not yet shipped** (core, P1), first.
-   Ship the spool on the worker's stop path after the drain and before the
-   container and VM go, bounded by the instance's termination grace (measure
-   it); guard it in `check_deploy_assets.py`; say in `OPERATING_WINDOW.md`
-   how long a close must wait. New image (host ACR Task while Actions is
-   blocked), what-if against `sr271-cuv`, deploy at ingress 0. Live: a
-   session drained by a scale-in and one ended just before `fleet.sh close`
-   both reach history (the drain mails "api down"/"recovered"; say so).
-2. **#274: HEAT4 holds a speaker's last words until they speak again**
-   (core, P2). Root cause first (`systematic-debugging`): replay the
-   `turns-271` clip offline on Slurm and log what holds each word. Fix
-   without reordering committed text or breaking #245's word rule; offline
-   then live, no word published more than about 3 s after it ends.
-3. **#45: the remaining runbooks** (cross-repo, P1): overload, worker
-   crash-loop, artifact hash mismatch, region outage, each from what the
-   code and `OPERATING_WINDOW.md` actually do. Documentation only; no Neon
-   or cloud action.
+1. **#276: a 3600 s soak on image `cux`** (core, P2), first: it runs for an
+   hour. One two-speaker session through `api.speechrelay.online`
+   (`live-checks`: `token-file`, `soak_concurrent.py` on `mix_2spk_3600s.wav`
+   with `--min-seconds 3600 --record-partials`), scored as #245/#261 were:
+   flat lag, #245's word rule per 5 minutes, no word more than about 3 s
+   late, no split word.
+2. **#277: drill the #45 runbooks on the fleet** (core, P2), in the same
+   window after the soak: `docker kill` one worker and time the restart;
+   corrupt one model byte on the VM and confirm `sha256sum -c` refuses it and
+   whether the restart's copy heals it. Correct `RUNBOOKS.md`, mark steps
+   exercised. No change to shared storage, the bundle or the template.
+3. **#45: the key-store and usage restore path** (cross-repo, P1),
+   documentation only, with **no new backup** (owner, session 26): a lost
+   `apikeys` table is repaired by re-issuing from the database (#217's fence,
+   `checkDatabaseKeys`), usage from the database and uploaded journals. Then
+   close #45 if nothing else in its scope remains.
 
-**Safe alternate:** with no window possible, do #275 and #274 offline
-(tests, Slurm replay) and mark them not live, then #45.
+**Safe alternate:** with no window possible, do #45 first, then write #277's
+drill script and #276's scorer offline and mark both not run.
 
 ## Pending owner questions
 
@@ -96,19 +91,19 @@ covers #275's live check and #274's live check.
   repository on its `main` HEAD covers the unverified SHAs in STANDING, and CI
   becomes the only image publisher again.
 - **Reminder every session (owner, 2026-09-25): #93 is parked** until the
-  owner decides how to serve live traffic.
+  owner decides how to serve live traffic. Storage redundancy (LRS, no
+  failover) and the 6-hour database history are launch-time cost decisions
+  there.
 - Payments (merchant of record, #71) stay decided-later.
 
 ## Live holds and prior-session evidence
 
-- **Until #275 lands:** wait for a recorded session to appear in history
-  before closing a window or scaling in (core AGENTS trap).
+- **Rolling back to `cuv` or older:** use that image's own template, or wait
+  for recorded sessions to reach history before closing (core AGENTS trap).
 - **#93:** `status:blocked`, engineering go, parked by the owner.
 - **#217's fence** is relied on: never promote a control deployment older
   than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No store write is
   authorized.
-- **Rollback:** `cus` (image before `cuv`) with the same template; the older
-  chain is in `dicon_serve/docs/OPERATING_WINDOW.md`.
 - **Neon:** no grant is open. A second project `SpeechRelay` (Postgres 18) is
   not production and was left alone.
 - **#264:** two sockets on one token on different worker VMs each get a
@@ -123,6 +118,8 @@ covers #275's live check and #274's live check.
   control page needs its directive in `csp-policy.mjs` (#267).
 - **#155:** its throwaway waitlist row is still there for the owner. **#118**
   remains the prerequisite for the playground waitlist destination.
+- Untracked `docs/planning/2026-09-28/n3-efficiency/` logs in the workspace
+  predate session 26 and were left alone.
 
 ## Durable audit and verification
 

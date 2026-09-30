@@ -1,0 +1,2 @@
+2026-09-30T08:48:00.236Z token {"status":201,"store_content":true,"retention_seconds":2592000}
+2026-09-30T08:50:11.414Z record-done {"name":"record","events":[{"at":0,"type":"session.accepted","state":"ready"},{"at":0.1,"type":"session.state","state":"streaming"},{"at":129,"type":"session.completed","reason":"end_of_stream","audio_seconds":129}],"sentSeconds":129,"sessionId":"4d0aea563fec4cdfb4f98ec3fbcdf20c","close":{"code":1000,"reason":"session completed"},"partials":129,"finals":2}

@@ -30,6 +30,8 @@ Run `node live.mjs` with no step, or read its header, for the step list.
 | a long soak through production | `live.mjs token-file`, then `DICON_BEARER="$(cat ~/.cache/speechrelay-live/token)" python dicon_serve/scripts/soak_concurrent.py <wav> --sessions 1 --min-seconds 3600 --record-partials --json <out>`. **`--min-seconds` sets how much audio is streamed** (default 120, it truncates the clip): 3000 on a 3600 s clip streamed 3000 s (2026-09-25). One exempt token may open several sockets (no quota, so no #246 slot). Score with `docs/planning/2026-09-25/soak-53/words_per_5min.py` |
 | where a stored turn's words start (#271) | `python docs/planning/2026-09-30/turns-271/make_clip.py <out.wav>` (two speakers taking turns, known word onsets), `record` it, `fetch.mjs <id> <dir> <wav>`, then `onsets.py` |
 | the session page: seek from a turn, re-sign after 75 s, keyboard (#272) | `node docs/planning/2026-09-30/play-272/live/page.mjs <id> <dir> --seek` |
+| when each speaker's last word is published (#274) | `record` also writes `<out>/partials-<kind>.json` (every published word with `audio_end_s`); on the #271 clip, `python docs/planning/2026-09-30/held-274/lastwords.py <clip.json> <partials>` |
+| what a VM does during its shutdown (#275) | `docs/planning/2026-09-30/flush-275/worker-probe.sh` by run-command on the worker, `ingress-poll.sh <worker-ip>` on the ingress, read `journalctl -u grace-poll` there. It holds the shutdown up to 15 min on purpose: the scale-in then takes that long |
 | a session the client abandons mid-stream (#273) | `node docs/planning/2026-09-30/cancel-273/cancel.mjs <clip> <seconds> <dir>` |
 | what the playground shows for a drain (#92, #247) | `node docs/planning/2026-09-25/drain-92/drain.mjs <clip-with-5-s-lead-silence> <out>` after `login`; when it writes `<out>/streaming`, `az vmss scale -g speechrelay-dev -n dicon-workers --new-capacity 0 -o none` with ingress up, then `fleet.sh close` |
 
@@ -52,9 +54,9 @@ the scratchpad and `test -s` them first.
   `docs/planning/<date>/<task>/` as evidence, and inspect every screenshot.
 - Read LESSONS "A scripted live playground session wastes grants…" before a
   browser run.
-- **Wait for a recorded session to reach history before closing a window**
-  or scaling in: the spool ships every 5 minutes and a scale-in deletes it
-  (#275, until fixed).
+- **A close no longer waits for the ship timer** (#275, image `cux`): the
+  spool ships at shutdown. On `cuv` or older (a rollback), wait for a recorded
+  session to reach history before closing a window or scaling in.
 - **A test login replaces that user's previous session** (2026-09-25): after
   `journey` or any browser step that signs in, the cookie saved for API steps
   answers 401. Run `login` again, or load the saved state into the browser

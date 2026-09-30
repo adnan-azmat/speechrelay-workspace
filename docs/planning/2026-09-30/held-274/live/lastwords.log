@@ -1,0 +1,16 @@
+{"run": 0, "last_word": "no", "run_end_s": 10.44, "published_at_s": 12.8, "lag_s": 2.36}
+{"run": 1, "last_word": "temporary", "run_end_s": 15.39, "published_at_s": 17.28, "lag_s": 1.89}
+{"run": 2, "last_word": "the", "run_end_s": 26.96, "published_at_s": 28.8, "lag_s": 1.84}
+{"run": 3, "last_word": "am", "run_end_s": 34.66, "published_at_s": 36.480000000000004, "lag_s": 1.82}
+{"run": 4, "last_word": "has", "run_end_s": 45.79, "published_at_s": 48, "lag_s": 2.21}
+{"run": 5, "last_word": "continually", "run_end_s": 50.71, "published_at_s": 52.480000000000004, "lag_s": 1.77}
+{"run": 6, "last_word": "owing", "run_end_s": 66.04, "published_at_s": 68.48, "lag_s": 2.44}
+{"run": 7, "last_word": "alternating", "run_end_s": 83.34, "published_at_s": 85.12, "lag_s": 1.78}
+{"run": 8, "last_word": "is", "run_end_s": 88.18, "published_at_s": 90.24, "lag_s": 2.06}
+{"run": 9, "last_word": "get", "run_end_s": 94.69, "published_at_s": 96.64, "lag_s": 1.95}
+{"run": 10, "last_word": "a", "run_end_s": 101.69, "published_at_s": 103.68, "lag_s": 1.99}
+{"run": 11, "last_word": "will", "run_end_s": 106.19, "published_at_s": 108.16, "lag_s": 1.97}
+{"run": 12, "last_word": "and", "run_end_s": 109.92, "published_at_s": 112, "lag_s": 2.08}
+{"run": 13, "last_word": "at", "run_end_s": 121.93, "published_at_s": 124.16, "lag_s": 2.23}
+{"run": 14, "last_word": "culture", "run_end_s": 126.39, "published_at_s": null, "lag_s": null}
+{"runs": 15, "matched": 14, "max_lag_s": 2.44, "over_3s": 0}

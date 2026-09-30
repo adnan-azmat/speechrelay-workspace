@@ -28,12 +28,13 @@ When a fact here stops being true, change it or delete it.
   again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
   **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
   have failed or your spending limit needs to be increased"; jobs fail with
-  zero steps). Still blocked at the end of session 25 (2026-09-30). Unverified by CI
+  zero steps). Still blocked at the end of session 26 (2026-09-30). Unverified by CI
   since then, each HEAD with a passing local receipt:
   - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`,
     `2f523af`, `1f7e6d9`, `9651bf7`;
   - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`,
-    `c6ebf2b`, `52f2f4f`, `f3853b5`, `3cbd523`, `dbfe581`, `b0fab3e`, `9a7d633`, `1788a25`;
+    `c6ebf2b`, `52f2f4f`, `f3853b5`, `3cbd523`, `dbfe581`, `b0fab3e`, `9a7d633`, `1788a25`,
+    `7ffebf7`, `dd4f9bf`, `c3244ca`, `4601ee4`, `b2e74d6`, `b18437f`;
   - speechrelay-play `7eafd82`, `bab5dad`.
 
   Once the owner clears billing, one run per repository on its `main` HEAD
@@ -79,7 +80,9 @@ When a fact here stops being true, change it or delete it.
   (Postgres 18) in the same organization is not used by `speechrelay-app`
   and was not touched. Point-in-time history is **6 hours** (free plan), and
   the owner accepts that with no other backup until launch (DECISIONS
-  2026-09-30). Any further Neon action needs a new grant. The API key stays in
+  2026-09-30). The key store and the usage journals get no new backup either
+  (owner, session 26): their restore path (#45) is recovery from the database
+  and what was uploaded, and the storage account stays LRS until launch. Any further Neon action needs a new grant. The API key stays in
   `~/.config/speechrelay/neon` (mode 600; the API needs `org_id`).
 - **Still an explicit ask:** Vercel paid tiers, Neon, DNS writes and any other
   spending. The 2026-09-07 DMARC authorization covered the `_dmarc` TXT record
@@ -176,7 +179,13 @@ When a fact here stops being true, change it or delete it.
   (AZURE_VALIDATION §41). **Since 2026-09-30 (#271 closed) the fleet runs
   image `cuv` (core `dbfe581`, deployment `sr271-cuv`, the template
   default):** each stored turn also carries its words' spoken span
-  (AZURE_VALIDATION §42). `cus` is its rollback.
+  (AZURE_VALIDATION §42). **Since 2026-09-30 (#274, #275 closed) the fleet
+  runs image `cux` (core `c3244ca`, deployment `sr275-cux`, the template
+  default):** a HEAT4 speaker's last word is published about a second after
+  they stop, and `dicon-spool-flush.service` ships recordings and usage at
+  shutdown, so a close or scale-in loses no recording (AZURE_VALIDATION §43).
+  `cuv` is its rollback, but only with its own template (core `1788a25`):
+  it has no `ship --wait`, so this template's flush fails on it.
   (DECISIONS: "2026-09-28 — Two HEAT4 sessions per VM is the goal…"; "N3
   stays fp32; two 8-core HEAT4 workers per VM may be served…")
 - **The #43 activation grant was one-off:** run the identity script and dispatch
@@ -565,7 +574,9 @@ When a fact here stops being true, change it or delete it.
   `dbfe581`, control `9651bf7`)** a HEAT4 turn also stores
   `speech_start_s`/`speech_end_s`, its words' session-time span, leaving out
   words HEAT4 held back from the speaker's previous turn (#274) when they lag
-  the turn's median by more than 3 s; the wire is unchanged. Each timed turn's
+  the turn's median by more than 3 s; the wire is unchanged. Since image `cux`
+  HEAT4 no longer holds them (#274), so the filter matters only for sessions
+  stored before. Each timed turn's
   time on the session page is a button, "Play from 1:05, Speaker 2", that
   seeks the page player 0.3 s before `speech_start_s` (else `start_s`)
   through the player's own re-sign path; the owner accepted the stored value
