@@ -535,6 +535,26 @@ When a fact here stops being true, change it or delete it.
   advice rather than a failure or a final-transcript claim; exports say "so
   far" while the text can still grow; a close code is a footnote behind plain
   recovery copy. (#174, #176, #188, play `fba9188`.)
+- **One completeness answer for the screen and every export (session 29,
+  play `a9c61cf`…`99d63b6`).** `Completeness` in `playground.tsx` is `so
+  far`, `confirmed`, `ended early` or `unconfirmed`; anything but confirmed
+  leads a copied or downloaded transcript with a "Note from SpeechRelay:"
+  line (#297). The visitor's Stop is "Session stopped", never "Session
+  complete". Every ending (completion, close, Stop, the 30 s finish timeout,
+  a lost microphone) runs the shared teardown `cancelStartup`, which stops
+  the tracks and moves to a new generation (#284). An input that ends before
+  acceptance ends the attempt with no new token; during capture it runs the
+  bounded Finish, titled "The microphone stopped" (#306). The leave warning
+  compares the current export text with the text last exported (#290).
+- **Cookieless visitor statistics are allowed on the four deployed sites
+  (owner, 2026-10-04, #313).** Vercel Web Analytics only: first-party
+  `/_vercel/insights/*`, no cookies, page views only, identifier paths
+  shortened and query strings dropped, on the current Hobby plan. The
+  approved Privacy Policy sentence is published on www before it is switched
+  on. Every other analytics, tracker, third-party script or off-origin call
+  stays forbidden; until #313 lands the sites' "no analytics" rules stand.
+  (DECISIONS: "2026-10-04 — Cookieless visitor statistics on all four
+  sites…")
 - A worker refusal that is not about capacity (`forbidden`, `validation`,
   `internal`) says the session did not start and nothing was recorded, and
   offers Try again only when the frame is `retryable` (#241, play `b1c86a2`).
