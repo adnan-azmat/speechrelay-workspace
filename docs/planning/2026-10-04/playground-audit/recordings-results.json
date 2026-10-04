@@ -1,0 +1,227 @@
+[
+  {
+    "case": "cold-play-before",
+    "width": 375,
+    "ready": 0
+  },
+  {
+    "case": "cold-play-after",
+    "width": 375,
+    "time": 59.700723,
+    "paused": false,
+    "errors": []
+  },
+  {
+    "case": "cold-play-events",
+    "width": 375,
+    "events": [
+      {
+        "type": "loadedmetadata",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "seeking",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "seeked",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "playing",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.708825,
+        "ready": 4
+      }
+    ]
+  },
+  {
+    "case": "loaded-play-after",
+    "width": 375,
+    "time": 59.7
+  },
+  {
+    "case": "back-to-history",
+    "width": 375,
+    "rows": 4
+  },
+  {
+    "case": "download-401",
+    "width": 375,
+    "url": "http://127.0.0.1:3236/api/sessions/fixture-session/download",
+    "historyGone": true,
+    "body": "{\"error\":{\"code\":\"unauthorized\",\"message\":\"Sign in required\"}}"
+  },
+  {
+    "case": "stored-unbroken-output",
+    "width": 375,
+    "dimensions": {
+      "client": 341,
+      "scroll": 464,
+      "page": 375,
+      "viewport": 375
+    }
+  },
+  {
+    "case": "cold-play-before",
+    "width": 768,
+    "ready": 0
+  },
+  {
+    "case": "cold-play-after",
+    "width": 768,
+    "time": 59.731015,
+    "paused": false,
+    "errors": []
+  },
+  {
+    "case": "cold-play-events",
+    "width": 768,
+    "events": [
+      {
+        "type": "loadedmetadata",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "seeking",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "seeked",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "playing",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.731015,
+        "ready": 4
+      }
+    ]
+  },
+  {
+    "case": "loaded-play-after",
+    "width": 768,
+    "time": 59.705159
+  },
+  {
+    "case": "back-to-history",
+    "width": 768,
+    "rows": 4
+  },
+  {
+    "case": "download-401",
+    "width": 768,
+    "url": "http://127.0.0.1:3236/api/sessions/fixture-session/download",
+    "historyGone": true,
+    "body": "{\"error\":{\"code\":\"unauthorized\",\"message\":\"Sign in required\"}}"
+  },
+  {
+    "case": "stored-unbroken-output",
+    "width": 768,
+    "dimensions": {
+      "client": 710,
+      "scroll": 710,
+      "page": 768,
+      "viewport": 768
+    }
+  },
+  {
+    "case": "cold-play-before",
+    "width": 1440,
+    "ready": 0
+  },
+  {
+    "case": "cold-play-after",
+    "width": 1440,
+    "time": 59.731356,
+    "paused": false,
+    "errors": []
+  },
+  {
+    "case": "cold-play-events",
+    "width": 1440,
+    "events": [
+      {
+        "type": "loadedmetadata",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "seeking",
+        "time": 59.7,
+        "ready": 1
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "seeked",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "playing",
+        "time": 59.7,
+        "ready": 4
+      },
+      {
+        "type": "timeupdate",
+        "time": 59.731356,
+        "ready": 4
+      }
+    ]
+  },
+  {
+    "case": "loaded-play-after",
+    "width": 1440,
+    "time": 59.7
+  },
+  {
+    "case": "back-to-history",
+    "width": 1440,
+    "rows": 4
+  },
+  {
+    "case": "download-401",
+    "width": 1440,
+    "url": "http://127.0.0.1:3236/api/sessions/fixture-session/download",
+    "historyGone": true,
+    "body": "{\"error\":{\"code\":\"unauthorized\",\"message\":\"Sign in required\"}}"
+  },
+  {
+    "case": "stored-unbroken-output",
+    "width": 1440,
+    "dimensions": {
+      "client": 710,
+      "scroll": 710,
+      "page": 1440,
+      "viewport": 1440
+    }
+  }
+]

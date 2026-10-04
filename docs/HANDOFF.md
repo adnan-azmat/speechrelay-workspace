@@ -1,8 +1,10 @@
 # Handoff
 
 Last updated: **2026-10-04** (UTC; owner-requested production engineering audit).
-Three Sol medium audit lanes plus independent reproduction produced fourteen
-owner-free ready issues, #281–#294. No product fix or deployment this session.
+The production audit produced fourteen owner-free issues, #281–#294. A second
+playground/recordings pass with two Sol medium lanes and independent browser
+proof added five ready P2 tasks #295–#299 and extended #291 recovery criteria.
+No product fix or deployment was performed in either pass.
 
 ## Maintenance contract
 
@@ -106,6 +108,13 @@ Existing requests remain separate and unchanged:
   artifacts predate this audit and were preserved, never staged.
 
 ## Durable audit and verification
+
+[Focused playground follow-up](planning/2026-10-04/playground-audit/README.md):
+returning unfinished words, paused reading/focus, incomplete results/exports,
+mobile word wrapping, download recovery and older-session retry. Focused play
+31/control 49 tests passed; history-retry assertion reproduces a missing guard.
+Twenty-seven screenshots inspected; range-correct cold timestamp playback works.
+Existing P1 next-task order above remains unchanged by this P2 audit.
 
 [Current audit and ready issue inventory](planning/2026-10-04/production-audit/README.md).
 [Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),

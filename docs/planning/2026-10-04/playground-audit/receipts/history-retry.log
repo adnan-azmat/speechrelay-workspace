@@ -1,0 +1,32 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-control
+
+stdout | ../docs/planning/2026-10-04/playground-audit/repros/history-retry.test.tsx > audit: successful older-session retry clears the failure
+AUDIT two rows loaded after retry; stale failure present: true
+
+ ❯ ../docs/planning/2026-10-04/playground-audit/repros/history-retry.test.tsx (1 test | 1 failed) 35ms
+   × audit: successful older-session retry clears the failure 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../docs/planning/2026-10-04/playground-audit/repros/history-retry.test.tsx > audit: successful older-session retry clears the failure
+AssertionError: expected 'Session history  Could not refresh se…' not to contain 'Could not refresh session history.'
+
+Expected: "Could not refresh session history."
+Received: "Session history  Could not refresh session history. Showing the last loaded list.    Check again  Audio 12 seconds Kept for 30 days Open transcript Download transcript Download audio   Audio 12 seconds Kept for 30 days Open transcript Download transcript Download audio   To erase all playground history at once, go to   Settings ."
+
+ ❯ ../docs/planning/2026-10-04/playground-audit/repros/history-retry.test.tsx:125:27
+    123|   expect(view.nodes().filter(node=>node.type===DeleteSession)).toHaveL…
+    124|   console.log("AUDIT two rows loaded after retry; stale failure presen…
+    125|   expect(view.text()).not.toContain("Could not refresh session history…
+       |                           ^
+    126| });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:02:58
+   Duration  383ms (transform 161ms, setup 0ms, import 217ms, tests 35ms, environment 0ms)

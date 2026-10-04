@@ -1,0 +1,47 @@
+[
+  {
+    "key": "open-word",
+    "repo": "speechrelay-play",
+    "priority": "P2",
+    "title": "Keep returning speakers\u2019 unfinished words at the current conversation position",
+    "body_file": "docs/planning/2026-10-04/playground-audit/issues/open-word.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/295",
+    "number": 295
+  },
+  {
+    "key": "paused-reading",
+    "repo": "speechrelay-play",
+    "priority": "P2",
+    "title": "Preserve the paused transcript reading window beyond the visible word limit",
+    "body_file": "docs/planning/2026-10-04/playground-audit/issues/paused-reading.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/296",
+    "number": 296
+  },
+  {
+    "key": "incomplete-result",
+    "repo": "speechrelay-play",
+    "priority": "P2",
+    "title": "Keep incomplete outcomes truthful in playground result headings and exports",
+    "body_file": "docs/planning/2026-10-04/playground-audit/issues/incomplete-result.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/297",
+    "number": 297
+  },
+  {
+    "key": "word-wrap",
+    "repo": "cross-repo",
+    "priority": "P2",
+    "title": "Wrap long transcript words in live and saved conversation views on mobile",
+    "body_file": "docs/planning/2026-10-04/playground-audit/issues/word-wrap.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/298",
+    "number": 298
+  },
+  {
+    "key": "download-recovery",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Keep recording context and show recovery when transcript or audio download fails",
+    "body_file": "docs/planning/2026-10-04/playground-audit/issues/download-recovery.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/299",
+    "number": 299
+  }
+]

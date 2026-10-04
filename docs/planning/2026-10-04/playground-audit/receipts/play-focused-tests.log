@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /home3/adnan/repos/SpeechRelay/speechrelay-play
+
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  14:06:43
+   Duration  2.40s (transform 1.67s, setup 0ms, import 1.72s, tests 94ms, environment 0ms)

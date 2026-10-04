@@ -1,0 +1,22 @@
+Suggested priority: P2. Owner-free; do not change the settled direct-to-Blob audio delivery architecture.
+
+Evidence: `speechrelay-control/src/app/dashboard/history-panel.tsx:266` and `:272` render ordinary transcript/audio anchors. `src/app/dashboard/sessions/[sessionId]/session-detail.tsx:179`, `:183` and `:190` do the same for text, JSONL and WAV. `src/app/api/sessions/[sessionId]/download/route.ts:16` returns JSON 401 on expired sign-in; missing/expired/deleted sessions return JSON 404; unavailable audio signing returns JSON 503. Those responses have no attachment disposition and replace the current document when the anchor is followed. The player error's fallback download link takes the same path. Successful transcript downloads have attachment headers; successful audio uses a 303 SAS redirect. Thus successful-download proof does not exercise this failure.
+
+Reproduction for root's browser fixture: render a history/detail page with a stored session, return JSON 401/404/503 from a clicked download endpoint, activate the link with keyboard or pointer, and record the resulting API URL and raw JSON document. No production deletion is needed. Reproduce text, JSONL and WAV; cover the player fallback.
+
+Outcome: a failed export should leave the session/history context and show what happened plus recovery. Expired sign-in should offer sign-in with a return to the recording/history surface. Missing content should say it is no longer available; a temporary audio outage should allow a fresh attempt. Do not announce a download as completed merely because it was initiated.
+
+Owned paths: the two page components, a reusable download interaction/helper under the existing dashboard structure, download route only as required for an authenticated signing handshake, player fallback, focused existing test files. Vendored design stays untouched.
+
+Acceptance/tests: in-page 401/404/503 and rejected/stalled requests; documented bound; duplicate activation does not cause overlapping attempts; keyboard focus and alert/status semantics; successful text/JSONL attachment names and content unchanged; successful audio stays a short-lived URL scoped to one blob, never proxied through Vercel. Inspect 375/768/1440px. Any added route/signing handshake needs the owning security review. Fixture proof does not prove Azure delivery.
+
+Deduplication: closed #108 covers history/delete/sync/retention and the former inline transcript load; #267 covers successful download and player SAS refresh. Neither final report checks a failed export replacing the page. #291 bounds history/delete requests, not exports; #292 handles deleted rows reappearing, not a valid loaded row becoming unavailable before download.
+
+
+**Independent root browser proof:** on the rendered actual HistoryPanel, open a recording and navigate Back to session history; four rows remain. Then click Download transcript with its response controlled to JSON 401. At all three widths, the document changes to /api/sessions/fixture-session/download, Session history is gone, and only the unauthorized API JSON remains. recordings-results.json download-401; screenshots/recordings-download-error.jpg. This is client navigation proof with a fixture handler; actual handler response shape was independently read. Verify 404/503, JSONL/audio and player fallback during implementation, preserving direct audio delivery.
+
+## Verification and execution boundary
+
+Root independently reproduced this on the actual audited components at 375/768/1440 px, inspected screenshots and read the source. [Audit, executable fixtures and receipts](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit). Play SHA `bab5dad387f0fd041c7cc7d872b9153007449072`; control SHA `9651bf7c7128d426165c7fe7d9a6b091d67cf716`. These are local browser fixtures, not production sessions or real-account proof.
+
+Owner-free implementation, `status:ready`, no dependency or new owner decision. Preserve the settled Transcript identity, #142 bounded rendering/full export, #252 overlap grouping, and existing auth/storage architecture. No spending, exposure or activation is authorized by this ticket. Before implementation read owning AGENTS.md, reproduce, fix within the owned paths, run relevant focused tests and repository checks, inspect 375/768/1440 px and keyboard/focus evidence. Do not claim a completed download just because it was initiated. Existing deployment/live gates remain in force.

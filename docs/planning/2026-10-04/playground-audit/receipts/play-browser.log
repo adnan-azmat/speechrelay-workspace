@@ -1,0 +1,220 @@
+[
+  {
+    "case": "open-word-order",
+    "width": 375,
+    "turns": [
+      "●Speaker 1First earlier answer CURRENTRETURN (last word still being transcribed)",
+      "■Speaker 2Second later reply"
+    ],
+    "errors": []
+  },
+  {
+    "case": "nine-identities",
+    "width": 375,
+    "legend": [
+      "●Speaker 1Voice detected■Speaker 2Voice detected▲Speaker 3Voice detected◆Speaker 4Voice detected○Speaker 5Voice detected□Speaker 6Voice detected△Speaker 7Voice detected◇Speaker 8Voice detected"
+    ],
+    "unknownInTranscript": 1
+  },
+  {
+    "case": "paused-window-eviction",
+    "width": 375,
+    "before": [
+      "word0",
+      "word1",
+      "word2",
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7"
+    ],
+    "after": [
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7",
+      "word8",
+      "word9",
+      "word10"
+    ],
+    "scrollTop": 0,
+    "jumpVisible": true
+  },
+  {
+    "case": "jump-keyboard-focus",
+    "width": 375,
+    "active": {
+      "tag": "BODY",
+      "conversation": null
+    }
+  },
+  {
+    "case": "long-export",
+    "width": 375,
+    "hasFirst": true,
+    "hasLast": true,
+    "filename": "speechrelay-transcript.txt"
+  },
+  {
+    "case": "unbroken-output",
+    "width": 375,
+    "dimensions": {
+      "client": 291,
+      "scroll": 436,
+      "page": 375,
+      "viewport": 375
+    },
+    "errors": []
+  },
+  {
+    "case": "open-word-order",
+    "width": 768,
+    "turns": [
+      "●Speaker 1First earlier answer CURRENTRETURN (last word still being transcribed)",
+      "■Speaker 2Second later reply"
+    ],
+    "errors": []
+  },
+  {
+    "case": "nine-identities",
+    "width": 768,
+    "legend": [
+      "●Speaker 1Voice detected■Speaker 2Voice detected▲Speaker 3Voice detected◆Speaker 4Voice detected○Speaker 5Voice detected□Speaker 6Voice detected△Speaker 7Voice detected◇Speaker 8Voice detected"
+    ],
+    "unknownInTranscript": 1
+  },
+  {
+    "case": "paused-window-eviction",
+    "width": 768,
+    "before": [
+      "word0",
+      "word1",
+      "word2",
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7"
+    ],
+    "after": [
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7",
+      "word8",
+      "word9",
+      "word10"
+    ],
+    "scrollTop": 0,
+    "jumpVisible": true
+  },
+  {
+    "case": "jump-keyboard-focus",
+    "width": 768,
+    "active": {
+      "tag": "BODY",
+      "conversation": null
+    }
+  },
+  {
+    "case": "long-export",
+    "width": 768,
+    "hasFirst": true,
+    "hasLast": true,
+    "filename": "speechrelay-transcript.txt"
+  },
+  {
+    "case": "unbroken-output",
+    "width": 768,
+    "dimensions": {
+      "client": 655,
+      "scroll": 655,
+      "page": 768,
+      "viewport": 768
+    },
+    "errors": []
+  },
+  {
+    "case": "open-word-order",
+    "width": 1440,
+    "turns": [
+      "●Speaker 1First earlier answer CURRENTRETURN (last word still being transcribed)",
+      "■Speaker 2Second later reply"
+    ],
+    "errors": []
+  },
+  {
+    "case": "nine-identities",
+    "width": 1440,
+    "legend": [
+      "●Speaker 1Voice detected■Speaker 2Voice detected▲Speaker 3Voice detected◆Speaker 4Voice detected○Speaker 5Voice detected□Speaker 6Voice detected△Speaker 7Voice detected◇Speaker 8Voice detected"
+    ],
+    "unknownInTranscript": 1
+  },
+  {
+    "case": "paused-window-eviction",
+    "width": 1440,
+    "before": [
+      "word0",
+      "word1",
+      "word2",
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7"
+    ],
+    "after": [
+      "word3",
+      "word4",
+      "word5",
+      "word6",
+      "word7",
+      "word8",
+      "word9",
+      "word10"
+    ],
+    "scrollTop": 0,
+    "jumpVisible": true
+  },
+  {
+    "case": "jump-keyboard-focus",
+    "width": 1440,
+    "active": {
+      "tag": "BODY",
+      "conversation": null
+    }
+  },
+  {
+    "case": "long-export",
+    "width": 1440,
+    "hasFirst": true,
+    "hasLast": true,
+    "filename": "speechrelay-transcript.txt"
+  },
+  {
+    "case": "unbroken-output",
+    "width": 1440,
+    "dimensions": {
+      "client": 660,
+      "scroll": 660,
+      "page": 1440,
+      "viewport": 1440
+    },
+    "errors": []
+  }
+]
+Starting server 1/1: cd speechrelay-play && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+Waiting for server on port 3100...
+Server ready on port 3100
+
+All 1 server(s) ready
+Running: node docs/planning/2026-10-04/playground-audit/browser.cjs
+
+
+Stopping 1 server(s)...
+Server 1 stopped
+All servers stopped

@@ -1,0 +1,26 @@
+Speaker 1
+Voice1 has its own words
+
+Speaker 2
+Voice2 has its own words
+
+Speaker 3
+Voice3 has its own words
+
+Speaker 4
+Voice4 has its own words
+
+Speaker 5
+Voice5 has its own words
+
+Speaker 6
+Voice6 has its own words
+
+Speaker 7
+Voice7 has its own words
+
+Speaker 8
+Voice8 has its own words
+
+Unknown speaker
+Unattributed words remain visible
