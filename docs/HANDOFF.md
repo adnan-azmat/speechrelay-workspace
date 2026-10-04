@@ -4,7 +4,8 @@ Last updated: **2026-10-04** (UTC; owner-requested production engineering audit)
 The production audit produced fourteen owner-free issues, #281–#294. A second
 playground/recordings pass with two Sol medium lanes and independent browser
 proof added five ready P2 tasks #295–#299 and extended #291 recovery criteria.
-No product fix or deployment was performed in either pass.
+A further look/feel/content critique added five ready P3 enhancements #300–#304.
+No product fix or deployment was performed in these passes.
 
 ## Maintenance contract
 
@@ -114,7 +115,14 @@ returning unfinished words, paused reading/focus, incomplete results/exports,
 mobile word wrapping, download recovery and older-session retry. Focused play
 31/control 49 tests passed; history-retry assertion reproduces a missing guard.
 Twenty-seven screenshots inspected; range-correct cold timestamp playback works.
-Existing P1 next-task order above remains unchanged by this P2 audit.
+Existing P1 next-task order above remains unchanged by these audits.
+
+[Visual and website experience critique](planning/2026-10-04/playground-audit/visual/README.md):
+#300 compact live layout, #301 finished-result focus, #302 save/view emphasis,
+#303 direct recordings discovery and #304 wide homepage composition. These
+P3 enhancements preserve Transcript identity and contain explicit acceptance
+criteria. Screenshots support composition findings; #303 is source/flow review,
+not fresh signed-in integration proof. No new release or owner gate was added.
 
 [Current audit and ready issue inventory](planning/2026-10-04/production-audit/README.md).
 [Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),

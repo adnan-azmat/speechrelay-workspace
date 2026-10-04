@@ -1,0 +1,32 @@
+[
+  {
+    "number": 300,
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/300",
+    "title": "Compact the live playground header, controls and speaker key so transcript output leads",
+    "body_file": "docs/planning/2026-10-04/playground-audit/visual/live-layout.md"
+  },
+  {
+    "number": 301,
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/301",
+    "title": "Keep the finished playground result separate from the example demo and beginner instructions",
+    "body_file": "docs/planning/2026-10-04/playground-audit/visual/finished-content.md"
+  },
+  {
+    "number": 302,
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/302",
+    "title": "Give saving and viewing the transcript priority over clearing it in playground results",
+    "body_file": "docs/planning/2026-10-04/playground-audit/visual/result-actions.md"
+  },
+  {
+    "number": 303,
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/303",
+    "title": "Make saved recordings directly reachable from signed-in playground navigation",
+    "body_file": "docs/planning/2026-10-04/playground-audit/visual/recordings-navigation.md"
+  },
+  {
+    "number": 304,
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/304",
+    "title": "Bring the recorded example into the homepage introduction on wide screens",
+    "body_file": "docs/planning/2026-10-04/playground-audit/visual/homepage-hero.md"
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "body": "## Observed visual problem\n\nThe 375px eight-speaker working view keeps the large promotional heading, a separate Finish/Stop row, a separate session strip, Session details, Transcript heading, eight vertically stacked label/status rows, and the open-word legend before the actual words. In the inspected nine-identities screenshot the transcript begins near the bottom of the viewport. The same repeated labels are easier to scan on desktop; mobile should adapt the hierarchy rather than simply stack everything. The fixture shows eight candidate slots; actual admitted/suppressed variants must also be checked during implementation.\n\nSource: page.tsx promotional h1; page.module.css working-state h1 and card padding, .controls, .sessionStrip, .speakerKey; playground.tsx working controls and results key.\n\n## Intended placement and content\n\nKeep the full introductory heading before Start. During capture use a compact session heading, elapsed/mic state and Finish as one coherent controls area; Stop without final transcript remains a clearly secondary action. Keep observed delay in the existing expandable details. Make the speaker key compact enough to scan at eight slots: retain names/shapes, de-emphasize repeated normal-status chrome, and keep candidate/suppressed warnings explicit. The transcript should become the main reading region without adding decorative cards or changing its agreed overlap lanes.\n\n## Owned paths and acceptance\n\nplay src/app/page.tsx, playground.tsx and page.module.css; focused existing rendering/e2e tests. Compare one, two, eight and unknown-speaker states at required widths and zoom, including silence, quota/drain and Finish-pending states. Show real words in the initial working viewport for representative content without hiding labels, reducing readable text size or moving controls out of keyboard reach. Preserve one primary action and visible focus. Record before/after screenshots and verify that all eight real speaker.update variants render truthfully. Do not turn this into a sticky-toolbar feature unless the rendered evidence requires it.\n\n\n## Scope and verification\n\nVisual/content improvement, owner-free, not a newly discovered runtime bug or a new release gate. Priority P3 under the existing queue definitions; status:ready. Audited play `bab5dad387f0fd041c7cc7d872b9153007449072`. [Inspected rendered evidence](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit/screenshots) and [source layout](https://github.com/adnan-azmat/speechrelay-play/blob/bab5dad387f0fd041c7cc7d872b9153007449072/src/app/playground.tsx). These are actual components with local fixture state, not live customer sessions.\n\nRead owning AGENTS, SpeechRelay UI skill and Transcript principles. Plan the idle/live/finished hierarchy briefly, implement with existing type/spacing/color/control tokens, and critique screenshots at 375/768/1440px plus keyboard/focus evidence. Preserve all eight speaker labels plus neutral unknown, provisional/gap/correction feedback, quota and microphone warnings, storage/export truth, pre-start approved consent and privacy/retention wording, legal footer and bounded rendering. Do not rewrite legal copy, hide exceptional speaker states or edit vendored design files. This changes layout/presentation only, not recording, retention, access, backend or model behavior. Coordinate changes to playground.tsx/page.module.css sequentially with #284/#290/#295\u2013#298. Existing functional defects remain separate acceptance, not duplicated here. Run focused rendering/browser tests and normal repository checks before landing.\n\n\nApplicable SpeechRelay UI references: flow-planning.md, responsive-adaptation.md and screenshot-critique.md; use copy-clarity.md for changed labels and failure-states.md for capture/result/navigation state changes. Read them under `.agents/skills/speechrelay-ui/references/` in the workspace.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 300,
+    "state": "OPEN",
+    "title": "Compact the live playground header, controls and speaker key so transcript output leads",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/300"
+  },
+  {
+    "body": "## Observed visual problem\n\nThe finished result restores the fictional Mara/Jon/Noor transcript demo, How it works and the speaker-limit onboarding immediately below the real transcript/actions. The unconfirmed-result screenshot shows the real speaker output followed by another conversation with different names. That makes the page longer and weakens the distinction between the user's result and the site's example. It also repeats instructions to sign in/start/finish after those actions already occurred.\n\nSource: page.tsx passes RecordedTranscriptReplay, HowItWorks and SpeakerLimitNotice as staticSections; playground.tsx explanations are hidden only while active && phase !== idle, so they return whenever the session ends. This is distinct from #297's correctness of an incomplete outcome.\n\n## Intended placement and content\n\nKeep the demonstration and introductory instructions in the pre-start experience. When real results exist, show the session outcome/length, real transcript, relevant completeness/storage notes, export controls and next-session/history navigation. Omit the fictional replay from this finished-result surface. Keep optional help reachable without placing beginner onboarding in the normal result reading path. The footer/legal links and already-approved disclosures remain available; no legal wording change. Preserve an appropriate explanation/retry path when a session fails before any speech.\n\n## Owned paths and acceptance\n\nplay src/app/page.tsx, playground.tsx and static-sections.tsx only if needed; existing result/render/e2e tests. Required widths: idle still has its sample/help; active capture still focuses on output; normal finished, interrupted, unrecorded and stored results do not present the fictional conversation as another result. No-speech/refusal states retain useful next steps. Restart restores the appropriate introductory view. Inspect reading order and keyboard access, and preserve server-rendered introductory content/SEO rather than duplicating it into a new client component.\n\n\n## Scope and verification\n\nVisual/content improvement, owner-free, not a newly discovered runtime bug or a new release gate. Priority P3 under the existing queue definitions; status:ready. Audited play `bab5dad387f0fd041c7cc7d872b9153007449072`. [Inspected rendered evidence](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit/screenshots) and [source layout](https://github.com/adnan-azmat/speechrelay-play/blob/bab5dad387f0fd041c7cc7d872b9153007449072/src/app/playground.tsx). These are actual components with local fixture state, not live customer sessions.\n\nRead owning AGENTS, SpeechRelay UI skill and Transcript principles. Plan the idle/live/finished hierarchy briefly, implement with existing type/spacing/color/control tokens, and critique screenshots at 375/768/1440px plus keyboard/focus evidence. Preserve all eight speaker labels plus neutral unknown, provisional/gap/correction feedback, quota and microphone warnings, storage/export truth, pre-start approved consent and privacy/retention wording, legal footer and bounded rendering. Do not rewrite legal copy, hide exceptional speaker states or edit vendored design files. This changes layout/presentation only, not recording, retention, access, backend or model behavior. Coordinate changes to playground.tsx/page.module.css sequentially with #284/#290/#295\u2013#298. Existing functional defects remain separate acceptance, not duplicated here. Run focused rendering/browser tests and normal repository checks before landing.\n\n\nApplicable SpeechRelay UI references: flow-planning.md, responsive-adaptation.md and screenshot-critique.md; use copy-clarity.md for changed labels and failure-states.md for capture/result/navigation state changes. Read them under `.agents/skills/speechrelay-ui/references/` in the workspace.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 301,
+    "state": "OPEN",
+    "title": "Keep the finished playground result separate from the example demo and beginner instructions",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/301"
+  },
+  {
+    "body": "## Observed visual problem\n\nThe finished view styles Copy and Download as secondary buttons, then makes Clear transcript and start over the filled primary action. In an unrecorded result the same area explicitly says this is the only copy. The visual priority therefore encourages clearing the work before keeping it. With recording on, View in session history is a small sentence link below the prominent reset action rather than the next destination for the result. This is a layout/action-hierarchy improvement separate from #290's stale export acknowledgement and #297's completeness warnings.\n\n## Intended placement and content\n\nGroup the result's keep/read actions immediately with its relevant storage/completeness note. For an unrecorded result, give keeping the transcript the primary position; Copy stays available and clearing stays secondary with an explicit label. For a recorded result, give the history destination a clear place next to export actions, with the existing few-minute availability explanation, without implying the saved copy is already visible. Use at most one primary action in each view. Preserve full exports, restart and current unsaved protection; no new popup or confirmation flow is required by this ticket.\n\n## Owned paths and acceptance\n\nplay src/app/playground.tsx, page.module.css; messages.ts only for non-legal interaction copy that actually needs adjustment; focused result/export tests. Inspect unrecorded-unsaved, exported, recorded, no-speech and interrupted outcomes at three widths. A new reader should identify how to keep/read their work before the clear action. Actions remain together, fully labelled and operable with visible keyboard focus; async export feedback does not steal focus or reorder a focused control. Preserve truthful stored-copy timing and all failure/recovery messages. Keep the filled Finish action during capture; this task changes finished-state hierarchy.\n\n\n## Scope and verification\n\nVisual/content improvement, owner-free, not a newly discovered runtime bug or a new release gate. Priority P3 under the existing queue definitions; status:ready. Audited play `bab5dad387f0fd041c7cc7d872b9153007449072`. [Inspected rendered evidence](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit/screenshots) and [source layout](https://github.com/adnan-azmat/speechrelay-play/blob/bab5dad387f0fd041c7cc7d872b9153007449072/src/app/playground.tsx). These are actual components with local fixture state, not live customer sessions.\n\nRead owning AGENTS, SpeechRelay UI skill and Transcript principles. Plan the idle/live/finished hierarchy briefly, implement with existing type/spacing/color/control tokens, and critique screenshots at 375/768/1440px plus keyboard/focus evidence. Preserve all eight speaker labels plus neutral unknown, provisional/gap/correction feedback, quota and microphone warnings, storage/export truth, pre-start approved consent and privacy/retention wording, legal footer and bounded rendering. Do not rewrite legal copy, hide exceptional speaker states or edit vendored design files. This changes layout/presentation only, not recording, retention, access, backend or model behavior. Coordinate changes to playground.tsx/page.module.css sequentially with #284/#290/#295\u2013#298. Existing functional defects remain separate acceptance, not duplicated here. Run focused rendering/browser tests and normal repository checks before landing.\n\n\nApplicable SpeechRelay UI references: flow-planning.md, responsive-adaptation.md and screenshot-critique.md; use copy-clarity.md for changed labels and failure-states.md for capture/result/navigation state changes. Read them under `.agents/skills/speechrelay-ui/references/` in the workspace.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 302,
+    "state": "OPEN",
+    "title": "Give saving and viewing the transcript priority over clearing it in playground results",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/302"
+  },
+  {
+    "body": "## Observed experience\n\nA returning signed-in visitor has Dashboard in the playground header/footer. That destination opens the control Overview, whose content is organization/project selection and API keys even while API access is closed. Sessions is one step farther inside the control nav. The direct View in session history link appears only after a recorded playground result. This adds a detour to the active free-playground workflow and makes previous recordings less discoverable.\n\nSource: play src/app/header-account.tsx points AccountSignedIn and footer access to /dashboard; playground.tsx offers /dashboard/sessions only in recorded finished results; control src/app/dashboard/page.tsx renders scopes/keys; dashboard-nav.tsx has the existing Sessions route. This is source/flow review, not a fresh authenticated route screenshot. #189's completed result handoff stays intact.\n\n## Desired flow and owned scope\n\nExpose the existing session-history destination clearly to signed-in playground visitors before/during/after a session, while retaining account/settings/sign-out access and truthful sign-in state. Use an existing named destination, not a new recording feature or a misleading generic dashboard shortcut. Preserve the navigation warning/capture lifetime behavior when leaving an active session; do not automatically interrupt capture. Owned paths: play header-account.tsx and appropriate local header/footer composition/tests; supplier site-chrome only if its API actually needs extension, then supplier-first and re-pin under existing rules. Do not arbitrarily redirect the whole control Overview or remove API-account functions.\n\n## Acceptance\n\nA signed-in returning playground user can reach previous recordings directly without traversing keys/organization setup. The destination and active-site/account hierarchy are clear at 375/768/1440, mobile menu and keyboard focus work, signed-out/unverified states remain truthful, and recording-off/empty history do not promise saved content. Existing result-history and account links remain functional. Capture navigation and unsaved protection must still behave as designed. Inspect actual rendered local account states and later required live-account proof under the existing skill, not a fixture presented as production integration.\n\nP3 enhancement, status:ready, no new owner decision or spending/activation dependency. Preserve Transcript tokens, all current privacy/auth boundaries, host-only cookies and in-memory playground token.\n\n\nApplicable SpeechRelay UI references: flow-planning.md, responsive-adaptation.md and screenshot-critique.md; use copy-clarity.md for changed labels and failure-states.md for capture/result/navigation state changes. Read them under `.agents/skills/speechrelay-ui/references/` in the workspace.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 303,
+    "state": "OPEN",
+    "title": "Make saved recordings directly reachable from signed-in playground navigation",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/303"
+  },
+  {
+    "body": "## Visual review and recommendation\n\nThe current homepage puts the narrow, large heading and introduction above the recorded transcript example in a single stack. The inspected 1440px home screenshot has unused space beside the introduction while the strongest product demonstration sits below it. The serif document identity, colors and primary Try the free playground action are coherent; this is an optional hierarchy improvement, not a failed accessibility check or a conversion claim.\n\nSource: www src/app/page.tsx .heroIntro followed by RecordedTranscriptReplay; page.module.css .hero has one grid column and heroIntro is limited to 48ch. [Current inspected home](https://github.com/adnan-azmat/speechrelay-workspace/blob/main/docs/planning/2026-10-04/production-audit/screenshots/www-home.jpg), www SHA bf8541a6dce18a52dc27c8d5774237c9c5348862.\n\n## Intended composition/content\n\nAt wide widths, let the real recorded example support the heading/short explanation beside it instead of below all introductory chrome. Keep one primary playground CTA, secondary documentation, clear sign-in/limited-availability expectations, and the explicit closed-API/waitlist message. At narrow widths retain a readable introduction \u2192 primary action \u2192 example order. Do not add a hero image, fake metrics/testimonials, a pricing sales card, animation spectacle or a new visual identity. Keep the sample visibly an example, not this visitor's recording.\n\n## Owned paths and acceptance\n\nwww src/app/page.tsx and page.module.css, existing homepage/layout/browser checks. Shared replay/design changes only if justified, supplier-first with re-pinning. Render and critique before/after at 375/768/1440 and zoom; demonstrate clear heading/CTA/example hierarchy, readable lanes, no overflow, no lost capacity/access messaging and no inaccessible playback controls. Preserve DOM/keyboard reading order, reduced motion and the real recorded fixture; do not claim measured engagement or conversion. The new wide layout must improve the rendered composition, not just increase the number of columns. Run owning normal checks.\n\nP3 visual enhancement, status:ready, no owner blocker. The approved Transcript brand and all legal/product promises stay authoritative; no new asset, spending or public capability is required.\n\n\nApplicable SpeechRelay UI references: flow-planning.md, responsive-adaptation.md and screenshot-critique.md; use copy-clarity.md for changed labels and failure-states.md for capture/result/navigation state changes. Read them under `.agents/skills/speechrelay-ui/references/` in the workspace.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YEbg",
+        "name": "repo:speechrelay-www",
+        "description": "Marketing repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 304,
+    "state": "OPEN",
+    "title": "Bring the recorded example into the homepage introduction on wide screens",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/304"
+  }
+]

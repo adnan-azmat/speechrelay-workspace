@@ -32,6 +32,10 @@ Cold timestamp playback was deliberately investigated and **did not produce an i
 
 Normal speaker labels, shape/color identification, overlap lanes, the 1500-word cap itself, full-session download preservation, neutral unknown output and separate dashboard history remain accepted. A minor missing unknown entry in the live legend was observed but not promoted into another task because its words/name are preserved and the substantive reading failures take priority. No speaker-name customization, alternative brand, new history feature or decorative layout work was invented.
 
+## Visual hierarchy and website experience
+
+The additional [look, feel and content critique](visual/README.md) records five ready P3 enhancements #300–#304: live transcript prominence, finished-result focus, save/view action priority, direct recordings discovery and wide homepage composition. These are recommendations backed by the existing inspected screenshots and source, not implemented changes or new launch gates.
+
 ## Reproduce
 
 - [Browser script](browser.cjs): start play with its existing fixture build at localhost:3100 and run Node. It imports the repository's e2e fixtures and never uses a live worker.
