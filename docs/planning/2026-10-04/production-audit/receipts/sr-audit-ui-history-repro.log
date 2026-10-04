@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /tmp/sr-audit-ui-history
+
+stdout | tests/audit-history-race.test.tsx > audit: a delayed read must not restore a confirmed deleted row
+AUDIT after confirmed deletion: visible session rows = 0
+
+stdout | tests/audit-history-race.test.tsx > audit: a delayed read must not restore a confirmed deleted row
+AUDIT after delayed earlier GET: visible session rows = 1
+
+ ❯ tests/audit-history-race.test.tsx (1 test | 1 failed) 36ms
+   × audit: a delayed read must not restore a confirmed deleted row 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-history-race.test.tsx > audit: a delayed read must not restore a confirmed deleted row
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/audit-history-race.test.tsx:151:22
+    149|   await view.settle();
+    150|   console.log("AUDIT after delayed earlier GET: visible session rows =…
+    151|   expect(rowCount()).toBe(0);
+       |                      ^
+    152| });
+    153|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  13:06:24
+   Duration  387ms (transform 150ms, setup 0ms, import 210ms, tests 36ms, environment 0ms)

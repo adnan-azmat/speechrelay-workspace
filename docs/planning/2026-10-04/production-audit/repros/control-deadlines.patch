@@ -1,0 +1,22 @@
+diff --git a/tests/dashboard-requests.test.tsx b/tests/dashboard-requests.test.tsx
+index c7e90a4..a19d50d 100644
+--- a/tests/dashboard-requests.test.tsx
++++ b/tests/dashboard-requests.test.tsx
+@@ -587,3 +587,17 @@ describe("account deletion (#183)", () => {
+     expect(html).not.toContain('name="confirmation"');
+   });
+ });
++
++
++it("audit: history and deletion settle when fetch never returns", async () => {
++  vi.useFakeTimers();
++  try {
++    const never = (async () => await new Promise<Response>(()=>{})) as typeof fetch;
++    let historySettled = false;
++    let deleteSettled = false;
++    void loadHistory(null, never).then(()=>{historySettled=true;});
++    void deleteStoredSession("fixture", never).then(()=>{deleteSettled=true;});
++    await vi.advanceTimersByTimeAsync(60_000);
++    expect([historySettled,deleteSettled]).toEqual([true,true]);
++  } finally { vi.useRealTimers(); }
++});

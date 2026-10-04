@@ -1,0 +1,30 @@
+// Local component fixture. No account, database, or storage connection.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../../../../speechrelay-control');
+const esbuild = require(root + '/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild');
+const out = '/tmp/sr-audit-control-fixture';
+fs.mkdirSync(out, {recursive: true});
+const source = `import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {RetentionPanel} from '${root}/src/app/dashboard/retention-panel';
+import {ErasurePanel} from '${root}/src/app/dashboard/settings/erasure-panel';
+import {AccountDeletionPanel} from '${root}/src/app/dashboard/settings/account-deletion-panel';
+import {HistoryPanel} from '${root}/src/app/dashboard/history-panel';
+import {SiteHeader,SiteFooter,AccountSignedIn} from '${root}/src/design/site-chrome';
+import '${root}/src/design/tokens.css';
+import '${root}/src/design/base.css';
+import styles from '${root}/src/app/dashboard/dashboard.module.css';
+const args=new URLSearchParams(location.search);
+const settings={playground_retention_seconds:2592000,projects:[]};
+window.fetch=async(url,options={})=>{
+ if(args.get('scenario')==='hang')return new Promise(()=>{});
+ if(String(url).includes('retention'))return Response.json(settings);
+ if(String(url).includes('content-erasure'))return Response.json({status:'complete'});
+ if(String(url).includes('/api/sessions'))return Response.json({sessions:[],sync:'complete',sync_progress:{status:'complete',inserted:0},next_cursor:null});
+ throw new Error('Unexpected local fixture request');
+};
+const history=args.get('page')==='history';
+createRoot(document.getElementById('root')).render(<><SiteHeader current="app" account={<AccountSignedIn name="Fixture User" dashboardHref="/dashboard"/>}/><main id="main"><div className={styles.shell}><div className={styles.intro}><h1>{history?'Session history':'Settings'}</h1><p>Local component fixture.</p></div>{history?<HistoryPanel storageLive/>:<><div className={styles.region}><RetentionPanel storageLive projects={[]} initialSettings={structuredClone(settings)}/></div><div className={styles.region}><ErasurePanel storageLive/></div><div className={styles.region}><AccountDeletionPanel/></div></>}</div></main><SiteFooter current="app"/></>);`;
+esbuild.buildSync({stdin:{contents:source,loader:'tsx',resolveDir:root},bundle:true,outfile:out+'/fixture.js',platform:'browser',jsx:'automatic',alias:{'@':root+'/src','next/navigation':path.resolve(__dirname,'../../../planning/2026-09-22/implementation/verification/fixture-navigation.js'),'next/link':path.resolve(__dirname,'../../../planning/2026-09-22/implementation/verification/fixture-link.jsx')},loader:{'.woff2':'file'},nodePaths:[root+'/node_modules'],define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
+fs.writeFileSync(out+'/index.html','<!doctype html><html lang="en" data-mode="ink"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local component fixture</title><link rel="stylesheet" href="/fixture.css"><body><div id="root"></div><script src="/fixture.js"></script></body></html>');

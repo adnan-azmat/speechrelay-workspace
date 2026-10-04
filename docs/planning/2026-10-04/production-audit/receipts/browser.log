@@ -1,0 +1,45 @@
+{
+  "screenshots": 60,
+  "overflow": [],
+  "errors": [],
+  "hangs": [
+    {
+      "name": "waitlist-hung-response",
+      "afterSeconds": 60,
+      "button": "Sending",
+      "disabled": true
+    },
+    {
+      "name": "history-hung-response",
+      "afterSeconds": 60,
+      "text": "Session history\n\nLocal component fixture.\n\nSession history\n\nLoading session history…\n\nTo erase all playground history at once, go to Settings."
+    }
+  ]
+}
+Starting server 1/5: cd speechrelay-www && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3231
+Waiting for server on port 3231...
+Server ready on port 3231
+Starting server 2/5: cd speechrelay-docs && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3232
+Waiting for server on port 3232...
+Server ready on port 3232
+Starting server 3/5: cd speechrelay-play && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3233
+Waiting for server on port 3233...
+Server ready on port 3233
+Starting server 4/5: cd speechrelay-status && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3234
+Waiting for server on port 3234...
+Server ready on port 3234
+Starting server 5/5: exec python -m http.server 3235 --bind 127.0.0.1 --directory /tmp/sr-audit-control-fixture
+Waiting for server on port 3235...
+Server ready on port 3235
+
+All 5 server(s) ready
+Running: node docs/planning/2026-10-04/production-audit/browser-audit.cjs
+
+
+Stopping 5 server(s)...
+Server 1 stopped
+Server 2 stopped
+Server 3 stopped
+Server 4 stopped
+Server 5 stopped
+All servers stopped

@@ -1,0 +1,46 @@
+diff --git a/tests/playground-lifecycle.test.tsx b/tests/playground-lifecycle.test.tsx
+index 525aab1..f7974db 100644
+--- a/tests/playground-lifecycle.test.tsx
++++ b/tests/playground-lifecycle.test.tsx
+@@ -281,6 +281,18 @@ describe("the unsaved-transcript guard", () => {
+ 
+     expect(runLeaveGuard()).toBeUndefined();
+   });
++  it("audit: new transcript after export restores the unsaved guard", async () => {
++    await startSession();
++    const { handlers } = sessions[0]!;
++    handlers.onEvent({ type: "session.accepted" });
++    handlers.onEvent({ type: "transcript.final", speaker: "speaker_0", text: "first words" } as unknown as {type:string});
++    hooks.cursor = 0;
++    await findButton(Playground(), COPY_TRANSCRIPT_SO_FAR)?.props?.onClick?.();
++    expect(runLeaveGuard()).toBeUndefined();
++    handlers.onEvent({ type: "transcript.final", speaker: "speaker_1", text: "later uncopied words" } as unknown as {type:string});
++    expect(runLeaveGuard()).toBeTypeOf("function");
++  });
++
+ });
+ 
+ describe("startup cancellation", () => {
+@@ -523,3 +535,22 @@ describe("startup cancellation", () => {
+     expect(vi.getTimerCount()).toBe(0);
+   });
+ });
++
++
++it("audit: finish timeout stops microphone when flush never acknowledges", async () => {
++  vi.useFakeTimers();
++  const stop = vi.fn();
++  vi.stubGlobal("navigator", {mediaDevices:{getUserMedia:async()=>({getTracks:()=>[{stop}]})}});
++  vi.stubGlobal("AudioWorkletNode", class {
++    port = {onmessage:null,postMessage:vi.fn()};
++    connect() {}
++    disconnect() {}
++  });
++  await startSession();
++  sessions[0]!.handlers.onEvent({type:"session.accepted"});
++  hooks.cursor = 0;
++  await findButton(Playground(), "Finish session")?.props?.onClick?.();
++  await vi.advanceTimersByTimeAsync(30_000);
++  expect(hooks.values[0]).toBe("unconfirmed");
++  expect(stop).toHaveBeenCalled();
++});

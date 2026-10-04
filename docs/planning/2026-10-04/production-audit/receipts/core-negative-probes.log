@@ -1,0 +1,7 @@
+C2 expired_manifest= True reaped_completed= 0 still_present= True
+C2 expired_upload_calls= 3 shipped= 1
+C3 first_failed= 1 second_scanned= 0 remaining_leaves= ['audio.wav', 'transcript.jsonl']
+C1 before_cancel_processed= 16000
+C1 after_cancel_processed= 32000 terminal_record_processed= 32000
+C1 failed_batch_processed_samples= 16000 terminal_record_processed= 16000
+C4 RuntimeError: DICON_HEAT4_ARTIFACT is required

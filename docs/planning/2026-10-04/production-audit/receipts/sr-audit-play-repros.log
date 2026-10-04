@@ -1,0 +1,42 @@
+
+ RUN  v4.1.11 /tmp/sr-audit-play-review
+
+ ❯ tests/playground-lifecycle.test.tsx (19 tests | 2 failed) 75ms
+     × audit: new transcript after export restores the unsaved guard 12ms
+   × audit: finish timeout stops microphone when flush never acknowledges 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/playground-lifecycle.test.tsx > the unsaved-transcript guard > audit: new transcript after export restores the unsaved guard
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/playground-lifecycle.test.tsx:293:29
+    291|     expect(runLeaveGuard()).toBeUndefined();
+    292|     handlers.onEvent({ type: "transcript.final", speaker: "speaker_1",…
+    293|     expect(runLeaveGuard()).toBeTypeOf("function");
+       |                             ^
+    294|   });
+    295|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/playground-lifecycle.test.tsx > audit: finish timeout stops microphone when flush never acknowledges
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ tests/playground-lifecycle.test.tsx:555:16
+    553|   await vi.advanceTimersByTimeAsync(30_000);
+    554|   expect(hooks.values[0]).toBe("unconfirmed");
+    555|   expect(stop).toHaveBeenCalled();
+       |                ^
+    556| });
+    557|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  13:02:33
+   Duration  2.92s (transform 2.65s, setup 0ms, import 2.71s, tests 75ms, environment 0ms)

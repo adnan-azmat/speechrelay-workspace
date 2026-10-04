@@ -1,0 +1,32 @@
+[
+  {
+    "probe": 1,
+    "exit": 0,
+    "stdout": "{ settled: 0, reserved: 0, charged: 0 }\n{ settled: 0, reserved: 0, charged: 0 }\n",
+    "stderr": ""
+  },
+  {
+    "probe": 2,
+    "exit": 0,
+    "stdout": "10\n",
+    "stderr": ""
+  },
+  {
+    "probe": 3,
+    "exit": 0,
+    "stdout": "{ attempted: 1, failed: 0 }\n{ lists: 3, deletes: 1001 }\n",
+    "stderr": ""
+  },
+  {
+    "probe": 4,
+    "exit": 0,
+    "stdout": "TypeError Cannot read properties of null (reading 'email')\n",
+    "stderr": ""
+  },
+  {
+    "probe": 5,
+    "exit": 0,
+    "stdout": "[\n  { allowed: true, retryAfterSeconds: 0 },\n  { allowed: true, retryAfterSeconds: 0 }\n]\nHits: 6\n",
+    "stderr": ""
+  }
+]

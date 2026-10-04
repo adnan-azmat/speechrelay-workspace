@@ -1,8 +1,8 @@
 # Handoff
 
-Last updated: **2026-09-30** (UTC; twenty-seventh session. Evidence is under
-`docs/planning/2026-09-30/`: `soak-276/`, `drill-277/`. #276, #277 and #45
-closed; #278 and #279 filed; the owner chose #279, #278 and #196 for next).
+Last updated: **2026-10-04** (UTC; owner-requested production engineering audit).
+Three Sol medium audit lanes plus independent reproduction produced fourteen
+owner-free ready issues, #281–#294. No product fix or deployment this session.
 
 ## Maintenance contract
 
@@ -13,122 +13,103 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-Latest comments: session 27 on #276, #277 and #45 (all closed), and on the
-new #278 and #279 and on #196 (all three ready, owner's order).
+All six product checkouts remain clean on main; no product HEAD moved.
 
-- **The fleet runs image `cux`** (core `c3244ca`, deployment `sr275-cux`, the
-  template default); unchanged this session. `cuv` is the rollback only with
-  its own template (core `1788a25`; OPERATING_WINDOW).
-- **#276 (closed):** one 3600 s session on `cux`: lag p50 0.72 s, p99 0.88 s,
-  slope +0.00002 s/s; #245's word rule in every bucket; words published p99
-  2.77 s after they ended, 5 over 3 s. The idle word close split **4 of about
-  10,900 words** (`ing`, `ly`); the offline replay of the same clip reproduces
-  them (Slurm 17672) and gives none without the idle close, but then 425 words
-  are over 3 s late against 5 (17671). That is #279.
-- **#277 (closed):** a killed worker is ready again 39.6–44.8 s later, the
-  other worker unaffected; every worker start re-copies the 2.2 GB bundle
-  before the hash check, so a byte damaged on the VM heals on restart and a
-  mismatch the check reports points at the source. RUNBOOKS corrected.
-  **Found:** while a worker restarts, a public request the ingress sends to it
-  hangs until it returns (36.25 s measured), because the LB probe makes the
-  dead port unanswering and nginx has no `proxy_connect_timeout`. That is #278.
-- **#45 (closed):** core `docs/RESTORE.md` now also covers the key store and
-  the usage journals (no new backup; recover from the database, the template
-  and blob versioning). Nothing was run for it.
-- Window 09:52:12Z–11:13:17Z (81 min 5 s, both scale sets, about $0.92),
-  closed ingress first, capacity 0/0, probe closed: pass. The kills were made
-  with ingress up; whether the #41 monitor mailed during them (its 5-minute
-  check may have hit a hung request) was not checked from here.
-
-| Repository | HEAD | Work |
+| Repository | Audited HEAD | Result |
 | --- | --- | --- |
-| workspace | session record commit | handoff, records, `docs/planning/2026-09-30/{soak-276,drill-277}/`, live-checks skill (two rows) |
-| dicon_serve | `699a696` | `71a65bf` soak records words, `b9fb8b9` RESTORE key store and usage, `661c619` RUNBOOKS drilled, `8eb411d` AZURE_VALIDATION §44, `699a696` DECISIONS |
-| speechrelay-control | `9651bf7` | unchanged |
-| speechrelay-play | `bab5dad` | unchanged |
-| speechrelay-www | `bf8541a` | unchanged |
-| speechrelay-docs | `e581f2a` | unchanged |
-| speechrelay-status | `904dfff` | unchanged |
+| workspace | this audit record commit | report, repros, receipts, screenshots and handoff |
+| dicon_serve | `3194b96` | 867 fast-tier tests passed, 16 skipped |
+| speechrelay-control | `9651bf7` | 563 tests and production build passed |
+| speechrelay-play | `bab5dad` | 302 tests; production build and 62 fixture e2e passed |
+| speechrelay-www | `bf8541a` | 249 tests and production build passed |
+| speechrelay-docs | `e581f2a` | 191 tests and production build passed |
+| speechrelay-status | `904dfff` | 92 tests and production build passed |
 
-Local checks: core fast tier 866 passed / 16 skipped at `8eb411d` (only
-DECISIONS after it), ruff and format clean, governance 17, hygiene on every
-commit, deploy assets 64, receipt at `699a696`. **GitHub Actions is still
-billing-blocked**, so the doctor reports `ci=failure` for dicon_serve,
-speechrelay-control and speechrelay-play: that is the block, not a test result
-(STANDING lists the SHAs). Vercel deploys are unaffected.
+The initial doctor found the previous next tasks #279/#278/#196 already closed.
+Their final comments and source supersede the old handoff. Core AZURE_VALIDATION
+§45 records image **cuy**, source `6d31920`, deployment `sr278-cuy`, the ingress
+failover and idle-word fixes, and a closed window with capacity 0/0 and probe
+closed. This audit performed no fleet query/window; recorded state is not fresh
+live proof. Rollback uses the matching image's own template (core AGENTS).
+
+Fresh local UI audit: ten page surfaces at 375/768/1440, coherent layout,
+no measured overflow or console errors, visible skip-link focus, keyboard
+header disclosure behavior. Control and backend failures use local fixtures;
+no live-account or storage mutation. Deterministic added negative tests expose
+four UI/helper failures while existing tests pass. Core/control direct probes
+reproduce the additional source defects. Concurrency probe models a schedule;
+it is not real two-client Postgres proof. Full scope and limits:
+[production audit](planning/2026-10-04/production-audit/README.md).
+
+GitHub Actions remains **billing-blocked** for core/control/play (jobs refused
+before tests); www/docs/status latest default-branch CI is green. Local checks
+are fresh evidence, not CI proof. Vercel deploys were not performed or measured.
 
 ## Next session
 
-Size: big, three tasks (owner, 2026-09-30, session 27). One image build, one
-template rollout at capacity 0 and one fleet window cover #279 and #278.
+Size: big, three owner-free engineering tasks. Finish each before starting the
+next; core tasks share runtime ownership. Follow the standing push/check rules.
+Issue bodies contain exact paths, invariants, reproduction and acceptance.
 
-1. **#279: the idle word close stops publishing fragments** (core, P3), first.
-   Reproduce offline: `docs/planning/2026-09-30/soak-276/replay-3600.sbatch`
-   with `ARM=idle13` (about 40 min on Slurm; `held-274/replay.py` counts
-   `fragments`). Change the rule in the HEAT4 word assembler
-   (`service/heat_engine.py`, `HEAT4_IDLE_CLOSE_FRAMES`, and the ASR's
-   `idle_close_frames`), then accept only when the 3600 s replay shows no
-   fragment and no more late words than idle13 (5 over 3 s), and the 120 s
-   and turns clips keep #274's figures. Commit before any Slurm run (a dirty
-   tree cannot be cited).
-2. **#278: a short `proxy_connect_timeout` on the ingress** (core, P2):
-   `deploy/azure/cloud-init-ingress.yaml`, plain routes and `/v1/stream` both
-   move on after a connect timeout, `max_fails=0` kept (#82), a deploy-asset
-   check for the directive. Then build the image from the host
-   (`acr_build.sh --push`, the 2026-09-29 rule, clean pushed `main`, checks
-   first), `what-if` against `sr275-cux`, deploy at capacity 0 and ingress 0,
-   open a window: repeat #277's crash drill with `public-ready.sh` and timed
-   `curl`s (no request over about the timeout), #274's live clip for #279,
-   and one two-session check. Record AZURE_VALIDATION §45 and the rollback.
-3. **#196: close-out** (cross-repo, P3): check each point in its body against
-   what is now true (HEAT4 with N3 serves up to eight, `speakers_8`, www and
-   docs copy and the price since #253) and close it with citations, or say
-   what remains.
+1. **#281 (core, P1): preserve processed usage when queued audio is discarded.**
+   Reproduce cancel/engine-failure accounting with the durable model-free probe.
+   Separate consumed work from submitted/discarded work; test cancel, shutdown,
+   inference failure, normal finish and quota delta after checkpoint. Keep wire
+   submitted totals unchanged. Run focused tests, fast tier and core checks;
+   perform security review. No model inference on the login node.
+2. **#282 (core, P1): expire completed local recordings before retry shipping.**
+   Reproduce an expired complete spool directory being retained and uploaded.
+   Enforce manifest retention at exact boundaries; coordinate reaper/shipper,
+   protect active recordings/usage, and keep local expiry available during blob
+   outage. Run content tests, fast tier and core checks; security review. Offline
+   implementation is ready; any production rollout follows existing permission.
+3. **#283 (control, P1): preserve lifetime consumption through account deletion.**
+   Reproduce retained consumed ledger with deleted grants returning zero.
+   Reconcile final consumption before finalization and share durable arithmetic
+   between display and grant gate; actual delete/recreate, late usage, exhausted
+   and partial allowance, repeated cycles and no double count must be covered.
+   Run ledger/deletion/key-fence tests, repository checks and security review.
 
-**Safe alternate:** with no window possible, do #279 and #278 offline to the
-point of a pushed commit and a built image, do #196, and mark the live checks
-not run.
+**Safe alternate:** #284 (play, P1) releases the microphone/audio graph if Finish
+never receives worklet flush acknowledgement. It is independent and reproduced
+locally. Then #285 pool reuse or #291 bounded dashboard requests. Remaining
+#286–#294 are ready engineering tasks; follow issue scope, not speculative
+commercial activation. Shared account-deletion files should be edited in
+sequence, with #283 before #287 preferred.
 
 ## Pending owner questions
 
-- **Owner action: clear the GitHub billing or spending limit.** Actions has
-  refused jobs since about 2026-09-28 21:03Z. Afterwards one CI run per
-  repository on its `main` HEAD covers the unverified SHAs in STANDING, and CI
-  becomes the only image publisher again.
-- **Reminder every session (owner, 2026-09-25): #93 is parked** until the
-  owner decides how to serve live traffic. Storage redundancy (LRS, no
-  failover, no table backup) and the 6-hour database history are launch-time
-  cost decisions there.
-- Payments (merchant of record, #71) stay decided-later.
+No owner input needed for the next engineering session.
+Existing requests remain separate and unchanged:
+
+- Owner action: clear GitHub Actions billing/spending limit; jobs cannot start.
+  After resolution, one CI run on each affected main HEAD provides missing CI
+  evidence. Do not rerun while the same billing rejection persists.
+- Reminder every session: **#93 is parked** until the owner chooses the live
+  traffic operating model. Existing launch-time storage redundancy and database
+  history cost decisions remain there; this audit grants no exposure permission.
+- Payments/merchant of record #71 stay decided-later.
 
 ## Live holds and prior-session evidence
 
-- **Rolling back to `cuv` or older:** use that image's own template, or wait
-  for recorded sessions to reach history before closing (core AGENTS trap).
-- **#93:** `status:blocked`, engineering go, parked by the owner.
-- **#217's fence** is relied on: never promote a control deployment older
-  than `dpl_3HhindANFQeUCRv3sYwobXkPBsQd` (`108c99f`). No store write is
-  authorized.
-- **Neon:** no grant is open. A second project `SpeechRelay` (Postgres 18) is
-  not production and was left alone.
-- **#264:** two sockets on one token on different worker VMs each get a
-  session; not possible with one worker VM.
-- **#263:** observe the blob-version cleanup from 2026-10-07.
-- **#41 monitor** watches every window; scaling workers in before ingress
-  mails "api down". #248 holds the rest of SR-050, parked on cost.
-- **Always-on hosting** is planning only
-  (`docs/planning/2026-09-27/n3-249/HOSTING_OPTIONS.md`).
-- **CSP:** a static-site route that stops being prerendered, or a control page
-  that becomes static, loses the strict policy. A new cross-origin load from a
-  control page needs its directive in `csp-policy.mjs` (#267).
-- **#155:** its throwaway waitlist row is still there for the owner. **#118**
-  remains the prerequisite for the playground waitlist destination.
-- Untracked `docs/planning/2026-09-28/n3-efficiency/` logs in the workspace
-  predate session 26 and were left alone.
+- #263: observe blob-version cleanup **from 2026-10-07**, not overdue today.
+- #264: per-key concurrency across worker VMs cannot be verified on one VM.
+- #280: matched quality/all-eight identity evidence remains dependent on the
+  existing corpus/margin decision. No benchmark or model work ran here.
+- #248: hosted observability remains cost-blocked; #41 window monitor stays.
+- #9/#91: subscription/commercial hosting holds unchanged.
+- #217 projection fence remains authoritative; do not roll control back before
+  its activation/revocation fix. No key-store write was made in this audit.
+- No Neon grant is open; the second non-production project is left alone.
+- CSP rules from #267 and core rollback/storage traps remain in owning AGENTS.
+- Existing untracked September 28 efficiency and September 30 ingress/idle
+  artifacts predate this audit and were preserved, never staged.
 
 ## Durable audit and verification
 
-[Audit](PRODUCT_AUDIT_2026-09-22.md), [roadmap](PRODUCT_ROADMAP.md),
-[original specifications](planning/2026-09-22/README.md),
-[implementation receipt](planning/2026-09-22/implementation/PUBLICATION.md).
-Issue comments remain authoritative for live residuals.
+[Current audit and ready issue inventory](planning/2026-10-04/production-audit/README.md).
+[Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),
+[roadmap](PRODUCT_ROADMAP.md), [original specifications](planning/2026-09-22/README.md).
+GitHub issues remain authoritative for live task status. Final workspace checks
+and the synchronized issue inventory are saved with this audit. Product check
+receipts already match unchanged HEADs; no new product receipt is required.

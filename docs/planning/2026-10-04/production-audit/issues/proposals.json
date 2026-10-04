@@ -1,0 +1,128 @@
+[
+  {
+    "key": "C1",
+    "repo": "speechrelay",
+    "priority": "P1",
+    "title": "Fix processed-audio accounting when queued audio is discarded",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/01-C1.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/281",
+    "number": 281
+  },
+  {
+    "key": "C2",
+    "repo": "speechrelay",
+    "priority": "P1",
+    "title": "Expire completed local recordings before retry shipping",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/02-C2.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/282",
+    "number": 282
+  },
+  {
+    "key": "B1",
+    "repo": "speechrelay-control",
+    "priority": "P1",
+    "title": "Preserve lifetime playground consumption through account deletion and recreation",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/03-B1.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/283",
+    "number": 283
+  },
+  {
+    "key": "UI2",
+    "repo": "speechrelay-play",
+    "priority": "P1",
+    "title": "Release microphone capture when Finish times out before worklet flush acknowledgement",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/04-UI2.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/284",
+    "number": 284
+  },
+  {
+    "key": "B2",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Reuse one database pool per control server process",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/05-B2.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/285",
+    "number": 285
+  },
+  {
+    "key": "B3",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Serialize rate-limit decisions for the same bucket and address",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/06-B3.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/286",
+    "number": 286
+  },
+  {
+    "key": "B4",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Bound blob retry work in the account deletion request",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/07-B4.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/287",
+    "number": 287
+  },
+  {
+    "key": "C3",
+    "repo": "speechrelay",
+    "priority": "P2",
+    "title": "Keep core content deletion retryable after a partial blob failure",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/08-C3.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/288",
+    "number": 288
+  },
+  {
+    "key": "C4",
+    "repo": "speechrelay",
+    "priority": "P2",
+    "title": "Align the serving quickstart and Compose configuration with HEAT4",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/09-C4.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/289",
+    "number": 289
+  },
+  {
+    "key": "UI1",
+    "repo": "speechrelay-play",
+    "priority": "P2",
+    "title": "Restore the unsaved warning for transcript changes after an early export",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/10-UI1.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/290",
+    "number": 290
+  },
+  {
+    "key": "UI3",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Bound stalled history and session-delete requests with honest recovery states",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/11-UI3.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/291",
+    "number": 291
+  },
+  {
+    "key": "UI4",
+    "repo": "speechrelay-control",
+    "priority": "P2",
+    "title": "Keep confirmed deleted sessions out of delayed history responses",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/12-UI4.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/292",
+    "number": 292
+  },
+  {
+    "key": "UI5",
+    "repo": "speechrelay-www",
+    "priority": "P3",
+    "title": "Bound waitlist submission and preserve input after an unconfirmed response",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/13-UI5.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/293",
+    "number": 293
+  },
+  {
+    "key": "B5",
+    "repo": "speechrelay-control",
+    "priority": "P3",
+    "title": "Reject null JSON bodies in public waitlist and playground attempt handlers",
+    "body_file": "docs/planning/2026-10-04/production-audit/issues/14-B5.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/294",
+    "number": 294
+  }
+]

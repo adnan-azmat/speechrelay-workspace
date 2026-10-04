@@ -1,0 +1,1171 @@
+[
+  {
+    "name": "www-home",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-home",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-home",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-home",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-home",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-home",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-pricing",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-pricing",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-pricing",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-pricing",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-pricing",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-pricing",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-waitlist",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-waitlist",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-waitlist",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "www-waitlist",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "www-waitlist",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "www-waitlist",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-home",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-home",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-home",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-home",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-home",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-home",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-errors",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-errors",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-errors",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "docs-errors",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "docs-errors",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "docs-errors",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "play-home",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "play-home",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "play-home",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "play-home",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "play-home",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": [
+      {
+        "method": "GET",
+        "path": "/api/playground/account"
+      },
+      {
+        "method": "GET",
+        "path": "/api/playground/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/playground/attempts"
+      }
+    ]
+  },
+  {
+    "name": "play-home",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "status-home",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "status-home",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "status-home",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "status-home",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "status-home",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "status-home",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-settings",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-settings",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "control-settings",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-settings",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "control-settings",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-settings",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-history",
+    "width": 375,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 375,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 375,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-history",
+    "width": 375,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "control-history",
+    "width": 768,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 768,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 768,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "control-history",
+    "width": 768,
+    "menu": {
+      "opened": "true",
+      "closed": "false",
+      "focusRestored": true
+    }
+  },
+  {
+    "name": "control-history",
+    "width": 1440,
+    "mode": "paper",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 1440,
+    "mode": "ink",
+    "status": 200,
+    "overflow": false,
+    "main": 1,
+    "errors": [],
+    "external": []
+  },
+  {
+    "name": "control-history",
+    "width": 1440,
+    "firstFocus": {
+      "text": "Skip to main content",
+      "tag": "A",
+      "outline": "solid",
+      "width": "3px"
+    }
+  },
+  {
+    "name": "waitlist-hung-response",
+    "afterSeconds": 60,
+    "button": "Sending",
+    "disabled": true
+  },
+  {
+    "name": "history-hung-response",
+    "afterSeconds": 60,
+    "text": "Session history\n\nLocal component fixture.\n\nSession history\n\nLoading session history…\n\nTo erase all playground history at once, go to Settings."
+  }
+]

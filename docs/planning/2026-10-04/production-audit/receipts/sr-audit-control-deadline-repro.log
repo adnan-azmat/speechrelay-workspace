@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 /tmp/sr-audit-control-review
+
+ ❯ tests/dashboard-requests.test.tsx (30 tests | 1 failed) 86ms
+   × audit: history and deletion settle when fetch never returns 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/dashboard-requests.test.tsx > audit: history and deletion settle when fetch never returns
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
+-   true,
++   false,
++   false,
+  ]
+
+ ❯ tests/dashboard-requests.test.tsx:601:44
+    599|     void deleteStoredSession("fixture", never).then(()=>{deleteSettled…
+    600|     await vi.advanceTimersByTimeAsync(60_000);
+    601|     expect([historySettled,deleteSettled]).toEqual([true,true]);
+       |                                            ^
+    602|   } finally { vi.useRealTimers(); }
+    603| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  13:05:58
+   Duration  732ms (transform 298ms, setup 0ms, import 497ms, tests 86ms, environment 0ms)
