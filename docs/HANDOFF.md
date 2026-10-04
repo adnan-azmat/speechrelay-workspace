@@ -1,8 +1,9 @@
 # Handoff
 
-Last updated: **2026-10-04** (UTC; session 33). The session delivered the three
-structural UI redesigns: #314 (playground views), #315 (Recordings) and #316
-(dashboard overview), with their children #300–#303, #311 and #312.
+Last updated: **2026-10-05** (UTC; session 34). The session delivered the
+four handoff tasks: docs #307 (browser helper pacing), #308 (WAV quickstart
+failure handling), #310 (docs spacing) and cross-repo #309 (English-only
+statement), and filed #317.
 
 ## Maintenance contract
 
@@ -18,72 +19,64 @@ All six product checkouts are clean on `main` and level with GitHub.
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
 | dicon_serve | `c0452e9` | unchanged; CI green |
-| speechrelay-control | `d8bbcb4` | vitest 598/598, lint, typecheck, format, build, check-bundle, hygiene; receipt written; CI green |
-| speechrelay-play | `12c0fca` | vitest 326/326, lint, typecheck, format, check-bundle 190.4/200 kB; Chromium e2e 79/79; receipt written; CI green |
-| speechrelay-www | `58f1745` | vitest 250/250, lint, typecheck, format, build; receipt written; CI green |
-| speechrelay-docs | `292e4c6` | re-pin only; vitest 191/191, build; receipt written; CI green |
-| speechrelay-status | `21b711e` | re-pin only; vitest 92/92, build; receipt written; CI green |
+| speechrelay-control | `d8bbcb4` | unchanged; CI green |
+| speechrelay-play | `d0c05a4` | vitest 327/327, lint, typecheck, format, build, check-bundle 190.3/200 kB; Chromium e2e 79/79; receipt written; CI green |
+| speechrelay-www | `ea1b31e` | vitest 250/250, lint, typecheck, format, build, check-bundle; receipt written; CI green |
+| speechrelay-docs | `69d835d` | vitest 208/208, lint, typecheck, format, build, check-bundle; receipt written; CI green |
+| speechrelay-status | `21b711e` | unchanged |
 
-**What changed this session (each pushed; the four sites deployed by Vercel)**
+**What changed this session (each pushed; docs, www and play deployed by
+Vercel and checked on production)**
 
-- **#314 (speechrelay-play `355f81e`):** Prepare, Live and Result views of
-  one session. First words of a live two-speaker session moved from
-  715/555/556 px to 585/460/462 px at 375/768/1440; Result leads with
-  keeping the words. Children #300, #301, #302 closed.
-- **#315** (speechrelay-www `58f1745`;
-  speechrelay-control `b79548f`, `5abdab8`, `c831872`;
-  speechrelay-play `2b2b7c3`, `1d2f23f`): Recordings
-  in the dashboard nav and the playground header, the list's facts and
-  "Available until" date, the recording page's Keep a copy column, Back to
-  the row. The live pass found and fixed one defect (Next sets no
-  `:target`, control TRAPS). Children #303, #311, #312 closed.
-- **#316 (speechrelay-control `f3dee2d`):** the overview leads with
-  Playground and Recordings; the API section comes last. The allowance read
-  is one helper shared with `/api/playground/account`.
-- speechrelay-docs `292e4c6` and speechrelay-status `21b711e` re-pinned to
-  www `58f1745` (no visible change). Traps: play `12c0fca`, control
-  `d8bbcb4`.
-- Evidence: [playground-workspace-314](planning/2026-10-04/playground-workspace-314/README.md),
-  [recordings-315](planning/2026-10-04/recordings-315/README.md),
-  [overview-316](planning/2026-10-04/overview-316/README.md).
-
-**One fleet window ran (2026-10-04 17:39:07–17:47:33 UTC, about 0.14 h of
-both scale sets, roughly $0.10)** for the live capture-to-review walk; both
-tiers are back at 0 and the probe reads closed. Fleet image is still **cuy**
-(core `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45); the fleet
-does not carry #281/#282 yet. CI is the only image publisher (STANDING);
-nothing was built or deployed to Azure.
+- **#307 (speechrelay-docs `b182bce`):** `transcribePcm` splits any chunk
+  into messages of at most one second and stays at most two seconds ahead of
+  the audio's duration; `sendAudio` refuses more than 32000 samples.
+- **#308 (speechrelay-docs `b507729`):** the WAV quickstart has one ending
+  path: any failure stops the upload, prints one line and exits 1; waits of
+  15 s for acceptance and 30 s for completion are stated as the script's own.
+- **#310 (speechrelay-docs `1ba7cd0`):** the article grid's gap alone spaces
+  blocks; Quickstart's first command moved from y902 to y726 at 375 px; no
+  docs page scrolls sideways at 320 px. The commit message's "99-175px"
+  figure is wrong; the measured table is in the evidence README.
+- **#309 (speechrelay-www `ea1b31e`, speechrelay-play `d0c05a4`):** "English
+  speech only." under the www playground action (home and pricing); "Speech is
+  transcribed in English only." ends play's Prepare intro. Consent wording
+  unchanged.
+- Docs traps recorded (speechrelay-docs `69d835d`). Filed #317 (Streaming
+  lede shows raw backticks).
+- Evidence: [docs-307-310](planning/2026-10-05/docs-307-310/README.md),
+  [english-309](planning/2026-10-05/english-309/README.md). All local or
+  fixture; no fleet window, no live account session, nothing built or
+  deployed to Azure. Fleet image is still **cuy** (core `6d31920`,
+  deployment `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: medium, four tasks, owner-free. Do them in order; #307, #308 and #310
-are in speechrelay-docs, #309 touches speechrelay-www and speechrelay-play
-copy. Read docs', www's and play's `AGENTS.md`, the design principles and the
-`speechrelay-ui` skill (copy-clarity, responsive-adaptation,
-screenshot-critique). Push each repository once per finished task.
+Size: medium, four tasks, owner-free. Do them in order. #288, #289 and #263
+are in dicon_serve (read its `AGENTS.md`; model work goes through Slurm,
+never the login node); #317 is in speechrelay-docs (read its `AGENTS.md` and
+the `speechrelay-ui` skill). Push each repository once per finished task.
 
-1. **#307 (P2, docs): split and pace buffered PCM in the browser streaming
-   example.** `transcribePcm` splits at whole samples and paces by audio
-   duration within the documented 64000-byte message bound; `sendAudio` may
-   stay caller-paced with a stated size contract. One source for displayed
-   and tested code.
-2. **#308 (P2, docs): the WAV quickstart stops its upload and exits
-   unsuccessfully** on a server error, abnormal close or closure without
-   `session.completed`; normal completion stays success. Test the exact
-   displayed script.
-3. **#310 (P3, docs): reduce mobile whitespace** so the Quickstart's first
-   command reaches the 375 px screen sooner (it sat at y902), using docs-local
-   spacing only; measure before/after at 375/768/1440 on overview,
-   Quickstart, streaming and errors.
-4. **#309 (P3, cross-repo): state English-only support** where a visitor
-   decides to try: www home and pricing, and the playground's Prepare view
-   (signed in and out), before Start. The fact is settled (DECISIONS
-   2026-09-25, docs Limits); no legal or consent wording changes. In play,
-   keep #314's view contract (play AGENTS trap).
+1. **#288 (P2, core): keep `content delete` retryable after a partial blob
+   failure.** The manifest is deleted first, so a retry that lists only
+   manifests never finds the surviving transcript or audio. Reproduce the
+   issue's in-memory probe as a failing test first; run the security
+   reviewer (deletion of customer content).
+2. **#289 (P2, core): align README's run commands and `compose.yaml` with
+   HEAT4.** Both configure only the old dicon artifacts, and Compose sets
+   four sessions per worker, which HEAT4 refuses. Test with the real
+   `build_app_from_env`; no container build on the login node.
+3. **#263 (core, read-only): observe the blob-version cleanup — only on or
+   after 2026-10-07.** List the `content` container with versions, record
+   counts only, confirm no previous version of a blob deleted more than ten
+   days earlier remains. Before 2026-10-07, leave it blocked and say so.
+4. **#317 (P3, docs): ledes show raw backticks.** Render or remove inline
+   code in ledes, with a test over every page; screenshots of `/streaming`.
 
-**Safe alternate:** #288 and #289 (dicon_serve P2: content deletion retry,
-quickstart/Compose for HEAT4). Remaining ready work: #288, #289, #293, #304,
-#307–#310, #313.
+**Safe alternate:** #293 (www waitlist bounds) and #304 (homepage example on
+wide screens). Remaining ready work: #288, #289, #293, #304, #313, #317.
+#313 (cookieless statistics, owner-approved with its privacy sentence) is
+big and cross-repo; give it a session of its own.
 
 ## Pending owner questions
 
@@ -104,13 +97,11 @@ No owner input needed for the next session.
 - #217's projection fence stays authoritative; never roll control back before
   its fence deployment.
 - No Neon grant is open.
-- Live evidence this session: one recorded two-speaker session through the
-  new playground views and Recordings (walk above). Still without live
-  evidence: session 29's Stop export and Finish timeout, session 30's stalled
-  history load, session 32's returning speaker's open word and a session
-  paused past 1500 words; the history-off result and an empty Recordings
-  list. The next fleet window can watch them with the test login and needs no
-  new grant. Never delete production content for it.
+- Still without live evidence: session 29's Stop export and Finish timeout,
+  session 30's stalled history load, session 32's returning speaker's open
+  word and a session paused past 1500 words; the history-off result and an
+  empty Recordings list. The next fleet window can watch them with the test
+  login and needs no new grant. Never delete production content for it.
 - Untracked September 28 efficiency and September 30 ingress/idle artifacts
   predate these audits and stay unstaged. `planning/2026-10-04/usage-305/screenshots/`
   is a superseded first capture; it stays unstaged and can be deleted by

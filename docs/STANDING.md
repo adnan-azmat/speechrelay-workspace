@@ -470,6 +470,19 @@ When a fact here stops being true, change it or delete it.
   `5dabc14`/`2f74f03`). No paid playground upgrade is promised. The docs
   protocol pages give speaker scopes, counts and modes per engine, transcribed
   from core `docs/API.md` (#257; core `20a0621`, docs `e581f2a`).
+- **English only is stated where a visitor decides to try (#309).** www's
+  playground note (home and pricing, `PLAYGROUND_CTA.note`) says "English
+  speech only."; play's Prepare intro ends "Speech is transcribed in English
+  only." (`LANGUAGE_NOTE`), outside the word-for-word consent paragraph
+  (speechrelay-www `ea1b31e`, speechrelay-play `d0c05a4`; DECISIONS
+  2026-09-25 for the fact).
+- **The docs Quickstart's examples keep the input limits and fail loudly
+  (session 34).** The browser helper's `transcribePcm` sends at most one
+  second per message and stays at most two seconds ahead of the audio;
+  `sendAudio` refuses more than 32000 samples (#307). The WAV script exits 1
+  on any ending but `session.completed` `end_of_stream`, with its own 15 s and
+  30 s waits (#308). Both are tested from the displayed source
+  (speechrelay-docs `b182bce`, `b507729`).
 - The waitlist collects a name (required), an email (required) and an
   organization (optional) into `api_access_waitlist`; the page promises no
   date, no position and no reply, and the owner reviews or exports the rows
