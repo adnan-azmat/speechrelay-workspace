@@ -1,8 +1,8 @@
 # Handoff
 
-Last updated: **2026-10-04** (UTC; session 29). The session closed the four
-playground lifecycle fixes #284, #297, #306 and #290 in `speechrelay-play`,
-and recorded the owner's decision to add cookieless visitor statistics (#313).
+Last updated: **2026-10-04** (UTC; session 30). The session closed four
+`speechrelay-control` fixes in its database, deletion and history paths:
+#285, #287, #291 and #292.
 
 ## Maintenance contract
 
@@ -17,32 +17,35 @@ All six product checkouts are clean on `main` and level with GitHub.
 
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
-| dicon_serve | `c0452e9` | DECISIONS entry only; receipt passes (governance 17, hygiene); docs guard 14 passed; code unchanged since `e97863c` (fast tier 886 passed, CI green) |
-| speechrelay-play | `4bdba4d` | pnpm test 317, test:e2e 71 (fake socket), format, lint, typecheck, build; receipt passes; CI green on `4bdba4d` |
-| speechrelay-control | `63cd2c5` | unchanged; CI green |
+| dicon_serve | `c0452e9` | unchanged; CI green |
+| speechrelay-control | `b788df5` | pnpm test 577/577, format, lint, typecheck, build; receipt written; CI green |
+| speechrelay-play | `4bdba4d` | unchanged; CI green |
 | speechrelay-www | `bf8541a` | unchanged; CI green |
 | speechrelay-docs | `e581f2a` | unchanged; CI green |
 | speechrelay-status | `904dfff` | unchanged; CI green |
 
-CI is green on every repository's `main` HEAD above, and the workspace doctor
-with `--probe-github` reports OVERALL ok.
+**What changed this session (control; each pushed and deployed)**
 
-**What changed this session (play, each pushed and deployed; fixture evidence only)**
-
-- **#284 (`a9c61cf`):** the 30 s finish timeout releases the microphone
-  (tracks, audio context, worklet callback, timers) through the shared
-  teardown, and a late acknowledgement or completion changes nothing.
-- **#297 (`3b68d23`):** one `Completeness` answer (so far, confirmed, ended
-  early, unconfirmed) drives the screen and both exports; exports short of
-  confirmed lead with a "Note from SpeechRelay:" line; Stop is "Session
-  stopped".
-- **#306 (`2ede9bc`):** a microphone that ends before acceptance ends the
-  attempt with no new token; during capture it runs the bounded Finish,
-  titled "The microphone stopped". No hardware unplug was tested.
-- **#290 (`99d63b6`):** the leave warning compares the current export text
-  with the text last exported, so words after an early export warn again.
-- `4bdba4d`: two play traps (the lifecycle harness skips function
-  components; forcing a silent worklet flush and an `ended` track in e2e).
+- **#285 (`bd96cd7`):** `getDb()` keeps one Drizzle client and pg pool per
+  process on `globalThis` (a dev reload reuses it), with a pool `error`
+  listener that logs only the failure class. Live: production answers
+  `/api/health` 200 with schema level 17/17 through the shared client. Neon
+  connection counts were not measured.
+- **#287 (`47ab57d`):** the account-deletion request uses the bounded retry
+  (20 intents, 3 pages, 25 deletes, 10 s); the unbounded helper and
+  `ContentBlobClient.listBlobNames` are gone. Fixture evidence only; no live
+  account deletion.
+- **#291 and #292 (`b788df5`):** history reads and session DELETE settle
+  within 20 s even when a body stalls; a stalled DELETE reads "Could not
+  confirm the deletion"; a successful older-page retry clears the old alert;
+  "Load older sessions" keeps focus (`aria-disabled`); a confirmed deletion
+  stays out of a refresh or older page that answers late. Keyboard-only
+  fixture at 375/768/1440 px:
+  [evidence](planning/2026-10-04/history-291-292/README.md). No live history
+  pass was run.
+- Control's `tests/history-panel.test.tsx` holds a hook harness that drives
+  a client component's real handlers without a DOM library; reuse it for
+  #299 rather than writing another.
 
 **The fleet does not carry #281/#282 yet.** Fleet image is still **cuy**
 (core source `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45). CI is
@@ -52,29 +55,32 @@ was built or deployed this session.
 
 ## Next session
 
-Size: medium, four tasks, all in `speechrelay-control`'s request,
-history and deletion paths (owner-approved order, DECISIONS 2026-10-04).
-Read control's `AGENTS.md` and `docs/TRAPS.md` first. Finish each before the
-next and push control once per finished task (each push deploys control).
-Deletion and ownership changes run control's security reviewer; the history
-and delete UI changes need 375/768/1440 px screenshots and keyboard focus
-(`speechrelay-ui` skill). No migration is expected; if one appears, stop and
-ask (STANDING).
+Size: medium, four tasks, all in `speechrelay-control`, owner-free, no
+migration expected (if one appears, stop and ask; STANDING). Read control's
+`AGENTS.md` and `docs/TRAPS.md` first. Finish each before the next and push
+control once per finished task (each push deploys control). #286 and #294
+touch the public unauthenticated routes, so run control's security reviewer;
+#305 and #299 are UI changes that need 375/768/1440 px screenshots and
+keyboard focus (`speechrelay-ui` skill, `failure-states` and
+`copy-clarity`).
 
-1. **#285 (P2): reuse one database pool per control server process.** First,
-   because the other three exercise the database path it changes.
-2. **#287 (P2): bound blob retry work in the account deletion request.**
-3. **#291 (P2): bound stalled history and session-delete requests with
-   honest recovery states.** Distinguish confirmed, refused and unknown
-   outcomes (the `failure-states` reference).
-4. **#292 (P2): keep confirmed deleted sessions out of delayed history
-   responses.** Builds on #291's request handling in the same panel.
+1. **#286 (P2): serialize rate-limit decisions for the same bucket and
+   address.** A transaction-scoped advisory lock (or equivalent) around the
+   count and insert in `src/lib/rate-limit.ts`; prove it on the real
+   `embedded-postgres` harness (STANDING, #217), not only PGlite.
+2. **#294 (P3): reject null and non-object JSON bodies** in the waitlist and
+   playground attempt handlers with their defined 400s. Same routes as #286.
+3. **#305 (P2): stop presenting expired or revoked grant quota as remaining
+   allowance** in `usage-table.tsx`; any current balance comes from the
+   reconciled ledger rule (control TRAPS, #283).
+4. **#299 (P2): keep recording context when a transcript or audio download
+   fails** (401, 404, 503) on the history rows, the session page and the
+   player fallback; keep the direct-to-Blob audio redirect.
 
-**Safe alternate:** #305 (usage table showing expired grant quota as
-remaining; read the allowance from the shared ledger rule), then play's
-#295/#296 (`src/lib/transcript.ts`). **#313** (visitor statistics) is ready
-with approved privacy wording and is not scheduled yet. Remaining ready work:
-#286, #288, #289, #293–#296, #298–#305, #307–#312.
+**Safe alternate:** play's #295/#296 (`src/lib/transcript.ts`), then #298.
+**#313** (visitor statistics) is ready with approved privacy wording and is
+not scheduled yet. Remaining ready work: #288, #289, #293, #295, #296,
+#298, #300–#304, #307–#313.
 
 ## Pending owner questions
 
@@ -95,9 +101,10 @@ No owner input needed for the next session.
 - #217's projection fence stays authoritative; never roll control back before
   its fence deployment.
 - No Neon grant is open.
-- Session 29's play fixes have no live-session evidence; the next signed-in
-  live pass (live-checks skill) can watch a Stop export and a Finish timeout
-  only if the fleet is up, and needs no new grant.
+- Session 29's play fixes and session 30's control fixes have no
+  live-session evidence; the next signed-in live pass (live-checks skill) can
+  watch a Stop export, a Finish timeout and a history load with the test
+  login, and needs no new grant. Never delete production content for it.
 - Untracked September 28 efficiency and September 30 ingress/idle artifacts
   predate these audits and stay unstaged.
 

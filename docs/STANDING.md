@@ -773,6 +773,14 @@ When a fact here stops being true, change it or delete it.
 - The control dashboard's key list is `KeyInventory` in `key-inventory.tsx`,
   one list of active and revoked keys with row-local actions; `KeyTable` no
   longer exists (#173, control `3b1ba2e`).
+- **Control's request paths are bounded (session 30).** `getDb()` keeps one
+  pool per process on `globalThis` (#285, control `bd96cd7`); every request
+  path that deletes blobs, account deletion included, goes through
+  `retryDeletionsBounded`, and there is no whole-prefix lister (#287, control
+  `47ab57d`). The dashboard's history read and session DELETE race a 20 s
+  client deadline, and `HistoryPanel` keeps confirmed-deleted sessions out
+  of late reads (#291, #292, control `b788df5`). Do not reintroduce a pool
+  per call or an unbounded deletion helper.
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
   operational by default (#182, status `0fba1fe`).

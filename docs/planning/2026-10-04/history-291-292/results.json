@@ -1,0 +1,248 @@
+[
+ {
+  "width": 375,
+  "hangBefore": "Loading session history…",
+  "hangAfter": {
+   "status": "",
+   "alerts": [
+    "Unable to load session history."
+   ]
+  },
+  "checkAgainFocus": {
+   "tag": "BUTTON",
+   "text": "Check again",
+   "outline": "solid 3px"
+  },
+  "checking": {
+   "status": "Checking for sessions…",
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Checking…",
+    "outline": "solid 3px"
+   }
+  },
+  "hangErrors": [],
+  "confirmFocus": {
+   "tag": "BUTTON",
+   "text": "Delete permanently",
+   "outline": "solid 3px"
+  },
+  "deleting": {
+   "tag": "BUTTON",
+   "text": "Deleting…",
+   "outline": "solid 3px"
+  },
+  "deleteUncertain": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Delete session",
+    "outline": "solid 3px"
+   }
+  },
+  "moreFailed": {
+   "alerts": [
+    "Could not refresh session history. Showing the last loaded list.",
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Load older sessions",
+    "outline": "solid 3px"
+   }
+  },
+  "moreRetried": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "rows": 3
+  },
+  "calls": [
+   "GET /api/sessions",
+   "DELETE /api/sessions/session-a",
+   "GET /api/sessions?cursor=cursor-1",
+   "GET /api/sessions?cursor=cursor-1"
+  ],
+  "scrollWidth": 375,
+  "rowsErrors": [],
+  "afterDelete": {
+   "rows": 1,
+   "focus": {
+    "tag": "H2",
+    "text": "Session history",
+    "outline": "solid 3px"
+   }
+  },
+  "afterLateRead": {
+   "rows": 1,
+   "status": "Session history checked."
+  },
+  "raceErrors": []
+ },
+ {
+  "width": 768,
+  "hangBefore": "Loading session history…",
+  "hangAfter": {
+   "status": "",
+   "alerts": [
+    "Unable to load session history."
+   ]
+  },
+  "checkAgainFocus": {
+   "tag": "BUTTON",
+   "text": "Check again",
+   "outline": "solid 3px"
+  },
+  "checking": {
+   "status": "Checking for sessions…",
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Checking…",
+    "outline": "solid 3px"
+   }
+  },
+  "hangErrors": [],
+  "confirmFocus": {
+   "tag": "BUTTON",
+   "text": "Delete permanently",
+   "outline": "solid 3px"
+  },
+  "deleting": {
+   "tag": "BUTTON",
+   "text": "Deleting…",
+   "outline": "solid 3px"
+  },
+  "deleteUncertain": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Delete session",
+    "outline": "solid 3px"
+   }
+  },
+  "moreFailed": {
+   "alerts": [
+    "Could not refresh session history. Showing the last loaded list.",
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Load older sessions",
+    "outline": "solid 3px"
+   }
+  },
+  "moreRetried": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "rows": 3
+  },
+  "calls": [
+   "GET /api/sessions",
+   "DELETE /api/sessions/session-a",
+   "GET /api/sessions?cursor=cursor-1",
+   "GET /api/sessions?cursor=cursor-1"
+  ],
+  "scrollWidth": 768,
+  "rowsErrors": [],
+  "afterDelete": {
+   "rows": 1,
+   "focus": {
+    "tag": "H2",
+    "text": "Session history",
+    "outline": "solid 3px"
+   }
+  },
+  "afterLateRead": {
+   "rows": 1,
+   "status": "Session history checked."
+  },
+  "raceErrors": []
+ },
+ {
+  "width": 1440,
+  "hangBefore": "Loading session history…",
+  "hangAfter": {
+   "status": "",
+   "alerts": [
+    "Unable to load session history."
+   ]
+  },
+  "checkAgainFocus": {
+   "tag": "BUTTON",
+   "text": "Check again",
+   "outline": "solid 3px"
+  },
+  "checking": {
+   "status": "Checking for sessions…",
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Checking…",
+    "outline": "solid 3px"
+   }
+  },
+  "hangErrors": [],
+  "confirmFocus": {
+   "tag": "BUTTON",
+   "text": "Delete permanently",
+   "outline": "solid 3px"
+  },
+  "deleting": {
+   "tag": "BUTTON",
+   "text": "Deleting…",
+   "outline": "solid 3px"
+  },
+  "deleteUncertain": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Delete session",
+    "outline": "solid 3px"
+   }
+  },
+  "moreFailed": {
+   "alerts": [
+    "Could not refresh session history. Showing the last loaded list.",
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "focus": {
+    "tag": "BUTTON",
+    "text": "Load older sessions",
+    "outline": "solid 3px"
+   }
+  },
+  "moreRetried": {
+   "alerts": [
+    "Could not confirm the deletion. Check session history to see whether the session is still there before trying again."
+   ],
+   "rows": 3
+  },
+  "calls": [
+   "GET /api/sessions",
+   "DELETE /api/sessions/session-a",
+   "GET /api/sessions?cursor=cursor-1",
+   "GET /api/sessions?cursor=cursor-1"
+  ],
+  "scrollWidth": 1440,
+  "rowsErrors": [],
+  "afterDelete": {
+   "rows": 1,
+   "focus": {
+    "tag": "H2",
+    "text": "Session history",
+    "outline": "solid 3px"
+   }
+  },
+  "afterLateRead": {
+   "rows": 1,
+   "status": "Session history checked."
+  },
+  "raceErrors": []
+ }
+]
