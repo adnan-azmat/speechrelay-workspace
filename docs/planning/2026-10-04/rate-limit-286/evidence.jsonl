@@ -1,0 +1,4 @@
+{"scenario":"final-slot","version":"18.4","first":true,"second":false,"secondFinishedWhileFirstHeld":false,"waitsWhileHeld":[{"wait_event_type":"Lock","wait_event":"advisory","query":"select pg_advisory_xact_lock(hashtextextended($1, 0))"}],"stored":5,"limit":5}
+{"scenario":"zero-hits","version":"18.4","calls":12,"allowed":5,"stored":5,"limit":5}
+{"scenario":"other-address","version":"18.4","first":true,"second":true,"secondFinishedWhileFirstHeld":true,"waitsWhileHeld":[]}
+{"scenario":"other-bucket","version":"18.4","first":true,"second":true,"secondFinishedWhileFirstHeld":true,"waitsWhileHeld":[]}

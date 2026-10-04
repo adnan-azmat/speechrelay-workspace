@@ -1,8 +1,8 @@
 # Handoff
 
-Last updated: **2026-10-04** (UTC; session 30). The session closed four
-`speechrelay-control` fixes in its database, deletion and history paths:
-#285, #287, #291 and #292.
+Last updated: **2026-10-04** (UTC; session 31). The session closed four
+`speechrelay-control` fixes on its public routes, usage page and downloads:
+#286, #294, #305 and #299.
 
 ## Maintenance contract
 
@@ -18,81 +18,74 @@ All six product checkouts are clean on `main` and level with GitHub.
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
 | dicon_serve | `c0452e9` | unchanged; CI green |
-| speechrelay-control | `b788df5` | pnpm test 577/577, format, lint, typecheck, build; receipt written; CI green |
+| speechrelay-control | `46c5d5e` | pnpm test 595/595, lint, typecheck, format, build; receipt written; CI green |
 | speechrelay-play | `4bdba4d` | unchanged; CI green |
 | speechrelay-www | `bf8541a` | unchanged; CI green |
 | speechrelay-docs | `e581f2a` | unchanged; CI green |
 | speechrelay-status | `904dfff` | unchanged; CI green |
 
-**What changed this session (control; each pushed and deployed)**
+**What changed this session (control; each pushed, CI green, deployed)**
 
-- **#285 (`bd96cd7`):** `getDb()` keeps one Drizzle client and pg pool per
-  process on `globalThis` (a dev reload reuses it), with a pool `error`
-  listener that logs only the failure class. Live: production answers
-  `/api/health` 200 with schema level 17/17 through the shared client. Neon
-  connection counts were not measured.
-- **#287 (`47ab57d`):** the account-deletion request uses the bounded retry
-  (20 intents, 3 pages, 25 deletes, 10 s); the unbounded helper and
-  `ContentBlobClient.listBlobNames` are gone. Fixture evidence only; no live
-  account deletion.
-- **#291 and #292 (`b788df5`):** history reads and session DELETE settle
-  within 20 s even when a body stalls; a stalled DELETE reads "Could not
-  confirm the deletion"; a successful older-page retry clears the old alert;
-  "Load older sessions" keeps focus (`aria-disabled`); a confirmed deletion
-  stays out of a refresh or older page that answers late. Keyboard-only
-  fixture at 375/768/1440 px:
-  [evidence](planning/2026-10-04/history-291-292/README.md). No live history
-  pass was run.
-- Control's `tests/history-panel.test.tsx` holds a hook harness that drives
-  a client component's real handlers without a DOM library; reuse it for
-  #299 rather than writing another.
+- **#286 (`648ae7a`):** each rate-limit decision takes a transaction-scoped
+  advisory lock on the bucket's salted hash first. On a real two-connection
+  Postgres 18.4: before, the final waitlist slot admitted both requests (6
+  hits for limit 5) and 12 concurrent calls from zero were all allowed;
+  after, one and five, with other addresses and buckets not waiting
+  ([evidence](planning/2026-10-04/rate-limit-286/README.md)). Neon itself
+  and production concurrency were not measured.
+- **#294 (`9730ce3`):** the waitlist and playground attempt routes answer
+  400 "Invalid request body" to `null`, arrays, bare values and malformed
+  JSON (`readJsonObject` in `src/lib/http.ts`). Live: production answers a
+  `null` waitlist POST with that 400. The authenticated key-issuance route
+  has the same `null` dereference behind the issuance refusal (noted on
+  #294, not changed).
+- **#305 (`3395dc2`):** the usage page no longer counts expired or revoked
+  keys' unused quota as available; projects say "Available now" from
+  active keys only and the total shows consumption only
+  ([fixture](planning/2026-10-04/usage-305/README.md)). Seen live as the
+  exempt test user.
+- **#299 (`46c5d5e`):** history rows, the session page and the player
+  fallback use `DownloadLink`: a failed download (401/404/503/stall) is
+  explained in place instead of replacing the page with JSON; audio is read
+  as the same signed link through `?format=audio&link=1`
+  ([fixture](planning/2026-10-04/downloads-299/README.md)). Live: a real
+  transcript and WAV downloaded from history with the page unchanged
+  ([live](planning/2026-10-04/live-305-299/README.md)); failures were not
+  forced live.
 
 **The fleet does not carry #281/#282 yet.** Fleet image is still **cuy**
 (core source `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45). CI is
 the only image publisher (STANDING). A rollout follows the existing
 worker-tier permission and the image's own template (core AGENTS); nothing
-was built or deployed this session.
+was built or deployed this session, and no fleet window was opened.
 
 ## Next session
 
-Size: medium, four tasks, all in `speechrelay-control`, owner-free, no
-migration expected (if one appears, stop and ask; STANDING). Read control's
-`AGENTS.md` and `docs/TRAPS.md` first. Finish each before the next and push
-control once per finished task (each push deploys control). #286 and #294
-touch the public unauthenticated routes, so run control's security reviewer;
-#305 and #299 are UI changes that need 375/768/1440 px screenshots and
-keyboard focus (`speechrelay-ui` skill, `failure-states` and
-`copy-clarity`).
+Size: big, three tasks, owner-free, all in the transcript reading surface
+(play's `src/lib/transcript.ts` and `src/app/playground.tsx`, then the
+transcript CSS in play and control). They come before the structural
+redesign #314 → #315 → #316, which says they must not regress. Read play's
+and control's `AGENTS.md` and control's `docs/TRAPS.md` first. Finish each
+before the next; push play once per finished task and control once for
+#298 (each push deploys). Each needs play's fixture e2e and inspected
+375/768/1440 px screenshots with keyboard evidence (`speechrelay-ui` skill).
 
-1. **#286 (P2): serialize rate-limit decisions for the same bucket and
-   address.** A transaction-scoped advisory lock (or equivalent) around the
-   count and insert in `src/lib/rate-limit.ts`; prove it on the real
-   `embedded-postgres` harness (STANDING, #217), not only PGlite.
-2. **#294 (P3): reject null and non-object JSON bodies** in the waitlist and
-   playground attempt handlers with their defined 400s. Same routes as #286.
-3. **#305 (P2): stop presenting expired or revoked grant quota as remaining
-   allowance** in `usage-table.tsx`; any current balance comes from the
-   reconciled ledger rule (control TRAPS, #283).
-4. **#299 (P2): keep recording context when a transcript or audio download
-   fails** (401, 404, 503) on the history rows, the session page and the
-   player fallback; keep the direct-to-Blob audio redirect.
+1. **#295 (P2): keep a returning speaker's unfinished word at the current
+   conversation position** in `src/lib/transcript.ts`, without rewriting
+   the earlier settled turn; exports follow the same order. The issue's
+   A → B → A-open-only → A-commit reproduction is the regression test.
+2. **#296 (P2): keep the paused reading window past the 1500-word limit**
+   (`playground.tsx`, transcript window support only if needed); the anchor
+   words must survive, not only `scrollTop`, and exports keep every word.
+3. **#298 (P2, cross-repo): wrap long words and URLs in the live and saved
+   Conversation views at 375 px** (play `page.module.css`, control
+   `dashboard.module.css`); measure the region's own `scrollWidth`, not the
+   page's.
 
-**Safe alternate:** play's #295/#296 (`src/lib/transcript.ts`), then #298.
+**Safe alternate:** #293 (www waitlist submission bound), then #312.
 **#313** (visitor statistics) is ready with approved privacy wording and is
-not scheduled yet. Remaining ready work: #288, #289, #293, #295, #296,
-#298, #300–#304, #307–#313.
-
-## Structural UI/UX work to schedule later
-
-Owner-approved delivery tasks [#314/#315/#316](planning/2026-10-04/structural-ui/README.md)
-are ready P3 enhancements: the playground as setup/live/result workspace,
-recordings as a primary capture-to-review destination, and a free-product-first
-dashboard. #314 owns existing sub-issues #300/#301/#302; #315 owns
-#303/#311/#312. Implement each existing criterion once and verify the whole
-journey on its parent; do not file or implement duplicates. #316 leaves quota
-truth to #305 and commercial/API activation to their existing holds. When
-scheduled, prefer #314 → #315 → #316, with shared-path changes sequential.
-The four next-session tasks above remain unchanged.
+not scheduled yet. Remaining ready work: #288, #289, #293, #300–#304,
+#307–#316.
 
 ## Pending owner questions
 
@@ -113,12 +106,14 @@ No owner input needed for the next session.
 - #217's projection fence stays authoritative; never roll control back before
   its fence deployment.
 - No Neon grant is open.
-- Session 29's play fixes and session 30's control fixes have no
-  live-session evidence; the next signed-in live pass (live-checks skill) can
-  watch a Stop export, a Finish timeout and a history load with the test
-  login, and needs no new grant. Never delete production content for it.
+- Session 29's play fixes and session 30's history fixes still have no
+  live-session evidence (a Stop export, a Finish timeout, a stalled history
+  load); the next fleet window can watch them with the test login and needs
+  no new grant. Never delete production content for it.
 - Untracked September 28 efficiency and September 30 ingress/idle artifacts
-  predate these audits and stay unstaged.
+  predate these audits and stay unstaged. `planning/2026-10-04/usage-305/screenshots/`
+  is a superseded first capture (removal was blocked by the sandbox); it
+  stays unstaged and can be deleted by hand.
 
 ## Durable audit records
 
@@ -128,5 +123,7 @@ No owner input needed for the next session.
   #300–#304.
 - [Additional product/website evaluation](planning/2026-10-04/additional-evaluation/README.md):
   #305–#312.
+- [Structural UI delivery](planning/2026-10-04/structural-ui/README.md):
+  #314–#316 (owner-approved; implement in that order after #295/#296/#298).
 - [Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),
   [roadmap](PRODUCT_ROADMAP.md).

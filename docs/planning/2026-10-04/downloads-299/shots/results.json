@@ -1,0 +1,182 @@
+[
+ {
+  "width": 375,
+  "case": "history transcript 401",
+  "url": "/dashboard/sessions/",
+  "historyStillShown": true,
+  "alert": "Your sign-in has ended, so nothing was downloaded. Sign in again to come back here.",
+  "signIn": "/signin?callbackUrl=%2Fdashboard%2Fsessions",
+  "focus": {
+   "text": "Download transcript",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 375,
+  "case": "history audio 503 with a second press while busy",
+  "requestsSent": 1,
+  "ariaDisabledWhileBusy": "true",
+  "url": "/dashboard/sessions/",
+  "alert": "The download could not be prepared. Nothing was downloaded; try again."
+ },
+ {
+  "width": 375,
+  "case": "history successes",
+  "transcript": {
+   "name": "fixture-session.txt",
+   "body": "Speaker 1: hello\n"
+  },
+  "audio": {
+   "name": "fixture-session.wav",
+   "url": "https://account.blob.core.windows.net/content/fixture.wav?sig=x"
+  },
+  "url": "/dashboard/sessions/",
+  "alerts": 0
+ },
+ {
+  "width": 375,
+  "case": "session JSONL 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alert": "This recording is no longer available. It may have been deleted or passed its retention period.",
+  "focus": {
+   "text": "Transcript data",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 375,
+  "case": "player fallback 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alerts": [
+   "The audio could not be loaded. Reload the page to try again, or download the audio.",
+   "This recording is no longer available. It may have been deleted or passed its retention period."
+  ]
+ },
+ {
+  "width": 375,
+  "case": "page errors",
+  "errors": []
+ },
+ {
+  "width": 768,
+  "case": "history transcript 401",
+  "url": "/dashboard/sessions/",
+  "historyStillShown": true,
+  "alert": "Your sign-in has ended, so nothing was downloaded. Sign in again to come back here.",
+  "signIn": "/signin?callbackUrl=%2Fdashboard%2Fsessions",
+  "focus": {
+   "text": "Download transcript",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 768,
+  "case": "history audio 503 with a second press while busy",
+  "requestsSent": 1,
+  "ariaDisabledWhileBusy": "true",
+  "url": "/dashboard/sessions/",
+  "alert": "The download could not be prepared. Nothing was downloaded; try again."
+ },
+ {
+  "width": 768,
+  "case": "history successes",
+  "transcript": {
+   "name": "fixture-session.txt",
+   "body": "Speaker 1: hello\n"
+  },
+  "audio": {
+   "name": "fixture-session.wav",
+   "url": "https://account.blob.core.windows.net/content/fixture.wav?sig=x"
+  },
+  "url": "/dashboard/sessions/",
+  "alerts": 0
+ },
+ {
+  "width": 768,
+  "case": "session JSONL 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alert": "This recording is no longer available. It may have been deleted or passed its retention period.",
+  "focus": {
+   "text": "Transcript data",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 768,
+  "case": "player fallback 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alerts": [
+   "The audio could not be loaded. Reload the page to try again, or download the audio.",
+   "This recording is no longer available. It may have been deleted or passed its retention period."
+  ]
+ },
+ {
+  "width": 768,
+  "case": "page errors",
+  "errors": []
+ },
+ {
+  "width": 1440,
+  "case": "history transcript 401",
+  "url": "/dashboard/sessions/",
+  "historyStillShown": true,
+  "alert": "Your sign-in has ended, so nothing was downloaded. Sign in again to come back here.",
+  "signIn": "/signin?callbackUrl=%2Fdashboard%2Fsessions",
+  "focus": {
+   "text": "Download transcript",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 1440,
+  "case": "history audio 503 with a second press while busy",
+  "requestsSent": 1,
+  "ariaDisabledWhileBusy": "true",
+  "url": "/dashboard/sessions/",
+  "alert": "The download could not be prepared. Nothing was downloaded; try again."
+ },
+ {
+  "width": 1440,
+  "case": "history successes",
+  "transcript": {
+   "name": "fixture-session.txt",
+   "body": "Speaker 1: hello\n"
+  },
+  "audio": {
+   "name": "fixture-session.wav",
+   "url": "https://account.blob.core.windows.net/content/fixture.wav?sig=x"
+  },
+  "url": "/dashboard/sessions/",
+  "alerts": 0
+ },
+ {
+  "width": 1440,
+  "case": "session JSONL 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alert": "This recording is no longer available. It may have been deleted or passed its retention period.",
+  "focus": {
+   "text": "Transcript data",
+   "outline": "solid"
+  }
+ },
+ {
+  "width": 1440,
+  "case": "session audio stalled",
+  "settledAfterMs": 20098
+ },
+ {
+  "width": 1440,
+  "case": "player fallback 404",
+  "url": "/dashboard/sessions/fixture-session/",
+  "alerts": [
+   "The audio could not be loaded. Reload the page to try again, or download the audio.",
+   "This recording is no longer available. It may have been deleted or passed its retention period.",
+   "The download could not be prepared. Nothing was downloaded; try again."
+  ]
+ },
+ {
+  "width": 1440,
+  "case": "page errors",
+  "errors": []
+ }
+]

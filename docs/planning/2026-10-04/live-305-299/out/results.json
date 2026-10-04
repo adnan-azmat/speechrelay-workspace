@@ -1,0 +1,52 @@
+[
+ {
+  "width": 375,
+  "usage": {
+   "total": "63722.5 seconds consumed across all keys.",
+   "available": [
+    "Available now: nothing; no key here is active."
+   ],
+   "remainingOnEnded": false
+  },
+  "errors": []
+ },
+ {
+  "width": 768,
+  "usage": {
+   "total": "63722.5 seconds consumed across all keys.",
+   "available": [
+    "Available now: nothing; no key here is active."
+   ],
+   "remainingOnEnded": false
+  },
+  "errors": []
+ },
+ {
+  "width": 1440,
+  "usage": {
+   "total": "63722.5 seconds consumed across all keys.",
+   "available": [
+    "Available now: nothing; no key here is active."
+   ],
+   "remainingOnEnded": false
+  },
+  "downloads": {
+   "transcript": {
+    "name": "fc236d73c7e54c0ca9e8e52ed79996e7.txt",
+    "bytes": 1546
+   },
+   "audioLink": {
+    "status": 200,
+    "cacheControl": "no-store"
+   },
+   "audio": {
+    "name": "fc236d73c7e54c0ca9e8e52ed79996e7.wav",
+    "host": "speechrelayartifacts.blob.core.windows.net",
+    "riff": true
+   },
+   "stillOn": "/dashboard/sessions",
+   "alerts": 1
+  },
+  "errors": []
+ }
+]

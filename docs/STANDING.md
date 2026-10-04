@@ -414,7 +414,10 @@ When a fact here stops being true, change it or delete it.
   `playground_attempts` stays anonymous; an address-less caller is refused.
   (DECISIONS: "The rate limit is a Postgres counter on a salted hash in its own
   table (#73, 2026-09-07)"; "2026-09-16 — #73: an address-less caller stays
-  fail-closed")
+  fail-closed") Each decision takes a transaction-scoped advisory lock on
+  the bucket's salted hash first, so concurrent requests from one address
+  cannot pass the limit (#286, control `648ae7a`, proven on a real
+  two-connection Postgres).
 - `dicon_serve` is `ruff format` clean with two exclusions (`encoder.py`,
   `keystore.py`). (DECISIONS: "The repository is `ruff format` clean, with two
   named exclusions (#95, 2026-09-06)")
@@ -781,6 +784,15 @@ When a fact here stops being true, change it or delete it.
   client deadline, and `HistoryPanel` keeps confirmed-deleted sessions out
   of late reads (#291, #292, control `b788df5`). Do not reintroduce a pool
   per call or an unbounded deletion helper.
+- **Dashboard downloads ask before they navigate (#299, control `46c5d5e`).**
+  Every transcript and audio download link in the dashboard is
+  `DownloadLink`; a plain anchor to `/api/sessions/<id>/download` replaces
+  the page with JSON when it fails. Audio is read as the signed link through
+  `?format=audio&link=1` (same 60-second single-blob SAS, never proxied); the
+  player keeps the 303. The public waitlist and attempt routes read bodies
+  with `readJsonObject` (#294, `9730ce3`). The usage page counts available
+  quota from active keys only and never sums it across projects (#305,
+  `3395dc2`).
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
   operational by default (#182, status `0fba1fe`).
