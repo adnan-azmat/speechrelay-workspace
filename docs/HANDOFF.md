@@ -16,7 +16,11 @@ lessons in `docs/LESSONS.md`, and live task status in GitHub.
 
 ## Baseline and current working trees
 
-All six product checkouts remain clean on main; no product HEAD moved.
+The audit itself changed no product HEAD. The four audited site HEADs remain
+unchanged. A separate implementation session has #281/#282/#283 in progress
+and control changes at the final snapshot; core has advanced separately.
+Preserve that work. The table
+below records the preceding audit baseline, not completion of those fixes.
 
 | Repository | Audited HEAD | Result |
 | --- | --- | --- |
@@ -123,6 +127,16 @@ Existing P1 next-task order above remains unchanged by these audits.
 P3 enhancements preserve Transcript identity and contain explicit acceptance
 criteria. Screenshots support composition findings; #303 is source/flow review,
 not fresh signed-in integration proof. No new release or owner gate was added.
+
+[Additional product/website evaluation](planning/2026-10-04/additional-evaluation/README.md):
+three Sol medium lanes plus root probes produced eight distinct ready tasks
+#305–#312: historical quota truth, ended-input recovery, PCM example pacing,
+WAV example cleanup, English support at entry, mobile docs spacing, empty
+history onboarding and visible effective recording expiry. Fifteen fresh
+local captures were inspected; existing docs-example tests 18 passed. Duplicate
+scopes were rejected; no product change, live account or deployment was made.
+The separate #281/#282/#283 implementation retains ownership and priority;
+check its latest issue comments before taking or changing those tasks.
 
 [Current audit and ready issue inventory](planning/2026-10-04/production-audit/README.md).
 [Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),

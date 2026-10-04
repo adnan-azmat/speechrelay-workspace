@@ -1,0 +1,71 @@
+[
+  {
+    "width": 375,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true
+  },
+  {
+    "width": 768,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true
+  },
+  {
+    "width": 1440,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true
+  }
+]

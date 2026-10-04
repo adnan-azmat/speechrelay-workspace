@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "quota",
+    "title": "Stop presenting expired or revoked grant quota as usable remaining allowance",
+    "repo": "repo:speechrelay-control",
+    "priority": "P2",
+    "kind": "bug",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/quota.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/305",
+    "number": 305
+  },
+  {
+    "slug": "microphone",
+    "title": "Recover truthfully when the active microphone source ends",
+    "repo": "repo:speechrelay-play",
+    "priority": "P2",
+    "kind": "bug",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/microphone.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/306",
+    "number": 306
+  },
+  {
+    "slug": "pcm-helper",
+    "title": "Split and pace buffered PCM in the published browser streaming example",
+    "repo": "repo:speechrelay-docs",
+    "priority": "P2",
+    "kind": "bug",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/pcm-helper.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/307",
+    "number": 307
+  },
+  {
+    "slug": "wav-terminal",
+    "title": "Stop the WAV quickstart upload and report failure when its stream terminates",
+    "repo": "repo:speechrelay-docs",
+    "priority": "P2",
+    "kind": "bug",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/wav-terminal.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/308",
+    "number": 308
+  },
+  {
+    "slug": "english-entry",
+    "title": "State English-only support before visitors start evaluating speech",
+    "repo": "repo:cross-repo",
+    "priority": "P3",
+    "kind": "enhancement",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/english-entry.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/309",
+    "number": 309
+  },
+  {
+    "slug": "docs-density",
+    "title": "Reduce mobile documentation whitespace so the first task reaches the screen sooner",
+    "repo": "repo:speechrelay-docs",
+    "priority": "P3",
+    "kind": "enhancement",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/docs-density.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/310",
+    "number": 310
+  },
+  {
+    "slug": "empty-history",
+    "title": "Give confirmed-empty session history a clear path to a first recording",
+    "repo": "repo:speechrelay-control",
+    "priority": "P3",
+    "kind": "enhancement",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/empty-history.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/311",
+    "number": 311
+  },
+  {
+    "slug": "recording-deadline",
+    "title": "Show when a saved recording becomes unavailable using its effective expiry",
+    "repo": "repo:speechrelay-control",
+    "priority": "P3",
+    "kind": "enhancement",
+    "body_file": "docs/planning/2026-10-04/additional-evaluation/issues/recording-deadline.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/312",
+    "number": 312
+  }
+]

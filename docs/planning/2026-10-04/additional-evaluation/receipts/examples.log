@@ -1,0 +1,44 @@
+{
+  "oversized": {
+    "binarySizes": [
+      320000
+    ],
+    "binaryBytes": 320000,
+    "sentBeforeAnyTimer": true,
+    "streamEndSent": true
+  },
+  "buffered": {
+    "binarySizes": [
+      32000,
+      32000,
+      32000,
+      32000,
+      32000,
+      32000,
+      32000,
+      32000,
+      32000,
+      32000
+    ],
+    "binaryBytes": 320000,
+    "sentBeforeAnyTimer": true,
+    "streamEndSent": true
+  },
+  "wavClose": {
+    "afterClose": {
+      "activeIntervals": 1,
+      "cleared": 0,
+      "exitCode": null
+    },
+    "sendsAfterClose": [
+      {
+        "binary": true,
+        "bytes": 32000,
+        "afterClose": true
+      }
+    ],
+    "logs": [
+      "closed with 1006"
+    ]
+  }
+}

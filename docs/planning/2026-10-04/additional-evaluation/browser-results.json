@@ -1,0 +1,183 @@
+[
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "overflow": false,
+    "text": "Documentation topics — Quickstart\nQuickstart\n\nStream a WAV file and print what each speaker said. You need an API key and Node.js.\n\nYou need an API key and your stream URL, which ends in /v1/stream. API access is not open yet; the Overview says how to get it.\n\nTranscribe a WAV file #\n\nSave this as transcribe.mjs and run it with Node.js 22 or later (node --version). The WAV file must hold 16 kHz little-endian signed 16-bit mono PCM; the script stops if it does not, and ffmpeg can convert any recording:\n\ntext\nCopy\nffmpeg -i recording.m4a -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav\njavascript\nCopy\n// transcribe.mjs: stream a WAV file and print each speaker's final text.\nimport { readFileSync } from \"node:fs\";\n\nconst url = process.env.SPEECHRELAY_URL; // your stream URL, ending in /v1/stream\nconst key = process.env.SPEECHRELAY_KEY;\nconst wav = readFileSync(process.argv[2]);\n\n// Read the WAV chunks: \"fmt \" describes the audio, \"data\" holds the samples.\nlet format, pcm;\nfor (let at = 12; at + 8 <= wav.length; ) {\n  const id = wav.toString(\"ascii\", at, at + 4);\n  const size = wav.readUInt32LE(at + 4);\n  if (id === \"fmt \") format = wav.subarray(at + 8, at + 8 + size);\n  if (id === \"data\") pcm = wav.subarray(at + 8, at + 8 + size);\n  at += 8 + size + (size % 2);\n}\nif (!format || format.readUInt16LE(0) !== 1 || format.readUInt16LE(2) !== 1 ||\n    format.readUInt32LE(4) !== 16000 || format.readUInt16LE(14) !== 16) {\n  throw new Error(\"Convert the file to 16 kHz mono 16-bit PCM first.\");\n}\nif (!pcm?.length) throw new Error(\"This WAV file has no audio samples.\");\nconst second = 32000; // bytes in one second of 16 kHz 16-bit mono audio\n\nconst socket = new WebSocket(url, [\"dicon.v1\", `bearer.${key}`]);\n\nsocket.onopen = () => {\n  socket.send(JSON.stringify({\n    type: \"session.create\",\n    protocol_version: \"1.0\",\n    mode: \"mt_asr\",\n    expected_num_speakers: \"auto\",\n  }));\n};\n\nsocket.onmessage = ({ data }) => {\n  const event = JSON.parse(data);\n  if (event.type === \"session.accepted\") {\n    socket.send(JSON.stringify({ type: \"stream.start\" }));\n    // One second of audio per message, once a second, so the audio waiting\n    // on the server stays under the limit.\n    let sent = 0;\n    const timer = setInterval(() => {\n      socket.send(pcm.subarray(sent, sent + second));\n      sent += second;\n      if (sent >= pcm.length) {\n        clearInterval(timer);\n        socket.send(JSON.stringify({ type: \"stream.end\" }));\n      }\n    }, 1000);\n  } else if (event.type === \"transcript.final\") {\n    console.log(`${event.speaker}: ${event.text}`);\n  } else if (event.type === \"error\") {\n    console.error(`error ${event.code}: ${event.message}`);\n  }\n};\n\nsocket.onclose = ({ code }) => {\n  if (code !== 1000) console.error(`closed with ${code}`);\n};\n\ntext\nCopy\nSPEECHRELAY_URL=<your stream URL> SPEECHRELAY_KEY=<your key> node transcribe.mjs meeting.wav\nWhat the script does #\nConnects to your stream URL, offering the subprotocol dicon.v1 and the key as bearer.<key>. Authentication covers both ways to send a key.\nSends session.create and waits for session.accepted, which carries the session and request IDs.\nSends stream.start, then the audio as binary messages. It sends one second of audio each second because one message may carry at most 2 seconds and at most 8 seconds may wait on the server (Limits).\nPrints each transcript.final: the speaker label and that speaker's complete text.\nSends stream.end. The server finishes, sends session.completed and closes with 1000.\njson\nCopy\n{\"type\":\"session.create\",\"protocol_version\":\"1.0\",\"mode\":\"mt_asr\",\"expected_num_speakers\":\"auto\"}\n\nmode is mt_asr or ts_asr, and expected_num_speakers is \"auto\" or an integer; which ones a worker accepts depends on its engine. Streaming describes every field.\n\nNext steps #\nShow text while people talk: read transcript.partial as Streaming describes.\nFollow one speaker: in ts_asr, send enrollment.submit before stream.start (Streaming).\nHandle failures: a wrong key fails the connection with HTTP 401 before it opens, and other problems arrive as error events. Errors says which codes to retry.\nBrowser streaming helper #\n\nFor a browser app that already captures 16 kHz mono PCM, this helper runs the stream, applies partials and reports errors. It does not capture or convert audio. Call it with your stream URL, key and chunks, and check error before treating the result as complete:\n\njavascript\nCopy\nconst result = await transcribePcm(url, token, pcmChunks);\n// result.transcripts: a Map of speaker IDs to received transcript updates.\n// result.error: null on normal completion, otherwise a safe error message.\nComplete stream helper — expand to copy\n\nFor finer control, createSpeechRelayStream returns ready, sendAudio(Int16Array), finish() and dispose(); await ready before sending. onTranscript receives {speaker, text, final, incomplete}, which are helper fields, not wire fields: incomplete marks a missed partial until the final text arrives. The helper does not retry.\n\nThe helper sends the key in the subprotocol list because a browser cannot set a header on a WebSocket. Never put a key in the URL.\n\nPrevious\nOverview\nNext\nAuthentication",
+    "errors": [],
+    "positions": {
+      "headerBottom": 73,
+      "topics": 137,
+      "h1": 237.15625,
+      "firstH2": 562.140625,
+      "firstCode": 902.125
+    },
+    "topicsOpened": true,
+    "topicsClosed": true,
+    "focusOutline": "3px"
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "overflow": false,
+    "text": "Documentation topics — Quickstart\nQuickstart\n\nStream a WAV file and print what each speaker said. You need an API key and Node.js.\n\nYou need an API key and your stream URL, which ends in /v1/stream. API access is not open yet; the Overview says how to get it.\n\nTranscribe a WAV file #\n\nSave this as transcribe.mjs and run it with Node.js 22 or later (node --version). The WAV file must hold 16 kHz little-endian signed 16-bit mono PCM; the script stops if it does not, and ffmpeg can convert any recording:\n\ntext\nCopy\nffmpeg -i recording.m4a -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav\njavascript\nCopy\n// transcribe.mjs: stream a WAV file and print each speaker's final text.\nimport { readFileSync } from \"node:fs\";\n\nconst url = process.env.SPEECHRELAY_URL; // your stream URL, ending in /v1/stream\nconst key = process.env.SPEECHRELAY_KEY;\nconst wav = readFileSync(process.argv[2]);\n\n// Read the WAV chunks: \"fmt \" describes the audio, \"data\" holds the samples.\nlet format, pcm;\nfor (let at = 12; at + 8 <= wav.length; ) {\n  const id = wav.toString(\"ascii\", at, at + 4);\n  const size = wav.readUInt32LE(at + 4);\n  if (id === \"fmt \") format = wav.subarray(at + 8, at + 8 + size);\n  if (id === \"data\") pcm = wav.subarray(at + 8, at + 8 + size);\n  at += 8 + size + (size % 2);\n}\nif (!format || format.readUInt16LE(0) !== 1 || format.readUInt16LE(2) !== 1 ||\n    format.readUInt32LE(4) !== 16000 || format.readUInt16LE(14) !== 16) {\n  throw new Error(\"Convert the file to 16 kHz mono 16-bit PCM first.\");\n}\nif (!pcm?.length) throw new Error(\"This WAV file has no audio samples.\");\nconst second = 32000; // bytes in one second of 16 kHz 16-bit mono audio\n\nconst socket = new WebSocket(url, [\"dicon.v1\", `bearer.${key}`]);\n\nsocket.onopen = () => {\n  socket.send(JSON.stringify({\n    type: \"session.create\",\n    protocol_version: \"1.0\",\n    mode: \"mt_asr\",\n    expected_num_speakers: \"auto\",\n  }));\n};\n\nsocket.onmessage = ({ data }) => {\n  const event = JSON.parse(data);\n  if (event.type === \"session.accepted\") {\n    socket.send(JSON.stringify({ type: \"stream.start\" }));\n    // One second of audio per message, once a second, so the audio waiting\n    // on the server stays under the limit.\n    let sent = 0;\n    const timer = setInterval(() => {\n      socket.send(pcm.subarray(sent, sent + second));\n      sent += second;\n      if (sent >= pcm.length) {\n        clearInterval(timer);\n        socket.send(JSON.stringify({ type: \"stream.end\" }));\n      }\n    }, 1000);\n  } else if (event.type === \"transcript.final\") {\n    console.log(`${event.speaker}: ${event.text}`);\n  } else if (event.type === \"error\") {\n    console.error(`error ${event.code}: ${event.message}`);\n  }\n};\n\nsocket.onclose = ({ code }) => {\n  if (code !== 1000) console.error(`closed with ${code}`);\n};\n\ntext\nCopy\nSPEECHRELAY_URL=<your stream URL> SPEECHRELAY_KEY=<your key> node transcribe.mjs meeting.wav\nWhat the script does #\nConnects to your stream URL, offering the subprotocol dicon.v1 and the key as bearer.<key>. Authentication covers both ways to send a key.\nSends session.create and waits for session.accepted, which carries the session and request IDs.\nSends stream.start, then the audio as binary messages. It sends one second of audio each second because one message may carry at most 2 seconds and at most 8 seconds may wait on the server (Limits).\nPrints each transcript.final: the speaker label and that speaker's complete text.\nSends stream.end. The server finishes, sends session.completed and closes with 1000.\njson\nCopy\n{\"type\":\"session.create\",\"protocol_version\":\"1.0\",\"mode\":\"mt_asr\",\"expected_num_speakers\":\"auto\"}\n\nmode is mt_asr or ts_asr, and expected_num_speakers is \"auto\" or an integer; which ones a worker accepts depends on its engine. Streaming describes every field.\n\nNext steps #\nShow text while people talk: read transcript.partial as Streaming describes.\nFollow one speaker: in ts_asr, send enrollment.submit before stream.start (Streaming).\nHandle failures: a wrong key fails the connection with HTTP 401 before it opens, and other problems arrive as error events. Errors says which codes to retry.\nBrowser streaming helper #\n\nFor a browser app that already captures 16 kHz mono PCM, this helper runs the stream, applies partials and reports errors. It does not capture or convert audio. Call it with your stream URL, key and chunks, and check error before treating the result as complete:\n\njavascript\nCopy\nconst result = await transcribePcm(url, token, pcmChunks);\n// result.transcripts: a Map of speaker IDs to received transcript updates.\n// result.error: null on normal completion, otherwise a safe error message.\nComplete stream helper — expand to copy\n\nFor finer control, createSpeechRelayStream returns ready, sendAudio(Int16Array), finish() and dispose(); await ready before sending. onTranscript receives {speaker, text, final, incomplete}, which are helper fields, not wire fields: incomplete marks a missed partial until the final text arrives. The helper does not retry.\n\nThe helper sends the key in the subprotocol list because a browser cannot set a header on a WebSocket. Never put a key in the URL.\n\nPrevious\nOverview\nNext\nAuthentication",
+    "errors": [],
+    "positions": {
+      "headerBottom": 73,
+      "topics": 137,
+      "h1": 237.15625,
+      "firstH2": 510.953125,
+      "firstCode": 774.15625
+    },
+    "topicsOpened": true,
+    "topicsClosed": true,
+    "focusOutline": "3px"
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 1440,
+    "overflow": false,
+    "text": "Getting started\nOverview\nQuickstart\nAuthentication\nProtocol reference\nStreaming\nResume\nBatch\nErrors\nLimits\nService endpoints\nPricing and policy\nPricing and quotas\nData retention\nQuickstart\n\nStream a WAV file and print what each speaker said. You need an API key and Node.js.\n\nYou need an API key and your stream URL, which ends in /v1/stream. API access is not open yet; the Overview says how to get it.\n\nTranscribe a WAV file #\n\nSave this as transcribe.mjs and run it with Node.js 22 or later (node --version). The WAV file must hold 16 kHz little-endian signed 16-bit mono PCM; the script stops if it does not, and ffmpeg can convert any recording:\n\ntext\nCopy\nffmpeg -i recording.m4a -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav\njavascript\nCopy\n// transcribe.mjs: stream a WAV file and print each speaker's final text.\nimport { readFileSync } from \"node:fs\";\n\nconst url = process.env.SPEECHRELAY_URL; // your stream URL, ending in /v1/stream\nconst key = process.env.SPEECHRELAY_KEY;\nconst wav = readFileSync(process.argv[2]);\n\n// Read the WAV chunks: \"fmt \" describes the audio, \"data\" holds the samples.\nlet format, pcm;\nfor (let at = 12; at + 8 <= wav.length; ) {\n  const id = wav.toString(\"ascii\", at, at + 4);\n  const size = wav.readUInt32LE(at + 4);\n  if (id === \"fmt \") format = wav.subarray(at + 8, at + 8 + size);\n  if (id === \"data\") pcm = wav.subarray(at + 8, at + 8 + size);\n  at += 8 + size + (size % 2);\n}\nif (!format || format.readUInt16LE(0) !== 1 || format.readUInt16LE(2) !== 1 ||\n    format.readUInt32LE(4) !== 16000 || format.readUInt16LE(14) !== 16) {\n  throw new Error(\"Convert the file to 16 kHz mono 16-bit PCM first.\");\n}\nif (!pcm?.length) throw new Error(\"This WAV file has no audio samples.\");\nconst second = 32000; // bytes in one second of 16 kHz 16-bit mono audio\n\nconst socket = new WebSocket(url, [\"dicon.v1\", `bearer.${key}`]);\n\nsocket.onopen = () => {\n  socket.send(JSON.stringify({\n    type: \"session.create\",\n    protocol_version: \"1.0\",\n    mode: \"mt_asr\",\n    expected_num_speakers: \"auto\",\n  }));\n};\n\nsocket.onmessage = ({ data }) => {\n  const event = JSON.parse(data);\n  if (event.type === \"session.accepted\") {\n    socket.send(JSON.stringify({ type: \"stream.start\" }));\n    // One second of audio per message, once a second, so the audio waiting\n    // on the server stays under the limit.\n    let sent = 0;\n    const timer = setInterval(() => {\n      socket.send(pcm.subarray(sent, sent + second));\n      sent += second;\n      if (sent >= pcm.length) {\n        clearInterval(timer);\n        socket.send(JSON.stringify({ type: \"stream.end\" }));\n      }\n    }, 1000);\n  } else if (event.type === \"transcript.final\") {\n    console.log(`${event.speaker}: ${event.text}`);\n  } else if (event.type === \"error\") {\n    console.error(`error ${event.code}: ${event.message}`);\n  }\n};\n\nsocket.onclose = ({ code }) => {\n  if (code !== 1000) console.error(`closed with ${code}`);\n};\n\ntext\nCopy\nSPEECHRELAY_URL=<your stream URL> SPEECHRELAY_KEY=<your key> node transcribe.mjs meeting.wav\nWhat the script does #\nConnects to your stream URL, offering the subprotocol dicon.v1 and the key as bearer.<key>. Authentication covers both ways to send a key.\nSends session.create and waits for session.accepted, which carries the session and request IDs.\nSends stream.start, then the audio as binary messages. It sends one second of audio each second because one message may carry at most 2 seconds and at most 8 seconds may wait on the server (Limits).\nPrints each transcript.final: the speaker label and that speaker's complete text.\nSends stream.end. The server finishes, sends session.completed and closes with 1000.\njson\nCopy\n{\"type\":\"session.create\",\"protocol_version\":\"1.0\",\"mode\":\"mt_asr\",\"expected_num_speakers\":\"auto\"}\n\nmode is mt_asr or ts_asr, and expected_num_speakers is \"auto\" or an integer; which ones a worker accepts depends on its engine. Streaming describes every field.\n\nNext steps #\nShow text while people talk: read transcript.partial as Streaming describes.\nFollow one speaker: in ts_asr, send enrollment.submit before stream.start (Streaming).\nHandle failures: a wrong key fails the connection with HTTP 401 before it opens, and other problems arrive as error events. Errors says which codes to retry.\nBrowser streaming helper #\n\nFor a browser app that already captures 16 kHz mono PCM, this helper runs the stream, applies partials and reports errors. It does not capture or convert audio. Call it with your stream URL, key and chunks, and check error before treating the result as complete:\n\njavascript\nCopy\nconst result = await transcribePcm(url, token, pcmChunks);\n// result.transcripts: a Map of speaker IDs to received transcript updates.\n// result.error: null on normal completion, otherwise a safe error message.\nComplete stream helper — expand to copy\n\nFor finer control, createSpeechRelayStream returns ready, sendAudio(Int16Array), finish() and dispose(); await ready before sending. onTranscript receives {speaker, text, final, incomplete}, which are helper fields, not wire fields: incomplete marks a missed partial until the final text arrives. The helper does not retry.\n\nThe helper sends the key in the subprotocol list because a browser cannot set a header on a WebSocket. Never put a key in the URL.\n\nPrevious\nOverview\nNext\nAuthentication",
+    "errors": [],
+    "positions": {
+      "headerBottom": 65,
+      "topics": 0,
+      "h1": 155.15625,
+      "firstH2": 480.140625,
+      "firstCode": 794.53125
+    }
+  },
+  {
+    "name": "history-empty",
+    "width": 375,
+    "overflow": false,
+    "text": "Session history\n\nLocal component fixture.\n\nSession history\n\nNo sessions stored yet.\n\nCheck again\n\nTo erase all playground history at once, go to Settings.",
+    "errors": [],
+    "destinations": [
+      {
+        "text": "Settings",
+        "href": "/dashboard/settings"
+      }
+    ]
+  },
+  {
+    "name": "history-empty",
+    "width": 768,
+    "overflow": false,
+    "text": "Session history\n\nLocal component fixture.\n\nSession history\n\nNo sessions stored yet.\n\nCheck again\n\nTo erase all playground history at once, go to Settings.",
+    "errors": [],
+    "destinations": [
+      {
+        "text": "Settings",
+        "href": "/dashboard/settings"
+      }
+    ]
+  },
+  {
+    "name": "history-empty",
+    "width": 1440,
+    "overflow": false,
+    "text": "Session history\n\nLocal component fixture.\n\nSession history\n\nNo sessions stored yet.\n\nCheck again\n\nTo erase all playground history at once, go to Settings.",
+    "errors": [],
+    "destinations": [
+      {
+        "text": "Settings",
+        "href": "/dashboard/settings"
+      }
+    ]
+  },
+  {
+    "name": "retention-loaded",
+    "width": 375,
+    "overflow": false,
+    "text": "Settings\n\nLocal component fixture.\n\nRetention\n\nLowering this applies to sessions already stored and raising it does not.\n\nCheck current settings\nPlayground\nOff\n7 days\n30 days\n90 days\nErase playground history\n\nRemoves every playground session stored for your account: transcripts and audio. Sessions recorded with API keys belong to your organization's projects and are not affected.\n\nErase playground history\nDelete account\n\nThis permanently removes the account and its sign-in link. It cannot be undone.\n\nDeleted: sessions, transcripts, audio and keys issued to this account.\nDeleted: organizations you alone own, including their project content.\nKept: the pseudonymous usage record that protects the free allowance from being reset by creating another account.\nKept: API project content in an organization that remains shared with other members.\n\nIf you own an organization with other members, deletion is refused so their content is not stranded.\n\nChoose Delete account, then Type DELETE to confirm.\n\nDelete account",
+    "errors": [],
+    "order": [
+      {
+        "tag": "BUTTON",
+        "text": "Check current settings",
+        "value": ""
+      },
+      {
+        "tag": "SELECT",
+        "text": "Off7 days30 days90 days",
+        "value": "2592000"
+      }
+    ]
+  },
+  {
+    "name": "retention-loaded",
+    "width": 768,
+    "overflow": false,
+    "text": "Settings\n\nLocal component fixture.\n\nRetention\n\nLowering this applies to sessions already stored and raising it does not.\n\nCheck current settings\nPlayground\nOff\n7 days\n30 days\n90 days\nErase playground history\n\nRemoves every playground session stored for your account: transcripts and audio. Sessions recorded with API keys belong to your organization's projects and are not affected.\n\nErase playground history\nDelete account\n\nThis permanently removes the account and its sign-in link. It cannot be undone.\n\nDeleted: sessions, transcripts, audio and keys issued to this account.\nDeleted: organizations you alone own, including their project content.\nKept: the pseudonymous usage record that protects the free allowance from being reset by creating another account.\nKept: API project content in an organization that remains shared with other members.\n\nIf you own an organization with other members, deletion is refused so their content is not stranded.\n\nChoose Delete account, then Type DELETE to confirm.\n\nDelete account",
+    "errors": [],
+    "order": [
+      {
+        "tag": "BUTTON",
+        "text": "Check current settings",
+        "value": ""
+      },
+      {
+        "tag": "SELECT",
+        "text": "Off7 days30 days90 days",
+        "value": "2592000"
+      }
+    ]
+  },
+  {
+    "name": "retention-loaded",
+    "width": 1440,
+    "overflow": false,
+    "text": "Settings\n\nLocal component fixture.\n\nRetention\n\nLowering this applies to sessions already stored and raising it does not.\n\nCheck current settings\nPlayground\nOff\n7 days\n30 days\n90 days\nErase playground history\n\nRemoves every playground session stored for your account: transcripts and audio. Sessions recorded with API keys belong to your organization's projects and are not affected.\n\nErase playground history\nDelete account\n\nThis permanently removes the account and its sign-in link. It cannot be undone.\n\nDeleted: sessions, transcripts, audio and keys issued to this account.\nDeleted: organizations you alone own, including their project content.\nKept: the pseudonymous usage record that protects the free allowance from being reset by creating another account.\nKept: API project content in an organization that remains shared with other members.\n\nIf you own an organization with other members, deletion is refused so their content is not stranded.\n\nChoose Delete account, then Type DELETE to confirm.\n\nDelete account",
+    "errors": [],
+    "order": [
+      {
+        "tag": "BUTTON",
+        "text": "Check current settings",
+        "value": ""
+      },
+      {
+        "tag": "SELECT",
+        "text": "Off7 days30 days90 days",
+        "value": "2592000"
+      }
+    ]
+  },
+  {
+    "name": "usage-expired",
+    "width": 375,
+    "overflow": false,
+    "text": "Usage and quota\n\nPeriod: since each key was issued. As of Oct 4, 2026, 6:00 PM GMT+8 (Asia/Singapore).\n\nQuota is soft: checked when a session starts and recorded when it ends, so concurrent or in-progress sessions can overrun it.\n\nTotal\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nFixture project\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nKey\tStatus\tScopes\tQuota\nplayground\tExpired\tstream\t30 of 300 seconds consumed; 270 seconds remaining (10.0% used)",
+    "errors": []
+  },
+  {
+    "name": "usage-expired",
+    "width": 768,
+    "overflow": false,
+    "text": "Usage and quota\n\nPeriod: since each key was issued. As of Oct 4, 2026, 6:00 PM GMT+8 (Asia/Singapore).\n\nQuota is soft: checked when a session starts and recorded when it ends, so concurrent or in-progress sessions can overrun it.\n\nTotal\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nFixture project\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nKey\tStatus\tScopes\tQuota\nplayground\tExpired\tstream\t30 of 300 seconds consumed; 270 seconds remaining (10.0% used)",
+    "errors": []
+  },
+  {
+    "name": "usage-expired",
+    "width": 1440,
+    "overflow": false,
+    "text": "Usage and quota\n\nPeriod: since each key was issued. As of Oct 4, 2026, 6:00 PM GMT+8 (Asia/Singapore).\n\nQuota is soft: checked when a session starts and recorded when it ends, so concurrent or in-progress sessions can overrun it.\n\nTotal\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nFixture project\n30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nKey\tStatus\tScopes\tQuota\nplayground\tExpired\tstream\t30 of 300 seconds consumed; 270 seconds remaining (10.0% used)",
+    "errors": []
+  },
+  {
+    "name": "usage-revoked-unlimited",
+    "text": "Usage and quota\n\nPeriod: since each key was issued. As of Oct 4, 2026, 6:00 PM GMT+8 (Asia/Singapore).\n\nQuota is soft: checked when a session starts and recorded when it ends, so concurrent or in-progress sessions can overrun it.\n\nTotal\nUnlimited — 31 seconds consumed\nFixture project\nUnlimited — 31 seconds consumed\nKey\tStatus\tScopes\tQuota\nplayground\tExpired\tstream\t30 of 300 seconds consumed; 270 seconds remaining (10.0% used)\nrevoked unlimited\tRevoked\tstream\tUnlimited — 1 seconds consumed"
+  },
+  {
+    "name": "marketing-language-/",
+    "text": "Turn overlapping speech into a transcript.\n\nSpeechRelay turns streaming audio from several talkers into a transcript, with each voice kept in its own turn.\n\nTry the free playground\nRead the docs\n\nRequires sign-in. The playground has limited availability, so a session may be refused.\n\nMara\n\nWhere shall we meet?\n\nJon\n\nThe café has a table outside.\n\nNoor\n\nBy the river, if the weather holds.\n\nAPI access is not open yet. Join the API waitlist to ask for access when it opens.\n\nWhat it does\nAvailable now\nStreaming transcription\n\nAudio goes in over a streaming connection and transcript text comes back over the same stream.\n\nAvailable now\nRequires sign-in. Limited availability.\n\nMulti-talker transcription\n\nSpeech from several speakers in one conversation is transcribed and told apart.\n\nAvailable now\nRequires sign-in. The free playground handles up to eight speakers per session, four at a time.\n\nPlanned\nTarget-speaker transcription\n\nGiven one voice to follow, SpeechRelay returns that speaker's words from a mix of voices.\n\nPlanned\nNot open yet. It is not available in the playground or the API."
+  },
+  {
+    "name": "marketing-language-/pricing",
+    "text": "Pricing\n\nStart with the free playground.\n\nFree playground\n\nAvailable now\n\nThe playground is free and handles up to eight speakers per session, four at a time.\n\nSign in with Google or GitHub to explore multi-talker transcription.\n\nTry the free playground\n\nRequires sign-in. The playground has limited availability, so a session may be refused.\n\nAPI access\n\nPlanned — not open yet\n\nPlanned API price: $0.90 USD per audio-hour.\n\nPrices may change.\n\nThe planned price covers every speaker count up to eight speakers.\n\nAn audio-hour is an hour of audio processed. Billing is based on audio processed, not audio submitted.\n\nThe API is not open yet. Join the waitlist for API access.\n\nJoin the API waitlist"
+  },
+  {
+    "name": "marketing-language-/waitlist",
+    "text": "API waitlist\n\nNot open yet: API access is opening gradually. Joining the waitlist is for people who want API access when it opens.\n\nName\nEmail\nOrganization (optional)\nJoin the waitlist\n\nYour name, email and organization are handled as described in the Privacy Policy."
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "width": 375,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true,
+    "text": "Hear the conversation take shape.\nFinish session\nStop without final transcript\nListening\n00:00\nQuiet\n\nListening. Talk, and the transcript appears below.\n\nSession details\nTranscript\n●\nSpeaker 1\nVoice detected\n\nSlanted, underlined words are still being transcribed and may change.\n\n●Speaker 1\n\nAlready received speech\n\nNot saved. Download this transcript before you leave — it is the only copy.\n\nCopy transcript so far\nDownload transcript so far"
+  },
+  {
+    "width": 768,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true,
+    "text": "Hear the conversation take shape.\nFinish session\nStop without final transcript\nListening\n00:00\nQuiet\n\nListening. Talk, and the transcript appears below.\n\nSession details\nTranscript\n●\nSpeaker 1\nVoice detected\n\nSlanted, underlined words are still being transcribed and may change.\n\n●Speaker 1\n\nAlready received speech\n\nNot saved. Download this transcript before you leave — it is the only copy.\n\nCopy transcript so far\nDownload transcript so far"
+  },
+  {
+    "width": 1440,
+    "event": {
+      "trackState": "ended",
+      "dispatched": 1
+    },
+    "state": {
+      "tracks": [
+        "ended"
+      ],
+      "contextStates": [
+        "running"
+      ],
+      "sockets": [
+        {
+          "closed": false,
+          "readyState": 1,
+          "streamEnded": false
+        }
+      ]
+    },
+    "finishStillVisible": true,
+    "text": "Hear the conversation take shape.\nFinish session\nStop without final transcript\nListening\n00:00\nQuiet\n\nListening. Talk, and the transcript appears below.\n\nSession details\nTranscript\n●\nSpeaker 1\nVoice detected\n\nSlanted, underlined words are still being transcribed and may change.\n\n●Speaker 1\n\nAlready received speech\n\nNot saved. Download this transcript before you leave — it is the only copy.\n\nCopy transcript so far\nDownload transcript so far"
+  }
+]

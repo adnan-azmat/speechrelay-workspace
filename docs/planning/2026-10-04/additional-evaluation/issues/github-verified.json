@@ -1,0 +1,266 @@
+[
+  {
+    "body": "## Observed problem\n\nThe real UsageTable rendered with one synthetic expired playground grant (quota 300s, consumed 30s) says Total: \"270 seconds remaining\" and repeats it in the Expired row. Adding a revoked unlimited record makes the total say Unlimited. These are historical key allocations, not reusable budget on those keys or the account's lifetime allowance. Root reproduced the rendered figures at all three widths; this is a local component fixture, not a production account measurement.\n\n`src/app/dashboard/usage-table.tsx` summarizeQuota includes every expired/revoked record and labels quota-minus-consumed as remaining; keyStatus is displayed separately. `src/lib/dashboard/usage.ts` supplies all matching records. Token issuance creates project-attributed playground keys with short expiry while enforcing a separate lifetime ledger. See browser-results.json and screenshots/usage-expired.jpg.\n\n## Intended outcome and owned scope\n\nKeep historical consumption and revoked/expired rows, but label historical allocation honestly and distinguish it from current usable allowance. Do not add unused issued-grant quotas together and present them as spendable account credit. An optional current playground balance must come from the authoritative existing reconciled ledger, with scope/freshness explained; a copy-only correction may suffice. API key quotas and playground lifetime budget remain distinguishable. Enforcement, grants and billing stay unchanged.\n\nOwned: control usage-table.tsx and its tests; dashboard usage view/type/data only if needed for authoritative scope. No schema/metering pipeline change or full dashboard rewrite. Preserve membership filtering and never expose credential fields; security review if a data read changes.\n\n## Acceptance\n\nCover expired consumed grants, revoked finite/unlimited records, active grant, several grants from one lifetime budget, API-only usage and empty/failed data. Historical consumption remains visible, while unavailable allocations cannot read as current credit. If ledger data is shown, compare with enforcement for reservations/released unused grants/exhaustion. Inspect responsive number/label readability without a new chart.\n\n## Duplicate check\n\n#191 addressed empty/failure/period reporting; #197 addressed the playground's lifetime display; #283 addresses durable consumption through deletion. None owns this displayed historical-grant balance. Do not duplicate their arithmetic/enforcement work or reopen billing #27/#34.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZovw",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+        "name": "P2",
+        "description": "Needed to scale",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+        "name": "repo:speechrelay-control",
+        "description": "Control plane repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 305,
+    "state": "OPEN",
+    "title": "Stop presenting expired or revoked grant quota as usable remaining allowance",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/305"
+  },
+  {
+    "body": "## Observed problem\n\nThe actual locally built Playground, using existing socket/audio fixtures, receives speech and then an ended event on its acquired audio track. At 375/768/1440 the track is ended, yet Listening and Finish remain; the AudioContext is running and socket open with no stream.end. Received words remain. The probe stops the synthetic track and explicitly dispatches ended because track.stop() itself emits no ended event. This simulates source loss; no physical unplug/permission revocation or live worker is claimed. See microphone.cjs, microphone-results.json and screenshots/microphone-ended.jpg.\n\n`src/app/playground.tsx` acquisition/capture path installs worklet callbacks but no source-ended listener. Irrecoverable track loss is therefore handled like temporary quiet until user/service termination.\n\n## Intended outcome and owned scope\n\nDetect an ended input during startup/capture, preserve received words and reach a truthful recoverable terminal state using existing bounded finish/cleanup paths. Stop the audio graph and dispose/end the socket appropriately. A new device/session requires a fresh user gesture; no automatic token grant, restart, refund or resume promise. Separate temporary mute/quiet from an ended track. Detach listeners and guard generations so ordinary cleanup and stale callbacks do not become device-failure messages.\n\nOwned: play playground.tsx, existing session/audio lifecycle helpers only as necessary, non-legal messages and focused lifecycle/e2e tests. Coordinate the shared path with #284; do not rewrite that missing flush-ack timeout fix. Reuse #297's completeness classification/export rules. No device picker or capture pause feature.\n\n## Acceptance\n\nExercise faithful source-ended events before acceptance, during captured speech, while Finish is pending, after normal cleanup and from a stale generation. Check one terminal outcome, kept text, stopped context/tracks, closed/ended socket and cleared handlers/timers within existing bounds. Quiet/temporary mute still work. No auto issuance; retry starts from a fresh gesture. Inspect recovery and focus at three widths; run security review for token/microphone lifecycle. Hardware behavior remains separate evidence if later measured.\n\n## Duplicate check\n\n#164 concerns signal feedback/acquisition errors; #88/#203 cover user cancellation/startup/unmount; #284 concerns a different Finish timeout. The new trigger is loss of an already acquired input, not a repeat of those resource checks.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZovw",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+        "name": "P2",
+        "description": "Needed to scale",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 306,
+    "state": "OPEN",
+    "title": "Recover truthfully when the active microphone source ends",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/306"
+  },
+  {
+    "body": "## Observed problem\n\nThe displayed browser helper accepts caller Int16Arrays but serializes any size into one message and drains a supplied array without pacing. Executing the actual published source with a synthetic ten-second chunk sends one 320000-byte message, above the documented 64000-byte/two-second default. Ten one-second chunks send 320000 bytes before any timer. The documented server queue default is eight seconds. These are fake-transport byte/scheduling measurements, not live rejection or observed worker queue occupancy. See examples.cjs and example-results.json.\n\nSource: docs src/lib/examples/quickstart-client.ts sendAudio and transcribePcm upload loop; src/lib/content/quickstart.ts caller instructions; limits.ts input bounds. The prose never requires a caller-paced producer or constrains chunk size.\n\n## Intended outcome and scope\n\nThe higher-level copyable example accepts buffered PCM without immediately violating documented input bounds: split at whole-sample boundaries and pace by audio duration. A low-level sendAudio may remain explicitly caller-paced, with its documented/validated size contract, while transcribePcm owns bounded pacing. Preserve every sample, ready/finish/dispose, final/gap handling and safe credential/error behavior. No SDK, recorder, resampler or new transport protocol.\n\nOwned: docs examples/quickstart-client.ts, adjacent quickstart caller prose and executable-example tests. Keep a single source for displayed and tested code.\n\n## Acceptance\n\nExecute the displayed snippet with oversized chunks, buffered input beyond eight seconds, a normally paced producer, empty input and disposal while waiting. Assert maximum message bytes, whole-sample byte equivalence, virtual-time send schedule, one stream.end after input, no sends after disposal, and truthful error/result handling. Preserve existing partial/final tests. Run docs checks and inspect code/copy at required widths.\n\n## Duplicate check\n\nClosed #208 made the helper executable and corrected final/gap semantics; it did not cover chunk/rate bounds. #180/#230 concern presentation; #26 is SDKs; #289 is core serving instructions. This is a newly reproduced public-example input boundary, not any of those scopes.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZovw",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+        "name": "P2",
+        "description": "Needed to scale",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+        "name": "repo:speechrelay-docs",
+        "description": "Documentation repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 307,
+    "state": "OPEN",
+    "title": "Split and pace buffered PCM in the published browser streaming example",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/307"
+  },
+  {
+    "body": "## Observed problem\n\nThe first runnable WAV example keeps its setInterval inside the acceptance handler, clears it only after the whole file has uploaded, and merely prints server errors/close codes. Root executes the exact displayed script with a synthetic WAV: accept then close1006 leaves one active interval, zero clears, no failure exitCode, and the next tick attempts another 32000-byte binary send. See examples.cjs and example-results.json. This proves the fake-transport cleanup gap; an actual Node subprocess exit has not yet been measured.\n\nSource: docs src/lib/examples/quickstart-wav.ts acceptance interval, error branch and onclose; tests/quickstart-wav.test.ts currently covers happy path/input format.\n\n## Intended outcome and scope\n\nGive this small script one terminal cleanup path owning its upload interval and socket. On server error, abnormal close, cancellation or closure without normal confirmed completion, stop upload and report an unsuccessful CLI outcome. Preserve already printed finals. Normal session.completed/end_of_stream remains success. No retry, full SDK or transport redesign. Use bounded acceptance/finalization waits if needed to prevent indefinite execution, without publishing latency promises.\n\nOwned: docs examples/quickstart-wav.ts, exact displayed-source tests and only directly relevant quickstart failure instructions. Keep it a concise first integration.\n\n## Acceptance\n\nProve normal completion, error before/after acceptance, abnormal close during upload, cancellation, close1000 without confirmed completion and stalled acceptance/finalization. Assert interval cleanup, no terminal sends, one truthful outcome and correct exit status; use a real Node subprocess where necessary for CLI exit evidence. Preserve sample bytes/normal final output. Run docs checks and rendered copy/code checks.\n\n## Duplicate check\n\n#230 introduced this script and its happy-path test; #208's distinct browser helper already has terminal cleanup. #284 is playground worklet cleanup; #297 is playground result/export truth. This owns CLI lifecycle resources and failure status.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZovw",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFupQ",
+        "name": "P2",
+        "description": "Needed to scale",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+        "name": "repo:speechrelay-docs",
+        "description": "Documentation repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 308,
+    "state": "OPEN",
+    "title": "Stop the WAV quickstart upload and report failure when its stream terminates",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/308"
+  },
+  {
+    "body": "## Observed expectation gap\n\nDocs Limits states English-only transcription, accepted in DECISIONS 2026-09-25 (#35 close). Marketing home/pricing and playground pre-start instructions describe speech generally without that limitation. Root inspected rendered marketing text and source of the play entry. A visitor evaluating another language could grant the microphone and spend finite free use before learning the input is unsupported; affected-user frequency was not measured.\n\nSource: www src/lib/content.ts and pricing.ts; play src/app/static-sections.tsx and entry copy; docs content/limits.ts accepted fact.\n\n## Intended outcome and scope\n\nPlace a concise English-support statement where someone decides to try/start, before permission/token issuance. Preserve availability/sign-in expectations and existing speaker/recording disclosures. Reuse the settled fact; no language selector, accuracy claim, unsupported-language benchmark or legal/consent wording edit.\n\nOwned: www non-legal home/pricing content and play non-legal introductory copy with targeted content/render checks. Coordinate same-file composition with #300/#301/#304. Avoid repeating the limitation in every section; choose a clear decision point on each relevant entry.\n\n## Acceptance\n\nRender home/pricing and signed-in/signed-out playground entry at 375/768/1440. The supported language is clear before Start and remains discoverable if beginner help is later moved. Keep one clear primary action, readable notices, keyboard/focus and approved consent text. Existing content-policy checks stay authoritative, including no digits/unmeasured claims on www home. No inference or live worker is required to verify factual copy placement.\n\n## Duplicate check\n\nClosed #35 disclosed the limitation on docs Limits and declined an accuracy page; this carries the accepted fact to product evaluation entry. #170 covers steps/account presence, #300/#304 layout. No new accuracy page or product capability is requested.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YFfA",
+        "name": "repo:cross-repo",
+        "description": "Coordinated change across repositories",
+        "color": "6f42c1"
+      }
+    ],
+    "number": 309,
+    "state": "OPEN",
+    "title": "State English-only support before visitors start evaluating speech",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/309"
+  },
+  {
+    "body": "## Rendered observation\n\nAt 375px in the unchanged local production Quickstart, header bottom is y73, topics disclosure y137, title y237, first task heading y562 and first command pre y902. The collapsed navigation works, but stacked page/section whitespace delays the first useful command beyond the 900px viewport. At 768/1440 the same pre is y774/y795. Root inspected native screenshots and measured positions; see browser-results.json and screenshots/docs-quickstart.jpg. This is a visual density recommendation, not an accessibility failure or speed/conversion claim.\n\nSource: docs docs-nav.module.css mobile margin-bottom space-6; article.module.css h2 margin-top space-7 plus padding space-4; shared main section gap. Keep supplier tokens unchanged where marketing's spacing is appropriate.\n\n## Intended outcome and scope\n\nUse docs-local responsive spacing to connect topics/title/introduction/first task more closely on narrow screens. Preserve paragraph leading, control height, gutter, section rules and the difference between section and paragraph gaps. Keep the desktop sidebar and article reading measure, rather than redesigning navigation or shrinking type.\n\nOwned: docs src/app/docs-layout.css, components/docs-nav.module.css and article.module.css; relevant layout checks. No vendored base.css edits, new tokens, topic search or removal of required access/audio-format instructions.\n\n## Acceptance\n\nCompare before/after overview, Quickstart, streaming and errors at 375/768/1440 and zoom. Measure that representative mobile openings expose more task content without removed facts or crowding. Preserve sidebar/breakpoint behavior, topics disclosure, current-page labels, heading anchors, skip link, copy feedback and visible keyboard focus. Root verified current disclosure keyboard open/close at narrow widths; implementation must retest these and topic selection/breakpoint transitions. Run docs checks.\n\n## Duplicate check\n\n#229 delivered the sidebar/mobile disclosure and remains intact; #122 established section hierarchy; #230 rewrote caller prose. This addresses residual rendered spacing, not those completed structures or a new documentation rewrite.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YEvg",
+        "name": "repo:speechrelay-docs",
+        "description": "Documentation repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 310,
+    "state": "OPEN",
+    "title": "Reduce mobile documentation whitespace so the first task reaches the screen sooner",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/310"
+  },
+  {
+    "body": "## Rendered observation\n\nThe actual HistoryPanel with successful complete empty sync says No sessions stored yet, offers Check again and points to Settings for erasure. It lacks an in-context creation invitation. The global Playground link exists, so navigation is possible; this is a first-use hierarchy improvement, not an inaccessible destination. Root inspected all widths. The fixture's duplicate page heading comes from the wrapper and is not a product finding. See browser-results.json and screenshots/history-empty.jpg.\n\nSource: control src/app/dashboard/history-panel.tsx complete empty branch; existing storage-unavailable branch already has the approved playground destination.\n\n## Intended outcome and scope\n\nNext to the confirmed-empty message, explain briefly how a playground session recorded with history on can appear here and link to Open the playground. Keep Check again as secondary for someone who just finished, with truthful processing/upload delay. Do not imply an already saved copy or storage when retention is Off. Keep settings available without erasure dominating first use.\n\nOwned: HistoryPanel, minimal dashboard CSS if needed and focused state/render tests. Use the existing destination and retention/access truth; no API/schema or new history feature. Coordinate panel edits with #291/#292/#299.\n\n## Acceptance\n\nOnly confirmed successful empty sync presents the first-recording invitation. Loading, partial/failed sync, authentication failure, disabled storage and recent upload uncertainty retain their specific facts/recovery. Phrase any recording instruction conditionally when storage settings are unknown; no extra account read solely for decorative copy. Inspect three widths and keyboard order/activation/focus; meaningful state tests and normal control checks.\n\n## Duplicate check\n\n#303 concerns playground-to-history discovery, while this is history-to-first-capture onboarding. #108/#191 establish truthful empty/error/storage states; #291/#292 concern recovery/races. This supplements rather than re-files their acceptance.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+        "name": "repo:speechrelay-control",
+        "description": "Control plane repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 311,
+    "state": "OPEN",
+    "title": "Give confirmed-empty session history a clear path to a first recording",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/311"
+  },
+  {
+    "body": "## Current limitation\n\nHistory shows a retention duration; detail says the duration after it ran. Someone revisiting an older recording must calculate its availability deadline to decide when to export it. The authoritative session SELECT already computes effective expires_at (including lowered retention). List data exposes it, while getSessionDetail and dashboard view shapers/types drop it. This is a source-backed enhancement, not a measured missed export or storage expiry regression. Existing history/detail screenshots confirm duration-only presentation; no new live-account expiry check was performed.\n\nSource: control src/lib/sessions.ts sessionFields effective expires_at and getSessionDetail projection; src/lib/dashboard/data.ts shapers and types.ts; history-panel.tsx and sessions/[sessionId]/session-detail.tsx retention display. Closed #242 fixed the backend effective expiry.\n\n## Intended outcome and scope\n\nCarry the existing authoritative effective deadline into history/detail and render a concise local date/time using the existing LocalTime convention. Describe when content becomes unavailable for access; do not promise exact physical erasure then. Keep useful duration context, export links and any retrieval failure feedback. No countdown, notification, retention policy change or client-computed replacement for server expiry.\n\nOwned: existing src/lib/sessions.ts SessionDetail type/projection to forward its selected expires_at, dashboard data/types, HistoryPanel, SessionDetail and focused shaping/render tests. No schema, new expiry computation, sweep, blob versioning or legal copy changes. Coordinate history/detail files with #291/#292/#299.\n\n## Acceptance\n\nShow correct deadlines for near-expiry and long-retained sessions, lowered retention, raising settings without extending old retention, timezones/date rollover and an older response without expiry. Missing expiry remains unknown rather than a guessed date. Unavailable/deleted content and source errors retain honest states. Verify data-shaping preservation and rendered dateTime/local timezone at 375/768/1440 with keyboard/focus. A later account check, if required, uses existing live-check authority separately.\n\n## Duplicate check\n\n#242 returned correct effective backend duration/expiry but did not expose a calendar deadline in UI shapers. #263 owns physical version cleanup; #282 local spool expiry; #299 download recovery; #303 discovery. This displays an existing datum without reimplementing any enforcement.\n\n## Design, verification and boundaries\n\nOwner-free follow-up; use the existing queue priority meanings. This task adds no release gate and does not reopen #93 or commercial/storage activation. Read owning AGENTS, current issue comments, relevant DECISIONS and path history before editing. Preserve Transcript identity, existing privacy/retention/consent wording, truthful access/availability and credential/tenant boundaries. No model, cloud resource, billable action, new dependency or legal publication is required by this scope.\n\nFor interface/copy work apply `.agents/skills/speechrelay-ui/SKILL.md`: flow-planning, copy-clarity, responsive-adaptation, failure-states where applicable, and screenshot-critique. Personally inspect affected states at 375/768/1440px, keyboard order/activation and visible focus. Shared design changes originate in www and are re-pinned; do not edit vendored files. Run focused meaningful tests and owning format/lint/type/test/build/hygiene/doctor checks; use the control build placeholder. Playground changes also run the existing fixture e2e. Separate fixture evidence from any required live-account proof, and record deployed versus local state.\n\nEvidence: [additional evaluation](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/additional-evaluation). Audited site HEADs: www bf8541a, docs e581f2a, play bab5dad, control 9651bf7. Root independently checked source, relevant closed/open issue bodies and applicable rendered/probe evidence. No implementation has been performed by filing this follow-up.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+        "name": "repo:speechrelay-control",
+        "description": "Control plane repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 312,
+    "state": "OPEN",
+    "title": "Show when a saved recording becomes unavailable using its effective expiry",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/312"
+  }
+]

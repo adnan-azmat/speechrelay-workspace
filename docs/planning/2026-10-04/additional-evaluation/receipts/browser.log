@@ -1,0 +1,111 @@
+[
+  {
+    "name": "docs-quickstart",
+    "width": 375,
+    "positions": {
+      "headerBottom": 73,
+      "topics": 137,
+      "h1": 237.15625,
+      "firstH2": 562.140625,
+      "firstCode": 902.125
+    },
+    "overflow": false,
+    "errors": [],
+    "topicsOpened": true,
+    "topicsClosed": true
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 768,
+    "positions": {
+      "headerBottom": 73,
+      "topics": 137,
+      "h1": 237.15625,
+      "firstH2": 510.953125,
+      "firstCode": 774.15625
+    },
+    "overflow": false,
+    "errors": [],
+    "topicsOpened": true,
+    "topicsClosed": true
+  },
+  {
+    "name": "docs-quickstart",
+    "width": 1440,
+    "positions": {
+      "headerBottom": 65,
+      "topics": 0,
+      "h1": 155.15625,
+      "firstH2": 480.140625,
+      "firstCode": 794.53125
+    },
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "history-empty",
+    "width": 375,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "history-empty",
+    "width": 768,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "history-empty",
+    "width": 1440,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "retention-loaded",
+    "width": 375,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "retention-loaded",
+    "width": 768,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "retention-loaded",
+    "width": 1440,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "usage-expired",
+    "width": 375,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "usage-expired",
+    "width": 768,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "usage-expired",
+    "width": 1440,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "name": "usage-revoked-unlimited"
+  },
+  {
+    "name": "marketing-language-/"
+  },
+  {
+    "name": "marketing-language-/pricing"
+  },
+  {
+    "name": "marketing-language-/waitlist"
+  }
+]

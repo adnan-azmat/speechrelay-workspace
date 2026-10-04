@@ -1,0 +1,14 @@
+dicon_serve           ok       main@e97863c dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-www       ok       main@bf8541a dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-control   fail     main@9651bf7 dirty=True ahead=0 behind=0 doctor=fail ci=failure
+    problem: CI is failing on main
+    note: uncommitted changes: preserve them
+speechrelay-play      fail     main@bab5dad dirty=False ahead=0 behind=0 doctor=ok ci=failure
+    problem: CI is failing on main
+speechrelay-docs      ok       main@e581f2a dirty=False ahead=0 behind=0 doctor=ok ci=success
+speechrelay-status    ok       main@904dfff dirty=False ahead=0 behind=0 doctor=ok ci=success
+handoff               ok
+    next task #281: OPEN
+    next task #282: OPEN
+    next task #283: OPEN
+OVERALL: fail
