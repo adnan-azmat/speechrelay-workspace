@@ -82,6 +82,18 @@ keyboard focus (`speechrelay-ui` skill, `failure-states` and
 not scheduled yet. Remaining ready work: #288, #289, #293, #295, #296,
 #298, #300–#304, #307–#313.
 
+## Structural UI/UX work to schedule later
+
+Owner-approved delivery tasks [#314/#315/#316](planning/2026-10-04/structural-ui/README.md)
+are ready P3 enhancements: the playground as setup/live/result workspace,
+recordings as a primary capture-to-review destination, and a free-product-first
+dashboard. #314 owns existing sub-issues #300/#301/#302; #315 owns
+#303/#311/#312. Implement each existing criterion once and verify the whole
+journey on its parent; do not file or implement duplicates. #316 leaves quota
+truth to #305 and commercial/API activation to their existing holds. When
+scheduled, prefer #314 → #315 → #316, with shared-path changes sequential.
+The four next-session tasks above remain unchanged.
+
 ## Pending owner questions
 
 No owner input needed for the next session.

@@ -1,0 +1,154 @@
+[
+  {
+    "body": "## User-visible outcome\n\nThe playground feels like a working speech tool: preparation before capture, conversation while listening, and preservation/review after finishing. Replace the mixed demonstration/operation/result composition with three deliberate views of the existing session flow. These are presentation states, not a new protocol or three new capture routes.\n\n## Evidence and current baseline\n\nEarlier rendered audits show a large introductory heading and stacked controls/speaker key above live words, then fictional demo/onboarding content restored below real finished output and clearing styled more strongly than saving. See [playground screenshots](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit/screenshots). They document play bab5dad; current play 4bdba4d has subsequently fixed #284/#290/#297/#306. Recheck HEAD and those behaviors before editing; preserve them rather than recreating the old bugs.\n\n## Composition and journey\n\n1. **Prepare:** a concise introduction, clearly labelled example, current sign-in/availability/allowance information, approved pre-start recording/privacy/speaker disclosures and the primary Start action. Existing recording preferences remain available through the current settings path; show known settings truthfully rather than inventing a local toggle or assuming storage is on. Keep English-support entry work #309 visible once delivered.\n2. **Live:** compact capture controls with microphone state, elapsed time and Finish; Stop without final transcript stays secondary. Conversation is the main reading surface, with a compact legible speaker key and secondary expandable details. Deliberately adapt wide/narrow layouts using existing tokens. Preserve all eight slots plus Unknown speaker, speaker.update statuses, overlap lanes, gap/provisional meanings, readable text, quota/drain warnings and full exports. Supporting controls must not displace the words or obscure focus.\n3. **Result:** truthful normal/interrupted/no-speech outcome, actual conversation, completeness/storage notes, keep/export/view actions and secondary restart. No fictional replay in the normal result path. Stored-recording playback remains in the existing account-owned viewer when data becomes available; do not build an immediate local audio recorder/player to fill this view. An unrecorded result retains the only-copy warning and navigation protection. Help remains reachable.\n\nChanging view must not remount capture, reconnect a session, discard words or issue another token. Restart requires the existing deliberate user action. Preserve the server-rendered landing shell and lazy capture modules, one main landmark, stable output and established terminal/focus behavior.\n\n## Scope and work organization\n\nOwned: play src/app/page.tsx, playground.tsx, page.module.css and static-sections.tsx; non-legal interface messages and rendering/lifecycle/e2e tests as needed. Small presentational components may be extracted while session ownership remains stable. Header/account navigation is owned by the recordings journey task, not this issue. No backend, new retention semantics, wire/model or new library.\n\nThis is a **parent delivery issue** for existing #300 (live hierarchy), #301 (finished content) and #302 (result actions). Their acceptance and evidence remain authoritative sub-work; do not implement or file them twice. An implementer can deliver them together under this redesign, recording proof on each child, or reuse them if they land first. Their completion alone does not prove the overall journey. Related functional tasks #295/#296/#298 remain independent and must not regress; no need to rebuild their transcript algorithms for this layout.\n\n## Acceptance\n\n- A cold visitor can identify what to do before Start; an active visitor primarily sees the conversation; a finished visitor can identify how to keep/read the actual result before clearing it. Show a complete preparation \u2192 capture \u2192 finish \u2192 result \u2192 restart walkthrough, not just three static component screenshots.\n- Verify signed-out/unknown/signed-in entry, limited or exhausted allowance, history on/off/unknown, one/two/eight/unknown speakers, long/overlapping speech, quiet input, finishing, interrupted and no-speech results. Keep relevant exception/status information conspicuous and provisional text honest.\n- Navigation and view transitions preserve unsaved text, microphone/socket ownership, scrolling/reading state and focus. At most one primary action in each view; secondary actions stay discoverable and keyboard-operable.\n- Verify all three child criteria or link their already verified completion. Fresh overall responsive/browser evidence must show a material composition improvement, not only button reorder or reduced padding.\n\n## Authorities, checks and completion\n\nOwner approved filing these three structural redesigns on 2026-10-04 after requesting larger UI/UX improvements rather than more isolated polish. Preserve the approved Transcript paper/ink identity, fonts, semantic colors, speaker shapes, readable measure, rules/indents and control states. This is ordinary layout/flow work within that identity. No rebrand, new product capability, cloud spend, commercial/storage activation or legal wording change is part of this scope. Existing availability, #93 exposure hold and consent/retention decisions remain authoritative; this is P3 later work, not a new launch gate.\n\nRead owning AGENTS, current DECISIONS, design principles, and `.agents/skills/speechrelay-ui/SKILL.md` with flow-planning.md, copy-clarity.md, responsive-adaptation.md, failure-states.md and screenshot-critique.md. Start with a concrete state/route map and local rendered layout, then implement and critique the whole journey. Do not request a new brand choice or a routine visual approval already delegated to agents.\n\nPersonally inspect before/after at 375/768/1440px, relevant zoom and reduced motion; verify keyboard order, visible focus, focus after transitions, native Back, and loading/empty/error states. Run the owning repositories' format, lint, typecheck, full fast tests, build, text-hygiene, bundle check where defined and doctor. Control build uses DATABASE_URL=postgresql://replace-me; play also runs its existing fixture e2e. Security review applies to auth/token/tenant or data-boundary changes. Use live-checks for required signed-in production evidence with the permitted test users; fixture evidence is not OAuth, worker or storage integration proof. No destructive live check is added by this issue.\n\nShared files change in speechrelay-www first, then consumers are re-pinned once after supplier work; never edit vendored copies. Keep related shared-path work consecutive. Attach an acceptance-by-acceptance review, exact revisions/checks, inspected artifacts, and deployed versus local state. Close only when the larger end-to-end experience is verified, not merely because component markup changed.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFwgA",
+        "name": "epic-d",
+        "description": "Web presence",
+        "color": "1d76db"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YD-g",
+        "name": "repo:speechrelay-play",
+        "description": "Playground repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 314,
+    "state": "OPEN",
+    "title": "Redesign the playground as a focused setup, live conversation and result workspace",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/314",
+    "children": [
+      {
+        "number": 300,
+        "title": "Compact the live playground header, controls and speaker key so transcript output leads",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/300"
+      },
+      {
+        "number": 301,
+        "title": "Keep the finished playground result separate from the example demo and beginner instructions",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/301"
+      },
+      {
+        "number": 302,
+        "title": "Give saving and viewing the transcript priority over clearing it in playground results",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/302"
+      }
+    ]
+  },
+  {
+    "body": "## User-visible outcome\n\nA returning signed-in user understands where to capture, find past work and manage the account. Make Playground, Recordings and Account recognizable primary destinations across play and control, using the existing routes. The recording list and transcript/audio detail form one deliberate review workspace, rather than a result link followed by account/API navigation detours.\n\n## Evidence and current baseline\n\nPlay's HeaderAccount/footer point at /dashboard; the direct sessions link appears in recorded results. Control overview leads with organization/project/key controls. Sessions list and detail already support actual transcript/audio, downloads and deletion. See [recordings screenshots](https://github.com/adnan-azmat/speechrelay-workspace/tree/main/docs/planning/2026-10-04/playground-audit/screenshots) and current play header-account.tsx/control dashboard-nav.tsx/history-panel.tsx/session-detail.tsx. Earlier artifacts use control 9651bf7; current b788df5 includes #291/#292 recovery fixes. Recheck latest source; retain those fixes and earlier #267/#271 playback/transcript behavior.\n\n## Journey and layout\n\n- Signed-in navigation makes the existing /dashboard/sessions destination directly discoverable before and after capture. Use consistent user-facing destination names, distinguish app navigation from global product/docs links and account identity, and keep mobile disclosure usable. Do not recreate a second account bar. A label such as Recordings includes saved transcript-only sessions and must not promise audio for every row.\n- The recording list leads with readable identifying session facts and a clear open/read action; download/delete remain available with deliberate secondary hierarchy. Empty, syncing, partially available and failed states explain the next useful action instead of looking like the same blank library.\n- The detail leads with readable conversation and available playback, with meaningful session context, export actions and availability information together. Keep timestamp playback, speaker lanes/names/unknown, full text, direct-to-storage audio and deletion recovery. Place secondary technical data and dangerous actions where they support the reading task.\n- Back to recordings, opening another saved session, and returning to the playground have predictable context/focus. Preserve list position or clearly restore the selected row where practical without storing credentials or recording data in new browser persistence. Do not leave capture automatically to navigate a result; existing unsaved/capture warnings still apply.\n\n## Scope and work organization\n\nOwned: play header-account.tsx and local header/footer/result-link composition; control dashboard-nav.tsx, sessions pages, history-panel.tsx, session-detail.tsx and local dashboard CSS/tests. The dashboard home content belongs to the separate overview redesign. Shared nav/component API changes, only if needed, originate in www and are re-pinned to play/control. This does not rebrand/reorganize marketing/docs navigation or merge origins/cookies.\n\nThis is a **parent delivery issue** for #303 (direct discovery), #311 (first-recording invitation) and #312 (effective availability deadline). Use their existing acceptance/data semantics as sub-work, not duplicate tickets or competing implementations. Integrate the children or reuse their verified completion; document the whole journey separately. #299 download recovery, #305 quota truth and #291/#292 completed request/deletion behavior stay owned by their existing issues. These are related regression constraints, not excuses to rebuild services.\n\nNo search, folders, recording names, playback-speed feature, local audio capture, new history service, migration or broader API-session activation. Reuse the account-owned routes and existing data. Account/settings, sign-out, Usage and legitimate API-account functions remain reachable.\n\n## Acceptance\n\n- Walk through capture \u2192 delayed saved result \u2192 recording list \u2192 detail \u2192 timestamp playback where audio exists \u2192 export \u2192 Back \u2192 another recording \u2192 account/settings. Show an equally truthful transcript-only path and history-off result. An unindexed result must not look immediately ready to play.\n- Verify signed-out/unknown/signed-in navigation and sign-in return; active destination also remains clear on nested session routes. Keyboard/mobile navigation, Back, focus after transitions and viewport/reading context are demonstrated.\n- Inspect empty/populated/long-label/transcript-only/audio-only/near-expiry/unavailable/deleted/failed-sync/failed-download states. Preserve tenant ownership and refusal behavior, conditional content actions and honest effective expiry wording.\n- Verify each child criterion and overall list/detail composition at required widths. A new direct history link alone is insufficient to complete this larger task; deliver the coherent navigation and capture-to-review presentation.\n\n## Authorities, checks and completion\n\nOwner approved filing these three structural redesigns on 2026-10-04 after requesting larger UI/UX improvements rather than more isolated polish. Preserve the approved Transcript paper/ink identity, fonts, semantic colors, speaker shapes, readable measure, rules/indents and control states. This is ordinary layout/flow work within that identity. No rebrand, new product capability, cloud spend, commercial/storage activation or legal wording change is part of this scope. Existing availability, #93 exposure hold and consent/retention decisions remain authoritative; this is P3 later work, not a new launch gate.\n\nRead owning AGENTS, current DECISIONS, design principles, and `.agents/skills/speechrelay-ui/SKILL.md` with flow-planning.md, copy-clarity.md, responsive-adaptation.md, failure-states.md and screenshot-critique.md. Start with a concrete state/route map and local rendered layout, then implement and critique the whole journey. Do not request a new brand choice or a routine visual approval already delegated to agents.\n\nPersonally inspect before/after at 375/768/1440px, relevant zoom and reduced motion; verify keyboard order, visible focus, focus after transitions, native Back, and loading/empty/error states. Run the owning repositories' format, lint, typecheck, full fast tests, build, text-hygiene, bundle check where defined and doctor. Control build uses DATABASE_URL=postgresql://replace-me; play also runs its existing fixture e2e. Security review applies to auth/token/tenant or data-boundary changes. Use live-checks for required signed-in production evidence with the permitted test users; fixture evidence is not OAuth, worker or storage integration proof. No destructive live check is added by this issue.\n\nShared files change in speechrelay-www first, then consumers are re-pinned once after supplier work; never edit vendored copies. Keep related shared-path work consecutive. Attach an acceptance-by-acceptance review, exact revisions/checks, inspected artifacts, and deployed versus local state. Close only when the larger end-to-end experience is verified, not merely because component markup changed.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFwgA",
+        "name": "epic-d",
+        "description": "Web presence",
+        "color": "1d76db"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YFfA",
+        "name": "repo:cross-repo",
+        "description": "Coordinated change across repositories",
+        "color": "6f42c1"
+      }
+    ],
+    "number": 315,
+    "state": "OPEN",
+    "title": "Make recordings a primary destination with a coherent capture-to-review journey",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/315",
+    "children": [
+      {
+        "number": 303,
+        "title": "Make saved recordings directly reachable from signed-in playground navigation",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/303"
+      },
+      {
+        "number": 311,
+        "title": "Give confirmed-empty session history a clear path to a first recording",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/311"
+      },
+      {
+        "number": 312,
+        "title": "Show when a saved recording becomes unavailable using its effective expiry",
+        "url": "https://github.com/adnan-azmat/speechrelay/issues/312"
+      }
+    ]
+  },
+  {
+    "body": "## User-visible outcome\n\nThe dashboard home answers what a user can do today: start a playground session, return to saved work, understand free allowance and manage recording preferences. Organization/project selection and API-key administration remain accessible but stop dominating the default free-account landing page while API access is closed.\n\n## Evidence and current baseline\n\nCurrent control src/app/dashboard/page.tsx renders NextStep, scope switchers and API keys as its main body. API access is checked server-side, so the controls can be correctly disabled while still defining the page's hierarchy. There are existing sessions/settings routes and an authoritative playground allowance read in api/playground/account/route.ts using resolvePlaygroundAccount/ledgerTotals. This recommendation is source/journey review; no new signed-in home screenshot or usability metric is claimed. Recheck current HEAD b788df5 and any later #305 changes before implementation.\n\n## Intended composition and state behavior\n\n- Lead with a useful free-product home: primary Open playground action where configured, a clear route to recordings and a compact truthful account-allowance/storage summary with settings access. For a returning account, relevant recent saved work may support this section if the existing bounded history read can supply it; a sessions destination suffices if a preview would require another sync or expensive read. Do not add a new history ingestion pass just to populate the home.\n- Present allowance from the existing authoritative account arithmetic. Never infer lifetime balance by adding issued-key quotas. Preserve null/unknown versus exhausted/unlimited meanings; no guessed zero, automatic grant/token or extra attempt. Display uncertainty when a summary cannot be read. Reuse/factor the existing read-only helper rather than making a server route call itself or adding another ledger formula. Include meaningful freshness/context without an artificial live countdown.\n- Show recording preferences only from known settings and retain approved history-off/storage-unavailable/retention semantics. A summary links to existing settings rather than creating a second save form. Do not promise immediate recording availability or always-on microphone service.\n- Move organization/project/key controls into a clearly secondary API-account section or existing accessible destination, retaining selected scopes, old links and server access gates. Explain closed API access and retain the waitlist path. When access is genuinely open, existing key administration remains functional and discoverable. No new API unlock, plan, purchase or subscription feature.\n- Account identity remains in shared chrome. Keep one primary action, readable sections/rules and existing type roles rather than a grid of decorative metric cards or charts. Missing provisioning/account data retains its specific recovery; layout simplification cannot bypass tenancy/auth checks.\n\n## Scope and coordination\n\nOwned: control dashboard/page.tsx, next-step.tsx, local dashboard CSS, minimal authenticated server-side summary/data helpers and tests if needed. Preserve KeysPanel/ScopeSwitcher and scope-query behavior; refactor their placement only as required. The recordings parent owns primary navigation labels/structure and list/detail layout; coordinate consecutive work on common dashboard files. Shared changes, if justified, follow supplier-first pinning.\n\nThis is new page-level composition work, not a repeat of #305's usage-table correction, #303 navigation shortcut or closed #189's next-step link. Link their verified outcomes where relevant. #34 is the broad commercial dashboard epic; this owner-free free-product presentation does not activate its billing/plan features. No schema/migration, new credential surface, polling, ingestion cron or analytics work is required.\n\n## Acceptance\n\n- Compare current and redesigned home at required widths using first-time, returning-with-recordings, history-off, exhausted, unknown-summary, missing account/provisioning and API-enabled/disabled fixtures. Users can identify the available next action and reach recordings/settings without working through key setup.\n- Verify displayed allowance against existing account arithmetic for reservations, expired/released grants and consumed lifetime use; unknown/null remains honest. Rendering/refreshing the home issues no token/grant, records no attempt and performs no automatic storage change. Additional reads are bounded and avoid repeated synchronization.\n- Existing organization/project selection, usage links, key inventory/actions when enabled, API closed notice/waitlist, settings and auth recovery remain usable; old route/query links still work. Membership filters and credential protection remain unchanged, with security review for any changed data read.\n- Provide a full keyboard and rendered critique demonstrating a materially different free-product hierarchy. Merely adding another Open playground button above the same key-led screen does not complete this redesign.\n\n## Authorities, checks and completion\n\nOwner approved filing these three structural redesigns on 2026-10-04 after requesting larger UI/UX improvements rather than more isolated polish. Preserve the approved Transcript paper/ink identity, fonts, semantic colors, speaker shapes, readable measure, rules/indents and control states. This is ordinary layout/flow work within that identity. No rebrand, new product capability, cloud spend, commercial/storage activation or legal wording change is part of this scope. Existing availability, #93 exposure hold and consent/retention decisions remain authoritative; this is P3 later work, not a new launch gate.\n\nRead owning AGENTS, current DECISIONS, design principles, and `.agents/skills/speechrelay-ui/SKILL.md` with flow-planning.md, copy-clarity.md, responsive-adaptation.md, failure-states.md and screenshot-critique.md. Start with a concrete state/route map and local rendered layout, then implement and critique the whole journey. Do not request a new brand choice or a routine visual approval already delegated to agents.\n\nPersonally inspect before/after at 375/768/1440px, relevant zoom and reduced motion; verify keyboard order, visible focus, focus after transitions, native Back, and loading/empty/error states. Run the owning repositories' format, lint, typecheck, full fast tests, build, text-hygiene, bundle check where defined and doctor. Control build uses DATABASE_URL=postgresql://replace-me; play also runs its existing fixture e2e. Security review applies to auth/token/tenant or data-boundary changes. Use live-checks for required signed-in production evidence with the permitted test users; fixture evidence is not OAuth, worker or storage integration proof. No destructive live check is added by this issue.\n\nShared files change in speechrelay-www first, then consumers are re-pinned once after supplier work; never edit vendored copies. Keep related shared-path work consecutive. Attach an acceptance-by-acceptance review, exact revisions/checks, inspected artifacts, and deployed versus local state. Close only when the larger end-to-end experience is verified, not merely because component markup changed.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxWZo0A",
+        "name": "enhancement",
+        "description": "New feature or request",
+        "color": "a2eeef"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFuyQ",
+        "name": "P3",
+        "description": "Later",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACxZFwgA",
+        "name": "epic-d",
+        "description": "Web presence",
+        "color": "1d76db"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YBzA",
+        "name": "status:ready",
+        "description": "Ready to be taken",
+        "color": "0e8a16"
+      },
+      {
+        "id": "LA_kwDOT-8AWc8AAAACz8YDqQ",
+        "name": "repo:speechrelay-control",
+        "description": "Control plane repository",
+        "color": "0052cc"
+      }
+    ],
+    "number": 316,
+    "state": "OPEN",
+    "title": "Redesign the dashboard overview around today\u2019s free playground and recordings",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/316",
+    "children": []
+  }
+]

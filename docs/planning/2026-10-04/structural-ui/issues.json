@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "playground-workspace",
+    "title": "Redesign the playground as a focused setup, live conversation and result workspace",
+    "repo": "repo:speechrelay-play",
+    "children": [
+      300,
+      301,
+      302
+    ],
+    "body_file": "docs/planning/2026-10-04/structural-ui/playground-workspace.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/314",
+    "number": 314
+  },
+  {
+    "slug": "recordings-journey",
+    "title": "Make recordings a primary destination with a coherent capture-to-review journey",
+    "repo": "repo:cross-repo",
+    "children": [
+      303,
+      311,
+      312
+    ],
+    "body_file": "docs/planning/2026-10-04/structural-ui/recordings-journey.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/315",
+    "number": 315
+  },
+  {
+    "slug": "free-product-dashboard",
+    "title": "Redesign the dashboard overview around today\u2019s free playground and recordings",
+    "repo": "repo:speechrelay-control",
+    "children": [],
+    "body_file": "docs/planning/2026-10-04/structural-ui/free-product-dashboard.md",
+    "url": "https://github.com/adnan-azmat/speechrelay/issues/316",
+    "number": 316
+  }
+]

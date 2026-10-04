@@ -265,7 +265,7 @@ record. These are the lessons not already stated there.
 2026-09-18: `sandbox_workspace_write.network_access=true` was refused by the Claude Code permission classifier, so fetch live pages into the lane's directory before launch. `codex --search exec ...` (the flag before `exec`) still gave four lanes web search to cite. `multi_agent` stopped at three sub-agents ("agent thread limit reached").
 
 **Check an audit lane's findings against the code and a clean checkout before filing.**
-2026-09-18: a luna audit described the playground from issue text written before #164/#165 landed, and another reported "production differs from the repository" because it read uncommitted #163 files. Reading the cited lines took minutes.
+2026-09-18: a luna audit described the playground from issue text written before #164/#165 landed, and another reported "production differs from the repository" because it read uncommitted #163 files. Reading the cited lines took minutes. 2026-10-04: when the owner asks for structural UI/UX improvements, specify the complete user journey and organize existing detail issues as sub-work; another list of small defects does not answer that request.
 
 **Browser suites normally take two cycles: run the thing, then re-spec with the real log.**
 2026-09-06: #90's fake `WebSocket` captured Next's dev-server HMR socket (11/11 failed); 2026-09-07: #88 went 12/13 then 13/13.
