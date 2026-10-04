@@ -793,6 +793,16 @@ When a fact here stops being true, change it or delete it.
   with `readJsonObject` (#294, `9730ce3`). The usage page counts available
   quota from active keys only and never sums it across projects (#305,
   `3395dc2`).
+- **The transcript reading surface (session 32; speechrelay-play `27d48fc`,
+  `bed5c5f`, `5fe130e`).** A returning speaker's unfinished word holds an
+  empty turn where it arrived and their next words fill it there (#295). A
+  reader who scrolls back pauses the window at its first shown turn
+  (`WindowStart`); `visibleConversation(state, 1500, start)` then runs
+  forward under the same budget, and Jump to latest focuses the region
+  (#296). Turn text in both repositories takes `overflow-wrap: anywhere`
+  (#298;
+  speechrelay-control `c3ccfc6`). The #314 redesign must keep all three;
+  play's e2e covers them.
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
   operational by default (#182, status `0fba1fe`).

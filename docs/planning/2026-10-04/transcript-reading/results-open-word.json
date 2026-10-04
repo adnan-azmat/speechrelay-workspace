@@ -1,0 +1,144 @@
+[
+  {
+    "case": "open-word",
+    "width": 375,
+    "open": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN (last word still being transcribed)"
+    },
+    "committed": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN next (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN next (last word still being transcribed)"
+    },
+    "atEnd": true,
+    "tabs": [
+      "SpeechRelay",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Privacy Policy",
+      "Terms of Service",
+      "Data Processing Addendum",
+      "Skip to main contentSpeechRelayMenuPrici",
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Finish session",
+      "Stop without final transcript",
+      "Session details",
+      "Conversation"
+    ],
+    "focused": {
+      "tag": "DIV",
+      "label": "Conversation",
+      "outline": "solid 3px"
+    },
+    "scrollAfterHome": 0,
+    "errors": []
+  },
+  {
+    "case": "open-word",
+    "width": 768,
+    "open": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN (last word still being transcribed)"
+    },
+    "committed": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN next (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN next (last word still being transcribed)"
+    },
+    "atEnd": true,
+    "tabs": [
+      "SpeechRelay",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Privacy Policy",
+      "Terms of Service",
+      "Data Processing Addendum",
+      "Skip to main contentSpeechRelayMenuPrici",
+      "Skip to main content",
+      "SpeechRelay",
+      "Menu",
+      "Finish session",
+      "Stop without final transcript",
+      "Session details",
+      "Conversation"
+    ],
+    "focused": {
+      "tag": "DIV",
+      "label": "Conversation",
+      "outline": "solid 3px"
+    },
+    "scrollAfterHome": 0,
+    "errors": []
+  },
+  {
+    "case": "open-word",
+    "width": 1440,
+    "open": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN (last word still being transcribed)"
+    },
+    "committed": {
+      "turns": [
+        "●Speaker 1First earlier answer",
+        "■Speaker 2Second later reply",
+        "●Speaker 1CURRENTRETURN next (last word still being transcribed)"
+      ],
+      "export": "Note from SpeechRelay: The session was still running when this was exported, so this is the transcript so far.\n\nSpeaker 1\nFirst earlier answer\n\nSpeaker 2\nSecond later reply\n\nSpeaker 1\nCURRENTRETURN next (last word still being transcribed)"
+    },
+    "atEnd": true,
+    "tabs": [
+      "SpeechRelay",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Privacy Policy",
+      "Terms of Service",
+      "Data Processing Addendum",
+      "Skip to main contentSpeechRelayMenuPrici",
+      "Skip to main content",
+      "SpeechRelay",
+      "Pricing",
+      "Playground",
+      "Docs",
+      "Dashboard",
+      "Sign out",
+      "Finish session",
+      "Stop without final transcript",
+      "Session details",
+      "Conversation"
+    ],
+    "focused": {
+      "tag": "DIV",
+      "label": "Conversation",
+      "outline": "solid 3px"
+    },
+    "scrollAfterHome": 0,
+    "errors": []
+  }
+]

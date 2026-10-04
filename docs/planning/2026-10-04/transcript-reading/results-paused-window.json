@@ -1,0 +1,86 @@
+[
+  {
+    "case": "paused-window",
+    "width": 375,
+    "before": {
+      "first": "w0",
+      "w0": 43
+    },
+    "after": {
+      "first": "w0",
+      "w0": 43,
+      "scrollTop": 0,
+      "latestShown": false
+    },
+    "jumped": {
+      "focused": {
+        "tag": "DIV",
+        "label": "Conversation",
+        "outline": "solid 3px"
+      },
+      "atEnd": true,
+      "firstShown": "w30"
+    },
+    "export": {
+      "hasW0": true,
+      "hasW1529": true
+    },
+    "errors": []
+  },
+  {
+    "case": "paused-window",
+    "width": 768,
+    "before": {
+      "first": "w0",
+      "w0": 43
+    },
+    "after": {
+      "first": "w0",
+      "w0": 43,
+      "scrollTop": 0,
+      "latestShown": false
+    },
+    "jumped": {
+      "focused": {
+        "tag": "DIV",
+        "label": "Conversation",
+        "outline": "solid 3px"
+      },
+      "atEnd": true,
+      "firstShown": "w30"
+    },
+    "export": {
+      "hasW0": true,
+      "hasW1529": true
+    },
+    "errors": []
+  },
+  {
+    "case": "paused-window",
+    "width": 1440,
+    "before": {
+      "first": "w0",
+      "w0": 43
+    },
+    "after": {
+      "first": "w0",
+      "w0": 43,
+      "scrollTop": 0,
+      "latestShown": false
+    },
+    "jumped": {
+      "focused": {
+        "tag": "DIV",
+        "label": "Conversation",
+        "outline": "solid 3px"
+      },
+      "atEnd": true,
+      "firstShown": "w30"
+    },
+    "export": {
+      "hasW0": true,
+      "hasW1529": true
+    },
+    "errors": []
+  }
+]

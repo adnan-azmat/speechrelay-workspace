@@ -1,0 +1,29 @@
+[
+  {
+    "width": 375,
+    "dimensions": {
+      "client": 341,
+      "scroll": 915,
+      "page": 375,
+      "viewport": 375
+    }
+  },
+  {
+    "width": 768,
+    "dimensions": {
+      "client": 710,
+      "scroll": 915,
+      "page": 768,
+      "viewport": 768
+    }
+  },
+  {
+    "width": 1440,
+    "dimensions": {
+      "client": 710,
+      "scroll": 915,
+      "page": 1440,
+      "viewport": 1440
+    }
+  }
+]

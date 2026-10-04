@@ -1,0 +1,38 @@
+[
+  {
+    "case": "long-words",
+    "width": 375,
+    "dimensions": {
+      "client": 291,
+      "scroll": 291,
+      "page": 375,
+      "viewport": 375
+    },
+    "exportKeepsWords": true,
+    "errors": []
+  },
+  {
+    "case": "long-words",
+    "width": 768,
+    "dimensions": {
+      "client": 655,
+      "scroll": 655,
+      "page": 768,
+      "viewport": 768
+    },
+    "exportKeepsWords": true,
+    "errors": []
+  },
+  {
+    "case": "long-words",
+    "width": 1440,
+    "dimensions": {
+      "client": 660,
+      "scroll": 660,
+      "page": 1440,
+      "viewport": 1440
+    },
+    "exportKeepsWords": true,
+    "errors": []
+  }
+]
