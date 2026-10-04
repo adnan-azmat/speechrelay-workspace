@@ -1,0 +1,224 @@
+[
+ {
+  "width": 375,
+  "view": "list",
+  "scrollWidth": 375,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]",
+   "A:Download audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:Oct 3, 2026, 3:30 PM [ring]"
+  ]
+ },
+ {
+  "width": 375,
+  "view": "detail",
+  "scrollWidth": 375,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "A:Back to recordings [ring]",
+   "AUDIO:Session audio [ring]",
+   "AUDIO:Session audio",
+   "AUDIO:Session audio",
+   "DIV:Conversation [ring]",
+   "BUTTON:Play from 0:00, Speaker 1 [ring]",
+   "BUTTON:Play from 0:07, Speaker 2 [ring]",
+   "BUTTON:Play from 0:14, Speaker 3 [ring]",
+   "BUTTON:Play from 0:21, Speaker 4 [ring]",
+   "BUTTON:Play from 0:28, Speaker 5 [ring]",
+   "BUTTON:Play from 0:35, Speaker 6 [ring]",
+   "BUTTON:Play from 0:42, Speaker 7 [ring]",
+   "BUTTON:Play from 0:49, Speaker 8 [ring]",
+   "BUTTON:Play from 1:00, Unknown speaker [ring]",
+   "A:Transcript [ring]",
+   "A:Transcript data [ring]",
+   "A:Audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Sign in [ring]",
+   "BODY:Skip to main contentSpeechRelayM",
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]"
+  ]
+ },
+ {
+  "width": 375,
+  "view": "back-link",
+  "url": "/dashboard/sessions#recording-rec-4",
+  "rowTop": 0
+ },
+ {
+  "width": 768,
+  "view": "list",
+  "scrollWidth": 768,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]",
+   "A:Download audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:Oct 3, 2026, 3:30 PM [ring]"
+  ]
+ },
+ {
+  "width": 768,
+  "view": "detail",
+  "scrollWidth": 768,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "A:Back to recordings [ring]",
+   "AUDIO:Session audio [ring]",
+   "AUDIO:Session audio",
+   "AUDIO:Session audio",
+   "DIV:Conversation [ring]",
+   "BUTTON:Play from 0:00, Speaker 1 [ring]",
+   "BUTTON:Play from 0:07, Speaker 2 [ring]",
+   "BUTTON:Play from 0:14, Speaker 3 [ring]",
+   "BUTTON:Play from 0:21, Speaker 4 [ring]",
+   "BUTTON:Play from 0:28, Speaker 5 [ring]",
+   "BUTTON:Play from 0:35, Speaker 6 [ring]",
+   "BUTTON:Play from 0:42, Speaker 7 [ring]",
+   "BUTTON:Play from 0:49, Speaker 8 [ring]",
+   "BUTTON:Play from 1:00, Unknown speaker [ring]",
+   "A:Transcript [ring]",
+   "A:Transcript data [ring]",
+   "A:Audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Sign in [ring]",
+   "BODY:Skip to main contentSpeechRelayM",
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]"
+  ]
+ },
+ {
+  "width": 768,
+  "view": "back-link",
+  "url": "/dashboard/sessions#recording-rec-4",
+  "rowTop": 274
+ },
+ {
+  "width": 1440,
+  "view": "list",
+  "scrollWidth": 1440,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Dashboard [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]"
+  ]
+ },
+ {
+  "width": 1440,
+  "view": "detail",
+  "scrollWidth": 1440,
+  "current": [
+   "Recordings"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Dashboard [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "A:Back to recordings [ring]",
+   "AUDIO:Session audio [ring]",
+   "AUDIO:Session audio",
+   "AUDIO:Session audio",
+   "DIV:Conversation [ring]",
+   "BUTTON:Play from 0:00, Speaker 1 [ring]",
+   "BUTTON:Play from 0:07, Speaker 2 [ring]",
+   "BUTTON:Play from 0:14, Speaker 3 [ring]",
+   "BUTTON:Play from 0:21, Speaker 4 [ring]",
+   "BUTTON:Play from 0:28, Speaker 5 [ring]",
+   "BUTTON:Play from 0:35, Speaker 6 [ring]",
+   "BUTTON:Play from 0:42, Speaker 7 [ring]",
+   "BUTTON:Play from 0:49, Speaker 8 [ring]",
+   "BUTTON:Play from 1:00, Unknown speaker [ring]",
+   "A:Transcript [ring]",
+   "A:Transcript data [ring]",
+   "A:Audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Sign in [ring]",
+   "BODY:Skip to main contentSpeechRelayM"
+  ]
+ },
+ {
+  "width": 1440,
+  "view": "back-link",
+  "url": "/dashboard/sessions#recording-rec-4",
+  "rowTop": 276
+ }
+]

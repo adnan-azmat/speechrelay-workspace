@@ -1,0 +1,95 @@
+[
+ {
+  "width": 375,
+  "list": {
+   "current": [
+    "Recordings"
+   ],
+   "rows": 21,
+   "firstFacts": "Audio 45 seconds Kept Transcript and audio Available until Oct 30, 2026, 1:45 PM",
+   "scrollWidth": 375
+  },
+  "detail": {
+   "current": [
+    "Recordings"
+   ],
+   "keep": "Available until Oct 30, 2026, 1:45:48 PM GMT+8 (Asia/Singapore). Download what you want to keep before then.",
+   "back": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "scrollWidth": 375
+  },
+  "back": {
+   "url": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "targetIsRow": null,
+   "rowId": "recording-9c9e79e83e0e402793aa450768608e78",
+   "focusInRow": "recording-9c9e79e83e0e402793aa450768608e78",
+   "rowTopInViewport": false,
+   "marked": true
+  },
+  "play": {
+   "recordingsHref": "https://app.speechrelay.online/dashboard/sessions"
+  },
+  "consoleErrors": []
+ },
+ {
+  "width": 768,
+  "list": {
+   "current": [
+    "Recordings"
+   ],
+   "rows": 21,
+   "firstFacts": "Audio 45 seconds Kept Transcript and audio Available until Oct 30, 2026, 1:45 PM",
+   "scrollWidth": 768
+  },
+  "detail": {
+   "current": [
+    "Recordings"
+   ],
+   "keep": "Available until Oct 30, 2026, 1:45:48 PM GMT+8 (Asia/Singapore). Download what you want to keep before then.",
+   "back": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "scrollWidth": 768
+  },
+  "back": {
+   "url": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "targetIsRow": null,
+   "rowId": "recording-9c9e79e83e0e402793aa450768608e78",
+   "focusInRow": "recording-9c9e79e83e0e402793aa450768608e78",
+   "rowTopInViewport": false,
+   "marked": true
+  },
+  "play": {
+   "recordingsHref": "https://app.speechrelay.online/dashboard/sessions"
+  },
+  "consoleErrors": []
+ },
+ {
+  "width": 1440,
+  "list": {
+   "current": [
+    "Recordings"
+   ],
+   "rows": 21,
+   "firstFacts": "Audio 45 seconds Kept Transcript and audio Available until Oct 30, 2026, 1:45 PM",
+   "scrollWidth": 1440
+  },
+  "detail": {
+   "current": [
+    "Recordings"
+   ],
+   "keep": "Available until Oct 30, 2026, 1:45:48 PM GMT+8 (Asia/Singapore). Download what you want to keep before then.",
+   "back": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "scrollWidth": 1440
+  },
+  "back": {
+   "url": "/dashboard/sessions#recording-9c9e79e83e0e402793aa450768608e78",
+   "targetIsRow": null,
+   "rowId": "recording-9c9e79e83e0e402793aa450768608e78",
+   "focusInRow": "recording-9c9e79e83e0e402793aa450768608e78",
+   "rowTopInViewport": false,
+   "marked": true
+  },
+  "play": {
+   "recordingsHref": "https://app.speechrelay.online/dashboard/sessions"
+  },
+  "consoleErrors": []
+ }
+]

@@ -510,12 +510,16 @@ When a fact here stops being true, change it or delete it.
   A first authenticated view with no organization retries provisioning once on
   `/dashboard` and `/dashboard/usage`, then renders a recoverable state
   (what is missing, Try again, `contact@speechrelay.online`) instead of
-  throwing; provisioning is idempotent per user. The dashboard overview's next
-  step follows product state — Open the playground for every account, Join the
-  API waitlist while API access is closed, the docs Quickstart only when key
-  issuance is enabled — and a finished playground session offers "Open
-  dashboard" beside its exports while nothing claims a saved session history.
-  (#138, #189; control `132e31f`, play `81ebd2c`.)
+  throwing; provisioning is idempotent per user. (#138, #189; control
+  `132e31f`, play `81ebd2c`.) **The overview leads with the free product
+  (#316, control `f3dee2d`):** Playground (allowance, Open the playground as
+  the one primary action, none when spent), then Recordings (what the history
+  setting does, Open recordings, Settings), then the API section (switchers,
+  keys, usage link, closed notice and waitlist, or the Quickstart when access
+  is open; old `?org=&project=` links unchanged). The allowance comes from
+  `lib/playground-allowance.ts`, shared with `/api/playground/account`
+  (`ledgerTotals`, read-only); an unreadable figure is never shown as a
+  number.
 - Every front end runs a "Dependency audit" workflow on push, pull request and
   weekly (Mondays 06:17 UTC) that fails on a high or critical advisory, and a
   Dependabot config with version-update PRs off and security updates grouped
@@ -801,8 +805,27 @@ When a fact here stops being true, change it or delete it.
   forward under the same budget, and Jump to latest focuses the region
   (#296). Turn text in both repositories takes `overflow-wrap: anywhere`
   (#298;
-  speechrelay-control `c3ccfc6`). The #314 redesign must keep all three;
-  play's e2e covers them.
+  speechrelay-control `c3ccfc6`). #314 kept all three; play's e2e covers
+  them.
+- **The playground is three views of one session (#314, play `355f81e`).**
+  Prepare (idle, startup, refusals with no words), Live (streaming,
+  finishing) and Result (done, unconfirmed, or any ending with words), set
+  as `data-session-view` and styled from the server shell. Live is one
+  session bar and a compact speaker key (the usual status spoken, detected
+  and refused drawn); Result leads with the outcome, the storage note and
+  the keep actions (Download primary when unrecorded, nothing filled when
+  recorded), then the words, then Clear; the example is Prepare only and
+  the help folds into "How the playground works". The column stays 47.5rem.
+- **Recordings is the dashboard's name for saved sessions (#315).** Route
+  `/dashboard/sessions` unchanged; nav Overview, Recordings, Usage,
+  Settings, marked on a recording's page too. Rows say what was kept and
+  "Available until" the server's effective `expires_at` (#312); a recording
+  page puts Keep a copy (that date and the downloads) beside the player and
+  transcript at 64rem+, and Back returns to the row (`#recording-<id>`, read
+  after mount). The playground header carries Recordings for a signed-in
+  visitor through the shared `AccountSignedIn` `links` (speechrelay-www
+  `58f1745`, pinned in all four consumers). Walked live end to end on
+  2026-10-04.
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
   operational by default (#182, status `0fba1fe`).

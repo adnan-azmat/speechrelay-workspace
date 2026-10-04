@@ -1,0 +1,236 @@
+[
+  {
+    "width": 375,
+    "state": "prepare-signed-in",
+    "tab": [
+      "A:Skip to main content [ring]",
+      "A:SpeechRelay [ring]",
+      "BUTTON:Menu [ring]",
+      "BUTTON:Start microphone [ring]",
+      "BUTTON:Turn sound on [ring]",
+      "BUTTON:Play example [ring]",
+      "BUTTON:Replay example [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]"
+    ]
+  },
+  {
+    "width": 375,
+    "state": "live-two",
+    "firstWordTop": 585,
+    "viewport": 812,
+    "inFirstScreen": true,
+    "pageScrollWidth": 375,
+    "innerWidth": 375,
+    "errors": []
+  },
+  {
+    "width": 375,
+    "state": "live-eight",
+    "firstWordTop": -93,
+    "viewport": 812,
+    "inFirstScreen": true,
+    "pageScrollWidth": 375,
+    "innerWidth": 375,
+    "tab": [
+      "BUTTON:Stop without final transcript [ring]",
+      "SUMMARY:Session details [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Copy transcript so far [ring]",
+      "BUTTON:Download transcript so far [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]"
+    ]
+  },
+  {
+    "width": 375,
+    "state": "result-unrecorded",
+    "focused": "Session complete",
+    "tab": [
+      "BUTTON:Download transcript [ring]",
+      "BUTTON:Copy transcript [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Clear transcript and start over [ring]",
+      "A:Open dashboard [ring]",
+      "SUMMARY:How the playground works [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]",
+      "A:Privacy Policy [ring]"
+    ],
+    "firstWordTop": -847,
+    "viewport": 812,
+    "inFirstScreen": true,
+    "pageScrollWidth": 375,
+    "innerWidth": 375
+  },
+  {
+    "width": 375,
+    "state": "restart",
+    "focused": "Start microphone"
+  },
+  {
+    "width": 768,
+    "state": "prepare-signed-in",
+    "tab": [
+      "A:Skip to main content [ring]",
+      "A:SpeechRelay [ring]",
+      "BUTTON:Menu [ring]",
+      "BUTTON:Start microphone [ring]",
+      "BUTTON:Turn sound on [ring]",
+      "BUTTON:Play example [ring]",
+      "BUTTON:Replay example [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]"
+    ]
+  },
+  {
+    "width": 768,
+    "state": "live-two",
+    "firstWordTop": 460,
+    "viewport": 1024,
+    "inFirstScreen": true,
+    "pageScrollWidth": 768,
+    "innerWidth": 768,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "state": "live-eight",
+    "firstWordTop": 154,
+    "viewport": 1024,
+    "inFirstScreen": true,
+    "pageScrollWidth": 768,
+    "innerWidth": 768,
+    "tab": [
+      "BUTTON:Stop without final transcript [ring]",
+      "SUMMARY:Session details [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Copy transcript so far [ring]",
+      "BUTTON:Download transcript so far [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]"
+    ]
+  },
+  {
+    "width": 768,
+    "state": "result-unrecorded",
+    "focused": "Session complete",
+    "tab": [
+      "BUTTON:Download transcript [ring]",
+      "BUTTON:Copy transcript [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Clear transcript and start over [ring]",
+      "A:Open dashboard [ring]",
+      "SUMMARY:How the playground works [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]",
+      "A:Privacy Policy [ring]"
+    ],
+    "firstWordTop": -171,
+    "viewport": 1024,
+    "inFirstScreen": true,
+    "pageScrollWidth": 768,
+    "innerWidth": 768
+  },
+  {
+    "width": 768,
+    "state": "restart",
+    "focused": "Start microphone"
+  },
+  {
+    "width": 1440,
+    "state": "prepare-signed-in",
+    "tab": [
+      "A:Skip to main content [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]",
+      "A:Sign out [ring]",
+      "BUTTON:Start microphone [ring]",
+      "BUTTON:Turn sound on [ring]",
+      "BUTTON:Play example [ring]",
+      "BUTTON:Replay example [ring]",
+      "A:SpeechRelay [ring]"
+    ]
+  },
+  {
+    "width": 1440,
+    "state": "live-two",
+    "firstWordTop": 462,
+    "viewport": 900,
+    "inFirstScreen": true,
+    "pageScrollWidth": 1440,
+    "innerWidth": 1440,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "state": "live-eight",
+    "firstWordTop": 187,
+    "viewport": 900,
+    "inFirstScreen": true,
+    "pageScrollWidth": 1440,
+    "innerWidth": 1440,
+    "tab": [
+      "BUTTON:Stop without final transcript [ring]",
+      "SUMMARY:Session details [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Copy transcript so far [ring]",
+      "BUTTON:Download transcript so far [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]"
+    ]
+  },
+  {
+    "width": 1440,
+    "state": "result-unrecorded",
+    "focused": "Session complete",
+    "tab": [
+      "BUTTON:Download transcript [ring]",
+      "BUTTON:Copy transcript [ring]",
+      "DIV:Conversation [ring]",
+      "BUTTON:Clear transcript and start over [ring]",
+      "A:Open dashboard [ring]",
+      "SUMMARY:How the playground works [ring]",
+      "A:SpeechRelay [ring]",
+      "A:Pricing [ring]",
+      "A:Playground [ring]",
+      "A:Docs [ring]",
+      "A:Dashboard [ring]",
+      "A:Privacy Policy [ring]"
+    ],
+    "firstWordTop": -274,
+    "viewport": 900,
+    "inFirstScreen": true,
+    "pageScrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  {
+    "width": 1440,
+    "state": "restart",
+    "focused": "Start microphone"
+  }
+]

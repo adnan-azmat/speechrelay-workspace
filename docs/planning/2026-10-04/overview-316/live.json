@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "exempt",
+    "width": 375,
+    "routeRemainingSeconds": null,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground This account's playground time is not limited. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 375,
+    "consoleErrors": []
+  },
+  {
+    "kind": "exempt",
+    "width": 768,
+    "routeRemainingSeconds": null,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground This account's playground time is not limited. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 768,
+    "consoleErrors": []
+  },
+  {
+    "kind": "exempt",
+    "width": 1440,
+    "routeRemainingSeconds": null,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground This account's playground time is not limited. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 1440,
+    "consoleErrors": []
+  },
+  {
+    "kind": "limited",
+    "width": 375,
+    "routeRemainingSeconds": 2100,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground You have 35 minutes of free playground time left, of 60 minutes. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 375,
+    "consoleErrors": []
+  },
+  {
+    "kind": "limited",
+    "width": 768,
+    "routeRemainingSeconds": 2100,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground You have 35 minutes of free playground time left, of 60 minutes. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 768,
+    "consoleErrors": []
+  },
+  {
+    "kind": "limited",
+    "width": 1440,
+    "routeRemainingSeconds": 2100,
+    "headings": [
+      "Dashboard",
+      "Playground",
+      "Recordings",
+      "API"
+    ],
+    "playground": "Playground You have 35 minutes of free playground time left, of 60 minutes. Counted when this page loaded. Open the playground",
+    "recordings": "Recordings New playground sessions are kept for 30 days and appear in Recordings a few minutes after they end. Open recordings Change history in Settings",
+    "openPlayground": "https://play.speechrelay.online",
+    "scrollWidth": 1440,
+    "consoleErrors": []
+  }
+]

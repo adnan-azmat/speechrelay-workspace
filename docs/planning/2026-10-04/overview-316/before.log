@@ -1,0 +1,119 @@
+[
+ {
+  "width": 375,
+  "state": "first",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:API access isn't open yet",
+   "H3:Keys"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375
+ },
+ {
+  "width": 375,
+  "state": "returning",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:API access isn't open yet",
+   "H3:Keys"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375,
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Recordings [ring]",
+   "A:Usage [ring]",
+   "A:Settings [ring]",
+   "A:Open the playground [ring]",
+   "A:Join the API waitlist [ring]",
+   "A:✓ Personal [ring]",
+   "A:✓ Default [ring]",
+   "A:View usage and quota [ring]",
+   "A:Join the API waitlist [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]"
+  ]
+ },
+ {
+  "width": 375,
+  "state": "history-off",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:API access isn't open yet",
+   "H3:Keys"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375
+ },
+ {
+  "width": 375,
+  "state": "exhausted",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:API access isn't open yet",
+   "H3:Keys"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375
+ },
+ {
+  "width": 375,
+  "state": "unknown",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:API access isn't open yet",
+   "H3:Keys"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375
+ },
+ {
+  "width": 375,
+  "state": "api-open",
+  "headings": [
+   "H1:Dashboard",
+   "H2:API keys",
+   "H3:Issue key",
+   "H3:Keys",
+   "H3:Build server"
+  ],
+  "filled": [
+   "✓ Personal",
+   "✓ Default",
+   "Issue key",
+   "Revoke Build server"
+  ],
+  "openPlaygroundTop": 260,
+  "scrollWidth": 375
+ }
+]

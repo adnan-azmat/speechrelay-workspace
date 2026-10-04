@@ -1,0 +1,100 @@
+[
+  {
+    "at": "2026-10-04T17:43:59.098Z",
+    "k": "view",
+    "v": "prepare"
+  },
+  {
+    "at": "2026-10-04T17:44:01.507Z",
+    "k": "accepted",
+    "v": {
+      "sessionId": "52829afd3c094e8599bae150ba0e60d5"
+    }
+  },
+  {
+    "at": "2026-10-04T17:44:19.515Z",
+    "k": "live",
+    "v": {
+      "view": "live",
+      "finish": 1
+    }
+  },
+  {
+    "at": "2026-10-04T17:44:31.818Z",
+    "k": "completed",
+    "v": {
+      "type": "session.completed",
+      "reason": "end_of_stream",
+      "finals": 2
+    }
+  },
+  {
+    "at": "2026-10-04T17:44:32.828Z",
+    "k": "result",
+    "v": {
+      "view": "result",
+      "focused": "Session complete",
+      "notes": "A copy is kept in your account. It appears in Recordings a few minutes after the session ends.",
+      "recordingsLink": "https://app.speechrelay.online/dashboard/sessions"
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:42.734Z",
+    "k": "row",
+    "v": {
+      "rowId": "recording-52829afd3c094e8599bae150ba0e60d5",
+      "hadSessionId": true,
+      "wasListedBefore": false
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:42.760Z",
+    "k": "listed",
+    "v": {
+      "found": 1,
+      "afterSeconds": 66,
+      "facts": "Audio 29 seconds Kept Transcript and audio Available until Nov 4, 2026, 1:44 AM"
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:44.348Z",
+    "k": "detail",
+    "v": {
+      "h1": "Recordings",
+      "keep": "Available until Nov 4, 2026, 1:44:01 AM GMT+8 (Asia/Singapore). Download what you want to keep before then.",
+      "turns": 7
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:45.081Z",
+    "k": "play-from",
+    "v": {
+      "label": "Play from 0:04, Speaker 1"
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:49.131Z",
+    "k": "playing",
+    "v": {
+      "paused": false,
+      "currentTime": 6.7,
+      "error": null
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:49.366Z",
+    "k": "download",
+    "v": {
+      "name": "52829afd3c094e8599bae150ba0e60d5.txt",
+      "failure": null
+    }
+  },
+  {
+    "at": "2026-10-04T17:45:52.411Z",
+    "k": "back",
+    "v": {
+      "marked": true,
+      "focusInRow": true
+    }
+  }
+]

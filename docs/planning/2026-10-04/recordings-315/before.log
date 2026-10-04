@@ -1,0 +1,152 @@
+[
+ {
+  "width": 375,
+  "view": "list",
+  "scrollWidth": 375,
+  "current": [
+   "Sessions"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]",
+   "A:Download audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:Oct 3, 2026, 3:30 PM [ring]"
+  ]
+ },
+ {
+  "width": 375,
+  "view": "detail",
+  "scrollWidth": 375,
+  "current": [],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "A:Back to session history [ring]",
+   "AUDIO:Session audio [ring]",
+   "AUDIO:Session audio",
+   "AUDIO:Session audio",
+   "DIV:Conversation [ring]"
+  ]
+ },
+ {
+  "width": 375,
+  "view": "back-link",
+  "url": "/dashboard/sessions",
+  "rowTop": null
+ },
+ {
+  "width": 768,
+  "view": "list",
+  "scrollWidth": 768,
+  "current": [
+   "Sessions"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]",
+   "A:Download audio [ring]",
+   "BUTTON:Delete session [ring]",
+   "A:Oct 3, 2026, 3:30 PM [ring]"
+  ]
+ },
+ {
+  "width": 768,
+  "view": "detail",
+  "scrollWidth": 768,
+  "current": [],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "BUTTON:Menu [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "A:Back to session history [ring]",
+   "AUDIO:Session audio [ring]",
+   "AUDIO:Session audio",
+   "AUDIO:Session audio",
+   "DIV:Conversation [ring]"
+  ]
+ },
+ {
+  "width": 768,
+  "view": "back-link",
+  "url": "/dashboard/sessions",
+  "rowTop": null
+ },
+ {
+  "width": 1440,
+  "view": "list",
+  "scrollWidth": 1440,
+  "current": [
+   "Sessions"
+  ],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Dashboard [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "BUTTON:Check again [ring]",
+   "A:Oct 4, 2026, 3:30 PM [ring]",
+   "A:Open transcript [ring]",
+   "A:Download transcript [ring]"
+  ]
+ },
+ {
+  "width": 1440,
+  "view": "detail",
+  "scrollWidth": 1440,
+  "current": [],
+  "tab": [
+   "A:Skip to main content [ring]",
+   "A:SpeechRelay [ring]",
+   "A:Pricing [ring]",
+   "A:Playground [ring]",
+   "A:Docs [ring]",
+   "A:Dashboard [ring]",
+   "A:Overview [ring]",
+   "A:Usage [ring]",
+   "A:Sessions [ring]",
+   "A:Settings [ring]",
+   "A:Back to session history [ring]",
+   "AUDIO:Session audio [ring]"
+  ]
+ },
+ {
+  "width": 1440,
+  "view": "back-link",
+  "url": "/dashboard/sessions",
+  "rowTop": null
+ }
+]
