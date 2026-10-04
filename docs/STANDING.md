@@ -16,35 +16,21 @@ When a fact here stops being true, change it or delete it.
   issuing `store_content`, creating or changing cloud resources, spending, or
   pushing unrelated or unreviewed work. (DECISIONS: "Pushing reviewed commits
   (owner, 2026-09-15, asked during #102)")
-- **The Actions billing block is over (2026-09-23).** The owner moved to
-  GitHub Pro. The batch the block left pending ran green on every repository's
-  new `main` HEAD, which contains every SHA pushed on local checks:
-  - speechrelay-control up to `92e801a`;
-  - speechrelay-play up to `1f37475`;
-  - dicon_serve up to `1950ced`.
-
-  CI is the
-  push evidence again; the local-receipt rules apply only if Actions is blocked
-  again. (DECISIONS: the two 2026-09-23 entries on Actions being blocked)
-  **Blocked again since about 2026-09-28 21:03Z** ("recent account payments
-  have failed or your spending limit needs to be increased"; jobs fail with
-  zero steps). Still blocked at the end of session 27 (2026-09-30). Unverified by CI
-  since then, each HEAD with a passing local receipt:
-  - speechrelay-control `2a6c2f7` … `630591f`, `93ee96d`, `56b5eac`, `30e6675`, `57f241a`,
-    `2f523af`, `1f7e6d9`, `9651bf7`;
-  - dicon_serve `3d0e2d9`, `40a0467`, `69c0ed4`, `b5f14e8`, `77406ff`, `5c03b5e`, `eeb1705`,
-    `c6ebf2b`, `52f2f4f`, `f3853b5`, `3cbd523`, `dbfe581`, `b0fab3e`, `9a7d633`, `1788a25`,
-    `7ffebf7`, `dd4f9bf`, `c3244ca`, `4601ee4`, `b2e74d6`, `b18437f`, `71a65bf`, `b9fb8b9`,
-    `661c619`, `8eb411d`, `699a696`;
-  - speechrelay-play `7eafd82`, `bab5dad`.
-
-  Once the owner clears billing, one run per repository on its `main` HEAD
-  covers them.
+- **Actions runs again (since 2026-10-04); CI is the push evidence.** Billing
+  blocked every job (zero steps) from about 2026-09-28 21:03Z until at least
+  2026-09-30. On 2026-10-04 runs started again and passed with every step on
+  each affected `main` HEAD, which contains every SHA pushed on local receipts
+  during the block: dicon_serve `e97863c`, speechrelay-control `7db82b3`, and
+  speechrelay-play `bab5dad` (its blocked run re-run once). If Actions blocks
+  again, push on passing local receipts, list the unverified SHAs here, and run
+  CI once per repository on its `main` HEAD when it clears. (DECISIONS: the two
+  2026-09-23 entries on Actions being blocked)
 - **Worker images while Actions is blocked (owner, 2026-09-29):** a session
   may run `scripts/acr_build.sh --push` from the host on a clean, pushed
   `main` commit, only after the fast tier, governance, hygiene and
   deploy-asset checks pass locally, and records the digest and build gates as
-  CI would. Once Actions runs again, CI is the only publisher. (DECISIONS:
+  CI would. Once Actions runs again, CI is the only publisher, which is the
+  case since 2026-10-04. (DECISIONS:
   "2026-09-29 — Images may be built from the host while Actions is blocked…")
 - **A push to a front end is a live publication.** `speechrelay-www`,
   `speechrelay-docs`, `speechrelay-play` and `speechrelay-control` (Vercel
