@@ -118,7 +118,7 @@ Made exact in play, it immediately showed `session.state` had never been covered
 `Intl.DateTimeFormat().resolvedOptions().timeZone` renders UTC in production,
 not the reader's zone, and hydrating a client-formatted value over it warns.
 Render the ISO string (or the `<time dateTime>` value) first, then let a small
-client island replace it after mount; both sides then agree on the first paint.
+client island replace it after mount; both sides then agree on the first paint. 2026-10-05 (#324): Usage's "As of" kept its own server-side formatter after every other time moved to `LocalTime`, so every reader saw the server's "UTC (UTC)". Grep for `resolvedOptions().timeZone` outside client components when touching dashboard times.
 
 **To see a signed-in dashboard locally, run a real Postgres from npm, not PGlite's socket server.**
 2026-09-18: `@electric-sql/pglite-socket` failed queries under `pg`'s pool even with one connection. `embedded-postgres` binaries in the scratchpad worked: `initdb`, then `pg_ctl` with `-c unix_socket_directories=''` (the scratchpad path exceeds the 107-byte socket limit), replay `drizzle/` SQL, insert a `sessions` row and set the `authjs.session-token` cookie in Playwright. Placeholder `AUTH_*` values only.

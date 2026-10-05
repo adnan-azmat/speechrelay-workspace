@@ -1,0 +1,8 @@
+2026-10-05T13:26:12.281Z usage-as-of {"timezoneId":"Asia/Singapore","text":"As of Oct 5, 2026, 9:26:10 PM GMT+8 (Asia/Singapore)."}
+2026-10-05T13:26:16.461Z usage-as-of {"timezoneId":"UTC","text":"As of Oct 5, 2026, 1:26:15 PM UTC."}
+2026-10-05T13:26:19.860Z recordings {"deleteRecording":24,"deleteSession":0}
+2026-10-05T13:26:20.182Z list-question {"prompt":"Delete this recording's audio and transcript? This cannot be undone.","focused":"Delete permanently"}
+2026-10-05T13:26:22.040Z list-escape {"focused":"Delete recording"}
+2026-10-05T13:26:24.176Z page-question {"prompt":"Delete this recording's audio and transcript? This cannot be undone.","focused":"Delete permanently"}
+2026-10-05T13:26:25.584Z page-escape {"focused":"Delete recording"}
+2026-10-05T13:26:26.507Z settings {"sentence":"Choose Delete account, then type DELETE to confirm."}

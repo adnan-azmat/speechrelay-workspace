@@ -560,7 +560,11 @@ When a fact here stops being true, change it or delete it.
   into one PR (#137). `play.speechrelay.online` lets crawlers index `/` only and
   has no sitemap (#145). (DECISIONS: "2026-09-17 — Dependency fixes push to
   `main`; the advisory audit runs weekly"; "2026-09-17 — The agent enables
-  Dependabot; the playground's landing page is indexable")
+  Dependabot; the playground's landing page is indexable") **One advisory is ignored (owner, 2026-10-05, #333):**
+  GHSA-vfj7-8cjw-p6xm (`braces` <=3.0.3, no fixed version, lint tooling
+  only) goes in each front end's `pnpm.auditConfig.ignoreGhsas` with its
+  reason, and comes out when a fix ships. Every other high or critical still
+  fails the audit. (DECISIONS: "2026-10-05 — Play's sign-in line…")
 - The playground learns who is signed in only from control's read-only
   `GET /api/playground/account` (display name and provider, never the email; no
   token, grant or attempt row). Sign-in goes through control's parameter-free
@@ -887,7 +891,17 @@ When a fact here stops being true, change it or delete it.
   after mount). The playground header carries Recordings for a signed-in
   visitor through the shared `AccountSignedIn` `links` (speechrelay-www
   `58f1745`, pinned in all four consumers). Walked live end to end on
-  2026-10-04.
+  2026-10-04 and audited again on 2026-10-05 (#323). Delete says "Delete
+  recording" and "this recording's audio", and its outcomes say recording
+  too (#325, speechrelay-control `b2c166a`). The API and route names keep
+  "session". Usage's "As of" is a `LocalTime`, and `localDateTime` names a
+  zone once ("UTC", not "UTC (UTC)"; #324, speechrelay-control `01ba42d`).
+- **Owner, 2026-10-05 (session 40), not built yet:** play's sign-in line
+  leaves the consent paragraph and shows only while nobody is signed in;
+  the rest of the paragraph stays word for word (#330). Play's example
+  shows the same three speakers as www, with the `playground` remap
+  dropped in the supplier (#331). (DECISIONS: "2026-10-05 — Play's sign-in
+  line leaves the consent paragraph…")
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
   operational by default (#182, status `0fba1fe`).
