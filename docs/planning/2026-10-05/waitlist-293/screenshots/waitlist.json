@@ -1,0 +1,245 @@
+[
+  {
+    "width": 375,
+    "postsWhileStalled": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "msFromFirst": 0
+      }
+    ],
+    "pending": {
+      "button": "Sending",
+      "ariaDisabled": "true",
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": null,
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "settledAfterMs": 14855,
+    "unknown": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "No answer came back, so your details may or may not be recorded. Submitting again is safe: it updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "retried": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "Your details are recorded. API access is opening gradually. Submitting again is safe and updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "invalid": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "waitlist-email",
+      "outline": "solid",
+      "message": {
+        "role": "alert",
+        "text": "Enter a valid email address."
+      },
+      "values": [
+        "Ada Fixture",
+        "not an address",
+        "Fixture Org"
+      ],
+      "emailInvalid": "true",
+      "horizontalScroll": false
+    },
+    "errors": []
+  },
+  {
+    "width": 768,
+    "postsWhileStalled": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "msFromFirst": 0
+      }
+    ],
+    "pending": {
+      "button": "Sending",
+      "ariaDisabled": "true",
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": null,
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "settledAfterMs": 14847,
+    "unknown": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "No answer came back, so your details may or may not be recorded. Submitting again is safe: it updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "retried": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "Your details are recorded. API access is opening gradually. Submitting again is safe and updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "invalid": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "waitlist-email",
+      "outline": "solid",
+      "message": {
+        "role": "alert",
+        "text": "Enter a valid email address."
+      },
+      "values": [
+        "Ada Fixture",
+        "not an address",
+        "Fixture Org"
+      ],
+      "emailInvalid": "true",
+      "horizontalScroll": false
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "postsWhileStalled": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "msFromFirst": 0
+      }
+    ],
+    "pending": {
+      "button": "Sending",
+      "ariaDisabled": "true",
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": null,
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "settledAfterMs": 14851,
+    "unknown": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "No answer came back, so your details may or may not be recorded. Submitting again is safe: it updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "retried": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "submit button",
+      "outline": "solid",
+      "message": {
+        "role": "status",
+        "text": "Your details are recorded. API access is opening gradually. Submitting again is safe and updates your details rather than adding a second entry."
+      },
+      "values": [
+        "Ada Fixture",
+        "ada@example.test",
+        "Fixture Org"
+      ],
+      "emailInvalid": null,
+      "horizontalScroll": false
+    },
+    "invalid": {
+      "button": "Join the waitlist",
+      "ariaDisabled": null,
+      "disabled": false,
+      "focused": "waitlist-email",
+      "outline": "solid",
+      "message": {
+        "role": "alert",
+        "text": "Enter a valid email address."
+      },
+      "values": [
+        "Ada Fixture",
+        "not an address",
+        "Fixture Org"
+      ],
+      "emailInvalid": "true",
+      "horizontalScroll": false
+    },
+    "errors": []
+  }
+]

@@ -329,7 +329,9 @@ When a fact here stops being true, change it or delete it.
   tokens. `--layout-page` is `var(--measure)` (68ch) on paper surfaces and
   `--layout-wide` (80rem) on the ink app surfaces, and the chrome and `main`
   both use it, so a page-level width or `font-size` outside the tokens is a
-  defect, not a local choice.
+  defect, not a local choice. The home page keeps the column too: its hero
+  stays a stack (owner, 2026-10-05, #304 closed; renders in workspace
+  `docs/planning/2026-10-05/home-304/`).
 - **The pill button is retired and the identity is complete** (#195, #152,
   #192; www `01fb69a`, re-pinned in all four consumers). `--radius-pill` and
   `--color-highlight` no longer exist. A control takes `--control-radius` and
@@ -430,7 +432,8 @@ When a fact here stops being true, change it or delete it.
   README, `compose.yaml` and the docker examples set `DICON_HEAT4_ARTIFACT` and
   one session per worker, and name `DICON_ASR_ENGINE=dicon` as the rollback;
   `tests/test_run_instructions.py` builds the real config from them. The
-  benchmark and smoke harnesses still need `DICON_ASR_ENGINE=dicon` (#318).
+  old-engine benchmark and smoke harnesses set `DICON_ASR_ENGINE=dicon`
+  themselves, checked by the same test (#318, dicon_serve `113ab09`).
 - Check receipts exist in all six repositories, in two deliberately different
   formats. (DECISIONS: "The check receipt now has a producer in all six
   repositories (#97, 2026-09-06)")
@@ -497,7 +500,11 @@ When a fact here stops being true, change it or delete it.
   organization (optional) into `api_access_waitlist`; the page promises no
   date, no position and no reply, and the owner reviews or exports the rows
   when access opens. (DECISIONS: "2026-09-22 — The waitlist collects name and
-  email, and migration 0014 is live (#155)")
+  email, and migration 0014 is live (#155)") **A submission is bounded (#293,
+  speechrelay-www `cccc409`):** 15 s for the request and the error body, one
+  in flight, the values kept; no answer is an `unknown` result in the info
+  tone ("may or may not be recorded… Submitting again is safe"), never a
+  failed signup, which rests on control's upsert on the email key.
 - `speechrelay-www/src/design/` is the one design system, vendored into the
   other four; copies are now pinned to a supplier commit with
   `scripts/vendor-pin.mjs` (`check`/`update --supplier ../speechrelay-www`,

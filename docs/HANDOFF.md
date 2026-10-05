@@ -1,9 +1,10 @@
 # Handoff
 
-Last updated: **2026-10-05** (UTC; session 35). The session delivered core
-#288 (content delete retries) and #289 (HEAT4 run instructions), and docs
-#317 (ledes render inline code; live after the owner's one-off CLI deploy).
-#263 waited for its date. Filed #318.
+Last updated: **2026-10-05** (UTC; session 36). The session delivered www
+#293 (bounded waitlist submission, live) and core #318 (old-engine harnesses
+name their engine). #304 closed with no layout change by the owner's choice.
+#263 waited for its date. The owner answered how #313's Analytics switch-on
+happens.
 
 ## Maintenance contract
 
@@ -18,63 +19,72 @@ All six product checkouts are clean on `main` and level with GitHub.
 
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
-| dicon_serve | `d21b50c` | fast tier 896 passed / 16 skipped, ruff, format, hygiene, governance 17/17, deploy assets 65; receipt written (governance `unknown` from the doctor's 10 s cap under load 19); CI green on `a2af735` and `06c7c87` |
+| dicon_serve | `96a9862` | fast tier 897 passed / 16 skipped, ruff, format, governance 17/17 (run directly), hygiene on `113ab09`; `96a9862` adds only the DECISIONS entry; receipt written (governance `unknown` from the doctor's 10 s cap under load 32); CI green on `113ab09` |
 | speechrelay-control | `d8bbcb4` | unchanged; CI green |
 | speechrelay-play | `d0c05a4` | unchanged; CI green |
-| speechrelay-www | `ea1b31e` | unchanged; CI green |
-| speechrelay-docs | `9a3dcf1` | vitest 209/209, lint, typecheck, format, build, check-bundle; receipt written; CI green; live (owner CLI deploy `dpl_EeSE8xSaycvhpzZki6H4KBwi8tFr`) |
+| speechrelay-www | `cccc409` | format, lint, typecheck, 254 tests, build, check-bundle; receipt written (5/5); CI green; Vercel production deployment created and `/waitlist` serves the new chunk |
+| speechrelay-docs | `9a3dcf1` | unchanged; CI green |
 | speechrelay-status | `21b711e` | unchanged |
 
 **What changed this session (each pushed)**
 
-- **#288 (dicon_serve `a2af735`, closed):** deletion still removes the
-  manifest first (control's sync-on-view reads a manifest as a whole
-  recording); a selected `content delete` now also removes leaves left with
-  no manifest at the selected `<tier>/<owner>/<session>`. A scan ignores them.
-  Security review run as a distinct pass, no finding.
-- **#289 (dicon_serve `06c7c87`, closed):** README, `compose.yaml`, the
-  docker examples and `docs/CONFIGURATION.md` start HEAT4 (one session per
-  worker) and name the `dicon` rollback; `tests/test_run_instructions.py`
-  builds the real config from them. The old-engine harnesses are #318.
-- **#317 (speechrelay-docs `9a3dcf1`, closed):** ledes go through
-  `rich()`; a test over every page refuses a backtick. Local evidence:
-  [lede-317](planning/2026-10-05/lede-317/README.md). **Vercel created no
-  deployment for this push**; the owner chose a one-off `vercel deploy
-  --prod` of it (DECISIONS 2026-10-05, dicon_serve `d21b50c`), which the
-  agent's permission layer refused; the owner ran it and `/streaming` was
-  verified live.
+- **#293 (speechrelay-www `cccc409`, closed):** the waitlist submission is
+  bounded at 15 s for the request and the error body, with one submission in
+  flight and the values kept. No answer gives an `unknown` result in the
+  info tone, never a failed signup. Fixture evidence (intercepted route, no
+  production signup): [waitlist-293](planning/2026-10-05/waitlist-293/README.md).
+- **#318 (dicon_serve `113ab09`, closed):** the three Python harnesses and
+  the smoke sbatch set `DICON_ASR_ENGINE=dicon` themselves;
+  `tests/test_run_instructions.py` builds each config. No benchmark ran.
+- **#304 (closed, not planned):** inside the 68ch paper column a
+  side-by-side hero squeezes the lanes from 308px to 130px; only a wider home
+  page helps. The owner chose to keep the stack (DECISIONS 2026-10-05, session
+  36). Renders: [home-304](planning/2026-10-05/home-304/README.md).
 - Nothing built or deployed to Azure; no fleet window, no live account
   session. Fleet image is still **cuy** (core `6d31920`, deployment
   `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: medium, four tasks, owner-free. After each front-end push, confirm
-Vercel created a deployment for the SHA (LESSONS, the Vercel entry).
+Size: big, four tasks, all for #313 except the date-gated #263. Read #313's
+body and the 2026-10-04 and 2026-10-05 DECISIONS entries; the privacy
+sentence is published verbatim and first. After each front-end push, confirm
+Vercel created a deployment for the SHA (LESSONS, the Vercel entry). Push
+each repository once per step.
 
-1. **#293 (P3, www): bound the waitlist submission.** Deadline on the fetch
-   and the error body, single flight, input kept, an unknown result never
-   reported as a failed signup. Fixture routes only, never a real signup.
-   Read www `AGENTS.md` and the `speechrelay-ui` skill; 375/768/1440 and
-   keyboard evidence.
-2. **#304 (P3, www): the recorded example beside the homepage introduction
-   on wide screens.** Same repository, push www once after both tasks if they
-   finish together. Before/after screenshots and zoom; reading order kept.
-3. **#318 (P3, core): old-engine harnesses set `DICON_ASR_ENGINE=dicon`.**
-   Model-free config test like `tests/test_run_instructions.py`; no benchmark
-   on the login node.
-4. **#263 (core, read-only): observe the blob-version cleanup — only on or
-   after 2026-10-07.** List the `content` container with versions, record
-   counts only, confirm no previous version of a blob deleted more than ten
-   days earlier remains. Before 2026-10-07, leave it blocked and say so.
+1. **#313 step 1 (www): publish the approved privacy sentence.** Verbatim
+   from #313 into "What we collect" in `src/lib/legal.ts`, with the effective
+   date updated. Legal and full-text tests; push; read `/privacy` live. No
+   analytics code in this push.
+2. **#313 step 2 (www, docs): page views on the two paper sites.** The
+   same-origin Vercel Analytics script with `beforeSend` dropping query
+   strings, the CSP limited to the same-origin script and beacon (hash as
+   #228 does), the "no analytics" rules in each `AGENTS.md`, and the
+   content-policy and header tests updated to allow only this path. Check
+   the bundle budget and screenshots. Then read the Hobby allowance and
+   enable Analytics in both projects through the Vercel CLI or API. If
+   refused, ask the owner in the session to click Enable (owner,
+   2026-10-05). Verify one page view per site in Vercel's view.
+3. **#313 step 3 (play, control): the app sites, with redaction.** The same
+   for play and control (`speechrelay-app`). Shorten
+   `/dashboard/sessions/<id>` and any other identifier path in `beforeSend`
+   with a unit test. Run the security reviewer in both repositories. Do one
+   live dashboard recording-page visit as the test login (`live-checks`)
+   whose recorded path is the shortened form. Then update STANDING's
+   "no third parties" facts and close #313.
+4. **#263 (core, read-only): observe the blob-version cleanup, only on or
+   after 2026-10-07.** List the `content` container with versions and record
+   counts only. Confirm that no previous version of a blob deleted more than
+   ten days earlier remains. Before 2026-10-07, leave it blocked and say so.
 
-**Safe alternate:** none ready besides #313 (cookieless statistics,
-owner-approved with its privacy sentence), which is big and cross-repo; give
-it a session of its own.
+**Safe alternate:** none ready. If #313 stalls on Vercel, finish its code
+and local evidence and leave the live acceptance blocked with the exact
+blocker on the issue.
 
 ## Pending owner questions
 
-No owner input needed for the next session.
+No owner input needed for the next session. The #313 switch-on answer is
+recorded (DECISIONS 2026-10-05, session 36).
 
 - Reminder every session: **#93 is parked** until the owner chooses the live
   traffic operating model. This session granted no exposure.

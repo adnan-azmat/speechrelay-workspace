@@ -1,0 +1,200 @@
+[
+ {
+  "name": "current",
+  "width": 768,
+  "intro": [
+   44,
+   137,
+   480,
+   391
+  ],
+  "replay": [
+   44,
+   560,
+   680,
+   298
+  ],
+  "laneWidths": [
+   632,
+   308,
+   308
+  ],
+  "scroll": false
+ },
+ {
+  "name": "current",
+  "width": 1024,
+  "intro": [
+   172,
+   129,
+   480,
+   391
+  ],
+  "replay": [
+   172,
+   552,
+   680,
+   298
+  ],
+  "laneWidths": [
+   632,
+   308,
+   308
+  ],
+  "scroll": false
+ },
+ {
+  "name": "current",
+  "width": 1440,
+  "intro": [
+   380,
+   129,
+   480,
+   391
+  ],
+  "replay": [
+   380,
+   552,
+   680,
+   298
+  ],
+  "laneWidths": [
+   632,
+   308,
+   308
+  ],
+  "scroll": false
+ },
+ {
+  "name": "inColumn",
+  "width": 768,
+  "intro": [
+   44,
+   137,
+   324,
+   548
+  ],
+  "replay": [
+   400,
+   137,
+   324,
+   399
+  ],
+  "laneWidths": [
+   276,
+   130,
+   130
+  ],
+  "scroll": false
+ },
+ {
+  "name": "inColumn",
+  "width": 1024,
+  "intro": [
+   172,
+   129,
+   324,
+   548
+  ],
+  "replay": [
+   528,
+   129,
+   324,
+   399
+  ],
+  "laneWidths": [
+   276,
+   130,
+   130
+  ],
+  "scroll": false
+ },
+ {
+  "name": "inColumn",
+  "width": 1440,
+  "intro": [
+   380,
+   129,
+   324,
+   548
+  ],
+  "replay": [
+   736,
+   129,
+   324,
+   399
+  ],
+  "laneWidths": [
+   276,
+   130,
+   130
+  ],
+  "scroll": false
+ },
+ {
+  "name": "wideHome",
+  "width": 768,
+  "intro": [
+   44,
+   137,
+   480,
+   391
+  ],
+  "replay": [
+   44,
+   560,
+   680,
+   298
+  ],
+  "laneWidths": [
+   632,
+   308,
+   308
+  ],
+  "scroll": false
+ },
+ {
+  "name": "wideHome",
+  "width": 1024,
+  "intro": [
+   16,
+   129,
+   387,
+   442
+  ],
+  "replay": [
+   467,
+   201,
+   541,
+   298
+  ],
+  "laneWidths": [
+   493,
+   239,
+   239
+  ],
+  "scroll": false
+ },
+ {
+  "name": "wideHome",
+  "width": 1440,
+  "intro": [
+   80,
+   129,
+   480,
+   391
+  ],
+  "replay": [
+   651,
+   175,
+   709,
+   298
+  ],
+  "laneWidths": [
+   661,
+   323,
+   323
+  ],
+  "scroll": false
+ }
+]
