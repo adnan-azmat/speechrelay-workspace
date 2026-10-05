@@ -839,7 +839,10 @@ When a fact here stops being true, change it or delete it.
   of late reads (#291, #292, control `b788df5`). The first list is
   server-rendered, so a client stall can only hit Check again or Load
   older; a held Check again ended at 20.03 s live, list and focus kept
-  (#320). Do not reintroduce a pool
+  (#320). A failed press says its one sentence ("Could not refresh session
+  history. Showing the last loaded list.") in the status, with no repeating
+  alert; an expired sign-in is left to the alert and its link (#322,
+  speechrelay-control `e0211aa`, seen live). Do not reintroduce a pool
   per call or an unbounded deletion helper.
 - **Dashboard downloads ask before they navigate (#299, control `46c5d5e`).**
   Every transcript and audio download link in the dashboard is
@@ -863,7 +866,9 @@ When a fact here stops being true, change it or delete it.
   HEAT4 engine never sends an open word** (`open_word: ""`,
   `dicon_serve/service/heat_engine.py:286`; 0 of 903 live partials), so
   #295's path runs only on the `dicon` rollback and its evidence is
-  fixtures; the legend that promises slanted words is #321.
+  fixtures. The legend that explains slanted words appears only once an
+  open word has been shown in the session, so HEAT4 never shows it (#321,
+  speechrelay-play `9ee80ed`).
 - **The playground is three views of one session (#314, play `355f81e`).**
   Prepare (idle, startup, refusals with no words), Live (streaming,
   finishing) and Result (done, unconfirmed, or any ending with words), set

@@ -1,0 +1,6 @@
+2026-10-05T08:32:56.218Z loaded {"rows":24}
+2026-10-05T08:32:56.243Z held {}
+2026-10-05T08:33:16.755Z press-1-held {"status":"Could not refresh session history. Showing the last loaded list.","alert":"","occurrences":1,"focused":"Check again","rows":24}
+2026-10-05T08:33:17.192Z console-error "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+2026-10-05T08:33:17.217Z press-2-503 {"status":"Could not refresh session history. Showing the last loaded list.","alert":"","occurrences":1,"focused":"Check again","rows":24}
+2026-10-05T08:33:19.532Z press-3-through {"status":"Session history checked.","alert":"","occurrences":0,"focused":"Check again","rows":24}

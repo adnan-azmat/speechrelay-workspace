@@ -1,11 +1,10 @@
 # Handoff
 
-Last updated: **2026-10-05** (UTC; session 38). #319 cleared play's lint
-warning without changing teardown (live on `0b65617`), and #320 turned the
-fixture-only fixes into live evidence in one 22-minute fleet window: six of
-seven items live, the returning open word not reproducible on HEAT4 (filed
-#321). #263 still waits for its date. The owner kept #280 parked and chose a
-short next session of three small tasks.
+Last updated: **2026-10-05** (UTC; session 39). #321 hid play's open-word
+legend until an open word appears (HEAT4 never sends one), and #322 made a
+failed Check again say its failure once, verified live. #263 still waits for
+its date. The owner chose an audit of the signed-in journey next (#323) and
+kept #93 parked.
 
 ## Maintenance contract
 
@@ -20,63 +19,61 @@ All six product checkouts are clean on `main` and level with GitHub.
 
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
-| dicon_serve | `c5455d8` | adds only the DECISIONS entry; receipt written (governance and hygiene pass); CI green |
-| speechrelay-control | `d9ec540` | unchanged this session; CI green |
-| speechrelay-play | `0b65617` | format, lint (no problems), typecheck, 328 tests, build, check-bundle, 80/80 Chromium e2e; receipt written (5/5); CI green; Vercel production deployment created and live |
+| dicon_serve | `2a07779` | adds only the DECISIONS entry; receipt written (governance and hygiene pass) |
+| speechrelay-control | `e0211aa` | format, lint, typecheck, 604 tests, build; receipt written (5/5); CI green; Vercel production deployment live |
+| speechrelay-play | `9ee80ed` | format, lint, typecheck, 328 tests, build, check-bundle, 80/80 Chromium e2e; receipt written (5/5); CI green; Vercel production deployment live |
 | speechrelay-www | `19579dd` | unchanged; CI green |
 | speechrelay-docs | `5f3dd9d` | unchanged; CI green |
 | speechrelay-status | `21b711e` | unchanged (not deployed) |
 
 **What changed this session (each pushed)**
 
-- **#319 (closed):** speechrelay-play `0b65617` holds the first render's
-  `cancelStartup` in `useState` and lists it as the unmount effect's
-  dependency; a new e2e (`keeps the socket and microphone open while a
-  session re-renders`) failed first against the naive `[cancelStartup]` fix.
-  Screens and keyboard: [hooks-319](planning/2026-10-05/hooks-319/).
-- **#320 (closed):** one window, 05:32:29Z–05:54:19Z (about 0.36 h, roughly
-  $0.25), image `cuy`, capacity back to 0, closed probe pass. Live: Stop and
-  export, the 30 s Finish timeout, a stalled Check again (held in the
-  browser, 20.03 s), a paused window past 1500 words, history Off (limited
-  user, setting restored to 30 days), an empty Recordings list. Not
-  reproducible live: a returning speaker's open word, because HEAT4 never
-  sends one. Evidence:
-  [live-evidence-320](planning/2026-10-05/live-evidence-320/README.md).
-- Filed #321 (play legend promises open words HEAT4 never shows) and #322
-  (control states a failed Check again twice).
-- Owner answers recorded (DECISIONS 2026-10-05, session 38): #280 stays
-  parked; next session is #321, #322, #263.
-- Nothing built or deployed to Azure. Fleet image is still **cuy** (core
-  `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45).
+- **#321 (closed):** speechrelay-play `9ee80ed` shows the legend for
+  slanted words only once an open word has been shown in the session (kept
+  in the `stream` state, no new hook); HEAT4 sends none, so it never shows
+  there. Fixture evidence, screens and keyboard:
+  [legend-321](planning/2026-10-05/legend-321/README.md).
+- **#322 (closed):** speechrelay-control `e0211aa` puts a failed Check
+  again's one sentence in the status and drops the repeating alert; an
+  expired sign-in is left to the alert. Seen live as the exempt test user
+  (failures made in the browser only):
+  [history-322](planning/2026-10-05/history-322/README.md).
+- Filed #323 (the signed-in journey audit) on the owner's choice.
+- Owner answers recorded (DECISIONS 2026-10-05, session 39).
+- No fleet window, nothing built or deployed to Azure. Fleet image is still
+  **cuy** (core `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: small, three tasks (the owner accepted fewer than five because nothing
-else is ready). After each front-end push, confirm Vercel created a
-deployment for the SHA (LESSONS, the Vercel entry). Push each repository once
-per task.
+Size: three tasks; the audit is medium work. After each front-end push,
+confirm Vercel created a deployment for the SHA (LESSONS, the Vercel entry).
+Push each repository once per task.
 
-1. **#321 (play): show the open-word legend only when an open word has been
-   shown.** HEAT4 sends none, so the legend must not appear on the served
-   engine; the `dicon` rollback keeps it. Test both cases; lint, tests, build,
-   e2e, 375/768/1440 screenshots and keyboard.
-2. **#322 (control): one failure sentence for a failed Check again**, keeping
-   "Showing the last loaded list." and announcing the outcome once; focus
-   stays on Check again. Test, checks, screenshots and keyboard.
+1. **#323: audit the signed-in journey on production.** As both test-login
+   users (`live-checks` skill), at 375/768/1440 px with keyboard: www →
+   play sign-in → Prepare → control Overview, Recordings, a recording's
+   page, Usage, Settings, and the shared chrome. Check each finding against
+   HEAD, file each real one as its own issue, and keep the evidence under
+   `docs/planning/<date>/journey-audit/`. No fleet window unless a finding
+   needs one (standing fleet rule).
+2. **Fix the two or three smallest findings from #323** under their own
+   issues, with tests, checks, screenshots and keyboard. Brand, legal,
+   storage/access and exposure findings go to the owner instead.
 3. **#263 (core, read-only): observe the blob-version cleanup, only on or
    after 2026-10-07.** List the `content` container with versions and record
    counts only. Confirm no previous version of a blob deleted more than ten
    days earlier remains. Before 2026-10-07, leave it blocked and say so.
 
-**Safe alternate:** if the date has not come, finish #321 and #322 and leave
-#263 blocked on the date.
+**Safe alternate:** if the date has not come, do #323 and its fixes and
+leave #263 blocked on the date.
 
 ## Pending owner questions
 
 No owner input needed for the next session.
 
 - Reminder every session: **#93 is parked** until the owner chooses the live
-  traffic operating model. This session granted no exposure.
+  traffic operating model (kept parked again in session 39). This session
+  granted no exposure.
 - Payments and the merchant of record (#71) stay decided-later.
 - #280 is parked by the owner (no quality claim planned); ask about its
   margin only if a quality claim is wanted.
@@ -95,7 +92,7 @@ No owner input needed for the next session.
   team, after which collection pauses. Nobody watches the count yet.
 - The limited test user's history setting is back at 30 days (2592000) after
   #320; its allowance read 1800 s remaining afterwards (a 300 s grant
-  reserved until reconciled).
+  reserved until reconciled). Session 39 used only the exempt user.
 - Untracked September 28 efficiency and September 30 ingress/idle artifacts
   predate these audits and stay unstaged. `planning/2026-10-04/usage-305/screenshots/`
   is a superseded first capture; it stays unstaged and can be deleted by
@@ -112,6 +109,7 @@ No owner input needed for the next session.
   #305–#312.
 - [Live evidence pass](planning/2026-10-05/live-evidence-320/README.md):
   #320, the live state of fixes accepted on fixtures.
+- Signed-in journey audit: #323 (next session).
 - [Structural UI delivery](planning/2026-10-04/structural-ui/README.md):
   #314–#316, delivered in session 33.
 - [Earlier product audit](PRODUCT_AUDIT_2026-09-22.md),
