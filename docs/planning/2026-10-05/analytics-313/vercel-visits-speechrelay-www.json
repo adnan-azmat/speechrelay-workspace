@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "query": {
+    "since": "2026-10-05T00:00:00.000Z",
+    "until": "2026-10-06T01:00:00.000Z",
+    "groupBy": [
+      "requestPath",
+      "country"
+    ],
+    "limit": 10
+  },
+  "data": [
+    {
+      "requestPath": "/privacy",
+      "country": "SG",
+      "visitors": 1,
+      "pageviews": 1
+    }
+  ]
+}

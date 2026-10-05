@@ -1,0 +1,122 @@
+[
+  {
+    "url": "https://play.speechrelay.online/",
+    "width": 375,
+    "status": 200,
+    "screenshot": "play_-375.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [
+      "https://app.speechrelay.online/api/playground/account",
+      "https://app.speechrelay.online/api/playground/status",
+      "https://app.speechrelay.online/api/playground/attempts"
+    ],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://play.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://play.speechrelay.online/",
+    "width": 768,
+    "status": 200,
+    "screenshot": "play_-768.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [
+      "https://app.speechrelay.online/api/playground/account",
+      "https://app.speechrelay.online/api/playground/status",
+      "https://app.speechrelay.online/api/playground/attempts"
+    ],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://play.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://play.speechrelay.online/",
+    "width": 1440,
+    "status": 200,
+    "screenshot": "play_-1440.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [
+      "https://app.speechrelay.online/api/playground/account",
+      "https://app.speechrelay.online/api/playground/status",
+      "https://app.speechrelay.online/api/playground/attempts"
+    ],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://play.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://app.speechrelay.online/signin",
+    "width": 375,
+    "status": 200,
+    "screenshot": "app_signin-375.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://app.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://app.speechrelay.online/signin",
+    "width": 768,
+    "status": 200,
+    "screenshot": "app_signin-768.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://app.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://app.speechrelay.online/signin",
+    "width": 1440,
+    "status": 200,
+    "screenshot": "app_signin-1440.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://app.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  }
+]

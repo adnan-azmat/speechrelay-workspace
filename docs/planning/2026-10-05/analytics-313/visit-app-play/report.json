@@ -1,0 +1,46 @@
+[
+  {
+    "name": "app-session",
+    "status": 200,
+    "finalPath": "/dashboard/sessions/<id>",
+    "heading": "Recording",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "path": "/_vercel/insights/script.js",
+        "body": null
+      },
+      {
+        "method": "POST",
+        "path": "/_vercel/insights/view",
+        "body": "{\"o\":\"https://app.speechrelay.online/dashboard/sessions/[sessionId]\",\"sv\":\"0.1.3\",\"ts\":1791175750528,\"r\":\"\"}"
+      }
+    ]
+  },
+  {
+    "name": "play",
+    "status": 200,
+    "finalPath": "/",
+    "heading": "Hear the conversation take shape.",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [
+      "https://app.speechrelay.online"
+    ],
+    "insights": [
+      {
+        "method": "GET",
+        "path": "/_vercel/insights/script.js",
+        "body": null
+      },
+      {
+        "method": "POST",
+        "path": "/_vercel/insights/view",
+        "body": "{\"o\":\"https://play.speechrelay.online/\",\"sv\":\"0.1.3\",\"ts\":1791175757327,\"r\":\"\"}"
+      }
+    ]
+  }
+]

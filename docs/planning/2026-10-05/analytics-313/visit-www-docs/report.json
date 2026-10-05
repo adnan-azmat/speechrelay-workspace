@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://www.speechrelay.online/privacy?utm_source=probe#what-we-collect",
+    "width": 1440,
+    "status": 200,
+    "screenshot": "www_privacy-1440.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://www.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      },
+      {
+        "method": "POST",
+        "url": "https://www.speechrelay.online/_vercel/insights/view",
+        "body": "{\"o\":\"https://www.speechrelay.online/privacy\",\"sv\":\"0.1.3\",\"ts\":1791175451559,\"r\":\"\"}"
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  },
+  {
+    "url": "https://docs.speechrelay.online/",
+    "width": 1440,
+    "status": 200,
+    "screenshot": "docs_-1440.png",
+    "csp": [],
+    "errors": [],
+    "offOrigin": [],
+    "insights": [
+      {
+        "method": "GET",
+        "url": "https://docs.speechrelay.online/_vercel/insights/script.js",
+        "body": null
+      },
+      {
+        "method": "POST",
+        "url": "https://docs.speechrelay.online/_vercel/insights/view",
+        "body": "{\"o\":\"https://docs.speechrelay.online/\",\"sv\":\"0.1.3\",\"ts\":1791175457024,\"r\":\"\"}"
+      }
+    ],
+    "cookies": [],
+    "localStorage": []
+  }
+]

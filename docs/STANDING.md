@@ -587,11 +587,22 @@ When a fact here stops being true, change it or delete it.
   (owner, 2026-10-04, #313).** Vercel Web Analytics only: first-party
   `/_vercel/insights/*`, no cookies, page views only, identifier paths
   shortened and query strings dropped, on the current Hobby plan. The
-  approved Privacy Policy sentence is published on www before it is switched
-  on. Every other analytics, tracker, third-party script or off-origin call
-  stays forbidden; until #313 lands the sites' "no analytics" rules stand.
-  (DECISIONS: "2026-10-04 — Cookieless visitor statistics on all four
-  sites…")
+  approved Privacy Policy sentence is live on www (`acbda6f`). **Live since
+  2026-10-05 (#313, session 37)** on all four projects: the shared
+  `src/design/site-analytics.tsx` loads `/_vercel/insights/script.js` from the
+  page's origin and its `beforeSend` keeps page views only, drops query
+  strings and fragments, and shortens control's `src/lib/analytics.ts`
+  routes (`/dashboard/sessions/[sessionId]`); a test fails if a dynamic page
+  route is missing there. Do not switch to `@vercel/analytics` (its dev
+  script is off-origin and its route field bypasses `beforeSend`). The CSP
+  needed no change. Vercel adds the routes only at the first deployment after
+  enabling, and the production script sends nothing from a headless or
+  webdriver browser. Read page views with `vercel api
+  "/v1/query/web-analytics/visits/aggregate?projectId=…&teamId=…&by=requestPath&since=…"`.
+  Every other analytics, tracker, third-party script, custom event or
+  off-origin call stays forbidden; each site's content-policy (control:
+  analytics) test refuses another script. (DECISIONS: "2026-10-04 —
+  Cookieless visitor statistics on all four sites…")
 - A worker refusal that is not about capacity (`forbidden`, `validation`,
   `internal`) says the session did not start and nothing was recorded, and
   offers Try again only when the frame is `retryable` (#241, play `b1c86a2`).
