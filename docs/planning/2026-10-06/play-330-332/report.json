@@ -1,0 +1,162 @@
+[
+ {
+  "name": "home-signed-in-375",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 375,
+  "stops": []
+ },
+ {
+  "name": "home-signed-in-768",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 768,
+  "stops": []
+ },
+ {
+  "name": "home-signed-in-1440",
+  "accountCalls": 1,
+  "header": "Ada Recordings Dashboard Sign out",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 1440,
+  "stops": [
+   "a:Skip to main content [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]",
+   "a:Docs [ring]",
+   "a:Recordings [ring]",
+   "a:Dashboard [ring]",
+   "a:Sign out [ring]",
+   "button:Start microphone [ring]",
+   "button:Turn sound on [ring]",
+   "button:Pause example [ring]",
+   "button:Replay example [ring]"
+  ]
+ },
+ {
+  "name": "404-signed-in-375",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 375,
+  "stops": []
+ },
+ {
+  "name": "404-signed-in-768",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 768,
+  "stops": []
+ },
+ {
+  "name": "404-signed-in-1440",
+  "accountCalls": 1,
+  "header": "Ada Recordings Dashboard Sign out",
+  "footer": "Dashboard",
+  "signInLine": 0,
+  "scrollWidth": 1440,
+  "stops": [
+   "a:Skip to main content [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]",
+   "a:Docs [ring]",
+   "a:Recordings [ring]",
+   "a:Dashboard [ring]",
+   "a:Sign out [ring]",
+   "a:Back to the playground [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]"
+  ]
+ },
+ {
+  "name": "home-signed-out-375",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Sign in",
+  "signInLine": 1,
+  "scrollWidth": 375,
+  "stops": []
+ },
+ {
+  "name": "home-signed-out-768",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Sign in",
+  "signInLine": 1,
+  "scrollWidth": 768,
+  "stops": []
+ },
+ {
+  "name": "home-signed-out-1440",
+  "accountCalls": 1,
+  "header": "Sign in",
+  "footer": "Sign in",
+  "signInLine": 1,
+  "scrollWidth": 1440,
+  "stops": [
+   "a:Skip to main content [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]",
+   "a:Docs [ring]",
+   "a:Sign in [ring]",
+   "a:Sign in with Google or GitHub [ring]",
+   "button:Turn sound on [ring]",
+   "button:Pause example [ring]",
+   "button:Replay example [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]"
+  ]
+ },
+ {
+  "name": "404-signed-out-375",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Sign in",
+  "signInLine": 0,
+  "scrollWidth": 375,
+  "stops": []
+ },
+ {
+  "name": "404-signed-out-768",
+  "accountCalls": 1,
+  "header": "",
+  "footer": "Sign in",
+  "signInLine": 0,
+  "scrollWidth": 768,
+  "stops": []
+ },
+ {
+  "name": "404-signed-out-1440",
+  "accountCalls": 1,
+  "header": "Sign in",
+  "footer": "Sign in",
+  "signInLine": 0,
+  "scrollWidth": 1440,
+  "stops": [
+   "a:Skip to main content [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]",
+   "a:Docs [ring]",
+   "a:Sign in [ring]",
+   "a:Back to the playground [ring]",
+   "a:SpeechRelay [ring]",
+   "a:Pricing [ring]",
+   "a:Playground [ring]",
+   "a:Docs [ring]",
+   "a:Sign in [ring]"
+  ]
+ }
+]

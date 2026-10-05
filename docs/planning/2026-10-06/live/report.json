@@ -1,0 +1,296 @@
+[
+ {
+  "name": "play-home-signed-out-375",
+  "who": "signed-out",
+  "width": 375,
+  "signInLine": 1,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 375,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-404-signed-out-375",
+  "who": "signed-out",
+  "width": 375,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 375,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-home-signed-out-768",
+  "who": "signed-out",
+  "width": 768,
+  "signInLine": 1,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 768,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-404-signed-out-768",
+  "who": "signed-out",
+  "width": 768,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 768,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-home-signed-out-1440",
+  "who": "signed-out",
+  "width": 1440,
+  "signInLine": 1,
+  "header": "Sign in",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 1440
+ },
+ {
+  "name": "play-404-signed-out-1440",
+  "who": "signed-out",
+  "width": 1440,
+  "signInLine": 0,
+  "header": "Sign in",
+  "footer": "Sign in",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 1440
+ },
+ {
+  "name": "play-home-exempt-375",
+  "who": "exempt",
+  "width": 375,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Dashboard",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 375,
+  "headerMenu": "Test user Recordings Dashboard Sign out",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-404-exempt-375",
+  "who": "exempt",
+  "width": 375,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Dashboard",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 375,
+  "headerMenu": "Test user Recordings Dashboard Sign out",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-home-exempt-768",
+  "who": "exempt",
+  "width": 768,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Dashboard",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 768,
+  "headerMenu": "Test user Recordings Dashboard Sign out",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-404-exempt-768",
+  "who": "exempt",
+  "width": 768,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Dashboard",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 768,
+  "headerMenu": "Test user Recordings Dashboard Sign out",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "play-home-exempt-1440",
+  "who": "exempt",
+  "width": 1440,
+  "signInLine": 0,
+  "header": "Test user Recordings Dashboard Sign out",
+  "footer": "Dashboard",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 1,
+  "scrollWidth": 1440
+ },
+ {
+  "name": "play-404-exempt-1440",
+  "who": "exempt",
+  "width": 1440,
+  "signInLine": 0,
+  "header": "Test user Recordings Dashboard Sign out",
+  "footer": "Dashboard",
+  "speakers": [],
+  "audioSrc": [],
+  "audio": [],
+  "accountRequests": 1,
+  "scrollWidth": 1440
+ },
+ {
+  "name": "www-home-375",
+  "who": "signed-out",
+  "width": 375,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 0,
+  "scrollWidth": 375,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "www-home-768",
+  "who": "signed-out",
+  "width": 768,
+  "signInLine": 0,
+  "header": "",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 0,
+  "scrollWidth": 768,
+  "headerMenu": "Sign in",
+  "focusAfterEscape": "Menu"
+ },
+ {
+  "name": "www-home-1440",
+  "who": "signed-out",
+  "width": 1440,
+  "signInLine": 0,
+  "header": "Sign in",
+  "footer": "Sign in",
+  "speakers": [
+   "question=mara",
+   "cafe=jon",
+   "river=noor"
+  ],
+  "audioSrc": [
+   "/audio/conversation-cafe.mp3"
+  ],
+  "audio": [
+   "/audio/conversation-cafe.mp3 206"
+  ],
+  "accountRequests": 0,
+  "scrollWidth": 1440
+ },
+ {
+  "audioFiles": {
+   "https://play.speechrelay.online": "200 59804 7d4890868f55c53a",
+   "https://www.speechrelay.online": "200 59804 7d4890868f55c53a",
+   "oldPlaygroundAsset": 404
+  }
+ }
+]

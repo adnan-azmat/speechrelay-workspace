@@ -1,13 +1,11 @@
 # Handoff
 
-Last updated: **2026-10-05** (UTC; session 40). #323 walked the signed-in
-journey on production and filed #324–#332. The three smallest findings
-(#324, #325, #326) are fixed and verified live. The weekly Dependency
-audit went red in all five front ends on a critical Next.js advisory that
-does not reach our code (#333, next session's first task). The owner approved moving
-play's sign-in line out of the consent paragraph (#330) and showing three
-speakers in play's example (#331), and the audit ignoring one lint-only
-advisory that has no fix (#333). #263 still waits for its date.
+Last updated: **2026-10-06** (session 41). All four handoff tasks that could
+run are closed and live: #333 (Next 16.3.6, the advisory fixes and the one
+owner-approved ignore; the Dependency audit is green in all five front
+ends), #330 (play's sign-in line), #332 (play's 404 header) and #331 (one
+three-speaker example on www and play). #263 waits for 2026-10-07. Next
+session: the three control findings #327–#329, then #263.
 
 ## Maintenance contract
 
@@ -22,85 +20,83 @@ All six product checkouts are clean on `main` and level with GitHub.
 
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
-| dicon_serve | `b202226` | adds only two DECISIONS commits (`d203d30`, `b202226`); receipt written (governance and hygiene pass; runs at the 10 s cap under load first recorded governance `unknown`, then passed on a rerun) |
-| speechrelay-control | `ec93794` | format, lint, typecheck, 605 tests, build before the push; CI green with every step; Vercel production deployment live. The receipt records `test: fail`: twice at load 31–34, `tests/integration.test.ts` (untouched) hit its 5 s limit, and alone with a 60 s budget it passes 16/16. CI is authoritative (STANDING). The weekly Dependency audit failed (#333) |
-| speechrelay-play | `9ee80ed` | unchanged; CI green; the weekly Dependency audit failed (#333) |
-| speechrelay-www | `19579dd` | unchanged; CI green; the weekly Dependency audit failed (#333) |
-| speechrelay-docs | `5f3dd9d` | unchanged; CI green; the weekly Dependency audit failed (#333) |
-| speechrelay-status | `21b711e` | unchanged (not deployed); the weekly Dependency audit failed (#333) |
+| dicon_serve | `b202226` | unchanged this session; receipt from session 40; CI green |
+| speechrelay-www | `5a1a19e` | format, lint, typecheck, test, build, check-bundle; CI green; Vercel production deployment success; receipt written, all checks pass |
+| speechrelay-docs | `0878818` | the same checks; CI green; deployment success; receipt written, all checks pass |
+| speechrelay-play | `31bed19` | the same checks and e2e 82/82; CI green; deployment success; receipt written, all checks pass |
+| speechrelay-control | `813e064` | the same checks; `tests/integration.test.ts` (untouched) timed out at 5 s under load and passed 16/16 alone with a 60 s budget; CI green with every step; deployment success; the receipt records `test: fail`, written at load 27; CI is authoritative (STANDING) |
+| speechrelay-status | `dfac649` | the same checks (it has no `check-bundle`); CI green; not deployed; receipt written, all checks pass |
 
 **What changed this session (each pushed)**
 
-- **#323 (closed):** the audit on production, signed out and as both
-  test-login users, at 375/768/1440 with keyboard, no fleet window:
-  [journey-audit](planning/2026-10-05/journey-audit/README.md). No sideways
-  scroll anywhere, the Menu and Delete focus behaved correctly, and every Tab
-  stop drew a ring. Nine findings filed.
-- **#324, #325, #326 (closed):** speechrelay-control `01ba42d` shows
-  Usage's "As of" time in the reader's zone and names the zone once.
-  speechrelay-control `b2c166a` says "Delete recording" and "this
-  recording's audio" (the API is unchanged), and speechrelay-control
-  `ec93794` lower-cases "then type DELETE". Seen live:
-  [fixes](planning/2026-10-05/journey-audit/fixes/README.md).
-- Owner answers recorded (DECISIONS 2026-10-05, session 40).
-- No fleet window, nothing built or deployed to Azure. Fleet image is still
-  **cuy** (core `6d31920`, deployment `sr278-cuy`; AZURE_VALIDATION §45).
+- **#333 (closed):** `next` and `eslint-config-next` 16.3.6, `brace-expansion`
+  overrides, and GHSA-vfj7-8cjw-p6xm in `pnpm.auditConfig.ignoreGhsas` with
+  its reason in `audit.yml`. Dependency audit and CI green on every SHA;
+  four deployments success. Commits:
+  - speechrelay-www `835b616`
+  - speechrelay-docs `6c2be36`
+  - speechrelay-play `cb85215`
+  - speechrelay-control `22df432`
+  - speechrelay-status `a95462c`
+- **#330, #332 (closed):** speechrelay-play `b6c05db` (the sign-in line is
+  its own line, hidden when signed in) and `a39dd9b` (the 404 page makes
+  the account read). Seen live signed out and as the exempt user at
+  375/768/1440: [evidence](planning/2026-10-06/README.md).
+- **#331 (closed):** speechrelay-www `5a1a19e` removes the replay's
+  playground variant (it also played a two-voice recording); one recording,
+  `conversation-cafe.mp3`. Live: both sites show Mara, Jon and Noor, serve
+  identical audio, and the replay's turns follow it identically. Re-pinned
+  once in:
+  - speechrelay-play `31bed19`
+  - speechrelay-docs `0878818`
+  - speechrelay-control `813e064`
+  - speechrelay-status `dfac649`
+- No owner answers this session; no fleet window, nothing built or deployed
+  to Azure. Fleet image is still **cuy** (core `6d31920`, deployment
+  `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: five tasks. #333 comes first because it is a security update; the
-other four concern the playground page. After each front-end push, confirm
-that Vercel created a deployment for the SHA (LESSONS, the Vercel entry).
-Push each repository once per task. Tasks 2–4 follow the `speechrelay-ui`
-skill: screenshots at 375/768/1440 and keyboard evidence.
+Size: four tasks (medium). #327, #328 and #329 are speechrelay-control
+dashboard work on the overview, Settings, Recordings and Usage pages, so
+take them together and push control once per task. Each follows the
+`speechrelay-ui` skill: screenshots at 375/768/1440 and keyboard evidence,
+checked live as the test-login users with the `live-checks` skill. After
+each push, confirm the Vercel deployment for the SHA (LESSONS, the Vercel
+entry).
 
-1. **#333 (all five front ends, P1): Next 16.3.6 and the advisory fixes.**
-   The weekly Dependency audit went red on `main` in all five on
-   2026-10-05. The critical next/og RCE (GHSA-vcvr-r3jv-pc5j) does not
-   reach our code (no `ImageResponse`; the share cards are static PNG
-   files), but it is the deployed framework. Pin `next` and
-   `eslint-config-next` to 16.3.6, override `brace-expansion` to its patched
-   lines, and add only GHSA-vfj7-8cjw-p6xm (`braces`, no fix, lint tooling
-   only) to `pnpm.auditConfig.ignoreGhsas` with its reason (owner,
-   DECISIONS 2026-10-05). Run every check. Push www, docs, play and control
-   (each push deploys) and status. Confirm each deployment and a green
-   audit.
-2. **#330 (play): move "Sign in with Google or GitHub to start." out of the
-   consent paragraph** (owner, DECISIONS 2026-10-05). Show it only while
-   nobody is signed in, including the signed-out server render before Start
-   (#129). The rest of the paragraph stays word for word. Update
-   `tests/content-policy.test.tsx` to the new structure. Check it live as
-   the exempt user and signed out.
-3. **#332 (play): fill the 404 page's header account slot.** Start the one
-   account read the playground uses through the existing store, so the
-   header and footer agree, with one request per page (LESSONS: two
-   components fetching one endpoint).
-4. **#331 (speechrelay-www, then all four consumers): play's example shows
-   Mara, Jon and Noor.** Drop the `playground` variant's remap in
-   `src/design/transcript-replay.tsx`, then `vendor-pin.mjs rehash` and
-   re-pin speechrelay-play, speechrelay-docs, speechrelay-control and
-   speechrelay-status once. Check www and play renders, and the replay's
-   audio and timing in both.
-5. **#263 (core, read-only): observe the blob-version cleanup, only on or
-   after 2026-10-07.** List the `content` container with versions and record
-   counts only. Confirm that no previous version of a blob deleted more
-   than ten days earlier remains. Before 2026-10-07, leave it blocked and
-   say so.
+1. **#328 (control): the internal Playground project.** Keep the project
+   the first playground token creates out of the API project switcher and
+   the API retention list, or name it for what it is; label the retention
+   rows "Playground recordings" and "API project: Default". Nothing about
+   retention or keys changes server-side. Check the usage page's grouping
+   in the same change.
+2. **#329 (control): one name for kept recordings.** One noun
+   ("recordings") and one name for the setting across the sign-in page,
+   overview, Recordings and Settings; the issue gets a before/after table
+   of every changed string. Legal pages and play's owner-approved consent
+   paragraph are out of scope.
+3. **#327 (control): Usage in words.** No wire scope names, durations
+   through `durationLabel`, expired playground grants folded into one
+   summary with a keyboard-operable disclosure, remaining time pointed at
+   the Overview. What is counted does not change (#305).
+4. **#263 (core, read-only): observe the blob-version cleanup, only on or
+   after 2026-10-07 (UTC).** List the `content` container with versions and
+   record counts only. Confirm that no previous version of a blob deleted
+   more than ten days earlier remains. Before that date, leave it blocked
+   and say so.
 
-**Safe alternate:** if the date has not come, do 1–4 and leave #263
-blocked. If #333 takes longer than expected, carry #331 to the next
-session, after #333's pins have landed in the consumers. The control findings #327, #328 and #329 (Usage wording, the
-internal Playground project, one name for kept recordings) are ready for
-the session after; they share Settings and the overview, so take them
-together.
+**Safe alternate:** if #263's date has not come, do 1–3 and leave it
+blocked. If the control work runs long, finish and push the tasks in order
+and carry the rest; none needs an owner answer.
 
 ## Pending owner questions
 
 No owner input needed for the next session.
 
 - Reminder every session: **#93 is parked** until the owner chooses the live
-  traffic operating model (kept parked again in session 40). This session
-  granted no exposure.
+  traffic operating model (kept parked again in session 40; not asked in
+  session 41). No exposure was granted.
 - Payments and the merchant of record (#71) stay decided-later.
 - #280 is parked by the owner (no quality claim planned); ask about its
   margin only if a quality claim is wanted.
@@ -128,8 +124,9 @@ No owner input needed for the next session.
 
 ## Durable audit records
 
+- [Session 41 live evidence](planning/2026-10-06/README.md): #330–#332.
 - [Signed-in journey audit](planning/2026-10-05/journey-audit/README.md):
-  #324–#332.
+  #324–#332; #327–#329 are still open.
 - [Production audit](planning/2026-10-04/production-audit/README.md): #281–#294.
 - [Playground follow-up](planning/2026-10-04/playground-audit/README.md):
   #295–#299; [visual critique](planning/2026-10-04/playground-audit/visual/README.md):

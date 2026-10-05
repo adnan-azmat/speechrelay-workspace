@@ -362,7 +362,10 @@ When a fact here stops being true, change it or delete it.
   voices with timed words, preloading, initial mute, sound and replay controls.
   The owner selected Café, removed “Together”, and requested longer replies
   with substantial but incomplete overlap: stagger both starts and finishes.
-  Final publication is authorized without another selection question (#223). (DECISIONS: compact-example and audio directions.)
+  Final publication is authorized without another selection question (#223). (DECISIONS: compact-example and audio directions.) **Since #331 (speechrelay-www `5a1a19e`) there is
+  one example everywhere:** Mara, Jon and Noor, one cue set and one
+  three-voice recording, `public/audio/conversation-cafe.mp3`, served by www
+  and play (owner, DECISIONS 2026-10-05). The component takes no variant.
 - #108's browser review happens during #107's signed-in verification.
   (DECISIONS: "#108 browser review happens during #107 (owner, 2026-09-15)")
 - Stripe (#28), the Visual Studio Azure subscription (#9) and Vercel Hobby
@@ -562,8 +565,11 @@ When a fact here stops being true, change it or delete it.
   `main`; the advisory audit runs weekly"; "2026-09-17 — The agent enables
   Dependabot; the playground's landing page is indexable") **One advisory is ignored (owner, 2026-10-05, #333):**
   GHSA-vfj7-8cjw-p6xm (`braces` <=3.0.3, no fixed version, lint tooling
-  only) goes in each front end's `pnpm.auditConfig.ignoreGhsas` with its
-  reason, and comes out when a fix ships. Every other high or critical still
+  only) is in each front end's `pnpm.auditConfig.ignoreGhsas`, its reason
+  beside the audit step in `.github/workflows/audit.yml`, and comes out when
+  a fix ships (Dependabot keeps listing it). Next is 16.3.6 and
+  `pnpm.overrides` hold `brace-expansion` at 1.1.21, 2.1.7 and 5.0.12
+  (session 41). Every other high or critical still
   fails the audit. (DECISIONS: "2026-10-05 — Play's sign-in line…")
 - The playground learns who is signed in only from control's read-only
   `GET /api/playground/account` (display name and provider, never the email; no
@@ -896,11 +902,14 @@ When a fact here stops being true, change it or delete it.
   too (#325, speechrelay-control `b2c166a`). The API and route names keep
   "session". Usage's "As of" is a `LocalTime`, and `localDateTime` names a
   zone once ("UTC", not "UTC (UTC)"; #324, speechrelay-control `01ba42d`).
-- **Owner, 2026-10-05 (session 40), not built yet:** play's sign-in line
-  leaves the consent paragraph and shows only while nobody is signed in;
-  the rest of the paragraph stays word for word (#330). Play's example
-  shows the same three speakers as www, with the `playground` remap
-  dropped in the supplier (#331). (DECISIONS: "2026-10-05 — Play's sign-in
+- **Play's sign-in line is its own line (#330, speechrelay-play `b6c05db`).**
+  "Sign in with Google or GitHub to start." is `SignInToStart`, read from
+  the shared account store: shown unless the visitor is signed in, and kept
+  in the server render so a signed-out visitor reads it before any button
+  (#129). The consent paragraph is the speaker sentence plus the storage
+  sentences, word for word. Pages without the playground island (the 404)
+  make the one account read through `AccountCheck` (#332, `a39dd9b`), so
+  the header and footer agree. (DECISIONS: "2026-10-05 — Play's sign-in
   line leaves the consent paragraph…")
 - The status scaffold renders only from an explicit `StatusSource`;
   `COMPONENTS` carry no status and `STATUS_SOURCE` is `none`, so nothing renders
