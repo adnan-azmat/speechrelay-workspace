@@ -470,6 +470,10 @@ When a fact here stops being true, change it or delete it.
   run: evidence, not a published long-session figure. Four two-speaker
   sessions per `F16als_v6` held flat on three machines (#52), also evidence
   only.
+- **HEAT4's matched quality gate stays parked (owner, 2026-10-05, #280).**
+  No quality or "no worse" claim is planned, so the gate is not run; the
+  eight-speaker wording stays a capability statement. (DECISIONS:
+  "2026-10-05 — #280's quality gate stays parked…")
 - #112 is closed as measured/no-build: the whole-meeting voice check separates,
   the causal one at lock time does not, and reject-on-ambiguity and cache
   profile are refuted. (DECISIONS: "2026-09-16 — #112: the causal voice check
@@ -583,6 +587,11 @@ When a fact here stops being true, change it or delete it.
   acceptance ends the attempt with no new token; during capture it runs the
   bounded Finish, titled "The microphone stopped" (#306). The leave warning
   compares the current export text with the text last exported (#290).
+  Stop, the 30 s Finish timeout and both exports' note were seen live on
+  2026-10-05 (#320, workspace `docs/planning/2026-10-05/live-evidence-320/`).
+  The unmount teardown holds the first render's `cancelStartup` in `useState`
+  as its effect dependency (#319, play `0b65617`); listing the per-render
+  function would end a live session at its first re-render.
 - **Cookieless visitor statistics are allowed on the four deployed sites
   (owner, 2026-10-04, #313).** Vercel Web Analytics only: first-party
   `/_vercel/insights/*`, no cookies, page views only, identifier paths
@@ -827,7 +836,10 @@ When a fact here stops being true, change it or delete it.
   `retryDeletionsBounded`, and there is no whole-prefix lister (#287, control
   `47ab57d`). The dashboard's history read and session DELETE race a 20 s
   client deadline, and `HistoryPanel` keeps confirmed-deleted sessions out
-  of late reads (#291, #292, control `b788df5`). Do not reintroduce a pool
+  of late reads (#291, #292, control `b788df5`). The first list is
+  server-rendered, so a client stall can only hit Check again or Load
+  older; a held Check again ended at 20.03 s live, list and focus kept
+  (#320). Do not reintroduce a pool
   per call or an unbounded deletion helper.
 - **Dashboard downloads ask before they navigate (#299, control `46c5d5e`).**
   Every transcript and audio download link in the dashboard is
@@ -847,7 +859,11 @@ When a fact here stops being true, change it or delete it.
   (#296). Turn text in both repositories takes `overflow-wrap: anywhere`
   (#298;
   speechrelay-control `c3ccfc6`). #314 kept all three; play's e2e covers
-  them.
+  them. The paused window past 1500 words was seen live (#320). **The served
+  HEAT4 engine never sends an open word** (`open_word: ""`,
+  `dicon_serve/service/heat_engine.py:286`; 0 of 903 live partials), so
+  #295's path runs only on the `dicon` rollback and its evidence is
+  fixtures; the legend that promises slanted words is #321.
 - **The playground is three views of one session (#314, play `355f81e`).**
   Prepare (idle, startup, refusals with no words), Live (streaming,
   finishing) and Result (done, unconfirmed, or any ending with words), set

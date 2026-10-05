@@ -1,0 +1,10 @@
+2026-10-05T05:38:19.577Z set 200 {"surface":"playground","retention_seconds":0}
+2026-10-05T05:38:19.636Z get 200 {"playground_retention_seconds":0}
+2026-10-05T05:38:20.551Z account {"kind":"limited","signed_in":true,"name":"Limited test user","provider":"test-login","remaining_seconds":2100}
+2026-10-05T05:38:22.207Z loaded {"start":1,"account":true}
+2026-10-05T05:38:23.359Z accepted {"t":1791178703342,"type":"session.accepted","state":"ready","session_id":"d990efe7fd8448fea918906121e7cfcf"}
+2026-10-05T05:38:56.531Z finished {"frames":[{"t":1791178734914,"type":"transcript.final","session_id":"d990efe7fd8448fea918906121e7cfcf","speaker":"speaker_0"},{"t":1791178734914,"type":"transcript.final","session_id":"d990efe7fd8448fea918906121e7cfcf","speaker":"speaker_1"},{"t":1791178734915,"type":"session.completed","reason":"end_of_stream","session_id":"d990efe7fd8448fea918906121e7cfcf"}],"notSaved":true,"kept":false,"openRecordings":0,"main":"Hear the conversation take shape.\nSession complete\nFinal transcript received.\nSession length: 00:30\nNot saved. Download this transcript before you leave — it is the only copy.\nDownload transcript\nCopy transcript\nTranscript\n●\nSpeaker 1\n, Has its own track\n■\nSpeaker 2\n, Has its own track\nSpeaking at the same time\n●Speaker 1\nsaturday august fifteenth the sea unbroken all round no land in sight the horizon seems extremely distant\n■Speaker 2\nthe paris plant like that of the crystal palace was a temporary exhibit a london plant was less\n■Speaker 2\ntemporary but not permanent supplying before it was torn out no fewer than three thousand lamps in hotels churches stores and dwellings in the vicinity "}
+2026-10-05T05:39:04.816Z set 200 {"surface":"playground","retention_seconds":2592000}
+2026-10-05T05:39:04.886Z get 200 {"playground_retention_seconds":2592000}
+2026-10-05T05:39:05.720Z account {"kind":"limited","signed_in":true,"name":"Limited test user","provider":"test-login","remaining_seconds":1800}
+2026-10-05T05:45:56.773Z history {"kind":"limited","status":200,"sync_progress":{"status":"complete","inserted":0},"ids":[]}
