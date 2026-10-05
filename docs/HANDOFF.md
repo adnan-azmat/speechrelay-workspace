@@ -1,9 +1,9 @@
 # Handoff
 
-Last updated: **2026-10-05** (UTC; session 34). The session delivered the
-four handoff tasks: docs #307 (browser helper pacing), #308 (WAV quickstart
-failure handling), #310 (docs spacing) and cross-repo #309 (English-only
-statement), and filed #317.
+Last updated: **2026-10-05** (UTC; session 35). The session delivered core
+#288 (content delete retries) and #289 (HEAT4 run instructions), and docs
+#317 (ledes render inline code; pushed, **not yet deployed**, see below).
+#263 waited for its date. Filed #318.
 
 ## Maintenance contract
 
@@ -18,69 +18,66 @@ All six product checkouts are clean on `main` and level with GitHub.
 
 | Repository | HEAD | Evidence |
 | --- | --- | --- |
-| dicon_serve | `c0452e9` | unchanged; CI green |
+| dicon_serve | `d21b50c` | fast tier 896 passed / 16 skipped, ruff, format, hygiene, governance 17/17, deploy assets 65; receipt written (governance `unknown` from the doctor's 10 s cap under load 19); CI green on `a2af735` and `06c7c87` |
 | speechrelay-control | `d8bbcb4` | unchanged; CI green |
-| speechrelay-play | `d0c05a4` | vitest 327/327, lint, typecheck, format, build, check-bundle 190.3/200 kB; Chromium e2e 79/79; receipt written; CI green |
-| speechrelay-www | `ea1b31e` | vitest 250/250, lint, typecheck, format, build, check-bundle; receipt written; CI green |
-| speechrelay-docs | `69d835d` | vitest 208/208, lint, typecheck, format, build, check-bundle; receipt written; CI green |
+| speechrelay-play | `d0c05a4` | unchanged; CI green |
+| speechrelay-www | `ea1b31e` | unchanged; CI green |
+| speechrelay-docs | `9a3dcf1` | vitest 209/209, lint, typecheck, format, build, check-bundle; receipt written; CI green; **not deployed** |
 | speechrelay-status | `21b711e` | unchanged |
 
-**What changed this session (each pushed; docs, www and play deployed by
-Vercel and checked on production)**
+**What changed this session (each pushed)**
 
-- **#307 (speechrelay-docs `b182bce`):** `transcribePcm` splits any chunk
-  into messages of at most one second and stays at most two seconds ahead of
-  the audio's duration; `sendAudio` refuses more than 32000 samples.
-- **#308 (speechrelay-docs `b507729`):** the WAV quickstart has one ending
-  path: any failure stops the upload, prints one line and exits 1; waits of
-  15 s for acceptance and 30 s for completion are stated as the script's own.
-- **#310 (speechrelay-docs `1ba7cd0`):** the article grid's gap alone spaces
-  blocks; Quickstart's first command moved from y902 to y726 at 375 px; no
-  docs page scrolls sideways at 320 px. The commit message's "99-175px"
-  figure is wrong; the measured table is in the evidence README.
-- **#309 (speechrelay-www `ea1b31e`, speechrelay-play `d0c05a4`):** "English
-  speech only." under the www playground action (home and pricing); "Speech is
-  transcribed in English only." ends play's Prepare intro. Consent wording
-  unchanged.
-- Docs traps recorded (speechrelay-docs `69d835d`). Filed #317 (Streaming
-  lede shows raw backticks).
-- Evidence: [docs-307-310](planning/2026-10-05/docs-307-310/README.md),
-  [english-309](planning/2026-10-05/english-309/README.md). All local or
-  fixture; no fleet window, no live account session, nothing built or
-  deployed to Azure. Fleet image is still **cuy** (core `6d31920`,
-  deployment `sr278-cuy`; AZURE_VALIDATION §45).
+- **#288 (dicon_serve `a2af735`, closed):** deletion still removes the
+  manifest first (control's sync-on-view reads a manifest as a whole
+  recording); a selected `content delete` now also removes leaves left with
+  no manifest at the selected `<tier>/<owner>/<session>`. A scan ignores them.
+  Security review run as a distinct pass, no finding.
+- **#289 (dicon_serve `06c7c87`, closed):** README, `compose.yaml`, the
+  docker examples and `docs/CONFIGURATION.md` start HEAT4 (one session per
+  worker) and name the `dicon` rollback; `tests/test_run_instructions.py`
+  builds the real config from them. The old-engine harnesses are #318.
+- **#317 (speechrelay-docs `9a3dcf1`, status:review):** ledes go through
+  `rich()`; a test over every page refuses a backtick. Local evidence:
+  [lede-317](planning/2026-10-05/lede-317/README.md). **Vercel created no
+  deployment for this push**; the owner chose a one-off `vercel deploy
+  --prod` of it (DECISIONS 2026-10-05, dicon_serve `d21b50c`), which the
+  agent's permission layer refused, so the owner runs it.
+- Nothing built or deployed to Azure; no fleet window, no live account
+  session. Fleet image is still **cuy** (core `6d31920`, deployment
+  `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: medium, four tasks, owner-free. Do them in order. #288, #289 and #263
-are in dicon_serve (read its `AGENTS.md`; model work goes through Slurm,
-never the login node); #317 is in speechrelay-docs (read its `AGENTS.md` and
-the `speechrelay-ui` skill). Push each repository once per finished task.
+Size: medium, four tasks, owner-free. First, check #317: if
+`curl -s https://docs.speechrelay.online/streaming` shows
+`receive on <code>/v1/stream</code>`, close #317 with that line; if not,
+leave it in review and say so (do not deploy by CLI yourself).
 
-1. **#288 (P2, core): keep `content delete` retryable after a partial blob
-   failure.** The manifest is deleted first, so a retry that lists only
-   manifests never finds the surviving transcript or audio. Reproduce the
-   issue's in-memory probe as a failing test first; run the security
-   reviewer (deletion of customer content).
-2. **#289 (P2, core): align README's run commands and `compose.yaml` with
-   HEAT4.** Both configure only the old dicon artifacts, and Compose sets
-   four sessions per worker, which HEAT4 refuses. Test with the real
-   `build_app_from_env`; no container build on the login node.
-3. **#263 (core, read-only): observe the blob-version cleanup — only on or
+1. **#293 (P3, www): bound the waitlist submission.** Deadline on the fetch
+   and the error body, single flight, input kept, an unknown result never
+   reported as a failed signup. Fixture routes only, never a real signup.
+   Read www `AGENTS.md` and the `speechrelay-ui` skill; 375/768/1440 and
+   keyboard evidence.
+2. **#304 (P3, www): the recorded example beside the homepage introduction
+   on wide screens.** Same repository, push www once after both tasks if they
+   finish together. Before/after screenshots and zoom; reading order kept.
+3. **#318 (P3, core): old-engine harnesses set `DICON_ASR_ENGINE=dicon`.**
+   Model-free config test like `tests/test_run_instructions.py`; no benchmark
+   on the login node.
+4. **#263 (core, read-only): observe the blob-version cleanup — only on or
    after 2026-10-07.** List the `content` container with versions, record
    counts only, confirm no previous version of a blob deleted more than ten
    days earlier remains. Before 2026-10-07, leave it blocked and say so.
-4. **#317 (P3, docs): ledes show raw backticks.** Render or remove inline
-   code in ledes, with a test over every page; screenshots of `/streaming`.
 
-**Safe alternate:** #293 (www waitlist bounds) and #304 (homepage example on
-wide screens). Remaining ready work: #288, #289, #293, #304, #313, #317.
-#313 (cookieless statistics, owner-approved with its privacy sentence) is
-big and cross-repo; give it a session of its own.
+**Safe alternate:** none ready besides #313 (cookieless statistics,
+owner-approved with its privacy sentence), which is big and cross-repo; give
+it a session of its own.
 
 ## Pending owner questions
 
-No owner input needed for the next session.
+No owner question is open. One owner action is pending: run the approved
+one-off production deploy of speechrelay-docs `9a3dcf1` (#317; DECISIONS
+2026-10-05). The next session's four tasks do not depend on it.
 
 - Reminder every session: **#93 is parked** until the owner chooses the live
   traffic operating model. This session granted no exposure.
@@ -89,6 +86,7 @@ No owner input needed for the next session.
 ## Live holds and prior-session evidence
 
 - #263: observe blob-version cleanup **from 2026-10-07**.
+- #317: production docs wait for the owner's one-off CLI deploy of `9a3dcf1`.
 - #264: per-key concurrency across worker VMs cannot be verified on one VM.
 - #280: matched quality and all-eight identity evidence wait on the existing
   corpus and margin decision. No benchmark or model work ran here.

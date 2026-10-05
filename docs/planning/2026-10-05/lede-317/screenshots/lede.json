@@ -1,0 +1,56 @@
+[
+  {
+    "width": 375,
+    "ledeText": "Every message you send and receive on /v1/stream, in the order a session uses them, and how a stream ends.",
+    "hasBacktick": false,
+    "code": {
+      "text": "/v1/stream",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace",
+      "bg": "rgb(233, 229, 220)"
+    },
+    "horizontalScroll": false,
+    "tabStops": [
+      "a Skip to main content outline=solid",
+      "a SpeechRelay outline=solid",
+      "button Menu outline=solid",
+      "summary Documentation topics — Streami outline=solid"
+    ],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "ledeText": "Every message you send and receive on /v1/stream, in the order a session uses them, and how a stream ends.",
+    "hasBacktick": false,
+    "code": {
+      "text": "/v1/stream",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace",
+      "bg": "rgb(233, 229, 220)"
+    },
+    "horizontalScroll": false,
+    "tabStops": [
+      "a Skip to main content outline=solid",
+      "a SpeechRelay outline=solid",
+      "button Menu outline=solid",
+      "summary Documentation topics — Streami outline=solid"
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "ledeText": "Every message you send and receive on /v1/stream, in the order a session uses them, and how a stream ends.",
+    "hasBacktick": false,
+    "code": {
+      "text": "/v1/stream",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace",
+      "bg": "rgb(233, 229, 220)"
+    },
+    "horizontalScroll": false,
+    "tabStops": [
+      "a Skip to main content outline=solid",
+      "a SpeechRelay outline=solid",
+      "a Pricing outline=solid",
+      "a Playground outline=solid"
+    ],
+    "errors": []
+  }
+]

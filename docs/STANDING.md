@@ -421,6 +421,16 @@ When a fact here stops being true, change it or delete it.
 - `dicon_serve` is `ruff format` clean with two exclusions (`encoder.py`,
   `keystore.py`). (DECISIONS: "The repository is `ruff format` clean, with two
   named exclusions (#95, 2026-09-06)")
+- **Content deletion keeps the manifest first (#288, dicon_serve `a2af735`).**
+  Control's sync-on-view treats a manifest as a whole recording, so `content
+  delete` removes it first; a selected delete also removes leaves left with no
+  manifest, only at `<prefix>/<tier>/<owner>/<session>` matching the
+  selection. `content reap` (a scan) never touches manifest-less leaves.
+- **The documented run commands start HEAT4 (#289, dicon_serve `06c7c87`).**
+  README, `compose.yaml` and the docker examples set `DICON_HEAT4_ARTIFACT` and
+  one session per worker, and name `DICON_ASR_ENGINE=dicon` as the rollback;
+  `tests/test_run_instructions.py` builds the real config from them. The
+  benchmark and smoke harnesses still need `DICON_ASR_ENGINE=dicon` (#318).
 - Check receipts exist in all six repositories, in two deliberately different
   formats. (DECISIONS: "The check receipt now has a producer in all six
   repositories (#97, 2026-09-06)")
