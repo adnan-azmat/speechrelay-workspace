@@ -2,7 +2,7 @@
 
 Last updated: **2026-10-05** (UTC; session 35). The session delivered core
 #288 (content delete retries) and #289 (HEAT4 run instructions), and docs
-#317 (ledes render inline code; pushed, **not yet deployed**, see below).
+#317 (ledes render inline code; live after the owner's one-off CLI deploy).
 #263 waited for its date. Filed #318.
 
 ## Maintenance contract
@@ -22,7 +22,7 @@ All six product checkouts are clean on `main` and level with GitHub.
 | speechrelay-control | `d8bbcb4` | unchanged; CI green |
 | speechrelay-play | `d0c05a4` | unchanged; CI green |
 | speechrelay-www | `ea1b31e` | unchanged; CI green |
-| speechrelay-docs | `9a3dcf1` | vitest 209/209, lint, typecheck, format, build, check-bundle; receipt written; CI green; **not deployed** |
+| speechrelay-docs | `9a3dcf1` | vitest 209/209, lint, typecheck, format, build, check-bundle; receipt written; CI green; live (owner CLI deploy `dpl_EeSE8xSaycvhpzZki6H4KBwi8tFr`) |
 | speechrelay-status | `21b711e` | unchanged |
 
 **What changed this session (each pushed)**
@@ -36,22 +36,21 @@ All six product checkouts are clean on `main` and level with GitHub.
   docker examples and `docs/CONFIGURATION.md` start HEAT4 (one session per
   worker) and name the `dicon` rollback; `tests/test_run_instructions.py`
   builds the real config from them. The old-engine harnesses are #318.
-- **#317 (speechrelay-docs `9a3dcf1`, status:review):** ledes go through
+- **#317 (speechrelay-docs `9a3dcf1`, closed):** ledes go through
   `rich()`; a test over every page refuses a backtick. Local evidence:
   [lede-317](planning/2026-10-05/lede-317/README.md). **Vercel created no
   deployment for this push**; the owner chose a one-off `vercel deploy
   --prod` of it (DECISIONS 2026-10-05, dicon_serve `d21b50c`), which the
-  agent's permission layer refused, so the owner runs it.
+  agent's permission layer refused; the owner ran it and `/streaming` was
+  verified live.
 - Nothing built or deployed to Azure; no fleet window, no live account
   session. Fleet image is still **cuy** (core `6d31920`, deployment
   `sr278-cuy`; AZURE_VALIDATION §45).
 
 ## Next session
 
-Size: medium, four tasks, owner-free. First, check #317: if
-`curl -s https://docs.speechrelay.online/streaming` shows
-`receive on <code>/v1/stream</code>`, close #317 with that line; if not,
-leave it in review and say so (do not deploy by CLI yourself).
+Size: medium, four tasks, owner-free. After each front-end push, confirm
+Vercel created a deployment for the SHA (LESSONS, the Vercel entry).
 
 1. **#293 (P3, www): bound the waitlist submission.** Deadline on the fetch
    and the error body, single flight, input kept, an unknown result never
@@ -75,9 +74,7 @@ it a session of its own.
 
 ## Pending owner questions
 
-No owner question is open. One owner action is pending: run the approved
-one-off production deploy of speechrelay-docs `9a3dcf1` (#317; DECISIONS
-2026-10-05). The next session's four tasks do not depend on it.
+No owner input needed for the next session.
 
 - Reminder every session: **#93 is parked** until the owner chooses the live
   traffic operating model. This session granted no exposure.
@@ -86,7 +83,6 @@ one-off production deploy of speechrelay-docs `9a3dcf1` (#317; DECISIONS
 ## Live holds and prior-session evidence
 
 - #263: observe blob-version cleanup **from 2026-10-07**.
-- #317: production docs wait for the owner's one-off CLI deploy of `9a3dcf1`.
 - #264: per-key concurrency across worker VMs cannot be verified on one VM.
 - #280: matched quality and all-eight identity evidence wait on the existing
   corpus and margin decision. No benchmark or model work ran here.
