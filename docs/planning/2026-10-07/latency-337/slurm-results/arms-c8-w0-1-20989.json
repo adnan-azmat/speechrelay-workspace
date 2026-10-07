@@ -1,0 +1,2982 @@
+{
+  "status": "passed",
+  "cores": 8,
+  "windows": [
+    0,
+    1
+  ],
+  "job_id": "20989",
+  "node": "node08",
+  "core_revision": "03c14c383e71ef6660c723f11506fd871b78b43f",
+  "core_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "harness_sha256": "aab0f305eb3f9f1a16aa15cf6b543202ca1d0b1ef2c243fc07b036957f684cd9",
+  "arms": [
+    {
+      "name": "n3 8:2 / asr [70,9] / frame 320 ms",
+      "n3": "8:2",
+      "asr": [
+        70,
+        9
+      ],
+      "frame_ms": 320,
+      "rows": [
+        {
+          "id": "refine_test_MTG_32000_120",
+          "meeting": "MTG_32000",
+          "audio_seconds": 60.0,
+          "wall_s": 34.37026887500542,
+          "cpu_s": 273.448844178,
+          "rtf": 0.5728378145834238,
+          "n3_rtf": 0.2235251934501624,
+          "asr_encoder_rtf": 0.306830814250255,
+          "max_rss_kib": 3049988,
+          "lag": {
+            "p50": 0.1677262849986434,
+            "p99": 0.5275593524071153,
+            "max": 2.3341871650007704,
+            "last": 2.3341871650007704,
+            "slope_after_30s": 0.004592160713759723
+          },
+          "engine_metrics": {
+            "engine_sessions": 0.0,
+            "engine_asr_rows": 0.0,
+            "sortformer_last_batch": 1.0,
+            "asr_last_batch_rows": 1.0,
+            "sortformer_batch_fill_ratio": 0.25,
+            "asr_batch_fill_ratio": 0.7846153846153846,
+            "sortformer_compute_rtf": 0.23270290082500739,
+            "asr_encoder_compute_rtf": 0.3145775266750218,
+            "asr_decoder_compute_rtf": 0.025936348925279257,
+            "asr_compute_rtf": 0.34051387560030105,
+            "engine_compute_rtf": 0.6204559193001865,
+            "engine_non_model_rtf": 0.04723914287487805,
+            "sortformer_worst_step_seconds": 2.3524670679980773,
+            "asr_worst_step_seconds": 2.957613990001846,
+            "engine_peak_audio_buffer_seconds": 4.76,
+            "engine_peak_probability_buffer_frames": 180.0,
+            "enrollment_asr_memory_seconds": 0.0,
+            "enrollment_sortformer_prefill_seconds": 0.0,
+            "enrollment_asr_memory_worst_seconds": 0.0,
+            "enrollment_sortformer_prefill_worst_seconds": 0.0,
+            "enrollment_cache_entries": 0.0,
+            "enrollment_cache_bytes": 0.0,
+            "enrollment_cache_hits": 0.0,
+            "enrollment_cache_misses": 0.0
+          },
+          "metrics": {
+            "session_id": "refine_test_MTG_32000_120",
+            "tcp_wer": 0.31693989071038253,
+            "tcp_errors": 58,
+            "tcp_length": 183,
+            "tcp_insertions": 12,
+            "tcp_deletions": 35,
+            "tcp_substitutions": 11,
+            "cp_wer": 0.30601092896174864,
+            "cp_errors": 56,
+            "cp_length": 183
+          },
+          "der": {
+            "miss": 95.0,
+            "false_alarm": 51.0,
+            "confusion": 49.0,
+            "reference": 731.0,
+            "der": 0.2667578659370725
+          },
+          "matched_word_delay_s": [
+            3.8431505540007382,
+            3.41315055400076,
+            3.2531505540007633,
+            3.1531505540007405,
+            2.953150554000752,
+            2.6731505540007507,
+            2.157209781002315,
+            2.315318299999042,
+            2.9565724040064367,
+            2.2865724040064492,
+            4.46904690299998,
+            3.5218938370011186,
+            3.3418938370011118,
+            3.081893837001121,
+            2.881893837001118,
+            3.031087651998975,
+            2.7010876519989626,
+            2.5810876519989723,
+            2.6060228359993127,
+            2.366022835999318,
+            2.7010872409967144,
+            2.5310872409967127,
+            2.37406336200452,
+            2.9030971100041683,
+            2.343097110004166,
+            2.627095920001734,
+            2.367095920001743,
+            2.077095920001737,
+            2.502548332999277,
+            3.0001240009971557,
+            3.2043786790000617,
+            3.004378679000073,
+            2.93437867900008,
+            2.8443786790000765,
+            3.157673450993613,
+            2.8076734509936188,
+            2.7597357519948886,
+            3.1217744389971003,
+            3.2178201359981884,
+            3.0078201359981804,
+            2.8149509889973103,
+            2.7606221159969593,
+            3.431380164001027,
+            2.9113801640010166,
+            3.389859918004646,
+            3.2298599180046494,
+            3.0498599180046426,
+            2.7898599180046517,
+            3.118471358004328,
+            1.5684713580043166,
+            3.2960015369995403,
+            3.0960015369995517,
+            3.1089540859957907,
+            2.7489540859958055,
+            3.0830219170055386,
+            3.0164821889996603,
+            2.5764821889996625,
+            3.1831377230022895,
+            2.9031377230022883,
+            2.843137723002286,
+            2.6031377230023054,
+            4.184187165000765,
+            2.8341871650007704,
+            3.351382419999588,
+            3.1460534410027208,
+            2.706053441002723,
+            2.6955766919991646,
+            2.896426614000532,
+            3.2226518079967406,
+            3.0426518079967337,
+            2.769568373996293,
+            2.6795683739962897,
+            2.9668125559951335,
+            3.367188588998104,
+            3.227188588998118,
+            3.067188588998121,
+            2.9671885889980985,
+            3.1649509889973046,
+            3.257831099996409,
+            3.117831099996394,
+            2.9278310999963963,
+            2.817831099996411,
+            2.28783109999641,
+            3.014949262998705,
+            2.9349492629986926,
+            2.6349492629987097,
+            2.9101893739984277,
+            2.180189373998438,
+            2.6513174199959124,
+            2.6816803170004206,
+            2.8782033909956297,
+            1.8382033909956377,
+            3.177049490995131,
+            2.5769500219970354,
+            2.953812777997797,
+            2.8538127779978026,
+            2.693812777997806,
+            3.268471358004305,
+            2.9684713580043223,
+            3.858204044998857,
+            3.458204044998851,
+            3.1882040449988693,
+            2.9795365739951443,
+            2.8995365739951318,
+            2.679536573995133,
+            2.893088910005172,
+            2.4630889100051654,
+            3.0439590900042184,
+            3.3539644190028746,
+            3.0639644190028825,
+            2.663964419002877,
+            3.0382055249990536,
+            2.8982055249990673,
+            2.7082055249990695,
+            3.3607236900014748,
+            3.2607236900014804,
+            2.920723690001477,
+            3.2950818679959113,
+            2.4050818679958965,
+            2.862549804000885,
+            3.2297357519948875,
+            3.069735751994891,
+            2.8409915540000625,
+            3.2241871650007567,
+            2.9041871650007636
+          ],
+          "hypotheses": [
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "what",
+              "start_time": 2.32,
+              "end_time": 2.4,
+              "committed_at": 4.96904690299998
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 2.48,
+              "end_time": 2.56,
+              "committed_at": 5.601893837001117
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "was",
+              "start_time": 2.56,
+              "end_time": 2.64,
+              "committed_at": 5.601893837001117
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "trying",
+              "start_time": 2.72,
+              "end_time": 2.8000000000000003,
+              "committed_at": 5.601893837001117
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "to",
+              "start_time": 2.8000000000000003,
+              "end_time": 2.88,
+              "committed_at": 5.601893837001117
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "to",
+              "start_time": 3.2,
+              "end_time": 3.2800000000000002,
+              "committed_at": 6.241087651998969
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "bring",
+              "start_time": 3.44,
+              "end_time": 3.52,
+              "committed_at": 6.241087651998969
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "in",
+              "start_time": 3.6,
+              "end_time": 3.68,
+              "committed_at": 6.241087651998969
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "here",
+              "start_time": 3.84,
+              "end_time": 3.92,
+              "committed_at": 6.7860228359993195
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "is",
+              "start_time": 4.08,
+              "end_time": 4.16,
+              "committed_at": 6.7860228359993195
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "something",
+              "start_time": 4.4,
+              "end_time": 4.48,
+              "committed_at": 7.531087240996713
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "that",
+              "start_time": 4.8,
+              "end_time": 4.88,
+              "committed_at": 7.531087240996713
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "typically",
+              "start_time": 5.44,
+              "end_time": 5.68,
+              "committed_at": 8.164063362004526
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 5.76,
+              "end_time": 5.84,
+              "committed_at": 8.813097110004165
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "forget",
+              "start_time": 5.92,
+              "end_time": 6.0,
+              "committed_at": 8.813097110004165
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "or",
+              "start_time": 7.2,
+              "end_time": 7.28,
+              "committed_at": 9.997095920001739
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 7.36,
+              "end_time": 7.44,
+              "committed_at": 9.997095920001739
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "just",
+              "start_time": 7.5200000000000005,
+              "end_time": 7.6000000000000005,
+              "committed_at": 9.997095920001739
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 8.64,
+              "end_time": 8.72,
+              "committed_at": 11.378294336001272
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 9.040000000000001,
+              "end_time": 9.120000000000001,
+              "committed_at": 12.222308965003176
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 10.16,
+              "end_time": 10.24,
+              "committed_at": 13.212548332999285
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 10.56,
+              "end_time": 10.64,
+              "committed_at": 13.212548332999285
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "point",
+              "start_time": 10.72,
+              "end_time": 10.8,
+              "committed_at": 13.212548332999285
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "out",
+              "start_time": 11.040000000000001,
+              "end_time": 11.120000000000001,
+              "committed_at": 14.020124000997166
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "ok",
+              "start_time": 14.16,
+              "end_time": 14.24,
+              "committed_at": 17.315102148998413
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "then",
+              "start_time": 17.84,
+              "end_time": 17.92,
+              "committed_at": 21.07991550099978
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 18.64,
+              "end_time": 18.72,
+              "committed_at": 21.814378679000075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "know",
+              "start_time": 18.8,
+              "end_time": 18.88,
+              "committed_at": 21.814378679000075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "you",
+              "start_time": 18.88,
+              "end_time": 18.96,
+              "committed_at": 21.814378679000075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "are",
+              "start_time": 19.04,
+              "end_time": 19.12,
+              "committed_at": 21.814378679000075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "young",
+              "start_time": 19.28,
+              "end_time": 19.36,
+              "committed_at": 22.447673450993605
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "but",
+              "start_time": 19.44,
+              "end_time": 19.52,
+              "committed_at": 22.447673450993605
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yes",
+              "start_time": 29.2,
+              "end_time": 29.28,
+              "committed_at": 32.169735751994885
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 30.400000000000002,
+              "end_time": 30.48,
+              "committed_at": 33.389460104998726
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "are",
+              "start_time": 30.560000000000002,
+              "end_time": 30.64,
+              "committed_at": 33.389460104998726
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 30.72,
+              "end_time": 30.8,
+              "committed_at": 33.99824207399943
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yeah",
+              "start_time": 31.52,
+              "end_time": 31.68,
+              "committed_at": 34.66177443899709
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "follow",
+              "start_time": 32.160000000000004,
+              "end_time": 32.24,
+              "committed_at": 35.33782013599819
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "your",
+              "start_time": 32.4,
+              "end_time": 32.480000000000004,
+              "committed_at": 35.33782013599819
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "thoughts",
+              "start_time": 32.56,
+              "end_time": 32.64,
+              "committed_at": 35.771382419999576
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yes",
+              "start_time": 40.160000000000004,
+              "end_time": 40.24,
+              "committed_at": 43.0449509889973
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yep",
+              "start_time": 41.36,
+              "end_time": 41.6,
+              "committed_at": 44.972792876000746
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yes",
+              "start_time": 45.04,
+              "end_time": 45.12,
+              "committed_at": 48.20062211599696
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yes",
+              "start_time": 45.04,
+              "end_time": 45.12,
+              "committed_at": 48.20062211599696
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "sure",
+              "start_time": 49.76,
+              "end_time": 49.92,
+              "committed_at": 53.19138016400102
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "they",
+              "start_time": 50.4,
+              "end_time": 50.480000000000004,
+              "committed_at": 53.19138016400102
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 50.56,
+              "end_time": 50.64,
+              "committed_at": 53.909859918004656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "they",
+              "start_time": 50.72,
+              "end_time": 50.88,
+              "committed_at": 53.909859918004656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 50.96,
+              "end_time": 51.04,
+              "committed_at": 53.909859918004656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "now",
+              "start_time": 51.04,
+              "end_time": 51.120000000000005,
+              "committed_at": 53.909859918004656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 52.56,
+              "end_time": 52.64,
+              "committed_at": 55.81847135800432
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 52.64,
+              "end_time": 52.72,
+              "committed_at": 55.81847135800432
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "was",
+              "start_time": 52.96,
+              "end_time": 53.04,
+              "committed_at": 55.81847135800432
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "thinking",
+              "start_time": 53.04,
+              "end_time": 53.120000000000005,
+              "committed_at": 56.42078239100374
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 54.08,
+              "end_time": 54.160000000000004,
+              "committed_at": 57.10820404499886
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "have",
+              "start_time": 54.480000000000004,
+              "end_time": 54.56,
+              "committed_at": 57.76600153699954
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "seen",
+              "start_time": 54.56,
+              "end_time": 54.64,
+              "committed_at": 57.76600153699954
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "lately",
+              "start_time": 54.72,
+              "end_time": 55.04,
+              "committed_at": 58.198954085995794
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "the",
+              "start_time": 55.28,
+              "end_time": 55.36,
+              "committed_at": 58.198954085995794
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "water",
+              "start_time": 56.0,
+              "end_time": 56.08,
+              "committed_at": 59.05302191700554
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "features",
+              "start_time": 56.160000000000004,
+              "end_time": 56.32,
+              "committed_at": 59.646482188999656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "they",
+              "start_time": 56.800000000000004,
+              "end_time": 56.88,
+              "committed_at": 59.646482188999656
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "are",
+              "start_time": 56.96,
+              "end_time": 57.04,
+              "committed_at": 60.333137723002295
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 57.04,
+              "end_time": 57.120000000000005,
+              "committed_at": 60.333137723002295
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "a",
+              "start_time": 57.2,
+              "end_time": 57.28,
+              "committed_at": 60.333137723002295
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "good",
+              "start_time": 57.28,
+              "end_time": 57.36,
+              "committed_at": 60.333137723002295
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "idea",
+              "start_time": 57.68,
+              "end_time": 57.76,
+              "committed_at": 62.33418716500077
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "because",
+              "start_time": 59.2,
+              "end_time": 59.28,
+              "committed_at": 62.33418716500077
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "cause",
+              "start_time": 59.68,
+              "end_time": 59.92,
+              "committed_at": 62.33418716500077
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 60.08,
+              "end_time": 60.160000000000004,
+              "committed_at": 62.33418716500077
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "so",
+              "start_time": 15.04,
+              "end_time": 15.120000000000001,
+              "committed_at": 17.85265463300457
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "th",
+              "start_time": 15.6,
+              "end_time": 15.68,
+              "committed_at": 18.591749029003257
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "there",
+              "start_time": 15.68,
+              "end_time": 15.92,
+              "committed_at": 18.591749029003257
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "there",
+              "start_time": 15.92,
+              "end_time": 16.08,
+              "committed_at": 19.24017097599688
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "should",
+              "start_time": 16.16,
+              "end_time": 16.240000000000002,
+              "committed_at": 19.24017097599688
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "be",
+              "start_time": 16.240000000000002,
+              "end_time": 16.32,
+              "committed_at": 19.24017097599688
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "excess",
+              "start_time": 17.12,
+              "end_time": 17.28,
+              "committed_at": 20.539016965001938
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "so",
+              "start_time": 32.72,
+              "end_time": 32.8,
+              "committed_at": 35.771382419999576
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "i",
+              "start_time": 33.28,
+              "end_time": 33.36,
+              "committed_at": 36.60605344100273
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "am",
+              "start_time": 33.28,
+              "end_time": 33.36,
+              "committed_at": 36.60605344100273
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "thinking",
+              "start_time": 33.44,
+              "end_time": 33.519999999999996,
+              "committed_at": 36.60605344100273
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "about",
+              "start_time": 33.519999999999996,
+              "end_time": 33.6,
+              "committed_at": 36.60605344100273
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "different",
+              "start_time": 34.0,
+              "end_time": 34.08,
+              "committed_at": 37.205576691999156
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "playground",
+              "start_time": 34.879999999999995,
+              "end_time": 35.2,
+              "committed_at": 38.53642661400052
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "areas",
+              "start_time": 35.92,
+              "end_time": 36.480000000000004,
+              "committed_at": 39.822651807996735
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "with",
+              "start_time": 36.480000000000004,
+              "end_time": 36.56,
+              "committed_at": 39.822651807996735
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 37.28,
+              "end_time": 37.36,
+              "committed_at": 40.4195683739963
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "the",
+              "start_time": 37.519999999999996,
+              "end_time": 37.6,
+              "committed_at": 40.4195683739963
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "kids",
+              "start_time": 37.68,
+              "end_time": 37.84,
+              "committed_at": 41.12681255599513
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 38.96,
+              "end_time": 39.04,
+              "committed_at": 42.20718858899811
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 39.120000000000005,
+              "end_time": 39.2,
+              "committed_at": 42.20718858899811
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 39.2,
+              "end_time": 39.28,
+              "committed_at": 42.20718858899811
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 39.28,
+              "end_time": 39.36,
+              "committed_at": 42.20718858899811
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "climb",
+              "start_time": 39.6,
+              "end_time": 39.68,
+              "committed_at": 43.0449509889973
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 40.24,
+              "end_time": 40.400000000000006,
+              "committed_at": 43.637831099996404
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 40.480000000000004,
+              "end_time": 40.56,
+              "committed_at": 43.637831099996404
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 40.56,
+              "end_time": 40.64,
+              "committed_at": 43.637831099996404
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 40.72,
+              "end_time": 40.8,
+              "committed_at": 43.637831099996404
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "run",
+              "start_time": 40.8,
+              "end_time": 40.879999999999995,
+              "committed_at": 43.637831099996404
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "they",
+              "start_time": 42.08,
+              "end_time": 42.16,
+              "committed_at": 44.972792876000746
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "have",
+              "start_time": 42.400000000000006,
+              "end_time": 42.480000000000004,
+              "committed_at": 45.43224994999502
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "got",
+              "start_time": 42.879999999999995,
+              "end_time": 42.96,
+              "committed_at": 46.264949262998705
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "a",
+              "start_time": 43.120000000000005,
+              "end_time": 43.2,
+              "committed_at": 46.264949262998705
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "lot",
+              "start_time": 43.2,
+              "end_time": 43.28,
+              "committed_at": 46.264949262998705
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "of",
+              "start_time": 43.6,
+              "end_time": 43.68,
+              "committed_at": 46.870189373998436
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 43.92,
+              "end_time": 44.0,
+              "committed_at": 46.870189373998436
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 45.519999999999996,
+              "end_time": 45.6,
+              "committed_at": 48.6613174199959
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 46.32,
+              "end_time": 46.4,
+              "committed_at": 49.39168031700043
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 46.4,
+              "end_time": 46.480000000000004,
+              "committed_at": 49.39168031700043
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "newly",
+              "start_time": 46.4,
+              "end_time": 47.12,
+              "committed_at": 49.978203390995624
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "designed",
+              "start_time": 47.2,
+              "end_time": 47.28,
+              "committed_at": 49.978203390995624
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "plastic",
+              "start_time": 48.480000000000004,
+              "end_time": 49.28,
+              "committed_at": 52.62704949099512
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 51.6,
+              "end_time": 51.68,
+              "committed_at": 54.546950021997034
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "you",
+              "start_time": 51.92,
+              "end_time": 52.0,
+              "committed_at": 55.00381277799781
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "know",
+              "start_time": 51.92,
+              "end_time": 52.160000000000004,
+              "committed_at": 55.00381277799781
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 52.160000000000004,
+              "end_time": 52.24,
+              "committed_at": 55.00381277799781
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 52.24,
+              "end_time": 52.480000000000004,
+              "committed_at": 55.81847135800432
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 52.72,
+              "end_time": 52.800000000000004,
+              "committed_at": 55.81847135800432
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "work",
+              "start_time": 53.04,
+              "end_time": 53.12,
+              "committed_at": 56.42078239100374
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "about",
+              "start_time": 53.36,
+              "end_time": 53.52,
+              "committed_at": 56.42078239100374
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "and",
+              "start_time": 53.68,
+              "end_time": 53.76,
+              "committed_at": 57.10820404499886
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "jump",
+              "start_time": 53.76,
+              "end_time": 53.84,
+              "committed_at": 57.10820404499886
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "yeah",
+              "start_time": 53.84,
+              "end_time": 53.92,
+              "committed_at": 57.10820404499886
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "because",
+              "start_time": 11.12,
+              "end_time": 11.2,
+              "committed_at": 14.020124000997166
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "then",
+              "start_time": 11.36,
+              "end_time": 11.52,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "we",
+              "start_time": 11.68,
+              "end_time": 11.76,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "need",
+              "start_time": 11.84,
+              "end_time": 11.92,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "to",
+              "start_time": 11.92,
+              "end_time": 12.0,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "think",
+              "start_time": 11.92,
+              "end_time": 12.0,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "about",
+              "start_time": 12.0,
+              "end_time": 12.08,
+              "committed_at": 14.64315055400075
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "accessibility",
+              "start_time": 12.08,
+              "end_time": 12.32,
+              "committed_at": 15.28720978100231
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "ok",
+              "start_time": 13.92,
+              "end_time": 14.0,
+              "committed_at": 16.615318299999053
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "physical",
+              "start_time": 20.0,
+              "end_time": 20.16,
+              "committed_at": 22.956572404006437
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "safety",
+              "start_time": 20.16,
+              "end_time": 20.240000000000002,
+              "committed_at": 22.956572404006437
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "but",
+              "start_time": 23.92,
+              "end_time": 24.0,
+              "committed_at": 27.019536573995136
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "i",
+              "start_time": 24.0,
+              "end_time": 24.080000000000002,
+              "committed_at": 27.019536573995136
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "think",
+              "start_time": 24.080000000000002,
+              "end_time": 24.16,
+              "committed_at": 27.019536573995136
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "it",
+              "start_time": 24.240000000000002,
+              "end_time": 24.32,
+              "committed_at": 27.61308891000517
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "is",
+              "start_time": 24.32,
+              "end_time": 24.4,
+              "committed_at": 27.61308891000517
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "also",
+              "start_time": 24.64,
+              "end_time": 24.72,
+              "committed_at": 27.61308891000517
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "important",
+              "start_time": 24.8,
+              "end_time": 24.88,
+              "committed_at": 27.61308891000517
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "to",
+              "start_time": 24.96,
+              "end_time": 25.04,
+              "committed_at": 28.30395909000421
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "see",
+              "start_time": 25.52,
+              "end_time": 25.6,
+              "committed_at": 28.943964419002878
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "what",
+              "start_time": 25.68,
+              "end_time": 25.76,
+              "committed_at": 28.943964419002878
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "features",
+              "start_time": 25.92,
+              "end_time": 26.0,
+              "committed_at": 28.943964419002878
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "we",
+              "start_time": 26.32,
+              "end_time": 26.4,
+              "committed_at": 29.398205524999067
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "can",
+              "start_time": 26.48,
+              "end_time": 26.560000000000002,
+              "committed_at": 29.398205524999067
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "bring",
+              "start_time": 26.64,
+              "end_time": 26.72,
+              "committed_at": 29.398205524999067
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "into",
+              "start_time": 26.8,
+              "end_time": 26.880000000000003,
+              "committed_at": 30.24072369000147
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "the",
+              "start_time": 27.04,
+              "end_time": 27.12,
+              "committed_at": 30.24072369000147
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "park",
+              "start_time": 27.12,
+              "end_time": 27.2,
+              "committed_at": 30.24072369000147
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "not",
+              "start_time": 27.76,
+              "end_time": 27.84,
+              "committed_at": 30.835081867995903
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "just",
+              "start_time": 28.0,
+              "end_time": 28.08,
+              "committed_at": 30.835081867995903
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "how",
+              "start_time": 28.240000000000002,
+              "end_time": 28.32,
+              "committed_at": 31.52254980400088
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "it",
+              "start_time": 28.8,
+              "end_time": 28.880000000000003,
+              "committed_at": 32.169735751994885
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "can",
+              "start_time": 28.880000000000003,
+              "end_time": 28.96,
+              "committed_at": 32.169735751994885
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "be",
+              "start_time": 29.2,
+              "end_time": 29.28,
+              "committed_at": 32.169735751994885
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "accessible",
+              "start_time": 29.6,
+              "end_time": 29.76,
+              "committed_at": 32.680991554000066
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "why",
+              "start_time": 59.120000000000005,
+              "end_time": 59.2,
+              "committed_at": 62.33418716500077
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "not",
+              "start_time": 59.36,
+              "end_time": 59.44,
+              "committed_at": 62.33418716500077
+            }
+          ]
+        }
+      ],
+      "n3_loaded": {
+        "fifo_len": 192,
+        "spkcache_len": 264,
+        "update_period": 200,
+        "chunk_len": 8,
+        "right_context": 2
+      },
+      "config": {
+        "nemo_path": null,
+        "prequant_artifact": "/home3/adnan/exp/heat4-int8-artifact-20260927/heat4_int8",
+        "prequant_engine": null,
+        "require_artifact_hashes": true,
+        "sortformer_nemo": null,
+        "att_context": [
+          70,
+          9
+        ],
+        "quantize_asr": false,
+        "quant_keep_fp32": [],
+        "batched": true,
+        "fuse_fddt_layers": true,
+        "quantize_diar": false,
+        "diar_chunk_len": 8,
+        "diar_left_context": 0,
+        "diar_right_context": 2,
+        "diar_fifo_len": 192,
+        "diar_spkcache_len": 264,
+        "diar_spkcache_update_period": 200,
+        "diar_threshold": 0.5,
+        "diar_mask_mode": "hard",
+        "diar_soft_gamma": 1.0,
+        "min_active_s": 1.0,
+        "max_speakers": 4,
+        "blank_bias": 0.5,
+        "threads": 8,
+        "interop": 1,
+        "device": "cpu"
+      },
+      "summary": {
+        "n_sessions": 1,
+        "tcp_wer_micro": 0.31693989071038253,
+        "tcp_wer_macro": 0.31693989071038253,
+        "cp_wer_micro": 0.30601092896174864,
+        "cp_wer_macro": 0.30601092896174864
+      },
+      "status": "passed"
+    },
+    {
+      "name": "n3 1:0 / asr [70,0] / frame 80 ms",
+      "n3": "1:0",
+      "asr": [
+        70,
+        0
+      ],
+      "frame_ms": 80,
+      "rows": [
+        {
+          "id": "refine_test_MTG_32000_120",
+          "meeting": "MTG_32000",
+          "audio_seconds": 60.0,
+          "wall_s": 254.13267843899666,
+          "cpu_s": 2024.961507106,
+          "rtf": 4.235544640649945,
+          "n3_rtf": 1.6615383801319694,
+          "asr_encoder_rtf": 2.3952306897161177,
+          "max_rss_kib": 3142176,
+          "lag": {
+            "p50": 69.00879836296212,
+            "p99": 190.39637151975086,
+            "max": 194.98693966282852,
+            "last": 194.98693966282852,
+            "slope_after_30s": 4.151604292360379
+          },
+          "engine_metrics": {
+            "engine_sessions": 0.0,
+            "engine_asr_rows": 0.0,
+            "sortformer_last_batch": 1.0,
+            "asr_last_batch_rows": 2.0,
+            "sortformer_batch_fill_ratio": 0.25,
+            "asr_batch_fill_ratio": 0.8381924198250729,
+            "sortformer_compute_rtf": 1.4876686863116697,
+            "asr_encoder_compute_rtf": 2.1657609244245943,
+            "asr_decoder_compute_rtf": 0.07966006217766469,
+            "asr_compute_rtf": 2.245420986602259,
+            "engine_compute_rtf": 3.8180222897130722,
+            "engine_non_model_rtf": 0.08493261679914356,
+            "sortformer_worst_step_seconds": 0.21940038000320783,
+            "asr_worst_step_seconds": 0.18148769899562467,
+            "engine_peak_audio_buffer_seconds": 3.24,
+            "engine_peak_probability_buffer_frames": 154.0,
+            "enrollment_asr_memory_seconds": 0.0,
+            "enrollment_sortformer_prefill_seconds": 0.0,
+            "enrollment_asr_memory_worst_seconds": 0.0,
+            "enrollment_sortformer_prefill_worst_seconds": 0.0,
+            "enrollment_cache_entries": 0.0,
+            "enrollment_cache_bytes": 0.0,
+            "enrollment_cache_hits": 0.0,
+            "enrollment_cache_misses": 0.0
+          },
+          "metrics": {
+            "session_id": "refine_test_MTG_32000_120",
+            "tcp_wer": 0.26229508196721313,
+            "tcp_errors": 48,
+            "tcp_length": 183,
+            "tcp_insertions": 1,
+            "tcp_deletions": 38,
+            "tcp_substitutions": 9,
+            "cp_wer": 0.26229508196721313,
+            "cp_errors": 48,
+            "cp_length": 183
+          },
+          "der": {
+            "miss": 128.0,
+            "false_alarm": 47.0,
+            "confusion": 47.0,
+            "reference": 731.0,
+            "der": 0.3036935704514364
+          },
+          "matched_word_delay_s": [
+            16.910187366954062,
+            16.970883163951527,
+            17.089822911954826,
+            17.108333853957305,
+            17.047705279956574,
+            17.437951636950316,
+            34.475560234933795,
+            40.49081917893025,
+            41.150178350936926,
+            4.684416924000543,
+            4.831132019005891,
+            4.4816059770068355,
+            4.964006609010098,
+            5.0154513340137745,
+            5.035719924006258,
+            5.66708372100605,
+            5.759654141005014,
+            5.856174565003599,
+            5.735436005006491,
+            5.674414231007688,
+            5.877263934009832,
+            5.967526155009395,
+            6.399874215004388,
+            6.163448475004401,
+            6.908262746007821,
+            6.9217619660150405,
+            7.046622729010124,
+            7.545127962004912,
+            8.162738485994055,
+            8.053026568990902,
+            9.448301620981653,
+            9.813328085975087,
+            9.834629543969058,
+            15.048383771973306,
+            16.031576335959244,
+            35.99296653593947,
+            36.43791998994013,
+            36.69156440593943,
+            37.26060984094016,
+            37.596984771940924,
+            38.24272522493325,
+            85.21802963094729,
+            89.10109429092262,
+            127.10230819588847,
+            143.52121090692148,
+            166.08616597188666,
+            166.2552459248816,
+            166.06591894087993,
+            173.14525820187382,
+            174.20949555287837,
+            174.62855360188172,
+            179.20478772087634,
+            180.26895003487385,
+            181.36952824687557,
+            183.9602109728707,
+            184.4595815528647,
+            187.44822348284885,
+            188.96288350285468,
+            193.38881913684688,
+            194.21566071384848,
+            194.83514197083568,
+            195.22300039283348,
+            197.25693966282853,
+            196.8369396628285,
+            195.48693966282852,
+            93.85629675792762,
+            93.8091315209266,
+            95.55472204093124,
+            100.00469235392725,
+            104.72009986492748,
+            106.18482830493303,
+            110.29067144791304,
+            111.87529416891542,
+            111.88016311091371,
+            115.85001960090943,
+            116.58508172590956,
+            116.8521518349086,
+            117.60472256390406,
+            118.70354816388718,
+            121.26106613089215,
+            122.43991177988732,
+            123.12416352189058,
+            123.90743232489419,
+            124.27690113489342,
+            134.06306989290286,
+            136.2636072709094,
+            135.96360727090942,
+            136.5566372949109,
+            140.15552004491823,
+            144.84484743492388,
+            149.868200079916,
+            151.52894267992147,
+            158.8890038489172,
+            168.91355478187558,
+            170.0692446028738,
+            170.8020260428774,
+            171.06355784787476,
+            171.24311362887644,
+            172.5819669098707,
+            176.38254146388616,
+            177.67639539889467,
+            179.10750016487816,
+            55.692577695941736,
+            56.42005984394578,
+            56.59558342294389,
+            58.5996366219502,
+            58.96891629695426,
+            60.8747341599624,
+            62.15110109797155,
+            63.47511433996115,
+            64.2881117539655,
+            65.85780408496967,
+            66.53928656796896,
+            67.1707413069706,
+            67.40708663396654,
+            68.53969073597256,
+            68.62185349297303,
+            71.71897684496275,
+            72.50553873496537,
+            74.39595499796008,
+            75.48385045096279,
+            76.44444207895489,
+            78.14337469994615,
+            78.90263388294755,
+            195.8769396628285,
+            195.5569396628285
+          ],
+          "hypotheses": [
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "what",
+              "start_time": 0.96,
+              "end_time": 1.04,
+              "committed_at": 5.184416924000543
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 1.12,
+              "end_time": 1.2,
+              "committed_at": 5.441132019005891
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 1.2,
+              "end_time": 1.28,
+              "committed_at": 5.571605977006839
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "no",
+              "start_time": 1.6,
+              "end_time": 1.68,
+              "committed_at": 6.224006609010103
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "matter",
+              "start_time": 1.76,
+              "end_time": 1.84,
+              "committed_at": 6.4954513340137785
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "what",
+              "start_time": 2.0,
+              "end_time": 2.08,
+              "committed_at": 6.905719924006262
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "what",
+              "start_time": 2.24,
+              "end_time": 2.56,
+              "committed_at": 7.7070837210060565
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 2.56,
+              "end_time": 2.64,
+              "committed_at": 7.8396541410050125
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "was",
+              "start_time": 2.72,
+              "end_time": 2.8000000000000003,
+              "committed_at": 8.116174565003604
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "trying",
+              "start_time": 2.8000000000000003,
+              "end_time": 2.88,
+              "committed_at": 8.255436005006487
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "to",
+              "start_time": 2.88,
+              "end_time": 2.96,
+              "committed_at": 8.394414231007687
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "to",
+              "start_time": 3.2800000000000002,
+              "end_time": 3.36,
+              "committed_at": 9.087263934009826
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "bring",
+              "start_time": 3.52,
+              "end_time": 3.6,
+              "committed_at": 9.507526155009401
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "in",
+              "start_time": 3.84,
+              "end_time": 3.92,
+              "committed_at": 10.059874215004385
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "here",
+              "start_time": 4.0,
+              "end_time": 4.08,
+              "committed_at": 10.343448475004408
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "is",
+              "start_time": 4.5600000000000005,
+              "end_time": 4.64,
+              "committed_at": 11.328262746007823
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "something",
+              "start_time": 4.8,
+              "end_time": 4.88,
+              "committed_at": 11.751761966015039
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "that",
+              "start_time": 4.96,
+              "end_time": 5.04,
+              "committed_at": 12.046622729010124
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "typically",
+              "start_time": 5.6000000000000005,
+              "end_time": 5.76,
+              "committed_at": 13.335127962004918
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 6.08,
+              "end_time": 6.16,
+              "committed_at": 14.072738485994051
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "forget",
+              "start_time": 6.32,
+              "end_time": 6.4,
+              "committed_at": 14.5230265689909
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "or",
+              "start_time": 7.5200000000000005,
+              "end_time": 7.6000000000000005,
+              "committed_at": 16.818301620981657
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "we",
+              "start_time": 7.84,
+              "end_time": 7.92,
+              "committed_at": 17.443328085975082
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "just",
+              "start_time": 8.0,
+              "end_time": 8.08,
+              "committed_at": 17.75462954396906
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 8.8,
+              "end_time": 8.88,
+              "committed_at": 19.357926779973496
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 9.200000000000001,
+              "end_time": 9.28,
+              "committed_at": 20.17534326097055
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 10.32,
+              "end_time": 10.4,
+              "committed_at": 24.15698013999034
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 10.64,
+              "end_time": 10.72,
+              "committed_at": 25.330112850978622
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "point",
+              "start_time": 10.8,
+              "end_time": 10.88,
+              "committed_at": 25.758383771973314
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "out",
+              "start_time": 11.28,
+              "end_time": 11.36,
+              "committed_at": 27.051576335959254
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "ok",
+              "start_time": 14.16,
+              "end_time": 14.24,
+              "committed_at": 34.9733265529442
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 18.8,
+              "end_time": 18.88,
+              "committed_at": 54.60296653593949
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "know",
+              "start_time": 18.96,
+              "end_time": 19.04,
+              "committed_at": 55.24791998994013
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "you",
+              "start_time": 19.04,
+              "end_time": 19.12,
+              "committed_at": 55.57156440593943
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "are",
+              "start_time": 19.2,
+              "end_time": 19.28,
+              "committed_at": 56.23060984094016
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "young",
+              "start_time": 19.36,
+              "end_time": 19.44,
+              "committed_at": 56.88698477194092
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "but",
+              "start_time": 19.6,
+              "end_time": 19.68,
+              "committed_at": 57.88272522493324
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yeah",
+              "start_time": 31.52,
+              "end_time": 31.6,
+              "committed_at": 116.75802963094728
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "photo",
+              "start_time": 32.08,
+              "end_time": 32.32,
+              "committed_at": 120.25349171793758
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "your",
+              "start_time": 32.480000000000004,
+              "end_time": 32.56,
+              "committed_at": 121.43109429092263
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "thoughts",
+              "start_time": 32.64,
+              "end_time": 32.8,
+              "committed_at": 122.59488946792524
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yeah",
+              "start_time": 41.6,
+              "end_time": 41.68,
+              "committed_at": 168.72230819588847
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yeah",
+              "start_time": 41.84,
+              "end_time": 42.0,
+              "committed_at": 170.53489132289658
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "yes",
+              "start_time": 45.36,
+              "end_time": 45.44,
+              "committed_at": 188.96121090692148
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "they",
+              "start_time": 50.96,
+              "end_time": 51.04,
+              "committed_at": 216.36616597188666
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "do",
+              "start_time": 51.04,
+              "end_time": 51.120000000000005,
+              "committed_at": 216.7752459248816
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "now",
+              "start_time": 51.120000000000005,
+              "end_time": 51.2,
+              "committed_at": 217.18591894087993
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 52.800000000000004,
+              "end_time": 52.88,
+              "committed_at": 225.8452582018738
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "was",
+              "start_time": 53.04,
+              "end_time": 53.120000000000005,
+              "committed_at": 227.11949555287836
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "thinking",
+              "start_time": 53.2,
+              "end_time": 53.28,
+              "committed_at": 227.96855360188172
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 54.24,
+              "end_time": 54.32,
+              "committed_at": 233.45478772087634
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "have",
+              "start_time": 54.480000000000004,
+              "end_time": 54.56,
+              "committed_at": 234.73895003487385
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "seen",
+              "start_time": 54.72,
+              "end_time": 54.800000000000004,
+              "committed_at": 236.03952824687556
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "lately",
+              "start_time": 55.04,
+              "end_time": 55.36,
+              "committed_at": 239.0502109728707
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "the",
+              "start_time": 55.44,
+              "end_time": 55.52,
+              "committed_at": 239.9095815528647
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "water",
+              "start_time": 56.08,
+              "end_time": 56.160000000000004,
+              "committed_at": 243.41822348284884
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "features",
+              "start_time": 56.32,
+              "end_time": 56.56,
+              "committed_at": 245.59288350285468
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "they",
+              "start_time": 57.2,
+              "end_time": 57.44,
+              "committed_at": 250.45881913684687
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "are",
+              "start_time": 57.52,
+              "end_time": 57.6,
+              "committed_at": 251.36566071384848
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "not",
+              "start_time": 57.68,
+              "end_time": 57.76,
+              "committed_at": 252.26514197083569
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "a",
+              "start_time": 57.76,
+              "end_time": 57.84,
+              "committed_at": 252.7130003928335
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "good",
+              "start_time": 57.84,
+              "end_time": 57.92,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "idea",
+              "start_time": 57.92,
+              "end_time": 58.0,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "because",
+              "start_time": 59.28,
+              "end_time": 59.36,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "cause",
+              "start_time": 59.92,
+              "end_time": 60.08,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_0",
+              "words": "i",
+              "start_time": 60.0,
+              "end_time": 60.08,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "i",
+              "start_time": 33.44,
+              "end_time": 33.52,
+              "committed_at": 126.13185364792415
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "am",
+              "start_time": 33.6,
+              "end_time": 33.68,
+              "committed_at": 126.9216605209306
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "thinking",
+              "start_time": 33.68,
+              "end_time": 33.76,
+              "committed_at": 127.31629675792763
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "about",
+              "start_time": 33.76,
+              "end_time": 33.84,
+              "committed_at": 127.7091315209266
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "different",
+              "start_time": 34.24,
+              "end_time": 34.32,
+              "committed_at": 130.06472204093123
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "playground",
+              "start_time": 35.12,
+              "end_time": 35.44,
+              "committed_at": 135.64469235392724
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "areas",
+              "start_time": 36.32,
+              "end_time": 36.56,
+              "committed_at": 141.32009986492747
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "with",
+              "start_time": 36.800000000000004,
+              "end_time": 36.88,
+              "committed_at": 142.96482830493304
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 37.76,
+              "end_time": 37.84,
+              "committed_at": 147.94067144791305
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "the",
+              "start_time": 38.08,
+              "end_time": 38.160000000000004,
+              "committed_at": 149.61529416891543
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "kids",
+              "start_time": 38.160000000000004,
+              "end_time": 38.24,
+              "committed_at": 150.0401631109137
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "like",
+              "start_time": 38.800000000000004,
+              "end_time": 38.88,
+              "committed_at": 153.41245256491064
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 39.04,
+              "end_time": 39.12,
+              "committed_at": 154.69001960090944
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 39.2,
+              "end_time": 39.28,
+              "committed_at": 155.56508172590955
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 39.28,
+              "end_time": 39.36,
+              "committed_at": 155.99215183490858
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 39.44,
+              "end_time": 39.52,
+              "committed_at": 156.84472256390407
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "climb",
+              "start_time": 39.76,
+              "end_time": 39.84,
+              "committed_at": 158.58354816388717
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 40.24,
+              "end_time": 40.4,
+              "committed_at": 161.64106613089214
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 40.56,
+              "end_time": 40.64,
+              "committed_at": 162.95991177988734
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 40.72,
+              "end_time": 40.800000000000004,
+              "committed_at": 163.8341635218906
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 40.88,
+              "end_time": 40.96,
+              "committed_at": 164.72743232489418
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "run",
+              "start_time": 41.04,
+              "end_time": 41.12,
+              "committed_at": 165.62690113489342
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "they",
+              "start_time": 42.480000000000004,
+              "end_time": 42.56,
+              "committed_at": 173.6863109539129
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "have",
+              "start_time": 42.64,
+              "end_time": 42.72,
+              "committed_at": 174.588959044909
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "got",
+              "start_time": 43.12,
+              "end_time": 43.2,
+              "committed_at": 177.31306989290286
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "a",
+              "start_time": 43.52,
+              "end_time": 43.6,
+              "committed_at": 179.59360727090942
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "lot",
+              "start_time": 43.52,
+              "end_time": 43.6,
+              "committed_at": 179.59360727090942
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "of",
+              "start_time": 43.68,
+              "end_time": 43.76,
+              "committed_at": 180.5166372949109
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 44.480000000000004,
+              "end_time": 44.56,
+              "committed_at": 184.84552004491823
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "new",
+              "start_time": 45.76,
+              "end_time": 45.84,
+              "committed_at": 190.85484743492387
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "newly",
+              "start_time": 46.4,
+              "end_time": 47.12,
+              "committed_at": 196.968200079916
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "designed",
+              "start_time": 47.36,
+              "end_time": 47.68,
+              "committed_at": 199.66894267992146
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "plastic",
+              "start_time": 49.04,
+              "end_time": 49.44,
+              "committed_at": 208.3390038489172
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "places",
+              "start_time": 51.68,
+              "end_time": 51.92,
+              "committed_at": 220.88355478187557
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "you",
+              "start_time": 52.08,
+              "end_time": 52.16,
+              "committed_at": 222.1192446028738
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "know",
+              "start_time": 52.08,
+              "end_time": 52.32,
+              "committed_at": 222.9520260428774
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "for",
+              "start_time": 52.32,
+              "end_time": 52.4,
+              "committed_at": 223.37355784787476
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "them",
+              "start_time": 52.4,
+              "end_time": 52.48,
+              "committed_at": 223.79311362887645
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "to",
+              "start_time": 52.72,
+              "end_time": 52.8,
+              "committed_at": 225.43196690987068
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "survive",
+              "start_time": 53.44,
+              "end_time": 53.6,
+              "committed_at": 229.63254146388616
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "and",
+              "start_time": 53.519999999999996,
+              "end_time": 53.6,
+              "committed_at": 229.63254146388616
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "jump",
+              "start_time": 53.839999999999996,
+              "end_time": 53.92,
+              "committed_at": 231.32639539889468
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_1",
+              "words": "yeah",
+              "start_time": 54.08,
+              "end_time": 54.24,
+              "committed_at": 233.02750016487815
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "we",
+              "start_time": 11.68,
+              "end_time": 11.76,
+              "committed_at": 28.140187366954052
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "we",
+              "start_time": 11.68,
+              "end_time": 11.76,
+              "committed_at": 28.140187366954052
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "need",
+              "start_time": 11.76,
+              "end_time": 11.84,
+              "committed_at": 28.360883163951513
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "to",
+              "start_time": 11.84,
+              "end_time": 11.92,
+              "committed_at": 28.579822911954835
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "think",
+              "start_time": 11.92,
+              "end_time": 12.0,
+              "committed_at": 28.798333853957303
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "about",
+              "start_time": 12.0,
+              "end_time": 12.08,
+              "committed_at": 29.017705279956573
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "accessibility",
+              "start_time": 12.48,
+              "end_time": 12.64,
+              "committed_at": 30.567951636950312
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "concerns",
+              "start_time": 18.240000000000002,
+              "end_time": 18.4,
+              "committed_at": 52.6555602349338
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "physical",
+              "start_time": 20.16,
+              "end_time": 20.32,
+              "committed_at": 60.49081917893025
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "safety",
+              "start_time": 20.4,
+              "end_time": 20.560000000000002,
+              "committed_at": 61.820178350936914
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_2",
+              "words": "things",
+              "start_time": 22.8,
+              "end_time": 22.880000000000003,
+              "committed_at": 73.48821259592776
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "but",
+              "start_time": 24.080000000000002,
+              "end_time": 24.16,
+              "committed_at": 79.73257769594173
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "i",
+              "start_time": 24.240000000000002,
+              "end_time": 24.32,
+              "committed_at": 80.54005984394578
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "think",
+              "start_time": 24.32,
+              "end_time": 24.4,
+              "committed_at": 80.93558342294389
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "it",
+              "start_time": 24.48,
+              "end_time": 24.560000000000002,
+              "committed_at": 81.72814329394285
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "is",
+              "start_time": 24.72,
+              "end_time": 24.8,
+              "committed_at": 82.93025372494711
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "also",
+              "start_time": 24.8,
+              "end_time": 24.88,
+              "committed_at": 83.3196366219502
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "important",
+              "start_time": 24.96,
+              "end_time": 25.04,
+              "committed_at": 84.11891629695427
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "to",
+              "start_time": 25.36,
+              "end_time": 25.44,
+              "committed_at": 86.13473415996239
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "see",
+              "start_time": 25.68,
+              "end_time": 25.76,
+              "committed_at": 87.74110109797155
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "what",
+              "start_time": 26.0,
+              "end_time": 26.080000000000002,
+              "committed_at": 89.35511433996115
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "features",
+              "start_time": 26.240000000000002,
+              "end_time": 26.32,
+              "committed_at": 90.5681117539655
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "we",
+              "start_time": 26.560000000000002,
+              "end_time": 26.64,
+              "committed_at": 92.21780408496969
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "can",
+              "start_time": 26.72,
+              "end_time": 26.8,
+              "committed_at": 93.03928656796896
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "bring",
+              "start_time": 26.880000000000003,
+              "end_time": 26.96,
+              "committed_at": 93.8607413069706
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "into",
+              "start_time": 26.96,
+              "end_time": 27.04,
+              "committed_at": 94.28708663396654
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "the",
+              "start_time": 27.2,
+              "end_time": 27.28,
+              "committed_at": 95.51969073597255
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "park",
+              "start_time": 27.28,
+              "end_time": 27.36,
+              "committed_at": 95.94185349297302
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "not",
+              "start_time": 27.92,
+              "end_time": 28.0,
+              "committed_at": 99.25897684496275
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "just",
+              "start_time": 28.240000000000002,
+              "end_time": 28.32,
+              "committed_at": 100.93553873496538
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "how",
+              "start_time": 28.64,
+              "end_time": 28.72,
+              "committed_at": 103.05595499796007
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "we",
+              "start_time": 28.880000000000003,
+              "end_time": 28.96,
+              "committed_at": 104.27385045096278
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "can",
+              "start_time": 29.12,
+              "end_time": 29.2,
+              "committed_at": 105.38444207895489
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "be",
+              "start_time": 29.52,
+              "end_time": 29.6,
+              "committed_at": 107.24337469994614
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "accessible",
+              "start_time": 29.68,
+              "end_time": 29.92,
+              "committed_at": 108.74263388294756
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "why",
+              "start_time": 59.44,
+              "end_time": 59.52,
+              "committed_at": 254.98693966282852
+            },
+            {
+              "session_id": "refine_test_MTG_32000_120",
+              "speaker": "speaker_3",
+              "words": "not",
+              "start_time": 59.6,
+              "end_time": 59.68,
+              "committed_at": 254.98693966282852
+            }
+          ]
+        }
+      ],
+      "n3_loaded": {
+        "fifo_len": 192,
+        "spkcache_len": 264,
+        "update_period": 193,
+        "chunk_len": 1,
+        "right_context": 0
+      },
+      "config": {
+        "nemo_path": null,
+        "prequant_artifact": "/home3/adnan/exp/heat4-int8-artifact-20260927/heat4_int8",
+        "prequant_engine": null,
+        "require_artifact_hashes": true,
+        "sortformer_nemo": null,
+        "att_context": [
+          70,
+          0
+        ],
+        "quantize_asr": false,
+        "quant_keep_fp32": [],
+        "batched": true,
+        "fuse_fddt_layers": true,
+        "quantize_diar": false,
+        "diar_chunk_len": 1,
+        "diar_left_context": 0,
+        "diar_right_context": 0,
+        "diar_fifo_len": 192,
+        "diar_spkcache_len": 264,
+        "diar_spkcache_update_period": 193,
+        "diar_threshold": 0.5,
+        "diar_mask_mode": "hard",
+        "diar_soft_gamma": 1.0,
+        "min_active_s": 1.0,
+        "max_speakers": 4,
+        "blank_bias": 0.5,
+        "threads": 8,
+        "interop": 1,
+        "device": "cpu"
+      },
+      "summary": {
+        "n_sessions": 1,
+        "tcp_wer_micro": 0.26229508196721313,
+        "tcp_wer_macro": 0.26229508196721313,
+        "cp_wer_micro": 0.26229508196721313,
+        "cp_wer_macro": 0.26229508196721313
+      },
+      "status": "passed"
+    }
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cpu_model": "Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz",
+  "torch_version": "2.6.0+cpu",
+  "data": [
+    {
+      "id": "refine_test_MTG_32000_120",
+      "meeting": "MTG_32000",
+      "wav": "/home3/adnan/exp/DiCoN_refine20260925/test/refine_test_MTG_32000_120.wav",
+      "duration": 60
+    }
+  ]
+}

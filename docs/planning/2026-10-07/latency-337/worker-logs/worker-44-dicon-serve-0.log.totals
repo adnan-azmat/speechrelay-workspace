@@ -1,0 +1,5 @@
+      1 "event":"auth.failed"
+      1 "event":"websocket.refused"
+      1 "event":"worker.ready"
+      2 "level":"info"
+      1 "level":"warning"

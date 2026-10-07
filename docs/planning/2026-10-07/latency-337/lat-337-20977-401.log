@@ -1,0 +1,7 @@
+label new node node01 start 2026-10-07T04:33:45Z
+session 0 (None): close=None samples=0 p50=None p90=None p99=None max=None gaps={} errors=0 completed=False sender_drift_s=None
+audio: wav_duration=120.000s looped=False loop_count=1
+buckets (combined sessions; by audio_end_s): start_s samples p50_s p90_s max_s
+flatness: excludes buckets before 30s as warm-up; threshold is a harness heuristic, not a measured system invariant.
+flatness verdict: RISING; slope_s_per_audio_s=None; max_slope=0.02
+FAIL: non-1000 close code; missing session.completed; rising or insufficient flatness trend

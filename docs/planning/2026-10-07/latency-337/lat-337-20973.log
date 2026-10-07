@@ -1,0 +1,17 @@
+label cuy node node01 start 2026-10-07T04:18:56Z
+session 0 (e314d3b9c290429abc04261e66881ea6): close=1000 samples=186 p50=0.6595293288119137 p90=0.7253594337962568 p99=0.7785086614079775 max=1.141338580287993 gaps={} errors=0 completed=True sender_drift_s=0.0015858765691518784
+audio: wav_duration=120.000s looped=False loop_count=1
+buckets (combined sessions; by audio_end_s): start_s samples p50_s p90_s max_s
+0.000 20 0.575788 0.592974 0.595568
+15.000 20 0.630429 0.651070 0.658791
+30.000 22 0.666334 0.697704 0.741223
+45.000 23 0.669933 0.740533 0.795139
+60.000 24 0.676614 0.743371 0.753170
+75.000 24 0.670850 0.715721 0.733900
+90.000 28 0.690401 0.725340 0.730028
+105.000 22 0.678108 0.722603 0.737595
+120.000 3 0.501355 1.013342 1.141339
+flatness: excludes buckets before 30s as warm-up; threshold is a harness heuristic, not a measured system invariant.
+flatness verdict: FLAT; slope_s_per_audio_s=-0.0011066709523133618; max_slope=0.02
+PASS
+end 2026-10-07T04:21:03Z

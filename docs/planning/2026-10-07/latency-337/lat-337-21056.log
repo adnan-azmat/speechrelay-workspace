@@ -1,0 +1,17 @@
+label hold node node05 start 2026-10-07T08:21:06Z
+session 0 (4a812ab7b0cb4c9fb9f404ac3aee1dee): close=1000 samples=231 p50=0.7280018227174878 p90=0.8645601086318493 p99=1.0630967203527688 max=1.8339845966547728 gaps={} errors=0 completed=True sender_drift_s=0.002845759503543377
+audio: wav_duration=120.000s looped=False loop_count=1
+buckets (combined sessions; by audio_end_s): start_s samples p50_s p90_s max_s
+0.000 27 0.705218 0.748803 1.063100
+15.000 26 0.744312 0.822551 0.875101
+30.000 28 0.733374 0.870512 0.905246
+45.000 30 0.708344 0.846068 0.891563
+60.000 29 0.779107 0.865330 0.922080
+75.000 26 0.737380 0.850689 0.875043
+90.000 34 0.719715 0.857524 0.910047
+105.000 28 0.804791 0.865065 0.886829
+120.000 3 1.353998 1.737987 1.833985
+flatness: excludes buckets before 30s as warm-up; threshold is a harness heuristic, not a measured system invariant.
+flatness verdict: FLAT; slope_s_per_audio_s=0.004750890267037208; max_slope=0.02
+PASS
+end 2026-10-07T08:23:11Z

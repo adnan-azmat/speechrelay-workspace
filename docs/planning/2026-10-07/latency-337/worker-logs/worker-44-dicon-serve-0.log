@@ -1,0 +1,3 @@
+{"timestamp":"2026-10-07T04:32:08Z","level":"info","event":"worker.ready","backend":"pytorch","asr":"HEAT4","diarizer":"nvidia/Nemotron-3-Diarization","speaker_matching":"Sortformer arrival-order cache prefilled by enrollment","precision":"fp32 Sortformer; per-channel dynamic int8 ASR/enrollment","algorithmic_latency_seconds":0.48,"max_asr_batch_rows":2,"enrollment_cache_entries":0,"target_prefill
+{"timestamp":"2026-10-07T04:33:46Z","level":"warning","event":"auth.failed","throttle_source":"155.69.170.60","throttle_exhausted":false,"budget_available":true}
+{"timestamp":"2026-10-07T04:33:46Z","level":"info","event":"websocket.refused","stage":"upgrade","code":"unauthorized","retryable":false}

@@ -1,0 +1,36 @@
+{
+ "session_index": 0,
+ "reference_words": 377,
+ "matched_words": 361,
+ "unmatched_turns": 0,
+ "lag_p50_s": 0.93,
+ "lag_p95_s": 1.43,
+ "lag_p99_s": 1.86,
+ "lag_max_s": 1.88,
+ "over_3s": 0,
+ "late_words": [],
+ "split_words": [],
+ "turns_last_word_unmatched": 5,
+ "last_words_unmatched": [
+  {
+   "word": "exhibit",
+   "end_s": 10.78
+  },
+  {
+   "word": "viaduct",
+   "end_s": 24.84
+  },
+  {
+   "word": "years",
+   "end_s": 62.54
+  },
+  {
+   "word": "current",
+   "end_s": 81.28
+  },
+  {
+   "word": "city",
+   "end_s": 90.74
+  }
+ ]
+}

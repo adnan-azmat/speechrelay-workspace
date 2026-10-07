@@ -1,0 +1,48 @@
+{
+ "session_index": 0,
+ "reference_words": 377,
+ "matched_words": 324,
+ "unmatched_turns": 0,
+ "lag_p50_s": 2.12,
+ "lag_p95_s": 2.58,
+ "lag_p99_s": 2.84,
+ "lag_max_s": 2.92,
+ "over_3s": 0,
+ "late_words": [],
+ "split_words": [],
+ "turns_last_word_unmatched": 8,
+ "last_words_unmatched": [
+  {
+   "word": "exhibit",
+   "end_s": 10.78
+  },
+  {
+   "word": "viaduct",
+   "end_s": 24.84
+  },
+  {
+   "word": "sway",
+   "end_s": 33.01
+  },
+  {
+   "word": "anxious",
+   "end_s": 49.36
+  },
+  {
+   "word": "years",
+   "end_s": 62.54
+  },
+  {
+   "word": "current",
+   "end_s": 81.28
+  },
+  {
+   "word": "city",
+   "end_s": 90.74
+  },
+  {
+   "word": "sail",
+   "end_s": 103.73
+  }
+ ]
+}
