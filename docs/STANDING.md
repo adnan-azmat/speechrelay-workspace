@@ -902,6 +902,20 @@ When a fact here stops being true, change it or delete it.
   too (#325, speechrelay-control `b2c166a`). The API and route names keep
   "session". Usage's "As of" is a `LocalTime`, and `localDateTime` names a
   zone once ("UTC", not "UTC (UTC)"; #324, speechrelay-control `01ba42d`).
+  **One vocabulary since session 42 (#329, speechrelay-control
+  `521e1bf`):** what is kept is a "recording", the setting is "How long
+  recordings are kept" (Settings rows "Playground recordings" and "API
+  project: <name>"), and "playground session" is using the playground; no
+  dashboard or sign-in copy says history or retention, and tests fail if
+  Settings or the overview's summary does. **The internal Playground
+  project** (slug `playground`, `src/lib/playground-project.ts`, created by
+  the first playground token) is not an API project: `listApiProjects`
+  leaves it out of the switcher and Settings, and Usage calls its group
+  "Playground" (#328, `9292f3c`); server routes are unchanged. **Usage
+  reads in words (#327, `7a53eb0`):** `scopeDescription` replaces scope
+  names, durations use `durationLabel`, and ended playground grants fold
+  behind one `<details>`; the exempt user's page went from 13,745 to
+  1,149 px at 375 px.
 - **Play's sign-in line is its own line (#330, speechrelay-play `b6c05db`).**
   "Sign in with Google or GitHub to start." is `SignInToStart`, read from
   the shared account store: shown unless the visitor is signed in, and kept
