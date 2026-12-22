@@ -6,12 +6,11 @@ import workspace_doctor as doctor
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROMPT = """Continue SpeechRelay in /home3/adnan/repos/SpeechRelay.
-Read /home3/adnan/repos/SpeechRelay/AGENTS.md and follow its session
-cycle: do the tasks docs/HANDOFF.md names and verify them. Before
-finishing, choose the next session's tasks, ask me any questions needed
-to unblock them with your recommended option, record my answers and
-update the handoff yourself so I can reuse this exact prompt next time."""
+PROMPT = """Continue SpeechRelay in this workspace.
+Read AGENTS.md and follow its session cycle. Do the tasks docs/HANDOFF.md
+names and verify them. Before finishing, choose the next session's tasks,
+ask me any questions needed to unblock them, record my answers and update
+the handoff so I can reuse this prompt next time."""
 
 VALID = """# Handoff
 

@@ -28,7 +28,7 @@
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { createRequire } from "node:module";
-const require = createRequire("/home3/adnan/repos/SpeechRelay/speechrelay-play/package.json");
+const require = createRequire(new URL("../../../../speechrelay-play/package.json", import.meta.url));
 const { chromium, request } = require("@playwright/test");
 
 const WWW = "https://www.speechrelay.online";

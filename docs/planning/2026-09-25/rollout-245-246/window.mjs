@@ -157,6 +157,6 @@ if (step === "cross") {
     // with the id's text removed.
     const same = a.status === b.status && a.location?.replace(id, "") === b.location?.replace(unknown, "") &&
       (a.body === undefined ? true : a.body.replaceAll(id, "") === b.body.replaceAll(unknown, ""));
-    log("cross", { kind, path: target[i].replace(id, "<id>"), target: a, unknown: b, identical: same });
+    log("cross", { kind, path: target[i].replace(id, "<id>"), target: { status: a.status, length: a.length }, unknown: { status: b.status, length: b.length }, identical: same });
   }
 }

@@ -12,8 +12,8 @@
 #   fleet.sh close             ingress first, then workers; confirm 0 and 530
 set -euo pipefail
 RG=speechrelay-dev
-DICON=/home3/adnan/repos/SpeechRelay/dicon_serve
-PY=/home3/adnan/conda-envs/dicon-cpu/bin/python
+DICON="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && cd ../../../.. && pwd)/dicon_serve"
+PY=${SPEECHRELAY_PYTHON:-python3}
 now() { date -u +%H:%M:%SZ; }
 
 status() { az vmss list -g "$RG" --query "[].{name:name,capacity:sku.capacity}" -o tsv; }
