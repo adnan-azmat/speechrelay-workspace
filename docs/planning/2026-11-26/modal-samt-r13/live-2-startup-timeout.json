@@ -1,0 +1,18 @@
+{
+  "sessions": 2,
+  "seconds": 300,
+  "started": false,
+  "results": {
+    "0-n3d": [],
+    "0-samt": [],
+    "1-n3d": [],
+    "1-samt": []
+  },
+  "exits": {
+    "0-n3d": -15,
+    "0-samt": -15,
+    "1-n3d": -15,
+    "1-samt": -15
+  },
+  "peak_vram_mib": 1464
+}

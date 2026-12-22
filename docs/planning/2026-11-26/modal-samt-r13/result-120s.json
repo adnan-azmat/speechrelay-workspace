@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "stage": "n3d",
+      "seconds": 120,
+      "wall_s": 20.852284637000004,
+      "rtf": 0.1737690386416667,
+      "gpu": "Tesla T4",
+      "gpu_peak_reserved_gib": 0.607421875,
+      "frames": 1500,
+      "feature_032_s": 15.622838364,
+      "masks_104_s": 5.229446273000004
+    },
+    {
+      "stage": "samt",
+      "seconds": 120,
+      "wall_s": 20.961621082000008,
+      "rtf": 0.1746801756833334,
+      "gpu": "Tesla T4",
+      "gpu_peak_reserved_gib": 4.822265625,
+      "contract": {
+        "att_context": [
+          70,
+          13
+        ],
+        "dec": "pncsafe_cm",
+        "adapter_sha": "f3becca6f5fce6eab22403d7c2197b4c79a40b6a7ad199e7b43e9180f50bec6b",
+        "ckpt_shas": {
+          "se_dicon": "d3c9d9ffd91257b931b9366357371da76b97e8cf02307895b0a7827d6a1e79c4",
+          "ff128": "c1c0fc9254c64069b0f4ba3e5ca4ddba1d7e104ab48fc2fc4609e2647f5b4ea8",
+          "widelora": "5baa02e406c91b6670de98f599627564d20c3c5389399384ce26261c31d8eb28",
+          "stack5": "85a59de3ab5606ba0c86c65373bac34a1989b9a4912dc49ce4a64c0be5fa4550",
+          "center": "d75f39ce1b5b4967a1e0a060558442b5529ff7b0709527ae7ea4204a6c6b7816"
+        }
+      },
+      "output_type": "dict",
+      "output_keys": [
+        "T_enc",
+        "adapter_calls",
+        "diag",
+        "frames",
+        "hyps",
+        "ids",
+        "journal",
+        "raw"
+      ],
+      "token_count": 787
+    }
+  ]
+}

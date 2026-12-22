@@ -1,0 +1,7 @@
+{
+  "arm": "L4",
+  "started_utc": "2026-10-20T08:21:15.912557+00:00",
+  "calls": [],
+  "status": "failed",
+  "failure_type": "AppStoppedDuringSetupFailure"
+}

@@ -1,0 +1,10 @@
+{
+  "observed_utc_s": 1792487468.7174342,
+  "state": "no ready response during observation; cancelling this bounded attempt",
+  "backlog": 2,
+  "num_total_runners": 1,
+  "visible_snapshot_containers": 0,
+  "runtime_log_bytes": 0,
+  "extra_diagnostic_call": "one additional ready call was cancelled by a 60-second client timeout; not a cold sample",
+  "reason": "No server initialization or snapshot restore evidence; cause not established."
+}

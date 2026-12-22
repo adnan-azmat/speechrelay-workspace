@@ -1,0 +1,13 @@
+{
+  "arm": "L4",
+  "started_utc": "2026-10-20T09:04:21.516642+00:00",
+  "calls": [
+    {
+      "kind": "stop_idle_workers",
+      "round": 0,
+      "count": 0
+    }
+  ],
+  "status": "failed",
+  "failure_type": "KeyboardInterrupt"
+}

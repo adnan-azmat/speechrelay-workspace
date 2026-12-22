@@ -1,0 +1,14 @@
+{
+  "trials": [
+    {
+      "round": 0,
+      "start_utc_s": 1792487185.2084873,
+      "partial_lag_s": [],
+      "words": [],
+      "completed": 0
+    }
+  ],
+  "client_location": "Singapore cluster",
+  "status": "failed",
+  "failure_type": "KeyboardInterrupt"
+}

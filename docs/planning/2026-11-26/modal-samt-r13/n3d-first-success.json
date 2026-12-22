@@ -1,0 +1,16 @@
+{
+  "failed_stage": "samt",
+  "results": [
+    {
+      "stage": "n3d",
+      "seconds": 120,
+      "wall_s": 20.911264641000002,
+      "rtf": 0.17426053867500002,
+      "gpu": "Tesla T4",
+      "gpu_peak_reserved_gib": 0.607421875,
+      "frames": 1500,
+      "feature_032_s": 15.658269719,
+      "masks_104_s": 5.252994922000003
+    }
+  ]
+}

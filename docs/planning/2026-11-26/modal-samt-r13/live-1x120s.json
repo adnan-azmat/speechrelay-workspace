@@ -1,0 +1,30 @@
+{
+  "sessions": 1,
+  "seconds": 120,
+  "started": true,
+  "results": {
+    "0-n3d": [
+      {
+        "stage": "n3d",
+        "peak_reserved_gib": 0.609375
+      }
+    ],
+    "0-samt": [
+      {
+        "stage": "samt",
+        "frames": 1501,
+        "token_count": 787,
+        "wall_s": 120.80344798699998,
+        "partial_p99_s": 2.604499245999989,
+        "queue_first_s": 0.3397914374999935,
+        "queue_last_s": 0.6366315875000055,
+        "peak_reserved_gib": 4.86328125
+      }
+    ]
+  },
+  "exits": {
+    "0-n3d": 0,
+    "0-samt": 0
+  },
+  "peak_vram_mib": 5886
+}

@@ -1,0 +1,11 @@
+--- production/transformer_encoder.py
++++ research/transformer_encoder.py
+@@ -1095,7 +1095,7 @@
+             # Only the measured case: N3's RoPE full attention in fp32
+             # inference on the CPU, with this class's padding-only mask.
+             self.dense_cpu_attention
+-            and x.device.type == "cpu"
++            and x.device.type in ("cpu", "cuda")
+             and x.dtype == torch.float32
+             and not self.training
+             and self.attn_mode == "full"
